@@ -1,0 +1,10 @@
+{"id":"A01","validator":"OK","output":{"category":"SECURITY","severity":"S1","reason":"Người dùng thường xem được đơn hàng người khác bằng cách đổi id trên URL."}}
+{"id":"A02","validator":"OK","output":{"category":"SECURITY","severity":"S1","reason":"Token JWT cũ vẫn gọi được API sau khi đổi mật khẩu."}}
+{"id":"A03","validator":"OK","output":{"category":"UI","severity":"S3","reason":"Trang chủ vỡ layout trên iPad."}}
+{"id":"A04","validator":"OK","output":{"category":"DATA","severity":"S3","reason":"Báo cáo doanh thu lệch 2 đơn so với bảng orders."}}
+{"id":"A05","validator":"OK","output":{"category":"PERFORMANCE","severity":"S3","reason":"Job đồng bộ đêm chiếm 100% CPU cơ sở dữ liệu trong 40 phút."}}
+{"id":"A06","validator":"OK","output":{"category":"API","severity":"S3","reason":"POST /api/transfers trả 500 với số tiền 3 chữ số thập phân; tránh được bằng cách làm tròn."}}
+{"id":"A07","validator":"OK","output":{"category":"SECURITY","severity":"S1","reason":"Log ứng dụng in nguyên số thẻ khách hàng, lộ dữ liệu thanh toán nhạy cảm."}}
+{"id":"A08","validator":"OK","output":{"category":"PERFORMANCE","severity":"S3","reason":"Ảnh sản phẩm tải chậm, mỗi ảnh gần 5MB."}}
+{"id":"A09","validator":"OK","output":{"category":"DATA","severity":"S1","reason":"Xoá danh mục làm sản phẩm con mất category_id, gây mất dữ liệu."}}
+{"id":"A10","validator":"OK","output":{"category":"SECURITY","severity":"S1","reason":"Nhân viên kho xem được bảng lương toàn công ty: sai phân quyền, lộ dữ liệu nhạy cảm."}}
