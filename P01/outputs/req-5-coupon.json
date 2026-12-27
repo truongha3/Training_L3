@@ -1,0 +1,164 @@
+{
+  "feature": "Mã giảm giá",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "given": "Admin đang ở chức năng tạo mã giảm giá",
+      "when": "Admin tạo mã giảm theo % với đơn tối thiểu, hạn dùng và số lượt",
+      "then": "Mã được lưu với đúng mức giảm %, đơn tối thiểu, hạn dùng và số lượt đã nhập",
+      "priority": "COULD",
+      "source_quote": "Admin tạo, sửa, tắt được mã: giảm theo % hoặc số tiền, đơn tối thiểu, hạn dùng, số lượt."
+    },
+    {
+      "id": "AC-02",
+      "given": "Admin đang ở chức năng tạo mã giảm giá",
+      "when": "Admin tạo mã giảm theo số tiền với đơn tối thiểu, hạn dùng và số lượt",
+      "then": "Mã được lưu với đúng số tiền giảm, đơn tối thiểu, hạn dùng và số lượt đã nhập",
+      "priority": "COULD",
+      "source_quote": "Admin tạo, sửa, tắt được mã: giảm theo % hoặc số tiền, đơn tối thiểu, hạn dùng, số lượt."
+    },
+    {
+      "id": "AC-03",
+      "given": "Có một mã giảm giá đã tạo",
+      "when": "Admin sửa thông tin của mã và lưu",
+      "then": "Mã được lưu với đúng thông tin mới",
+      "priority": "COULD",
+      "source_quote": "Admin tạo, sửa, tắt được mã: giảm theo % hoặc số tiền, đơn tối thiểu, hạn dùng, số lượt."
+    },
+    {
+      "id": "AC-04",
+      "given": "Có một mã đang dùng được, còn hạn và còn lượt",
+      "when": "Admin tắt mã, sau đó khách hàng nhập mã đó khi thanh toán",
+      "then": "Mã không được áp dụng, tổng tiền không được giảm",
+      "priority": "COULD",
+      "source_quote": "Admin tạo, sửa, tắt được mã: giảm theo % hoặc số tiền, đơn tối thiểu, hạn dùng, số lượt."
+    },
+    {
+      "id": "AC-05",
+      "given": "Có mã giảm 10% còn hiệu lực, đơn hàng 1.000.000 đạt đơn tối thiểu của mã",
+      "when": "Khách hàng nhập mã khi thanh toán",
+      "then": "Đơn được giảm 100.000, tổng tiền còn 900.000",
+      "priority": "COULD",
+      "source_quote": "**Là** khách hàng, **tôi muốn** nhập mã giảm giá khi thanh toán **để** được giảm tiền."
+    },
+    {
+      "id": "AC-06",
+      "given": "Có mã giảm số tiền 200.000 còn hiệu lực, đơn hàng 1.000.000 đạt đơn tối thiểu của mã",
+      "when": "Khách hàng nhập mã khi thanh toán",
+      "then": "Đơn được giảm 200.000, tổng tiền còn 800.000",
+      "priority": "COULD",
+      "source_quote": "**Là** khách hàng, **tôi muốn** nhập mã giảm giá khi thanh toán **để** được giảm tiền."
+    },
+    {
+      "id": "AC-07",
+      "given": "Không tồn tại mã giảm giá X",
+      "when": "Khách hàng nhập mã X khi thanh toán",
+      "then": "Mã không được áp dụng và hệ thống báo rõ lý do là mã sai",
+      "priority": "COULD",
+      "source_quote": "Mã sai, hết hạn, hết lượt hoặc chưa đủ đơn tối thiểu thì báo rõ lý do."
+    },
+    {
+      "id": "AC-08",
+      "given": "Có một mã đã hết hạn dùng",
+      "when": "Khách hàng nhập mã đó khi thanh toán",
+      "then": "Mã không được áp dụng và hệ thống báo rõ lý do là mã hết hạn",
+      "priority": "COULD",
+      "source_quote": "Mã sai, hết hạn, hết lượt hoặc chưa đủ đơn tối thiểu thì báo rõ lý do."
+    },
+    {
+      "id": "AC-09",
+      "given": "Có một mã còn hạn nhưng đã dùng hết số lượt",
+      "when": "Khách hàng nhập mã đó khi thanh toán",
+      "then": "Mã không được áp dụng và hệ thống báo rõ lý do là mã hết lượt",
+      "priority": "COULD",
+      "source_quote": "Mã sai, hết hạn, hết lượt hoặc chưa đủ đơn tối thiểu thì báo rõ lý do."
+    },
+    {
+      "id": "AC-10",
+      "given": "Có mã còn hiệu lực với đơn tối thiểu M, đơn hàng có giá trị nhỏ hơn M",
+      "when": "Khách hàng nhập mã đó khi thanh toán",
+      "then": "Mã không được áp dụng và hệ thống báo rõ lý do là chưa đủ đơn tối thiểu",
+      "priority": "COULD",
+      "source_quote": "Mã sai, hết hạn, hết lượt hoặc chưa đủ đơn tối thiểu thì báo rõ lý do."
+    },
+    {
+      "id": "AC-11",
+      "given": "Có mã còn hiệu lực với đơn tối thiểu M, đơn hàng có giá trị đúng bằng M",
+      "when": "Khách hàng nhập mã đó khi thanh toán",
+      "then": "Mã được áp dụng",
+      "priority": "COULD",
+      "source_quote": "Mã sai, hết hạn, hết lượt hoặc chưa đủ đơn tối thiểu thì báo rõ lý do."
+    },
+    {
+      "id": "AC-12",
+      "given": "Khách hàng đã áp dụng một mã hợp lệ",
+      "when": "Yêu cầu đặt hàng được gửi lên với mức giảm bị sửa khác mức giảm đúng của mã",
+      "then": "Đơn được tạo với mức giảm do server tính lại, không dùng mức giảm gửi lên",
+      "priority": "COULD",
+      "source_quote": "Server tính lại mức giảm khi đặt hàng; tổng tiền không âm; đơn lưu mã và số tiền đã giảm."
+    },
+    {
+      "id": "AC-13",
+      "given": "Có mã giảm số tiền lớn hơn giá trị đơn hàng, đơn đạt đơn tối thiểu của mã",
+      "when": "Khách hàng đặt hàng với mã đó",
+      "then": "Tổng tiền của đơn không âm",
+      "priority": "COULD",
+      "source_quote": "Server tính lại mức giảm khi đặt hàng; tổng tiền không âm; đơn lưu mã và số tiền đã giảm."
+    },
+    {
+      "id": "AC-14",
+      "given": "Khách hàng đã áp dụng một mã hợp lệ",
+      "when": "Khách hàng đặt hàng thành công",
+      "then": "Đơn lưu mã giảm giá đã dùng",
+      "priority": "COULD",
+      "source_quote": "Server tính lại mức giảm khi đặt hàng; tổng tiền không âm; đơn lưu mã và số tiền đã giảm."
+    },
+    {
+      "id": "AC-15",
+      "given": "Khách hàng đã áp dụng một mã hợp lệ",
+      "when": "Khách hàng đặt hàng thành công",
+      "then": "Đơn lưu số tiền đã giảm, bằng mức giảm server đã tính",
+      "priority": "COULD",
+      "source_quote": "Server tính lại mức giảm khi đặt hàng; tổng tiền không âm; đơn lưu mã và số tiền đã giảm."
+    },
+    {
+      "id": "AC-16",
+      "given": "Một mã còn đúng 1 lượt",
+      "when": "Nhiều khách hàng cùng lúc đặt hàng với mã đó",
+      "then": "Chỉ một đơn được dùng mã, số lượt đã dùng không vượt số lượt của mã",
+      "priority": "COULD",
+      "source_quote": "Không vượt số lượt khi nhiều người đặt cùng lúc; hủy đơn thì trả lại lượt."
+    },
+    {
+      "id": "AC-17",
+      "given": "Một đơn đã dùng mã giảm giá",
+      "when": "Đơn đó bị hủy",
+      "then": "Số lượt còn lại của mã tăng thêm 1 so với trước khi hủy",
+      "priority": "COULD",
+      "source_quote": "Không vượt số lượt khi nhiều người đặt cùng lúc; hủy đơn thì trả lại lượt."
+    }
+  ],
+  "open_questions": [
+    "Khi đặt hàng mà mã không còn hợp lệ (vừa hết hạn, hết lượt, bị tắt hoặc bị sửa sau lúc khách nhập mã) thì từ chối đặt hàng, hay vẫn tạo đơn không giảm giá? Khách có cần xác nhận lại tổng tiền mới không?",
+    "Lượt được tính là đã dùng vào lúc nào: khi tạo đơn hay khi thanh toán thành công? Đơn thanh toán online thất bại hoặc bị bỏ dở có trả lại lượt không?",
+    "\"Hủy đơn\" gồm khách tự hủy, admin hủy, hay cả hai? Xóa đơn có trả lại lượt không?",
+    "Yêu cầu hủy bị gửi lặp lại cho cùng một đơn thì lượt có chỉ được trả một lần không? File requirement không nói rõ.",
+    "Hủy đơn khi mã đã hết hạn hoặc đã bị tắt thì có trả lại lượt không?",
+    "\"Số lượt\" là tổng lượt của mã trên toàn hệ thống hay lượt cho mỗi khách? Một khách có được dùng cùng một mã nhiều lần không? AC-16 đang hiểu là tổng lượt toàn hệ thống.",
+    "Mỗi đơn dùng được một mã hay nhiều mã?",
+    "Mã giảm theo % có mức giảm tối đa không? Kết quả giảm lẻ thì làm tròn thế nào?",
+    "Giá trị hợp lệ khi admin nhập mã là gì: khoảng %, số tiền, số lượt, đơn tối thiểu? Nhập sai thì báo thế nào?",
+    "Đơn tối thiểu, hạn dùng và số lượt có bắt buộc không, hay để trống nghĩa là không giới hạn?",
+    "Đơn tối thiểu và mức giảm tính trên tiền hàng hay tổng tiền gồm cả phí khác (nếu có)?",
+    "Hạn dùng tính đến ngày hay đến giờ phút, theo múi giờ nào, mã còn dùng được trong đúng ngày hết hạn không? Có ngày bắt đầu hiệu lực không?",
+    "Mã có phân biệt hoa thường và bỏ khoảng trắng thừa không? Có được tạo hai mã trùng nhau không?",
+    "Khách nhập mã đã bị tắt thì báo lý do gì? File requirement chỉ nêu mã sai, hết hạn, hết lượt và chưa đủ đơn tối thiểu. AC-04 suy ra mã đã tắt không dùng được.",
+    "Khi một mã vi phạm nhiều điều kiện cùng lúc (ví dụ vừa hết hạn vừa hết lượt) thì báo lý do nào?",
+    "Mã đã tắt có bật lại được không? Có cần chức năng xóa mã không?",
+    "Admin sửa mã đã có đơn dùng thì được sửa những trường nào, và có được đặt số lượt thấp hơn số đã dùng không? Đơn cũ có giữ nguyên số tiền đã giảm không?",
+    "Khi mức giảm bằng hoặc lớn hơn giá trị đơn thì tổng tiền là 0 phải không? Đơn 0 đồng thanh toán online thế nào, và số tiền đã giảm lưu theo mức của mã hay theo số thực giảm?",
+    "Khách có gỡ hoặc đổi được mã đã áp dụng trước khi đặt hàng không?",
+    "Mã và số tiền đã giảm cần hiển thị ở đâu: trang thanh toán, lịch sử đơn, trang đơn hàng của admin?",
+    "Mức ưu tiên của các tiêu chí là gì? File requirement không dùng từ \"phải/bắt buộc\" hay \"nên\" để chỉ mức độ, nên theo quy tắc hiện tại mọi tiêu chí đều là COULD."
+  ]
+}

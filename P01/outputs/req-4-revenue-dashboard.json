@@ -1,0 +1,112 @@
+{
+  "feature": "Thống kê doanh thu cho admin",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "given": "Có các đơn SUCCESS thuộc hai ngày khác nhau",
+      "when": "Admin mở dashboard",
+      "then": "Doanh thu theo ngày của mỗi ngày bằng tổng giá trị các đơn SUCCESS thuộc ngày đó",
+      "priority": "COULD",
+      "source_quote": "Hiện doanh thu theo ngày và theo tháng, chỉ tính đơn `SUCCESS`."
+    },
+    {
+      "id": "AC-02",
+      "given": "Có các đơn SUCCESS thuộc hai tháng khác nhau",
+      "when": "Admin mở dashboard",
+      "then": "Doanh thu theo tháng của mỗi tháng bằng tổng giá trị các đơn SUCCESS thuộc tháng đó",
+      "priority": "COULD",
+      "source_quote": "Hiện doanh thu theo ngày và theo tháng, chỉ tính đơn `SUCCESS`."
+    },
+    {
+      "id": "AC-03",
+      "given": "Trong cùng một ngày có đơn SUCCESS và đơn ở trạng thái khác SUCCESS",
+      "when": "Admin mở dashboard",
+      "then": "Doanh thu của ngày đó không gồm giá trị các đơn khác SUCCESS",
+      "priority": "COULD",
+      "source_quote": "Hiện doanh thu theo ngày và theo tháng, chỉ tính đơn `SUCCESS`."
+    },
+    {
+      "id": "AC-04",
+      "given": "Trong cùng một tháng có đơn SUCCESS và đơn ở trạng thái khác SUCCESS",
+      "when": "Admin mở dashboard",
+      "then": "Doanh thu của tháng đó không gồm giá trị các đơn khác SUCCESS",
+      "priority": "COULD",
+      "source_quote": "Hiện doanh thu theo ngày và theo tháng, chỉ tính đơn `SUCCESS`."
+    },
+    {
+      "id": "AC-05",
+      "given": "Có các đơn hàng ở nhiều trạng thái, với số lượng đơn mỗi trạng thái đã biết",
+      "when": "Admin mở dashboard",
+      "then": "Mỗi trạng thái hiển thị đúng số đơn đang ở trạng thái đó",
+      "priority": "COULD",
+      "source_quote": "Hiện số đơn theo từng trạng thái và 5 sản phẩm bán chạy nhất."
+    },
+    {
+      "id": "AC-06",
+      "given": "Có nhiều hơn 5 sản phẩm đã bán, với mức độ bán chạy khác nhau",
+      "when": "Admin mở dashboard",
+      "then": "Dashboard hiển thị đúng 5 sản phẩm bán chạy nhất, không gồm sản phẩm bán ít hơn 5 sản phẩm đó",
+      "priority": "COULD",
+      "source_quote": "Hiện số đơn theo từng trạng thái và 5 sản phẩm bán chạy nhất."
+    },
+    {
+      "id": "AC-07",
+      "given": "Có sản phẩm còn 4 chiếc và sản phẩm còn đúng 5 chiếc",
+      "when": "Admin mở dashboard",
+      "then": "Cả hai sản phẩm có trong danh sách sản phẩm còn từ 5 chiếc trở xuống",
+      "priority": "COULD",
+      "source_quote": "Hiện danh sách sản phẩm còn từ 5 chiếc trở xuống."
+    },
+    {
+      "id": "AC-08",
+      "given": "Có sản phẩm còn 6 chiếc",
+      "when": "Admin mở dashboard",
+      "then": "Sản phẩm đó không có trong danh sách sản phẩm còn từ 5 chiếc trở xuống",
+      "priority": "COULD",
+      "source_quote": "Hiện danh sách sản phẩm còn từ 5 chiếc trở xuống."
+    },
+    {
+      "id": "AC-09",
+      "given": "Người dùng đã đăng nhập bằng tài khoản admin",
+      "when": "Người dùng mở dashboard",
+      "then": "Dashboard được hiển thị",
+      "priority": "COULD",
+      "source_quote": "Chỉ admin truy cập được."
+    },
+    {
+      "id": "AC-10",
+      "given": "Người dùng đã đăng nhập bằng tài khoản không phải admin",
+      "when": "Người dùng mở dashboard",
+      "then": "Người dùng không xem được nội dung dashboard",
+      "priority": "COULD",
+      "source_quote": "Chỉ admin truy cập được."
+    },
+    {
+      "id": "AC-11",
+      "given": "Người dùng chưa đăng nhập",
+      "when": "Người dùng mở dashboard",
+      "then": "Người dùng không xem được nội dung dashboard",
+      "priority": "COULD",
+      "source_quote": "Chỉ admin truy cập được."
+    }
+  ],
+  "open_questions": [
+    "Doanh thu được gán vào ngày/tháng nào: ngày đặt hàng, ngày thanh toán hay ngày đơn chuyển sang SUCCESS? Dữ liệu hiện có lưu được mốc thời gian đó không?",
+    "Doanh thu của một đơn là tổng tiền của đơn hay chỉ tiền hàng (không gồm phí vận chuyển, giảm giá nếu có)? AC-01 và AC-02 đang hiểu là tổng giá trị đơn.",
+    "Doanh thu theo ngày và theo tháng hiển thị trong khoảng thời gian nào (ví dụ 7 ngày, 30 ngày, 12 tháng gần nhất), và admin có được chọn khoảng thời gian không?",
+    "Ngày hoặc tháng không có đơn SUCCESS thì hiển thị 0 hay bỏ qua?",
+    "Doanh thu hiển thị dạng bảng, biểu đồ hay chỉ con số tổng?",
+    "Ranh giới ngày và tháng tính theo múi giờ nào?",
+    "Một đơn SUCCESS sau đó bị đổi sang trạng thái khác thì doanh thu đã ghi nhận có bị trừ lại không?",
+    "Có những trạng thái đơn nào cần hiển thị? File requirement chỉ nêu SUCCESS. Trạng thái không có đơn nào thì hiện 0 hay ẩn?",
+    "Số đơn theo trạng thái tính trên toàn bộ đơn hay trong một khoảng thời gian?",
+    "\"Bán chạy\" tính theo số lượng đã bán hay doanh thu, trong khoảng thời gian nào, và có chỉ tính đơn SUCCESS không? Cụm \"chỉ tính đơn SUCCESS\" chỉ nằm ở câu về doanh thu.",
+    "Khi nhiều sản phẩm bán bằng nhau ở vị trí thứ 5 thì chọn sản phẩm nào? Khi có ít hơn 5 sản phẩm đã bán thì hiển thị thế nào?",
+    "5 sản phẩm bán chạy và danh sách sắp hết hàng hiển thị những thông tin nào, theo thứ tự nào?",
+    "Sản phẩm đã hết hàng (còn 0 chiếc) có nằm trong danh sách còn từ 5 chiếc trở xuống không, hay cần tách riêng?",
+    "Danh sách sản phẩm còn từ 5 chiếc trở xuống có giới hạn số dòng hoặc phân trang không? Ngưỡng 5 là cố định hay cấu hình được?",
+    "Người không phải admin và người chưa đăng nhập thấy gì khi mở dashboard: trang báo không có quyền, trang đăng nhập hay chuyển về trang chủ?",
+    "Số liệu cần cập nhật tức thời hay chỉ khi tải lại trang?",
+    "Mức ưu tiên của các tiêu chí là gì? File requirement không dùng từ \"phải/bắt buộc\" hay \"nên\" để chỉ mức độ, nên theo quy tắc hiện tại mọi tiêu chí đều là COULD."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "feature": "Tìm kiếm và sắp xếp sản phẩm",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "given": "Khách hàng đang ở một trang có header",
+      "when": "Khách hàng xem header",
+      "then": "Header hiển thị ô tìm kiếm",
+      "priority": "COULD",
+      "source_quote": "Header có ô tìm kiếm; tìm theo một phần tên, không phân biệt hoa thường."
+    },
+    {
+      "id": "AC-02",
+      "given": "Có sản phẩm mà tên chứa từ khóa K và sản phẩm mà tên không chứa K",
+      "when": "Khách hàng tìm với từ khóa K (chỉ là một phần của tên)",
+      "then": "Kết quả gồm mọi sản phẩm có tên chứa K và không gồm sản phẩm có tên không chứa K",
+      "priority": "COULD",
+      "source_quote": "Header có ô tìm kiếm; tìm theo một phần tên, không phân biệt hoa thường."
+    },
+    {
+      "id": "AC-03",
+      "given": "Có sản phẩm mà tên chứa từ khóa K",
+      "when": "Khách hàng tìm K lần lượt bằng chữ hoa và chữ thường",
+      "then": "Hai lần tìm trả về cùng một tập sản phẩm",
+      "priority": "COULD",
+      "source_quote": "Header có ô tìm kiếm; tìm theo một phần tên, không phân biệt hoa thường."
+    },
+    {
+      "id": "AC-04",
+      "given": "Danh sách có nhiều sản phẩm với giá khác nhau",
+      "when": "Khách hàng chọn sắp xếp theo giá tăng",
+      "then": "Sản phẩm được xếp theo giá từ thấp đến cao",
+      "priority": "COULD",
+      "source_quote": "Sắp xếp được theo giá tăng, giá giảm, bán chạy, mới nhất."
+    },
+    {
+      "id": "AC-05",
+      "given": "Danh sách có nhiều sản phẩm với giá khác nhau",
+      "when": "Khách hàng chọn sắp xếp theo giá giảm",
+      "then": "Sản phẩm được xếp theo giá từ cao đến thấp",
+      "priority": "COULD",
+      "source_quote": "Sắp xếp được theo giá tăng, giá giảm, bán chạy, mới nhất."
+    },
+    {
+      "id": "AC-06",
+      "given": "Danh sách có nhiều sản phẩm với mức độ bán chạy khác nhau",
+      "when": "Khách hàng chọn sắp xếp theo bán chạy",
+      "then": "Sản phẩm bán chạy hơn đứng trước sản phẩm bán ít hơn",
+      "priority": "COULD",
+      "source_quote": "Sắp xếp được theo giá tăng, giá giảm, bán chạy, mới nhất."
+    },
+    {
+      "id": "AC-07",
+      "given": "Danh sách có nhiều sản phẩm với độ mới khác nhau",
+      "when": "Khách hàng chọn sắp xếp theo mới nhất",
+      "then": "Sản phẩm mới hơn đứng trước sản phẩm cũ hơn",
+      "priority": "COULD",
+      "source_quote": "Sắp xếp được theo giá tăng, giá giảm, bán chạy, mới nhất."
+    },
+    {
+      "id": "AC-08",
+      "given": "Có sản phẩm chỉ khớp từ khóa, sản phẩm chỉ khớp bộ lọc và sản phẩm khớp cả hai",
+      "when": "Khách hàng dùng đồng thời từ khóa và bộ lọc",
+      "then": "Kết quả chỉ gồm các sản phẩm khớp cả từ khóa và bộ lọc",
+      "priority": "COULD",
+      "source_quote": "Từ khóa, bộ lọc và cách sắp xếp dùng kết hợp được và được giữ khi chuyển trang."
+    },
+    {
+      "id": "AC-09",
+      "given": "Khách hàng đang xem kết quả có áp dụng từ khóa và bộ lọc, gồm nhiều sản phẩm",
+      "when": "Khách hàng chọn một cách sắp xếp",
+      "then": "Tập sản phẩm khớp từ khóa và bộ lọc giữ nguyên, chỉ thứ tự thay đổi theo cách sắp xếp đã chọn",
+      "priority": "COULD",
+      "source_quote": "Từ khóa, bộ lọc và cách sắp xếp dùng kết hợp được và được giữ khi chuyển trang."
+    },
+    {
+      "id": "AC-10",
+      "given": "Kết quả tìm theo từ khóa có nhiều trang",
+      "when": "Khách hàng chuyển sang trang kết quả khác",
+      "then": "Từ khóa vẫn được áp dụng cho trang mới",
+      "priority": "COULD",
+      "source_quote": "Từ khóa, bộ lọc và cách sắp xếp dùng kết hợp được và được giữ khi chuyển trang."
+    },
+    {
+      "id": "AC-11",
+      "given": "Kết quả đang áp dụng bộ lọc có nhiều trang",
+      "when": "Khách hàng chuyển sang trang kết quả khác",
+      "then": "Bộ lọc vẫn được áp dụng cho trang mới",
+      "priority": "COULD",
+      "source_quote": "Từ khóa, bộ lọc và cách sắp xếp dùng kết hợp được và được giữ khi chuyển trang."
+    },
+    {
+      "id": "AC-12",
+      "given": "Kết quả đang áp dụng một cách sắp xếp có nhiều trang",
+      "when": "Khách hàng chuyển sang trang kết quả khác",
+      "then": "Cách sắp xếp vẫn được áp dụng, thứ tự nối tiếp đúng giữa các trang",
+      "priority": "COULD",
+      "source_quote": "Từ khóa, bộ lọc và cách sắp xếp dùng kết hợp được và được giữ khi chuyển trang."
+    },
+    {
+      "id": "AC-13",
+      "given": "Không có sản phẩm nào khớp điều kiện tìm kiếm",
+      "when": "Khách hàng thực hiện tìm kiếm",
+      "then": "Trang hiển thị thông báo không có kết quả",
+      "priority": "COULD",
+      "source_quote": "Không có kết quả thì hiện thông báo."
+    }
+  ],
+  "open_questions": [
+    "\"Chuyển trang\" là chuyển giữa các trang kết quả (phân trang) hay gồm cả khi sang trang khác của website rồi quay lại? AC-10 đến AC-12 đang hiểu là phân trang.",
+    "\"Bộ lọc\" gồm những tiêu chí nào? File requirement không mô tả bộ lọc.",
+    "\"Bán chạy\" tính theo số lượng đã bán hay doanh thu, trong khoảng thời gian nào, và có tính đơn đã hủy không?",
+    "\"Mới nhất\" dựa trên thông tin nào: ngày tạo, ngày cập nhật hay ngày ra mắt của sản phẩm?",
+    "Thứ tự mặc định khi khách chưa chọn cách sắp xếp là gì?",
+    "Khi hai sản phẩm bằng nhau về tiêu chí sắp xếp (ví dụ cùng giá) thì xếp theo thứ tự nào?",
+    "Tìm với từ khóa rỗng hoặc chỉ có khoảng trắng thì xử lý thế nào?",
+    "Tìm kiếm có cần bỏ qua dấu tiếng Việt và khoảng trắng thừa không?",
+    "Từ khóa gồm nhiều từ phải khớp nguyên cụm hay khớp từng từ riêng lẻ?",
+    "Khi tìm từ khóa mới, bộ lọc và cách sắp xếp đang chọn được giữ hay đặt lại?",
+    "Khi đổi từ khóa, bộ lọc hoặc cách sắp xếp, kết quả có quay về trang đầu không?",
+    "Ô tìm kiếm có xuất hiện trên header của mọi trang không, và kết quả hiển thị ở trang nào?",
+    "Nội dung thông báo khi không có kết quả là gì, và có kèm gợi ý như xóa bộ lọc không?",
+    "Mức ưu tiên của các tiêu chí là gì? File requirement không dùng từ \"phải/bắt buộc\" hay \"nên\" để chỉ mức độ, nên theo quy tắc hiện tại mọi tiêu chí đều là COULD."
+  ]
+}

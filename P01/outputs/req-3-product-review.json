@@ -1,0 +1,135 @@
+{
+  "feature": "Đánh giá sản phẩm",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "given": "Khách có đơn SUCCESS chứa sản phẩm P và chưa đánh giá P",
+      "when": "Khách gửi đánh giá cho P với số sao hợp lệ",
+      "then": "Đánh giá của khách cho P được ghi nhận",
+      "priority": "COULD",
+      "source_quote": "Chỉ khách có đơn `SUCCESS` chứa sản phẩm mới được đánh giá, mỗi sản phẩm một lần, từ 1 đến 5 sao."
+    },
+    {
+      "id": "AC-02",
+      "given": "Khách không có đơn nào chứa sản phẩm P",
+      "when": "Khách gửi đánh giá cho P",
+      "then": "Đánh giá không được ghi nhận",
+      "priority": "COULD",
+      "source_quote": "Chỉ khách có đơn `SUCCESS` chứa sản phẩm mới được đánh giá, mỗi sản phẩm một lần, từ 1 đến 5 sao."
+    },
+    {
+      "id": "AC-03",
+      "given": "Khách có đơn chứa sản phẩm P nhưng không đơn nào trong số đó ở trạng thái SUCCESS",
+      "when": "Khách gửi đánh giá cho P",
+      "then": "Đánh giá không được ghi nhận",
+      "priority": "COULD",
+      "source_quote": "Chỉ khách có đơn `SUCCESS` chứa sản phẩm mới được đánh giá, mỗi sản phẩm một lần, từ 1 đến 5 sao."
+    },
+    {
+      "id": "AC-04",
+      "given": "Khách có đơn SUCCESS chứa sản phẩm P và đã có một đánh giá cho P",
+      "when": "Khách gửi thêm một đánh giá cho P",
+      "then": "Đánh giá thứ hai không được ghi nhận, P vẫn chỉ có một đánh giá của khách đó",
+      "priority": "COULD",
+      "source_quote": "Chỉ khách có đơn `SUCCESS` chứa sản phẩm mới được đánh giá, mỗi sản phẩm một lần, từ 1 đến 5 sao."
+    },
+    {
+      "id": "AC-05",
+      "given": "Khách có đơn SUCCESS chứa hai sản phẩm P và Q, đã đánh giá P và chưa đánh giá Q",
+      "when": "Khách gửi đánh giá cho Q với số sao hợp lệ",
+      "then": "Đánh giá cho Q được ghi nhận",
+      "priority": "COULD",
+      "source_quote": "Chỉ khách có đơn `SUCCESS` chứa sản phẩm mới được đánh giá, mỗi sản phẩm một lần, từ 1 đến 5 sao."
+    },
+    {
+      "id": "AC-06",
+      "given": "Khách có đơn SUCCESS chứa sản phẩm P và chưa đánh giá P",
+      "when": "Khách gửi đánh giá với số sao là 1 hoặc 5 (thử lần lượt từng giá trị biên)",
+      "then": "Đánh giá được ghi nhận với đúng số sao đã chọn",
+      "priority": "COULD",
+      "source_quote": "Chỉ khách có đơn `SUCCESS` chứa sản phẩm mới được đánh giá, mỗi sản phẩm một lần, từ 1 đến 5 sao."
+    },
+    {
+      "id": "AC-07",
+      "given": "Khách có đơn SUCCESS chứa sản phẩm P và chưa đánh giá P",
+      "when": "Khách gửi đánh giá với số sao là 0 hoặc 6 (thử lần lượt từng giá trị)",
+      "then": "Đánh giá không được ghi nhận",
+      "priority": "COULD",
+      "source_quote": "Chỉ khách có đơn `SUCCESS` chứa sản phẩm mới được đánh giá, mỗi sản phẩm một lần, từ 1 đến 5 sao."
+    },
+    {
+      "id": "AC-08",
+      "given": "Khách có đơn SUCCESS chứa sản phẩm P và chưa đánh giá P",
+      "when": "Khách gửi đánh giá gồm số sao hợp lệ và nội dung nhận xét",
+      "then": "Nội dung nhận xét được ghi nhận cùng số sao",
+      "priority": "COULD",
+      "source_quote": "**Là** khách đã mua hàng, **tôi muốn** chấm sao và nhận xét **để** người mua sau tham khảo."
+    },
+    {
+      "id": "AC-09",
+      "given": "Sản phẩm P có đánh giá đã ghi nhận của một khách",
+      "when": "Người mua khác xem trang sản phẩm P",
+      "then": "Trang hiển thị nội dung nhận xét của đánh giá đó",
+      "priority": "COULD",
+      "source_quote": "**Là** khách đã mua hàng, **tôi muốn** chấm sao và nhận xét **để** người mua sau tham khảo."
+    },
+    {
+      "id": "AC-10",
+      "given": "Sản phẩm P có đúng hai đánh giá, 3 sao và 5 sao",
+      "when": "Người dùng xem trang sản phẩm P",
+      "then": "Điểm trung bình hiển thị là 4",
+      "priority": "COULD",
+      "source_quote": "Trang sản phẩm hiện điểm trung bình và số lượt đánh giá thật, thay cho số sao viết cứng; chưa có đánh giá thì ghi rõ."
+    },
+    {
+      "id": "AC-11",
+      "given": "Sản phẩm P có đúng hai đánh giá đã ghi nhận",
+      "when": "Người dùng xem trang sản phẩm P",
+      "then": "Số lượt đánh giá hiển thị là 2",
+      "priority": "COULD",
+      "source_quote": "Trang sản phẩm hiện điểm trung bình và số lượt đánh giá thật, thay cho số sao viết cứng; chưa có đánh giá thì ghi rõ."
+    },
+    {
+      "id": "AC-12",
+      "given": "Sản phẩm P chưa có đánh giá nào",
+      "when": "Người dùng xem trang sản phẩm P",
+      "then": "Trang ghi rõ sản phẩm chưa có đánh giá, không hiển thị số sao viết cứng",
+      "priority": "COULD",
+      "source_quote": "Trang sản phẩm hiện điểm trung bình và số lượt đánh giá thật, thay cho số sao viết cứng; chưa có đánh giá thì ghi rõ."
+    },
+    {
+      "id": "AC-13",
+      "given": "Một đánh giá của sản phẩm P có nhận xét là <script>alert(1)</script>",
+      "when": "Người dùng xem trang hiển thị nhận xét đó",
+      "then": "Nhận xét hiện nguyên văn dưới dạng chữ, script không được thực thi",
+      "priority": "COULD",
+      "source_quote": "Nhận xét được escape khi hiển thị; admin xóa được đánh giá vi phạm."
+    },
+    {
+      "id": "AC-14",
+      "given": "Có một đánh giá vi phạm đã ghi nhận",
+      "when": "Admin xóa đánh giá đó",
+      "then": "Đánh giá bị xóa và không còn hiển thị trên trang sản phẩm",
+      "priority": "COULD",
+      "source_quote": "Nhận xét được escape khi hiển thị; admin xóa được đánh giá vi phạm."
+    }
+  ],
+  "open_questions": [
+    "Khách đánh giá ở đâu: trang sản phẩm, trang chi tiết đơn hàng, hay cả hai?",
+    "Khi khách không đủ điều kiện hoặc đã đánh giá rồi, hệ thống hiển thị gì: ẩn form, báo lỗi, hay cả hai? Người chưa đăng nhập thì sao?",
+    "\"Mỗi sản phẩm một lần\" có áp dụng cả khi khách mua lại sản phẩm đó ở đơn SUCCESS khác không? AC-04 đang hiểu là một lần cho mỗi khách và mỗi sản phẩm, bất kể số đơn.",
+    "Khách có được sửa hoặc tự xóa đánh giá của mình không?",
+    "Sau khi admin xóa đánh giá, khách đó có được đánh giá lại sản phẩm không?",
+    "Nhận xét có bắt buộc không, hay chỉ cần chấm sao? Độ dài tối đa là bao nhiêu?",
+    "Số sao chỉ nhận số nguyên hay cho phép nửa sao?",
+    "Điểm trung bình làm tròn thế nào và hiển thị mấy chữ số thập phân?",
+    "\"Trang sản phẩm\" là trang chi tiết, trang danh sách, hay cả hai? Những nơi khác đang hiện số sao viết cứng có cần thay không?",
+    "Nội dung cụ thể khi sản phẩm chưa có đánh giá là gì?",
+    "Danh sách nhận xét hiển thị những thông tin nào (tên khách, ngày đánh giá), theo thứ tự nào, và có phân trang không? File requirement không nói rõ việc hiện danh sách; AC-09 suy ra từ mục đích \"để người mua sau tham khảo\" và \"escape khi hiển thị\".",
+    "Thế nào là đánh giá \"vi phạm\", và admin có xóa được đánh giá không vi phạm không?",
+    "Admin xóa đánh giá ở màn hình nào, và là xóa hẳn hay chỉ ẩn đi?",
+    "Sau khi admin xóa đánh giá, điểm trung bình và số lượt có được tính lại không? File requirement không nói rõ.",
+    "Đánh giá hiển thị ngay khi gửi hay cần admin duyệt trước?",
+    "Mức ưu tiên của các tiêu chí là gì? File requirement không dùng từ \"phải/bắt buộc\" hay \"nên\" để chỉ mức độ, nên theo quy tắc hiện tại mọi tiêu chí đều là COULD."
+  ]
+}

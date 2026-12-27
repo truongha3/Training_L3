@@ -1,0 +1,121 @@
+{
+  "feature": "Khách xem chi tiết và tự hủy đơn",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "given": "Khách hàng có một đơn hàng của mình trong /order-history",
+      "when": "Khách hàng chọn xem chi tiết đơn đó từ /order-history",
+      "then": "Trang chi tiết của đúng đơn đó được mở",
+      "priority": "COULD",
+      "source_quote": "Từ `/order-history` mở được trang chi tiết: sản phẩm, người nhận, thanh toán, trạng thái."
+    },
+    {
+      "id": "AC-02",
+      "given": "Khách hàng có một đơn hàng của mình",
+      "when": "Khách hàng mở trang chi tiết của đơn đó",
+      "then": "Trang hiển thị các sản phẩm trong đơn",
+      "priority": "COULD",
+      "source_quote": "Từ `/order-history` mở được trang chi tiết: sản phẩm, người nhận, thanh toán, trạng thái."
+    },
+    {
+      "id": "AC-03",
+      "given": "Khách hàng có một đơn hàng của mình",
+      "when": "Khách hàng mở trang chi tiết của đơn đó",
+      "then": "Trang hiển thị thông tin người nhận của đơn",
+      "priority": "COULD",
+      "source_quote": "Từ `/order-history` mở được trang chi tiết: sản phẩm, người nhận, thanh toán, trạng thái."
+    },
+    {
+      "id": "AC-04",
+      "given": "Khách hàng có một đơn hàng của mình",
+      "when": "Khách hàng mở trang chi tiết của đơn đó",
+      "then": "Trang hiển thị thông tin thanh toán của đơn",
+      "priority": "COULD",
+      "source_quote": "Từ `/order-history` mở được trang chi tiết: sản phẩm, người nhận, thanh toán, trạng thái."
+    },
+    {
+      "id": "AC-05",
+      "given": "Khách hàng có một đơn hàng của mình",
+      "when": "Khách hàng mở trang chi tiết của đơn đó",
+      "then": "Trang hiển thị trạng thái hiện tại của đơn",
+      "priority": "COULD",
+      "source_quote": "Từ `/order-history` mở được trang chi tiết: sản phẩm, người nhận, thanh toán, trạng thái."
+    },
+    {
+      "id": "AC-06",
+      "given": "Khách hàng có một đơn của mình ở trạng thái PENDING",
+      "when": "Khách hàng hủy đơn đó",
+      "then": "Trạng thái đơn chuyển thành CANCELLED",
+      "priority": "COULD",
+      "source_quote": "Chỉ hủy được đơn `PENDING`; hủy xong đơn thành `CANCELLED`, tồn kho và số đã bán được hoàn lại đúng một lần."
+    },
+    {
+      "id": "AC-07",
+      "given": "Khách hàng có một đơn của mình ở trạng thái khác PENDING",
+      "when": "Khách hàng hủy đơn đó",
+      "then": "Đơn không bị hủy và trạng thái đơn giữ nguyên",
+      "priority": "COULD",
+      "source_quote": "Chỉ hủy được đơn `PENDING`; hủy xong đơn thành `CANCELLED`, tồn kho và số đã bán được hoàn lại đúng một lần."
+    },
+    {
+      "id": "AC-08",
+      "given": "Khách hàng có một đơn của mình ở trạng thái PENDING, chứa sản phẩm A với số lượng N",
+      "when": "Khách hàng hủy đơn đó",
+      "then": "Tồn kho của sản phẩm A tăng đúng N so với trước khi hủy",
+      "priority": "COULD",
+      "source_quote": "Chỉ hủy được đơn `PENDING`; hủy xong đơn thành `CANCELLED`, tồn kho và số đã bán được hoàn lại đúng một lần."
+    },
+    {
+      "id": "AC-09",
+      "given": "Khách hàng có một đơn của mình ở trạng thái PENDING, chứa sản phẩm A với số lượng N",
+      "when": "Khách hàng hủy đơn đó",
+      "then": "Số đã bán của sản phẩm A giảm đúng N so với trước khi hủy",
+      "priority": "COULD",
+      "source_quote": "Chỉ hủy được đơn `PENDING`; hủy xong đơn thành `CANCELLED`, tồn kho và số đã bán được hoàn lại đúng một lần."
+    },
+    {
+      "id": "AC-10",
+      "given": "Khách hàng đã hủy một đơn của mình và đơn đang ở trạng thái CANCELLED",
+      "when": "Khách hàng gửi lại yêu cầu hủy đơn đó",
+      "then": "Tồn kho của các sản phẩm trong đơn không thay đổi thêm",
+      "priority": "COULD",
+      "source_quote": "Chỉ hủy được đơn `PENDING`; hủy xong đơn thành `CANCELLED`, tồn kho và số đã bán được hoàn lại đúng một lần."
+    },
+    {
+      "id": "AC-11",
+      "given": "Khách hàng đã hủy một đơn của mình và đơn đang ở trạng thái CANCELLED",
+      "when": "Khách hàng gửi lại yêu cầu hủy đơn đó",
+      "then": "Số đã bán của các sản phẩm trong đơn không thay đổi thêm",
+      "priority": "COULD",
+      "source_quote": "Chỉ hủy được đơn `PENDING`; hủy xong đơn thành `CANCELLED`, tồn kho và số đã bán được hoàn lại đúng một lần."
+    },
+    {
+      "id": "AC-12",
+      "given": "Có một đơn thuộc về khách hàng khác",
+      "when": "Khách hàng mở trang chi tiết của đơn đó",
+      "then": "Khách hàng không xem được nội dung đơn",
+      "priority": "COULD",
+      "source_quote": "Không xem hoặc hủy được đơn của người khác."
+    },
+    {
+      "id": "AC-13",
+      "given": "Có một đơn PENDING thuộc về khách hàng khác",
+      "when": "Khách hàng gửi yêu cầu hủy đơn đó",
+      "then": "Đơn không bị hủy và vẫn ở trạng thái PENDING",
+      "priority": "COULD",
+      "source_quote": "Không xem hoặc hủy được đơn của người khác."
+    }
+  ],
+  "open_questions": [
+    "Mục sản phẩm, người nhận và thanh toán trên trang chi tiết gồm cụ thể những trường nào?",
+    "Khi hủy đơn không còn PENDING, hệ thống hiển thị gì cho khách: ẩn nút hủy, báo lỗi, hay cả hai?",
+    "Khi truy cập đơn của người khác, hệ thống phản hồi thế nào: báo không có quyền, báo không tìm thấy, hay chuyển trang?",
+    "Truy cập một đơn không tồn tại thì phản hồi thế nào?",
+    "Đơn PENDING đã thanh toán có được tự hủy không? Nếu có thì hoàn tiền và trạng thái thanh toán xử lý ra sao?",
+    "Khách có cần xác nhận trước khi hủy, và có cần nhập lý do hủy không?",
+    "Khách hủy đơn từ trang chi tiết, từ /order-history, hay cả hai?",
+    "Sau khi hủy thành công, khách được đưa về trang nào và thấy thông báo gì?",
+    "Nếu admin đổi trạng thái đơn đúng lúc khách đang hủy thì thao tác nào được ưu tiên?",
+    "Mức ưu tiên của các tiêu chí là gì? File requirement không dùng từ \"phải/bắt buộc\" hay \"nên\" để chỉ mức độ, nên theo quy tắc hiện tại mọi tiêu chí đều là COULD."
+  ]
+}

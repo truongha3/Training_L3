@@ -1,0 +1,6 @@
+OK  outputs/req-1-order-detail-cancel.json
+OK  outputs/req-2-product-search-sort.json
+OK  outputs/req-3-product-review.json
+OK  outputs/req-4-revenue-dashboard.json
+OK  outputs/req-5-coupon.json
+Đúng schema: 5/5
