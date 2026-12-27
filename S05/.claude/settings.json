@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash .claude/skills/clean-test-data/scripts/preview.sh *)"
+    ],
+    "ask": [
+      "Bash(bash .claude/skills/clean-test-data/scripts/delete.sh *)"
+    ],
+    "deny": [
+      "Bash(sqlite3 *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "WebFetch",
+      "Edit",
+      "Write"
+    ]
+  }
+}
