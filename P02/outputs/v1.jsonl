@@ -1,0 +1,20 @@
+{"id":"H01","valid":true,"category":"SECURITY","severity":"S1","reason":"Token JWT cũ vẫn gọi được /api/accounts sau khi đổi mật khẩu: sai xác thực."}
+{"id":"H02","valid":true,"category":"UI","severity":"S3","reason":"Layout vỡ trên màn hình 1366x768, cột giá ở trang danh sách laptop tràn ra ngoài."}
+{"id":"H03","valid":true,"category":"API","severity":"S2","reason":"POST /api/transfers trả 500 thay vì xử lý hoặc từ chối số tiền 3 chữ số thập phân."}
+{"id":"H04","valid":true,"category":"DATA","severity":"S2","reason":"Báo cáo doanh thu tháng 11 lệch 2 đơn so với bảng orders, số liệu không khớp."}
+{"id":"H05","valid":true,"category":"PERFORMANCE","severity":"S3","reason":"Tìm theo hãng mất 9 giây với hơn 50.000 sản phẩm; chức năng vẫn chạy, chỉ chậm."}
+{"id":"H06","valid":true,"category":"UNKNOWN","severity":"S4","reason":"Chỉ báo \"có lỗi ở trang thanh toán\", không mô tả triệu chứng, bước tái hiện hay kết quả."}
+{"id":"H07","valid":true,"category":"DATA","severity":"S3","reason":"Ô số điện thoại nhận chữ cái và server vẫn lưu: dữ liệu không được kiểm tra."}
+{"id":"H08","valid":true,"category":"SECURITY","severity":"S1","reason":"Log in nguyên số thẻ ngân hàng khách hàng, lộ dữ liệu nhạy cảm nghiêm trọng."}
+{"id":"H09","valid":true,"category":"API","severity":"S3","reason":"GET /api/products?page=0 trả về trang 2: xử lý sai tham số phân trang."}
+{"id":"H10","valid":true,"category":"UI","severity":"S3","reason":"Nút Đăng xuất không phản hồi, chỉ nêu trên Safari; có thể dùng trình duyệt khác."}
+{"id":"H11","valid":true,"category":"PERFORMANCE","severity":"S3","reason":"Job đồng bộ tồn kho ban đêm chiếm 100% CPU DB suốt 40 phút."}
+{"id":"H12","valid":true,"category":"SECURITY","severity":"S1","reason":"Người dùng thường đổi id trên URL xem được đơn hàng người khác: lỗi phân quyền (IDOR)."}
+{"id":"H13","valid":true,"category":"DATA","severity":"S3","reason":"Migration làm mất default của price, có thể lưu sai dữ liệu; tránh được bằng truyền price tường minh."}
+{"id":"H14","valid":true,"category":"PERFORMANCE","severity":"S2","reason":"API trả 500, trang tải chậm vào giờ cao điểm: lỗi do tải cao."}
+{"id":"H15","valid":true,"category":"UI","severity":"S4","reason":"Thông báo lỗi đăng ký hiển thị tiếng Anh dù đã chọn tiếng Việt, lỗi hiển thị ngôn ngữ."}
+{"id":"H16","valid":true,"category":"API","severity":"S3","reason":"Trường amount trả về string, trái với kiểu integer mô tả trong Swagger (sai hợp đồng response)."}
+{"id":"H17","valid":true,"category":"UNKNOWN","severity":"S4","reason":"Chỉ ghi \"Không chạy được\", không nêu chức năng, lỗi hay bước tái hiện."}
+{"id":"H18","valid":true,"category":"PERFORMANCE","severity":"S3","reason":"Ảnh sản phẩm gần 5MB mỗi ảnh khiến tải chậm, chức năng vẫn hoạt động."}
+{"id":"H19","valid":true,"category":"DATA","severity":"S1","reason":"Xoá danh mục làm sản phẩm con mất category_id mà không báo lỗi: mất dữ liệu."}
+{"id":"H20","valid":true,"category":"SECURITY","severity":"S1","reason":"/actuator/env mở công khai trên staging, có thể lộ biến môi trường và cấu hình nhạy cảm."}

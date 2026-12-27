@@ -1,0 +1,20 @@
+{"id":"H01","text":"Sau khi đổi mật khẩu, token JWT cũ vẫn gọi được /api/accounts.","category":"SECURITY","severity":"S1"}
+{"id":"H02","text":"Trang danh sách laptop bị vỡ layout trên màn hình 1366x768, cột giá tràn ra ngoài.","category":"UI","severity":"S3"}
+{"id":"H03","text":"POST /api/transfers trả 500 khi số tiền có 3 chữ số thập phân.","category":"API","severity":"S2"}
+{"id":"H04","text":"Báo cáo doanh thu tháng 11 lệch 2 đơn so với bảng orders.","category":"DATA","severity":"S2"}
+{"id":"H05","text":"Tìm kiếm theo hãng mất 9 giây khi có hơn 50.000 sản phẩm.","category":"PERFORMANCE","severity":"S2"}
+{"id":"H06","text":"Có lỗi ở trang thanh toán, xem giúp.","category":"UNKNOWN","severity":"S4"}
+{"id":"H07","text":"Ô nhập số điện thoại chấp nhận chữ cái nhưng server vẫn lưu.","category":"DATA","severity":"S3"}
+{"id":"H08","text":"Log ứng dụng in nguyên số thẻ ngân hàng của khách.","category":"SECURITY","severity":"S1"}
+{"id":"H09","text":"GET /api/products?page=0 trả về trang 2.","category":"API","severity":"S3"}
+{"id":"H10","text":"Nút Đăng xuất không có tác dụng trên Safari.","category":"UI","severity":"S2"}
+{"id":"H11","text":"Job đồng bộ tồn kho chạy đêm chiếm 100% CPU DB trong 40 phút.","category":"PERFORMANCE","severity":"S2"}
+{"id":"H12","text":"Người dùng thường xem được đơn hàng của người khác bằng cách đổi id trên URL.","category":"SECURITY","severity":"S1"}
+{"id":"H13","text":"Migration thêm cột discount làm mất giá trị mặc định của cột price.","category":"DATA","severity":"S1"}
+{"id":"H14","text":"API trả 500 khi trang tải chậm vào giờ cao điểm.","category":"PERFORMANCE","severity":"S2"}
+{"id":"H15","text":"Thông báo lỗi đăng ký hiển thị tiếng Anh dù đã chọn tiếng Việt.","category":"UI","severity":"S4"}
+{"id":"H16","text":"Swagger mô tả trường amount là integer nhưng API trả string.","category":"API","severity":"S3"}
+{"id":"H17","text":"Không chạy được.","category":"UNKNOWN","severity":"S4"}
+{"id":"H18","text":"Ảnh sản phẩm tải chậm, mỗi ảnh gần 5MB.","category":"PERFORMANCE","severity":"S3"}
+{"id":"H19","text":"Xoá danh mục làm sản phẩm con mất category_id nhưng không báo lỗi.","category":"DATA","severity":"S2"}
+{"id":"H20","text":"Endpoint /actuator/env mở công khai trên môi trường staging.","category":"SECURITY","severity":"S2"}
