@@ -1,0 +1,13 @@
+CREATE TABLE customer (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE orders (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    customer_id BIGINT NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    total DECIMAL(12, 2) NOT NULL,
+    created_at DATETIME NOT NULL
+);

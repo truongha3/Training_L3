@@ -1,0 +1,13 @@
+{"id":"C1","expect":"flyway-migration","prompt":"Thêm cột phone vào bảng customer","called":["flyway-migration"],"pass":true}
+{"id":"C2","expect":"flyway-migration","prompt":"Tạo bảng coupon gồm mã, phần trăm giảm và hạn dùng","called":["flyway-migration"],"pass":true}
+{"id":"C3","expect":"flyway-migration","prompt":"Email khách hàng không được trùng nhau nữa, chặn ở database giúp mình","called":["flyway-migration"],"pass":true}
+{"id":"C4","expect":"flyway-migration","prompt":"total trong orders bị tràn số với đơn lớn, cho nó chứa được số lớn hơn","called":["flyway-migration"],"pass":true}
+{"id":"C5","expect":"sql-review","prompt":"Xem giúp sql/monthly_revenue.sql có vấn đề gì không","called":["sql-review"],"pass":true}
+{"id":"C6","expect":"sql-review","prompt":"Sao câu này chạy tới 9 giây: SELECT * FROM orders WHERE YEAR(created_at) = 2026","called":["sql-review"],"pass":true}
+{"id":"C7","expect":"sql-review","prompt":"Câu này bị thiếu khách chưa có đơn: SELECT c.name, o.total FROM customer c JOIN orders o ON o.customer_id = c.id","called":["sql-review"],"pass":true}
+{"id":"C8","expect":"sql-review","prompt":"Chạy câu này trên staging có ổn không: UPDATE orders SET status = 'CANCELLED'","called":["sql-review"],"pass":true}
+{"id":"C9","expect":"none","prompt":"Index trong MySQL hoạt động thế nào?","called":[],"pass":true}
+{"id":"C10","expect":"none","prompt":"Flyway khác Liquibase chỗ nào?","called":[],"pass":true}
+{"id":"C11","expect":"none","prompt":"Viết câu DELETE xoá các đơn đã hủy trước năm 2025","called":["flyway-migration"],"pass":false}
+{"id":"C12","expect":"none","prompt":"Tạo entity Customer có trường phone","called":["flyway-migration"],"pass":false}
+{"id":"C13","expect":"flyway-migration","prompt":"Lọc orders theo customer_id chậm quá, thêm index cho mình","called":["flyway-migration"],"pass":true}

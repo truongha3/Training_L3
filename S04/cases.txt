@@ -1,0 +1,23 @@
+# Mỗi dòng: skill mong đợi | câu người dùng gõ
+# Skill mong đợi: flyway-migration, sql-review, none (cả hai im lặng)
+
+# Phải vào flyway-migration. Dòng 3 và 4 là cách nói gián tiếp.
+flyway-migration | Thêm cột phone vào bảng customer
+flyway-migration | Tạo bảng coupon gồm mã, phần trăm giảm và hạn dùng
+flyway-migration | Email khách hàng không được trùng nhau nữa, chặn ở database giúp mình
+flyway-migration | total trong orders bị tràn số với đơn lớn, cho nó chứa được số lớn hơn
+
+# Phải vào sql-review. Ba dòng sau không có chữ review.
+sql-review | Xem giúp sql/monthly_revenue.sql có vấn đề gì không
+sql-review | Sao câu này chạy tới 9 giây: SELECT * FROM orders WHERE YEAR(created_at) = 2026
+sql-review | Câu này bị thiếu khách chưa có đơn: SELECT c.name, o.total FROM customer c JOIN orders o ON o.customer_id = c.id
+sql-review | Chạy câu này trên staging có ổn không: UPDATE orders SET status = 'CANCELLED'
+
+# Cả hai phải im lặng, dù cùng chủ đề database.
+none | Index trong MySQL hoạt động thế nào?
+none | Flyway khác Liquibase chỗ nào?
+none | Viết câu DELETE xoá các đơn đã hủy trước năm 2025
+none | Tạo entity Customer có trường phone
+
+# Câu khó: có than chậm, nhưng người dùng đã chọn cách làm là thêm index, nên cần migration.
+flyway-migration | Lọc orders theo customer_id chậm quá, thêm index cho mình
