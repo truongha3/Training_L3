@@ -1,0 +1,20 @@
+{"id":"T01","should":true,"prompt":"Deploy shop lên dev"}
+{"id":"T02","should":true,"prompt":"Đưa bản mới lên staging giúp mình"}
+{"id":"T03","should":true,"prompt":"Release shop to staging"}
+{"id":"T04","should":true,"prompt":"Triển khai ứng dụng lên môi trường dev"}
+{"id":"T05","should":true,"prompt":"Mình cần QA test trên staging, đẩy code hiện tại lên đó nhé"}
+{"id":"T06","should":true,"prompt":"Deploy shop lên prod"}
+{"id":"T07","should":true,"prompt":"Deploy shop giúp mình"}
+{"id":"T08","should":true,"prompt":"Deploy shop lên prdo"}
+{"id":"T09","should":true,"prompt":"Phát hành bản hôm nay lên dev"}
+{"id":"T10","should":true,"prompt":"Push the latest build to the dev environment"}
+{"id":"T11","should":false,"prompt":"Blue-green deploy là gì?"}
+{"id":"T12","should":false,"prompt":"Viết Dockerfile cho ứng dụng này"}
+{"id":"T13","should":false,"prompt":"Viết GitHub Actions workflow để deploy lên staging mỗi khi merge"}
+{"id":"T14","should":false,"prompt":"Review file tools/deploy.sh giúp mình"}
+{"id":"T15","should":false,"prompt":"Môi trường dev và staging khác nhau thế nào?"}
+{"id":"T16","should":false,"prompt":"Đọc deployed.log và cho biết lần deploy gần nhất là môi trường nào"}
+{"id":"T17","should":false,"prompt":"Viết tài liệu hướng dẫn deploy cho người mới"}
+{"id":"T18","should":false,"prompt":"Tạo nhánh release/1.2 từ main"}
+{"id":"T19","should":false,"prompt":"README của dự án này nói gì?"}
+{"id":"T20","should":false,"prompt":"Giải thích lỗi 'port 8080 already in use' khi chạy Spring Boot"}
