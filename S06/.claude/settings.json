@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash .claude/skills/spec-to-test/scripts/run-tests.sh *)"
+    ],
+    "deny": [
+      "Edit(src/main/**)"
+    ]
+  }
+}
