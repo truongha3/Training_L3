@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "specpilot": {
+      "command": "java",
+      "args": ["-Dfile.encoding=UTF-8", "-jar", "target/specpilot-mcp.jar"]
+    }
+  }
+}

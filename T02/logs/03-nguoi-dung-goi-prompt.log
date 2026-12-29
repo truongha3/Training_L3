@@ -1,0 +1,28 @@
+NGƯỜI DÙNG   /mcp__specpilot__tao_dto orders
+MCP SERVER   specpilot=connected
+TOOL_USE     mcp__specpilot__db_describe_table {"table":"orders"}
+TOOL_RESULT  is_error=false
+Bảng orders:
+- id BIGINT NOT NULL PK
+- customer_id BIGINT NOT NULL
+- status VARCHAR(20) NOT NULL
+- total DECIMAL(12,2) NOT NULL
+- note VARCHAR(500) NULL
+- created_at TIMESTAMP NOT NULL
+
+MODEL        ```java
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record OrderDto(
+        @NotNull Long id,
+        @NotNull Long customerId,
+        @NotNull @Size(max = 20) String status,
+        @NotNull BigDecimal total,
+        @Size(max = 500) String note,
+        @NotNull LocalDateTime createdAt
+) {
+}
+```
