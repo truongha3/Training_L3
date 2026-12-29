@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "evidence": {"type": "string", "description": "Đoạn chép nguyên văn từ report; chuỗi rỗng khi category là UNKNOWN"},
+    "category": {"type": "string", "enum": ["UI", "API", "DATA", "PERFORMANCE", "SECURITY", "UNKNOWN"]},
+    "severity": {"type": "string", "enum": ["S1", "S2", "S3", "S4"]},
+    "reason": {"type": "string"}
+  },
+  "required": ["evidence", "category", "severity", "reason"],
+  "additionalProperties": false
+}

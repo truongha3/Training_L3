@@ -1,0 +1,5 @@
+{
+  "v1": {"id": "bug-triage", "version": "1.0.0", "system": "prompts/v1.md", "user": "prompts/user.md", "schema": "schemas/triage-v1.json"},
+  "v2": {"id": "bug-triage", "version": "2.0.0", "system": "prompts/v2.md", "user": "prompts/user.md", "schema": "schemas/triage-v1.json"},
+  "v3": {"id": "bug-triage", "version": "3.0.0", "system": "prompts/v3.md", "user": "prompts/user.md", "schema": "schemas/triage-v3.json"}
+}

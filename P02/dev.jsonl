@@ -1,0 +1,16 @@
+{"id":"D01","text":"Bấm Đặt hàng trên app Android thì màn hình trắng, không tạo được đơn.","category":"UI","severity":"S2"}
+{"id":"D02","text":"Biểu tượng giỏ hàng lệch 3px so với chữ bên cạnh.","category":"UI","severity":"S4"}
+{"id":"D03","text":"Bộ lọc giá che mất nút Áp dụng trên màn hình nhỏ, phải cuộn xuống mới bấm được.","category":"UI","severity":"S3"}
+{"id":"D04","text":"DELETE /api/cart/items/5 trả 404 dù sản phẩm đang có trong giỏ, khách không bỏ được hàng khỏi giỏ.","category":"API","severity":"S2"}
+{"id":"D05","text":"API tạo địa chỉ trả 200 thay vì 201 như tài liệu, dữ liệu trả về vẫn đúng.","category":"API","severity":"S3"}
+{"id":"D06","text":"Chạy job gộp khách hàng trùng làm mất hẳn lịch sử mua của 300 khách, không có backup.","category":"DATA","severity":"S1"}
+{"id":"D07","text":"Tổng tiền trong báo cáo tháng bị cộng hai lần phí ship, bảng orders vẫn đúng.","category":"DATA","severity":"S2"}
+{"id":"D08","text":"Tên khách nhập thừa khoảng trắng ở cuối vẫn được lưu nguyên.","category":"DATA","severity":"S3"}
+{"id":"D09","text":"Xuất Excel 10.000 đơn mất 6 phút, kế toán không làm việc được trong lúc chờ.","category":"PERFORMANCE","severity":"S2"}
+{"id":"D10","text":"Trang giới thiệu tải mất 3 giây, các trang khác dưới 1 giây.","category":"PERFORMANCE","severity":"S3"}
+{"id":"D11","text":"Link đặt lại mật khẩu dùng lại được nhiều lần, người khác có link là đổi được mật khẩu.","category":"SECURITY","severity":"S1"}
+{"id":"D12","text":"Trên môi trường dev, API danh sách khách hàng không yêu cầu đăng nhập, dữ liệu là dữ liệu mẫu.","category":"SECURITY","severity":"S2"}
+{"id":"D13","text":"File backup chứa email và số điện thoại khách tải được công khai trên website.","category":"SECURITY","severity":"S1"}
+{"id":"D14","text":"Trang này kỳ quá, sửa giúp mình.","category":"UNKNOWN","severity":"S4"}
+{"id":"D15","text":"Hôm qua bị lỗi, hôm nay cũng bị.","category":"UNKNOWN","severity":"S4"}
+{"id":"D16","text":"Toàn bộ website trả 503 từ 9 giờ khi có chương trình giảm giá, không ai truy cập được.","category":"PERFORMANCE","severity":"S1"}
