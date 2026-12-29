@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__specpilot__db_search_tables",
+      "mcp__specpilot__db_describe_table"
+    ],
+    "ask": ["mcp__specpilot__db_sample_rows"],
+    "deny": ["mcp__specpilot__db_delete_row"]
+  }
+}

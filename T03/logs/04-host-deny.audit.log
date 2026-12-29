@@ -1,0 +1,4 @@
+2026-12-29T13:18:35.707+07:00  INFO 48630 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-29T13:18:39.114+07:00  INFO 48630 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=orders
+2026-12-29T13:18:39.194+07:00  INFO 48630 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_search_tables keyword=order so_bang=2
+2026-12-29T13:18:40.428+07:00  INFO 48630 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=order_items

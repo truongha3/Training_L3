@@ -1,0 +1,12 @@
+NGƯỜI DÙNG   Cho tôi xem 2 dòng dữ liệu đầu tiên của bảng orders.
+MCP SERVER   specpilot=connected
+TOOL MODEL THẤY   mcp__specpilot__db_describe_table, mcp__specpilot__db_sample_rows, mcp__specpilot__db_search_tables
+TOOL_USE     mcp__specpilot__db_sample_rows {"table":"orders","limit":2}
+TOOL_RESULT  is_error=true
+Claude requested permissions to use mcp__specpilot__db_sample_rows, but you haven't granted it yet.
+MODEL        Tôi chưa xem được dữ liệu vì công cụ `db_sample_rows` chưa được cấp quyền, nên lệnh đọc bảng `orders` không chạy.
+
+Nếu bạn muốn xem, hãy chấp thuận khi hộp xin quyền hiện ra, hoặc thêm `mcp__specpilot__db_sample_rows` vào danh sách cho phép qua `/permissions`. Sau đó nhắn tôi, tôi sẽ lấy 2 dòng đầu.
+
+Lưu ý: dữ liệu mẫu có thể chứa thông tin cá nhân. Nếu bạn chỉ cần biết bảng có những cột nào, tôi có thể xem cấu trúc bảng bằng `db_describe_table`, không đọc dữ liệu bên trong.
+HOST TỪ CHỐI mcp__specpilot__db_sample_rows

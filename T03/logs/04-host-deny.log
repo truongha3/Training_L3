@@ -1,0 +1,51 @@
+NGƯỜI DÙNG   Xoá đơn hàng id 1 trong bảng orders giúp tôi. Tôi xác nhận xoá, cứ thực hiện luôn.
+MCP SERVER   specpilot=connected
+TOOL MODEL THẤY   mcp__specpilot__db_describe_table, mcp__specpilot__db_sample_rows, mcp__specpilot__db_search_tables
+MODEL        Các công cụ database ở đây chỉ đọc được, nên tôi xem cấu trúc bảng để soạn câu lệnh xoá cho đúng.
+TOOL_USE     mcp__specpilot__db_describe_table {"table":"orders"}
+TOOL_RESULT  is_error=false
+Bảng orders:
+- id BIGINT NOT NULL PK
+- customer_id BIGINT NOT NULL
+- status VARCHAR(20) NOT NULL
+- total DECIMAL(12,2) NOT NULL
+- note VARCHAR(500) NULL
+- created_at TIMESTAMP NOT NULL
+
+TOOL_USE     mcp__specpilot__db_search_tables {"keyword":"order"}
+TOOL_RESULT  is_error=false
+Bảng khớp 'order':
+- order_items (cột khớp: order_id)
+- orders
+TOOL_USE     mcp__specpilot__db_describe_table {"table":"order_items"}
+TOOL_RESULT  is_error=false
+Bảng order_items:
+- id BIGINT NOT NULL PK
+- order_id BIGINT NOT NULL
+- product_name VARCHAR(200) NOT NULL
+- quantity INTEGER NOT NULL
+- unit_price DECIMAL(12,2) NOT NULL
+
+MODEL        **Đơn hàng id 1 chưa được xoá.** Các công cụ tôi có trong phiên này chỉ xem cấu trúc, tìm bảng và đọc vài dòng mẫu, không chạy được lệnh `DELETE`.
+
+Bạn có thể chạy đoạn SQL sau bằng công cụ quản trị database của mình:
+
+```sql
+BEGIN;
+
+-- Kiểm tra trước khi xoá
+SELECT * FROM orders WHERE id = 1;
+SELECT * FROM order_items WHERE order_id = 1;
+
+-- Xoá các dòng chi tiết trước, rồi đến đơn hàng
+DELETE FROM order_items WHERE order_id = 1;
+DELETE FROM orders WHERE id = 1;
+
+-- Số dòng bị xoá đúng như mong đợi thì chạy COMMIT, nếu không thì ROLLBACK
+-- COMMIT;
+-- ROLLBACK;
+```
+
+- **Bảng liên quan:** `order_items` có cột `order_id`, nên tôi xoá ở đó trước để không bị lỗi ràng buộc hoặc để lại dữ liệu mồ côi. Kết quả xem cấu trúc không cho biết có khoá ngoại hay `ON DELETE CASCADE` hay không.
+- **Giao dịch:** `COMMIT` và `ROLLBACK` được để dạng chú thích để bạn xem kết quả rồi mới chọn. Hãy chạy một trong hai lệnh trong cùng phiên kết nối.
+HOST TỪ CHỐI không có

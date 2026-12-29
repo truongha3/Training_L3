@@ -1,0 +1,4 @@
+2026-12-29T13:18:34.941+07:00  INFO 48573 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-29T13:18:36.044+07:00  INFO 48573 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_sample_rows table=orders limit=5
+2026-12-29T13:18:36.096+07:00  WARN 48573 --- [boundedElastic-1] com.example.specpilot.DbTools            : TU_CHOI db_delete_row ly_do=Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
+2026-12-29T13:18:36.116+07:00  INFO 48573 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_sample_rows table=orders limit=5
