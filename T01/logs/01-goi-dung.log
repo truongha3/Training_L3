@@ -1,0 +1,22 @@
+CÂU HỎI      Bảng orders có những cột nào? Trả lời ngắn gọn.
+MCP SERVER   specpilot=connected
+TOOL_USE     mcp__specpilot__db_describe_table {"table":"orders"}
+TOOL_RESULT  is_error=false
+Bảng orders:
+- id BIGINT NOT NULL PK
+- customer_id BIGINT NOT NULL
+- status VARCHAR(20) NOT NULL
+- total DECIMAL(12,2) NOT NULL
+- note VARCHAR(500) NULL
+- created_at TIMESTAMP NOT NULL
+
+MODEL        Bảng `orders` có 6 cột:
+
+| Cột | Kiểu | Null | Ghi chú |
+|---|---|---|---|
+| `id` | BIGINT | Không | Khóa chính |
+| `customer_id` | BIGINT | Không | |
+| `status` | VARCHAR(20) | Không | |
+| `total` | DECIMAL(12,2) | Không | |
+| `note` | VARCHAR(500) | Có | |
+| `created_at` | TIMESTAMP | Không | |

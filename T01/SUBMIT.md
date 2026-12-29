@@ -1,0 +1,8 @@
+- Tool `db_describe_table` tra cấu trúc một bảng (cột, kiểu, null, khoá chính), viết bằng Java + Spring AI, chạy thành MCP server, Claude Code là host. Dữ liệu giả lập: 3 bảng mẫu trên H2.
+- Model đề xuất tool và tham số, Claude Code duyệt quyền, MCP server kiểm input theo schema rồi code kiểm tiếp nội dung.
+- Gọi đúng: model gọi với `orders`, nhận đủ 6 cột. Trả lỗi: model gọi `order`, nhận is_error kèm danh sách bảng đang có, rồi tự gọi lại đúng với `orders`.
+- Input thiếu tham số hoặc sai kiểu bị schema chặn trước khi tool chạy, chuỗi chứa câu SQL bị code từ chối. Phần này do script gửi thẳng tới server, không qua model.
+- Chạy lại: `sh mvnw -q package` rồi `bash run.sh`, model claude-sonnet-5-6. Cả 6 dòng kiểm tra trong RESULT.md đều OK.
+- Chưa tốt: mới có 1 tool, mỗi câu hỏi chạy 1 lần, quy tắc tên bảng chưa khai trong schema. Lần sau thử thêm `pattern`, `additionalProperties: false` và bộ câu có nhãn để đo tỉ lệ chọn đúng tool.
+- Có AI (Claude Code) hỗ trợ viết code, script và tài liệu.
+- Kết quả và log: https://github.com/truongha3/Training_L3/blob/feat/t01-tool-schema/T01/RESULT.md | Code định nghĩa tool: https://github.com/truongha3/Training_L3/blob/feat/t01-tool-schema/T01/src/main/java/com/example/specpilot/DbSchemaTools.java

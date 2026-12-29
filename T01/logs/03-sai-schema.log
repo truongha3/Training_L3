@@ -1,0 +1,12 @@
+INPUT        {}
+TOOL_RESULT  is_error=true
+Tool (db_describe_table) input validation failed: Validation failed: JSON schema validation errors: [: required property 'table' not found]
+
+INPUT        {"table":123}
+TOOL_RESULT  is_error=true
+Tool (db_describe_table) input validation failed: Validation failed: JSON schema validation errors: [/table: integer found, string expected]
+
+INPUT        {"table":"orders; DROP TABLE orders"}
+TOOL_RESULT  is_error=true
+Tham số 'table' chỉ gồm chữ, số và dấu _, ví dụ: orders. Hãy gọi lại chỉ với tên bảng, không gửi câu SQL.
+
