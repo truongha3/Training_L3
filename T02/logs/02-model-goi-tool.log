@@ -1,0 +1,23 @@
+NGƯỜI DÙNG   Thông tin khách hàng nằm ở bảng nào, bảng đó có những cột gì? Trả lời ngắn gọn.
+MCP SERVER   specpilot=connected
+TOOL_USE     mcp__specpilot__db_search_tables {"keyword":"customer"}
+TOOL_RESULT  is_error=false
+Bảng khớp 'customer':
+- customers
+- orders (cột khớp: customer_id)
+TOOL_USE     mcp__specpilot__db_describe_table {"table":"customers"}
+TOOL_RESULT  is_error=false
+Bảng customers:
+- id BIGINT NOT NULL PK
+- name VARCHAR(100) NOT NULL
+- email VARCHAR(255) NOT NULL
+
+MODEL        Thông tin khách hàng nằm ở bảng **`customers`**:
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | BIGINT | Khoá chính, NOT NULL |
+| `name` | VARCHAR(100) | NOT NULL |
+| `email` | VARCHAR(255) | NOT NULL |
+
+Bảng `orders` có cột `customer_id`, nhiều khả năng trỏ tới `customers.id`.

@@ -1,0 +1,8 @@
+- MCP server `specpilot` tra cấu trúc database để viết spec và DTO, viết bằng Java + Spring AI, chạy qua stdio, Claude Code là host. Đề gợi ý tìm issue, mình đổi sang tìm bảng để nối tiếp T01. Dữ liệu giả lập: 3 bảng mẫu trên H2.
+- Server có đủ ba loại: 2 tool (`db_search_tables`, `db_describe_table`) do model chọn gọi, 1 resource (`db://schema`) do người dùng gõ `@` để đưa vào, 1 prompt (`tao_dto`) do người dùng gõ `/` để chạy.
+- Dùng stdio vì server chạy cùng máy và chỉ phục vụ một người. Khi cả team dùng chung một server thì chuyển sang Streamable HTTP, kèm xác thực và HTTPS.
+- Chạy lại: `sh mvnw -q package` rồi `bash run.sh`, model claude-sonnet-5-6. Cả 8 dòng kiểm tra trong RESULT.md đều OK. Ảnh chụp là lần thử tay với Opus 5.6.
+- Hỏi "Thông tin khách hàng nằm ở bảng nào", model tự gọi `db_search_tables` rồi `db_describe_table` và trả lời đúng 3 cột của `customers`. Gọi sai tên bảng thì nhận is_error kèm cách sửa, server không dừng.
+- Chưa tốt: mỗi câu hỏi mới chạy 1 lần, chưa chạy thử Streamable HTTP và MySQL thật. Lần sau thử chạy qua HTTP có xác thực và đo tỉ lệ model chọn đúng tool.
+- Có AI (Claude Code) hỗ trợ viết code, script và tài liệu.
+- Code và giải thích: https://github.com/truongha3/Training_L3/blob/feat/t02-mcp-server/T02/README.md | Kết quả và log: https://github.com/truongha3/Training_L3/blob/feat/t02-mcp-server/T02/RESULT.md | Ảnh Claude Code gọi tool: https://github.com/truongha3/Training_L3/blob/feat/t02-mcp-server/T02/claude-code.png | Ảnh đọc resource: https://github.com/truongha3/Training_L3/blob/feat/t02-mcp-server/T02/claude-code2.png
