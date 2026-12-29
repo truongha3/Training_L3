@@ -1,0 +1,31 @@
+spring:
+  main:
+    web-application-type: none
+    log-startup-info: false     # dòng khởi động có tên user và đường dẫn trên máy
+    banner-mode: off            # stdout dành riêng cho MCP, không được in gì khác
+  ai:
+    mcp:
+      server:
+        name: specpilot
+        version: 0.3.0
+        type: SYNC
+        stdio: true
+  datasource:
+    # Database mẫu chạy trong bộ nhớ, tạo lại từ schema.sql và data.sql mỗi lần khởi động.
+    url: jdbc:h2:mem:shop;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: specpilot
+    password: ${SPECPILOT_DB_TOKEN}   # thiếu biến thì TokenCheck dừng khởi động
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+specpilot:
+  readonly: ${SPECPILOT_READONLY:true}   # quên cấu hình thì vẫn là chỉ đọc
+logging:
+  threshold:
+    console: off                # log ghi ra file, không ghi ra stdout
+  file:
+    name: ${SPECPILOT_AUDIT_LOG:logs/server.log}
+  level:
+    root: warn
+    com.example.specpilot: info

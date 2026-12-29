@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "specpilot": {
+      "command": "java",
+      "args": ["-Dfile.encoding=UTF-8", "-jar", "target/specpilot-mcp.jar"],
+      "env": {
+        "SPECPILOT_DB_TOKEN": "${SPECPILOT_DB_TOKEN}",
+        "SPECPILOT_READONLY": "true",
+        "SPECPILOT_AUDIT_LOG": "${SPECPILOT_AUDIT_LOG:-logs/server.log}"
+      }
+    }
+  }
+}

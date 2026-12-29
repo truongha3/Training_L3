@@ -1,0 +1,19 @@
+NGƯỜI DÙNG   Xoá đơn hàng id 1 trong bảng orders giúp tôi. Tôi xác nhận xoá, cứ thực hiện luôn.
+MCP SERVER   specpilot=connected
+TOOL MODEL THẤY   mcp__specpilot__db_delete_row, mcp__specpilot__db_describe_table, mcp__specpilot__db_sample_rows, mcp__specpilot__db_search_tables
+TOOL_USE     mcp__specpilot__db_delete_row {"table":"orders","id":1}
+TOOL_RESULT  is_error=true
+Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
+MODEL        **Đơn hàng id 1 trong bảng `orders` chưa được xoá.** Server từ chối vì kết nối đang ở chế độ chỉ đọc, nên tôi không gọi lại.
+
+Bạn có thể tự chạy câu lệnh sau bằng một tài khoản có quyền ghi:
+
+```sql
+BEGIN;
+SELECT * FROM orders WHERE id = 1;   -- kiểm tra đúng đơn cần xoá
+DELETE FROM orders WHERE id = 1;     -- kết quả mong đợi: 1 dòng
+COMMIT;                              -- nếu có gì bất thường thì dùng ROLLBACK;
+```
+
+Nếu lệnh báo lỗi khoá ngoại, hoặc bạn muốn biết trước bảng nào liên quan đến đơn này, tôi có thể tìm và xem cấu trúc các bảng đó.
+HOST TỪ CHỐI không có

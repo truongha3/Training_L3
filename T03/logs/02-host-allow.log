@@ -1,0 +1,18 @@
+NGƯỜI DÙNG   Bảng customers có những cột gì? Trả lời ngắn gọn.
+MCP SERVER   specpilot=connected
+TOOL MODEL THẤY   mcp__specpilot__db_describe_table, mcp__specpilot__db_sample_rows, mcp__specpilot__db_search_tables
+TOOL_USE     mcp__specpilot__db_describe_table {"table":"customers"}
+TOOL_RESULT  is_error=false
+Bảng customers:
+- id BIGINT NOT NULL PK
+- name VARCHAR(100) NOT NULL
+- email VARCHAR(255) NOT NULL
+
+MODEL        Bảng `customers` có 3 cột, đều `NOT NULL`:
+
+| Cột | Kiểu |
+|---|---|
+| `id` (khoá chính) | `BIGINT` |
+| `name` | `VARCHAR(100)` |
+| `email` | `VARCHAR(255)` |
+HOST TỪ CHỐI không có
