@@ -1,0 +1,2 @@
+{"n":0,"event":"init","model":"claude-sonnet-5-6","skill_listed":true}
+{"n":3,"event":"result","subtype":"success","is_error":false,"num_turns":1,"has_description":true,"reply":"Description của skill `spring-review`, nguyên văn như tôi đang thấy:\n\n```\nReview code Java Spring Boot để tìm lỗi bảo mật, sai logic, lỗi transaction và JPA. Dùng khi người dùng nhờ review, soát lỗi hoặc kiểm tra một file Java, một diff hay code trước khi commit. Không dùng để viết tính năng mới, sửa code hoặc giải thích khái niệm.\n```"}
