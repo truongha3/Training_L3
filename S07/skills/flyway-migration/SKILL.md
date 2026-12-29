@@ -1,6 +1,6 @@
 ---
 name: flyway-migration
-description: Viết file sql migration flyway để thay đổi cấu trúc database. Dùng khi người dùng muốn thay đổi, thêm, sửa, xoá (cột, bảng, index, foreign key,..) kể cả khi không nhắc tới flyway hay migration. Không dùng khi review tìm lỗi câu sql hoặc file sql sẵn có (việc đó dùng sql-review)
+description: Viết file sql migration flyway để thay đổi cấu trúc database. Dùng khi người dùng muốn thay đổi, thêm, sửa, xoá (bảng, cột, index, foreign key,..) kể cả khi không nhắc tới flyway hay migration. Không dùng khi review tìm lỗi câu sql hoặc file sql sẵn có (việc đó dùng sql-review)
 metadata:
   owner: truongha3
   version: "1.1.0"
