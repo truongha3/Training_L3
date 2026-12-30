@@ -1,0 +1,5 @@
+-- Tổng total các đơn PAID, SHIPPED, DONE từ 14/12 đến 20/12, chạy tay ngày 22/12
+so_don  tong
+18204   412880500000
+-- Khớp với số trên báo cáo tuần. Chưa có file số liệu của kế toán.
+-- @@global.time_zone = '+07:00'

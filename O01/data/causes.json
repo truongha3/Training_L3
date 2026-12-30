@@ -1,0 +1,17 @@
+{
+  "loi_code_null": "Code không xử lý giá trị null",
+  "thieu_index": "Truy vấn quét cả bảng vì thiếu index",
+  "giu_lock_lau": "Giao dịch dài giữ lock, các phiên khác phải chờ",
+  "pool_qua_nho": "Pool kết nối cấu hình quá nhỏ so với tải",
+  "ro_ri_ket_noi": "Code mượn kết nối database mà không trả lại pool",
+  "het_dia": "Máy database hết dung lượng đĩa",
+  "sai_dia_chi_dich_vu": "Cấu hình trỏ sai địa chỉ hoặc cổng của dịch vụ khác",
+  "timeout_qua_ngan": "Timeout phía gọi ngắn hơn thời gian xử lý bình thường của phía được gọi",
+  "dich_vu_dich_cham": "Dịch vụ được gọi chậm bất thường so với trước",
+  "replica_tre": "Đọc từ replica đang chậm hơn máy chính",
+  "cache_giu_ban_cu": "Cache giữ dữ liệu cũ do TTL dài hoặc không xoá khi cập nhật",
+  "doi_tac_gioi_han": "Đối tác bên ngoài giới hạn tần suất gọi",
+  "khoa_het_han": "Khoá hoặc chứng chỉ hết hạn",
+  "lech_mui_gio": "Hai hệ thống dùng múi giờ khác nhau",
+  "khong_du_bang_chung": "Bằng chứng đang có chưa đủ để kết luận, cần người xem tiếp"
+}

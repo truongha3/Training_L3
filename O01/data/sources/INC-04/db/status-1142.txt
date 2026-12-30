@@ -1,0 +1,10 @@
+-- Chụp lúc 11:42, SHOW FULL PROCESSLIST lọc theo order_svc: 50 phiên
+Id         User       Command  Time (giây)  State  Info
+5101       order_svc  Sleep    12930        NULL   NULL
+5102       order_svc  Sleep    12411        NULL   NULL
+5103       order_svc  Sleep    11876        NULL   NULL
+...        (45 phiên nữa, đều Sleep, Time từ 640 đến 11500)
+5149       order_svc  Sleep    612          NULL   NULL
+5150       order_svc  Sleep    598          NULL   NULL
+-- INNODB: không có giao dịch đang mở, không có lock đang chờ
+-- Threads_connected 74 / max_connections 500

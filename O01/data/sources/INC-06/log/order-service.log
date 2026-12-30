@@ -1,0 +1,5 @@
+2026-12-19 14:20:03 INFO  [req-4401] gọi payment-service cho đơn 91001
+2026-12-19 14:20:06 ERROR [req-4401] gọi payment-service thất bại: Read timed out. Giữ đơn 91001 ở PENDING_PAYMENT
+2026-12-19 14:21:10 INFO  [req-4409] gọi payment-service cho đơn 91004
+2026-12-19 14:21:13 ERROR [req-4409] gọi payment-service thất bại: Read timed out. Giữ đơn 91004 ở PENDING_PAYMENT
+2026-12-19 14:22:40 INFO  [req-4415] GET /orders/91001 200 28ms

@@ -1,0 +1,107 @@
+{
+  "system": "router",
+  "incident": "INC-09",
+  "seconds": 14.9,
+  "cause": "cache_giu_ban_cu",
+  "status": "ket_luan",
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "route": "config",
+        "reason": "Giá đã sửa trong trang quản trị nhưng web vẫn hiện giá cũ, có sản phẩm tới hôm sau mới đổi. Triệu chứng này giống cache giữ dữ liệu cũ, do TTL quá dài (khoảng một ngày) hoặc cơ chế xoá cache khi cập nhật bị tắt. Nơi cần kiểm tra trước là file cấu hình đang chạy và lịch sử thay đổi cấu hình. Replica lag (db) cũng có thể gây dữ liệu cũ, nhưng ít khả năng kéo dài tới hôm sau. Đây là suy đoán từ mô tả, chưa kiểm tra dữ liệu thực tế."
+      },
+      "seconds": 4.0,
+      "calls": 1,
+      "tokens_in": 1382,
+      "tokens_out": 324,
+      "usd": 0.0061315,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "route"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "cache_giu_ban_cu",
+        "findings": [
+          {
+            "claim": "Cache sản phẩm đang bật.",
+            "file": "product-service.yml",
+            "quote": "    enabled: true",
+            "quote_ok": true
+          },
+          {
+            "claim": "Bản cache sản phẩm sống tới 24 giờ, khớp với hiện tượng có sản phẩm tới hôm sau mới đổi giá.",
+            "file": "product-service.yml",
+            "quote": "    ttl: 24h",
+            "quote_ok": true
+          },
+          {
+            "claim": "Cache không bị xoá khi cập nhật sản phẩm, nên giá cũ vẫn được trả về cho tới khi hết TTL. Đây là nguyên nhân gốc.",
+            "file": "product-service.yml",
+            "quote": "    evict-on-update: false",
+            "quote_ok": true
+          },
+          {
+            "claim": "Đường đọc đi qua replica. Độ trễ replica về lý thuyết cũng gây giá cũ, nhưng cấu hình cache đã đủ giải thích độ trễ tới một ngày. Nguồn này không có số liệu về độ trễ replica.",
+            "file": "product-service.yml",
+            "quote": "      url: jdbc:mysql://db-replica:3306/laptopshop",
+            "quote_ok": true
+          },
+          {
+            "claim": "Cấu hình không đổi trong 30 ngày qua, nên lỗi này không do một thay đổi cấu hình gần đây. Thiết lập cache này có thể đã tồn tại từ trước.",
+            "file": "changes.txt",
+            "quote": "30 ngày qua không có thay đổi cấu hình.",
+            "quote_ok": true
+          }
+        ],
+        "missing": "Không bắt buộc để kết luận, nhưng nên xác nhận thêm: (1) code cập nhật giá trong trang quản trị có tự xoá cache ngoài cờ evict-on-update hay không; (2) độ trễ của db-replica quanh ngày 23/12/2026, vì nếu replica trễ thì cache có thể nạp lại giá cũ ngay cả sau khi đã bật xoá khi cập nhật. Trong thư mục này không có thông tin tải."
+      },
+      "seconds": 10.9,
+      "calls": 1,
+      "tokens_in": 14428,
+      "tokens_out": 1205,
+      "usd": 0.016838699999999998,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "Glob",
+        "Grep",
+        "Read",
+        "StructuredOutput"
+      ],
+      "tools_used": [
+        {
+          "tool": "Glob",
+          "input": {
+            "pattern": "**/*"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/product-service.yml"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/changes.txt"
+          }
+        }
+      ],
+      "step": "worker",
+      "worker": "w1",
+      "source": "config"
+    }
+  ]
+}

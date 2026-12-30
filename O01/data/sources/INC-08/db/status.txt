@@ -1,0 +1,7 @@
+-- SHOW FULL PROCESSLIST (rút gọn)
+Id    User       Command  Time  State    Info
+2101  order_svc  Sleep    2     NULL     NULL
+2102  order_svc  Query    0     executing SELECT * FROM orders WHERE id=88120
+2103  order_svc  Sleep    1     NULL     NULL
+-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ
+-- Dung lượng đĩa: đã dùng 41%

@@ -1,0 +1,2 @@
+2026-12-18 15:00  order-service.yml   clients.payment.read-timeout-ms: 10000 -> 3000 (ghi chú: giảm thời gian chờ cho khách)
+2026-12-18 15:00  order-service.yml   logging.level.root: DEBUG -> INFO

@@ -1,0 +1,8 @@
+2026-12-16 20:00:04 INFO  [req-3001] POST /orders 201 92ms
+2026-12-16 20:04:51 ERROR [req-3377] POST /orders 500 5003ms
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-16 20:04:52 ERROR [req-3380] POST /orders 500 5002ms
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-16 20:05:10 INFO  [req-3412] POST /orders 201 4710ms
+2026-12-16 20:05:11 INFO  [req-3413] POST /orders 201 4802ms
+2026-12-16 21:30:00 INFO  [req-5120] POST /orders 201 90ms

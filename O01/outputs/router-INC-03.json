@@ -1,0 +1,107 @@
+{
+  "system": "router",
+  "incident": "INC-03",
+  "seconds": 16.1,
+  "cause": "khong_du_bang_chung",
+  "status": "chuyen_nguoi",
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "route": "config",
+        "reason": "Lỗi 500 chỉ xảy ra trong giờ cao điểm rồi tự hết, log có nhắc tới kết nối database. Khả năng cao nhất là giới hạn kết nối (kích thước connection pool, timeout, max_connections) không đủ cho tải, có thể do một lần đổi cấu hình gần đây. File cấu hình, lịch sử thay đổi và thông tin tải giúp kiểm tra giả thuyết này. Đây mới là suy đoán từ mô tả, chưa xem dữ liệu nào. Nếu cấu hình không có gì bất thường thì xem tiếp db (lock, slow query giữ kết nối lâu)."
+      },
+      "seconds": 3.9,
+      "calls": 1,
+      "tokens_in": 1385,
+      "tokens_out": 306,
+      "usd": 0.0059635,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "route"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "khong_du_bang_chung",
+        "findings": [
+          {
+            "claim": "Giả thuyết đáng kiểm tra đầu tiên, chưa được chứng minh: pool database chỉ có 10 kết nối. Ở mức 350 rps, nếu mỗi request dùng database một lần thì mỗi kết nối chỉ được giữ trung bình tối đa khoảng 28 ms (10/350), nếu không pool sẽ cạn. Chưa có số liệu về thời gian giữ kết nối hay tỉ lệ request chạm database.",
+            "file": "capacity.txt",
+            "quote": "Lượng request: ngày thường 40 rps, giờ cao điểm 20:00-21:00 khoảng 350 rps",
+            "quote_ok": true
+          },
+          {
+            "claim": "Pool Hikari tối đa 10 kết nối.",
+            "file": "order-service.yml",
+            "quote": "maximum-pool-size: 10",
+            "quote_ok": true
+          },
+          {
+            "claim": "Request chờ lấy kết nối quá 5 giây sẽ bị lỗi. Điều này có thể gây ra lỗi 500 khi pool cạn, nhưng pool cũng có thể cạn do truy vấn chậm, giữ lock lâu hoặc database có vấn đề.",
+            "file": "order-service.yml",
+            "quote": "connection-timeout: 5000",
+            "quote_ok": true
+          },
+          {
+            "claim": "Chỉ có 1 instance với 200 luồng Tomcat, nên tối đa 200 luồng cùng tranh 10 kết nối.",
+            "file": "capacity.txt",
+            "quote": "order-service: 1 instance, 200 luồng Tomcat",
+            "quote_ok": true
+          },
+          {
+            "claim": "Cache sản phẩm đang tắt, có thể làm tăng tải đọc database nếu luồng đặt hàng có đọc sản phẩm. Chưa biết nó tắt từ khi nào.",
+            "file": "order-service.yml",
+            "quote": "enabled: false",
+            "quote_ok": true
+          }
+        ],
+        "missing": "1) Log order-service trong khung giờ lỗi: stack trace đầy đủ, có phải \"Connection is not available, request timed out after 5000ms\" không, và các số active/idle/waiting của Hikari. 2) Metric pool và thời gian giữ kết nối: kết nối có trả về sau giờ cao điểm không (để xét rò rỉ). 3) Phía MySQL: slow query log, lock wait/deadlock, max_connections, số kết nối, CPU, dung lượng đĩa. 4) Code luồng đặt hàng: có gọi inventory hoặc payment (timeout 5 s và 10 s) bên trong transaction không, và độ trễ của hai dịch vụ này tối qua. 5) Lịch sử thay đổi cấu hình và triển khai: trong thư mục chỉ có order-service.yml và capacity.txt, không có file lịch sử, nên chưa biết pool hay cache có bị đổi gần đây không. 6) So sánh với các tối cao điểm trước: cùng mức 350 rps mà trước đây không lỗi thì phải tìm xem điều gì đã thay đổi."
+      },
+      "seconds": 12.1,
+      "calls": 1,
+      "tokens_in": 14544,
+      "tokens_out": 1536,
+      "usd": 0.020589299999999998,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "Glob",
+        "Grep",
+        "Read",
+        "StructuredOutput"
+      ],
+      "tools_used": [
+        {
+          "tool": "Glob",
+          "input": {
+            "pattern": "**/*"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/order-service.yml"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/capacity.txt"
+          }
+        }
+      ],
+      "step": "worker",
+      "worker": "w1",
+      "source": "config"
+    }
+  ]
+}

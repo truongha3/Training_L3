@@ -1,0 +1,95 @@
+{
+  "system": "router",
+  "incident": "INC-08",
+  "seconds": 15.9,
+  "cause": "doi_tac_gioi_han",
+  "status": "ket_luan",
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "route": "log",
+        "reason": "Lỗi \"cổng thanh toán từ chối\" xảy ra chập chờn khi gọi cổng đối tác PayFast. Log ứng dụng của service thanh toán sẽ ghi mã lỗi và phản hồi thực tế từ PayFast (từ chối, timeout, sai chữ ký, vượt giới hạn tần suất), nên đây là nguồn có khả năng cao nhất để tìm nguyên nhân. Việc lỗi tập trung vào giờ trưa cũng có thể liên quan đến tải hoặc giới hạn trong cấu hình. Nếu log không cho thấy lý do, nên kiểm tra tiếp config. Đây mới là phán đoán từ mô tả sự cố, chưa xem dữ liệu nào."
+      },
+      "seconds": 4.0,
+      "calls": 1,
+      "tokens_in": 1384,
+      "tokens_out": 339,
+      "usd": 0.0062895,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "route"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "doi_tac_gioi_han",
+        "findings": [
+          {
+            "claim": "Lúc 12:01:03, PayFast từ chối yêu cầu /charge bằng HTTP 429 rate_limit_exceeded, hạn mức ghi trong phản hồi là 60/min. Đây là nguyên nhân trực tiếp của các giao dịch lỗi thấy trong log.",
+            "file": "payment-service.log",
+            "quote": "2026-12-21 12:01:03 ERROR [pay-202] PayFast POST /charge 429 35ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+            "quote_ok": true
+          },
+          {
+            "claim": "Lỗi 429 lặp lại lúc 12:02:41, tức là xảy ra nhiều lần trong giờ trưa chứ không chỉ một thời điểm.",
+            "file": "payment-service.log",
+            "quote": "2026-12-21 12:02:41 ERROR [pay-301] PayFast POST /charge 429 36ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+            "quote_ok": true
+          },
+          {
+            "claim": "Xen giữa các lỗi vẫn có giao dịch thành công, khớp với triệu chứng lúc được lúc không. Yêu cầu thành công mất khoảng 1400ms, còn yêu cầu bị 429 trả về sau 33–36ms, tức là bị chặn ngay chứ không phải timeout hay đối tác xử lý chậm.",
+            "file": "payment-service.log",
+            "quote": "2026-12-21 12:02:00 INFO  [pay-240] PayFast POST /charge 200 1380ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "Ngoài giờ trưa, dòng duy nhất trong log (14:30) là một giao dịch thành công.",
+            "file": "payment-service.log",
+            "quote": "2026-12-21 14:30:00 INFO  [pay-900] PayFast POST /charge 200 1390ms",
+            "quote_ok": true
+          }
+        ],
+        "missing": "Log chỉ cho thấy PayFast chặn vì vượt hạn mức, chưa cho thấy vì sao vượt 60 yêu cầu/phút. Log chỉ có vài dòng nên không đếm được lưu lượng thực tế. Cần xem thêm:\n(1) số lần gọi /charge theo từng phút vào giờ trưa, từ metrics hoặc log đầy đủ;\n(2) code và cấu hình retry, để biết có gọi lặp khi gặp 429 không;\n(3) có service hoặc môi trường nào khác dùng chung API key PayFast không;\n(4) hạn mức trong hợp đồng hoặc trang quản trị PayFast, và gần đây có bị hạ không;\n(5) code ánh xạ 429 thành thông báo 'cổng thanh toán từ chối', vì log không thể hiện bước này."
+      },
+      "seconds": 11.9,
+      "calls": 1,
+      "tokens_in": 14368,
+      "tokens_out": 1426,
+      "usd": 0.020532500000000002,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "Glob",
+        "Grep",
+        "Read",
+        "StructuredOutput"
+      ],
+      "tools_used": [
+        {
+          "tool": "Glob",
+          "input": {
+            "pattern": "**/*"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/payment-service.log"
+          }
+        }
+      ],
+      "step": "worker",
+      "worker": "w1",
+      "source": "log"
+    }
+  ]
+}

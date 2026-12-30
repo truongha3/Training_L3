@@ -1,0 +1,4 @@
+2026-12-18 09:10  order-service.yml
+-    url: http://inventory-service:8082
++    url: http://inventory-service:8028
+     read-timeout-ms: 5000

@@ -1,0 +1,89 @@
+{
+  "system": "router",
+  "incident": "INC-06",
+  "seconds": 15.8,
+  "cause": "khong_du_bang_chung",
+  "status": "chuyen_nguoi",
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "route": "log",
+        "reason": "Khách bị trừ tiền nhưng đơn vẫn 'chờ thanh toán' cho thấy khâu xác nhận thanh toán (callback/webhook từ cổng thanh toán, hoặc xử lý sự kiện cập nhật đơn) có khả năng bị lỗi. Log ứng dụng là nơi dễ thấy nhất callback có đến hay không, có bị từ chối (ví dụ sai chữ ký), bị timeout hay lỗi khi cập nhật đơn, từ chiều hôm trước ngày báo (khoảng 18/12). Đây mới là phán đoán từ mô tả, chưa kiểm tra dữ liệu. Nếu log cho thấy lỗi chữ ký hoặc sai URL, cần xem tiếp lịch sử thay đổi cấu hình."
+      },
+      "seconds": 5.2,
+      "calls": 1,
+      "tokens_in": 1384,
+      "tokens_out": 462,
+      "usd": 0.007519499999999999,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "route"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "khong_du_bang_chung",
+        "findings": [
+          {
+            "claim": "order-service gọi payment-service cho đơn 91001, khoảng 3 giây sau thì Read timed out và giữ đơn ở PENDING_PAYMENT. Đây là cơ chế trực tiếp khiến đơn vẫn hiện 'chờ thanh toán'.",
+            "file": "order-service.log",
+            "quote": "2026-12-19 14:20:06 ERROR [req-4401] gọi payment-service thất bại: Read timed out. Giữ đơn 91001 ở PENDING_PAYMENT",
+            "quote_ok": true
+          },
+          {
+            "claim": "Lỗi lặp lại ở đơn 91004, cũng khoảng 3 giây sau lời gọi (14:21:10 đến 14:21:13).",
+            "file": "order-service.log",
+            "quote": "2026-12-19 14:21:13 ERROR [req-4409] gọi payment-service thất bại: Read timed out. Giữ đơn 91004 ở PENDING_PAYMENT",
+            "quote_ok": true
+          },
+          {
+            "claim": "Read timeout cho thấy order-service không nhận được phản hồi kịp hạn. Nó không cho biết payment-service đã trừ tiền hay chưa. Việc khách bị trừ tiền là theo phản ánh, log này không xác nhận.",
+            "file": "order-service.log",
+            "quote": "2026-12-19 14:20:03 INFO  [req-4401] gọi payment-service cho đơn 91001",
+            "quote_ok": true
+          }
+        ],
+        "missing": "Log này chưa phân biệt được giữa timeout_qua_ngan (timeout khoảng 3s, suy từ mốc thời gian, ngắn hơn thời gian xử lý bình thường) và dich_vu_dich_cham (payment-service chậm bất thường). Cần xem thêm:\n1. Log của payment-service cho đơn 91001 và 91004: có nhận request không, có trừ tiền thành công không, xử lý mất bao lâu, có gọi đối tác bị chậm hoặc bị giới hạn không.\n2. Số liệu độ trễ của payment-service trước và sau chiều 18/12.\n3. Cấu hình read timeout của order-service và lịch sử thay đổi, deploy quanh chiều 18/12.\n4. Log order-service từ chiều 18/12. File hiện chỉ có 5 dòng, từ 14:20 đến 14:22 ngày 19/12, nên không thấy thời điểm bắt đầu sự cố hay mức bình thường trước đó.\n5. Trạng thái giao dịch ở cổng thanh toán hoặc database để đối soát các đơn đã bị trừ tiền, và kiểm tra có cơ chế callback hay đối soát nào cập nhật lại đơn sau timeout không."
+      },
+      "seconds": 10.6,
+      "calls": 1,
+      "tokens_in": 14305,
+      "tokens_out": 1330,
+      "usd": 0.0178853,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "Glob",
+        "Grep",
+        "Read",
+        "StructuredOutput"
+      ],
+      "tools_used": [
+        {
+          "tool": "Glob",
+          "input": {
+            "pattern": "**/*"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/order-service.log"
+          }
+        }
+      ],
+      "step": "worker",
+      "worker": "w1",
+      "source": "log"
+    }
+  ]
+}

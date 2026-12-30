@@ -1,0 +1,6 @@
+id     status   total     coupon_id
+88120  PAID     21990000  14
+88121  PAID     18490000  NULL
+88122  SHIPPED  32990000  9
+88125  PAID     15990000  NULL
+-- coupon_id cho phép NULL từ khi tạo bảng

@@ -1,0 +1,6 @@
+2026-12-21 12:01:02 INFO  [pay-201] PayFast POST /charge 200 1400ms
+2026-12-21 12:01:03 ERROR [pay-202] PayFast POST /charge 429 35ms body={"error":"rate_limit_exceeded","limit":"60/min"}
+2026-12-21 12:01:03 ERROR [pay-203] PayFast POST /charge 429 33ms body={"error":"rate_limit_exceeded","limit":"60/min"}
+2026-12-21 12:02:00 INFO  [pay-240] PayFast POST /charge 200 1380ms
+2026-12-21 12:02:41 ERROR [pay-301] PayFast POST /charge 429 36ms body={"error":"rate_limit_exceeded","limit":"60/min"}
+2026-12-21 14:30:00 INFO  [pay-900] PayFast POST /charge 200 1390ms

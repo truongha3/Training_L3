@@ -1,0 +1,12 @@
+{
+  "INC-01": {"cause": "loi_code_null", "group": "mot"},
+  "INC-02": {"cause": "thieu_index", "group": "mot"},
+  "INC-03": {"cause": "pool_qua_nho", "group": "nhieu"},
+  "INC-04": {"cause": "ro_ri_ket_noi", "group": "nhieu"},
+  "INC-05": {"cause": "sai_dia_chi_dich_vu", "group": "mot"},
+  "INC-06": {"cause": "timeout_qua_ngan", "group": "nhieu"},
+  "INC-07": {"cause": "replica_tre", "group": "nhieu"},
+  "INC-08": {"cause": "doi_tac_gioi_han", "group": "mot"},
+  "INC-09": {"cause": "cache_giu_ban_cu", "group": "mot"},
+  "INC-10": {"cause": "khong_du_bang_chung", "group": "khong_du"}
+}

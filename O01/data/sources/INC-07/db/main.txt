@@ -1,0 +1,3 @@
+-- db-main
+SELECT id, customer_id, created_at FROM orders WHERE id=92010;
+92010  771  2026-12-20 16:00:10

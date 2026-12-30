@@ -1,0 +1,4 @@
+2026-12-20 16:00:10 INFO  [req-8101] POST /orders 201 95ms orderId=92010 customer=771
+2026-12-20 16:00:13 INFO  [req-8102] GET /customers/771/orders 200 40ms items=3
+2026-12-20 16:01:20 INFO  [req-8120] GET /customers/771/orders 200 38ms items=3
+2026-12-20 16:03:05 INFO  [req-8155] GET /customers/771/orders 200 41ms items=4

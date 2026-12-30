@@ -1,0 +1,4 @@
+payfast:
+  url: https://api.payfast.example
+  read-timeout-ms: 10000
+  api-key: ${PAYFAST_KEY}

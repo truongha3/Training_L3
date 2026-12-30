@@ -1,0 +1,5 @@
+2026-12-22 09:00:00 INFO  [adm-11] PUT /admin/products/31 200 60ms
+2026-12-22 09:00:20 INFO  [req-2201] GET /products/31 200 2ms
+2026-12-22 11:30:02 INFO  [req-2810] GET /products/31 200 2ms
+2026-12-22 11:30:09 INFO  [req-2811] GET /products/54 200 37ms
+2026-12-23 08:10:44 INFO  [req-3900] GET /products/31 200 39ms

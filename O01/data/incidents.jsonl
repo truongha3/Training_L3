@@ -1,0 +1,10 @@
+{"id": "INC-01", "ticket": "[Báo ngày 14/12/2026] Mở trang chi tiết của một số đơn thì gặp lỗi 500, đơn khác vẫn xem bình thường. Bị từ khi lên bản 2.14."}
+{"id": "INC-02", "ticket": "[Báo ngày 15/12/2026] Truy vấn lấy lịch sử đơn của khách chậm dần theo tháng, giờ mất khoảng 8 giây. Các trang khác vẫn nhanh."}
+{"id": "INC-03", "ticket": "[Báo ngày 17/12/2026] Giờ cao điểm tối qua đặt hàng lỗi 500 hàng loạt, qua giờ thì tự hết. Log có nhắc tới kết nối database."}
+{"id": "INC-04", "ticket": "[Báo ngày 17/12/2026] Từ sau bản phát hành hôm thứ Ba, cứ chạy vài giờ là đặt hàng lỗi 500, khởi động lại order-service thì hết rồi lại bị. Log có nhắc tới kết nối database."}
+{"id": "INC-05", "ticket": "[Báo ngày 18/12/2026] Sau khi đổi cấu hình sáng nay, order-service không kiểm được tồn kho nữa. inventory-service vẫn chạy bình thường khi gọi trực tiếp."}
+{"id": "INC-06", "ticket": "[Báo ngày 19/12/2026] Nhiều khách báo đã bị trừ tiền nhưng đơn vẫn hiện 'chờ thanh toán'. Bắt đầu từ chiều qua."}
+{"id": "INC-07", "ticket": "[Báo ngày 20/12/2026] Khách vừa đặt hàng xong, vào danh sách đơn thì không thấy đơn mới. Vài phút sau tải lại thì có."}
+{"id": "INC-08", "ticket": "[Báo ngày 21/12/2026] Thanh toán qua cổng đối tác PayFast lúc được lúc không vào giờ trưa, khách thấy lỗi 'cổng thanh toán từ chối'."}
+{"id": "INC-09", "ticket": "[Báo ngày 23/12/2026] Nhân viên đã sửa giá trong trang quản trị nhưng web vẫn hiện giá cũ, có sản phẩm tới hôm sau mới đổi."}
+{"id": "INC-10", "ticket": "[Báo ngày 22/12/2026] Doanh thu tuần trước trên báo cáo lệch khoảng 2% so với số của kế toán. Cần biết vì sao."}

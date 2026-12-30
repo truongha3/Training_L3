@@ -1,0 +1,4 @@
+-- db-replica, SHOW REPLICA STATUS lúc 16:01
+Replica_IO_Running: Yes
+Replica_SQL_Running: Yes
+Seconds_Behind_Source: 148

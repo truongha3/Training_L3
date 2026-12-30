@@ -1,0 +1,3 @@
+-- db-main, products
+id  name             price     updated_at
+31  Laptop Pro 14    30990000  2026-12-22 09:00:00

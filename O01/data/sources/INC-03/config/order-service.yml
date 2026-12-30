@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:mysql://db-main:3306/laptopshop
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+clients:
+  inventory:
+    url: http://inventory-service:8082
+    read-timeout-ms: 5000
+  payment:
+    url: http://payment-service:8083
+    read-timeout-ms: 10000
+cache:
+  product:
+    enabled: false

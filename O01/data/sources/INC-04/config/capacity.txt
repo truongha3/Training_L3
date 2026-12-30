@@ -1,0 +1,1 @@
+Lượng request sáng 17/12: ổn định khoảng 35 rps, không có cao điểm

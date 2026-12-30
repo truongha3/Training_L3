@@ -1,0 +1,6 @@
+# Query_time: 7.91  Lock_time: 0.00  Rows_sent: 14  Rows_examined: 6120448
+SELECT * FROM orders WHERE customer_id=5521 ORDER BY created_at DESC LIMIT 20;
+
+EXPLAIN:
+id  table   type  possible_keys  key   rows     Extra
+1   orders  ALL   NULL           NULL  6120448  Using where; Using filesort

@@ -1,0 +1,101 @@
+{
+  "system": "router",
+  "incident": "INC-01",
+  "seconds": 15.8,
+  "cause": "loi_code_null",
+  "status": "ket_luan",
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "route": "log",
+        "reason": "Lỗi 500 chỉ xảy ra với một số đơn và bắt đầu từ bản 2.14, nên nhiều khả năng code mới gặp ngoại lệ khi xử lý dữ liệu của những đơn đó. Stack trace trong log ứng dụng sẽ chỉ ra chỗ lỗi. Đây mới là suy đoán từ mô tả, chưa kiểm tra dữ liệu thực. Nếu log cho thấy lỗi do dữ liệu hoặc schema (ví dụ đơn cũ thiếu giá trị ở cột mới), cần xem tiếp db."
+      },
+      "seconds": 5.3,
+      "calls": 1,
+      "tokens_in": 1385,
+      "tokens_out": 488,
+      "usd": 0.007783499999999999,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "route"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "loi_code_null",
+        "findings": [
+          {
+            "claim": "Request xem chi tiết đơn 88121 trả lỗi 500 chỉ sau 12ms.",
+            "file": "order-service.log",
+            "quote": "2026-12-14 09:02:15 ERROR [req-7102] GET /orders/88121 500 12ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "Exception là NullPointerException: code gọi Coupon.getCode() trong khi Order.getCoupon() trả về null. Nhiều khả năng đây là các đơn không có mã giảm giá.",
+            "file": "order-service.log",
+            "quote": "java.lang.NullPointerException: Cannot invoke \"Coupon.getCode()\" because the return value of \"Order.getCoupon()\" is null",
+            "quote_ok": true
+          },
+          {
+            "claim": "Lỗi phát sinh tại OrderDetailMapper.toDto, dòng 47, được gọi từ OrderController.detail.",
+            "file": "order-service.log",
+            "quote": "    at com.laptopshop.order.OrderDetailMapper.toDto(OrderDetailMapper.java:47)",
+            "quote_ok": true
+          },
+          {
+            "claim": "Đơn 88125 cũng lỗi 500 với cùng exception, tại cùng dòng 47.",
+            "file": "order-service.log",
+            "quote": "2026-12-14 09:03:02 ERROR [req-7110] GET /orders/88125 500 11ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "Các đơn khác vẫn xem bình thường, khớp với mô tả chỉ một số đơn bị lỗi.",
+            "file": "order-service.log",
+            "quote": "2026-12-14 09:02:31 INFO  [req-7103] GET /orders/88122 200 29ms",
+            "quote_ok": true
+          }
+        ],
+        "missing": "Nguyên nhân trực tiếp đã rõ từ stack trace. Các điểm sau log không chứng minh được, nên kiểm tra thêm: (1) mã nguồn và diff bản 2.14 tại OrderDetailMapper.java:47, vì log không ghi phiên bản hay thời điểm triển khai nên chưa xác nhận được lỗi bắt đầu từ 2.14; (2) dữ liệu đơn 88121 và 88125 trong database, để biết đơn vốn không dùng coupon (hợp lệ) hay coupon bị mất hoặc không tải được."
+      },
+      "seconds": 10.4,
+      "calls": 1,
+      "tokens_in": 14473,
+      "tokens_out": 1197,
+      "usd": 0.018643,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "Glob",
+        "Grep",
+        "Read",
+        "StructuredOutput"
+      ],
+      "tools_used": [
+        {
+          "tool": "Glob",
+          "input": {
+            "pattern": "**/*"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/order-service.log"
+          }
+        }
+      ],
+      "step": "worker",
+      "worker": "w1",
+      "source": "log"
+    }
+  ]
+}

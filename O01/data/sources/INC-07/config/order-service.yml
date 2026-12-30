@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    write:
+      url: jdbc:mysql://db-main:3306/laptopshop
+    read:
+      url: jdbc:mysql://db-replica:3306/laptopshop
+routing:
+  read-only-transactions: read
+cache:
+  product:
+    enabled: true
+    ttl: 10m
+  order-list:
+    enabled: false
+    ttl: 5m

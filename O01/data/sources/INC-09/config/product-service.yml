@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    write:
+      url: jdbc:mysql://db-main:3306/laptopshop
+    read:
+      url: jdbc:mysql://db-replica:3306/laptopshop
+cache:
+  product:
+    enabled: true
+    ttl: 24h
+    evict-on-update: false

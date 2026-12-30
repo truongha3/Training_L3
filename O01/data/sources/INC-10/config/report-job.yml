@@ -1,0 +1,4 @@
+report:
+  cron: "0 0 1 * * MON"
+  zone: Asia/Ho_Chi_Minh
+  statuses: [PAID, SHIPPED, DONE]

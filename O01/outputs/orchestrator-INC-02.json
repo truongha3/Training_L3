@@ -1,0 +1,238 @@
+{
+  "system": "orchestrator",
+  "incident": "INC-02",
+  "seconds": 25.0,
+  "cause": "thieu_index",
+  "status": "ket_luan",
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "subtasks": [
+          {
+            "source": "db",
+            "question": "Hệ thống bán hàng Laptopshop. Sự cố (báo ngày 15/12/2026): truy vấn lấy lịch sử đơn hàng của khách chậm dần theo tháng, hiện mất khoảng 8 giây, các trang khác vẫn nhanh. Hãy kiểm tra database: (1) slow query liên quan lịch sử đơn (bảng orders, order_detail hoặc tương đương): câu SQL nguyên văn, thời gian chạy, số dòng quét so với số dòng trả về, execution plan/EXPLAIN nếu có; (2) schema và các index hiện có của các bảng liên quan, đặc biệt có index trên cột khách hàng/user_id, khóa ngoại order_id, cột ngày tạo hay không; (3) số dòng và tốc độ tăng của các bảng đó theo tháng, thống kê (statistics) có cũ không; (4) có lock, phiên treo hoặc replica lag liên quan không. Nêu rõ bằng chứng và những gì không tìm thấy."
+          },
+          {
+            "source": "log",
+            "question": "Hệ thống bán hàng Laptopshop. Sự cố (báo ngày 15/12/2026): truy vấn lấy lịch sử đơn hàng của khách chậm dần theo tháng, hiện mất khoảng 8 giây, các trang khác vẫn nhanh. Trong log ứng dụng, hãy tìm các request lịch sử đơn hàng: thời gian xử lý và xu hướng theo thời gian; câu SQL/ORM được sinh ra; số câu truy vấn trên mỗi request (dấu hiệu N+1); có phân trang hay tải toàn bộ đơn; kích thước kết quả; timeout/lỗi/cảnh báo; thời gian nằm ở database hay ở ứng dụng; có mốc deploy nào trùng lúc bắt đầu chậm không. Trích dẫn dòng log kèm thời điểm."
+          }
+        ]
+      },
+      "seconds": 6.0,
+      "calls": 1,
+      "tokens_in": 1502,
+      "tokens_out": 746,
+      "usd": 0.0103752,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "plan"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "thieu_index",
+        "findings": [
+          {
+            "claim": "Slow query lịch sử đơn chạy 7,91 giây, khớp với mức khoảng 8 giây được báo. Lock_time bằng 0, nên thời gian không mất vào việc chờ lock. Quét 6.120.448 dòng để trả về 14 dòng (khoảng 437.000 dòng quét cho mỗi dòng trả về).",
+            "file": "slow-query.txt",
+            "quote": "# Query_time: 7.91  Lock_time: 0.00  Rows_sent: 14  Rows_examined: 6120448",
+            "quote_ok": true
+          },
+          {
+            "claim": "Câu SQL nguyên văn lọc theo customer_id, sắp xếp theo created_at và lấy tối đa 20 dòng.",
+            "file": "slow-query.txt",
+            "quote": "SELECT * FROM orders WHERE customer_id=5521 ORDER BY created_at DESC LIMIT 20;",
+            "quote_ok": true
+          },
+          {
+            "claim": "EXPLAIN cho thấy quét toàn bảng (type ALL), không có index nào dùng được (possible_keys và key đều NULL), kèm filesort cho ORDER BY.",
+            "file": "slow-query.txt",
+            "quote": "1   orders  ALL   NULL           NULL  6120448  Using where; Using filesort",
+            "quote_ok": true
+          },
+          {
+            "claim": "Trong schema được chụp, bảng orders có khoá chính id và chỉ một index phụ, trên status. Không có index trên customer_id hay created_at.",
+            "file": "schema.txt",
+            "quote": "KEY idx_orders_status (status)",
+            "quote_ok": true
+          },
+          {
+            "claim": "customer_id là cột lọc của truy vấn nhưng chỉ được khai báo là cột thường, không có KEY hay khoá ngoại. Đề xuất (chưa thử): thêm index ghép (customer_id, created_at) để vừa lọc vừa tránh filesort, rồi chạy lại EXPLAIN để xác nhận.",
+            "file": "schema.txt",
+            "quote": "customer_id BIGINT NOT NULL,",
+            "quote_ok": true
+          },
+          {
+            "claim": "Tại thời điểm chụp không có giao dịch nào chạy quá 1 giây và không có lock đang chờ.",
+            "file": "status.txt",
+            "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+            "quote_ok": true
+          },
+          {
+            "claim": "Processlist rút gọn không cho thấy phiên treo: hai phiên Sleep 1–2 giây và một truy vấn theo id với Time 0.",
+            "file": "status.txt",
+            "quote": "2102  order_svc  Query    0     executing SELECT * FROM orders WHERE id=88120",
+            "quote_ok": true
+          },
+          {
+            "claim": "Đĩa mới dùng 41%, không phải tình trạng hết dung lượng.",
+            "file": "status.txt",
+            "quote": "-- Dung lượng đĩa: đã dùng 41%",
+            "quote_ok": true
+          }
+        ],
+        "missing": "Kết luận thiếu index không phụ thuộc vào các mục dưới đây. Đây là những thứ được yêu cầu nhưng không có trong ba file (slow-query.txt, schema.txt, status.txt):\n- Schema, index và slow query của order_detail hoặc bảng tương đương: không có, nên chưa kiểm tra được index trên order_id. Nếu trang lịch sử đơn còn truy vấn bảng này thì cần xem thêm.\n- Số dòng theo tháng và tốc độ tăng: không có. Chỉ thấy orders quét 6.120.448 dòng. Việc \"chậm dần theo tháng\" phù hợp với quét toàn bảng trên một bảng đang lớn dần, nhưng đây là suy luận, chưa có số liệu tăng trưởng.\n- Thống kê (statistics) của bảng và thời điểm cập nhật: không có.\n- Replica lag: không có dữ liệu replica, nên chưa xác nhận hay loại trừ được.\n- Dữ liệu mẫu: không có.\n- Thời điểm ghi slow log và chụp trạng thái: các file không ghi.\n\nSau khi thêm index, cần đo lại thời gian truy vấn và chạy lại EXPLAIN."
+      },
+      "seconds": 15.0,
+      "calls": 1,
+      "tokens_in": 15972,
+      "tokens_out": 2152,
+      "usd": 0.0311002,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "Glob",
+        "Grep",
+        "Read",
+        "StructuredOutput"
+      ],
+      "tools_used": [
+        {
+          "tool": "Glob",
+          "input": {
+            "pattern": "**/*"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/slow-query.txt"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/schema.txt"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/status.txt"
+          }
+        }
+      ],
+      "step": "worker",
+      "worker": "w1",
+      "source": "db",
+      "question": "Hệ thống bán hàng Laptopshop. Sự cố (báo ngày 15/12/2026): truy vấn lấy lịch sử đơn hàng của khách chậm dần theo tháng, hiện mất khoảng 8 giây, các trang khác vẫn nhanh. Hãy kiểm tra database: (1) slow query liên quan lịch sử đơn (bảng orders, order_detail hoặc tương đương): câu SQL nguyên văn, thời gian chạy, số dòng quét so với số dòng trả về, execution plan/EXPLAIN nếu có; (2) schema và các index hiện có của các bảng liên quan, đặc biệt có index trên cột khách hàng/user_id, khóa ngoại order_id, cột ngày tạo hay không; (3) số dòng và tốc độ tăng của các bảng đó theo tháng, thống kê (statistics) có cũ không; (4) có lock, phiên treo hoặc replica lag liên quan không. Nêu rõ bằng chứng và những gì không tìm thấy."
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "khong_du_bang_chung",
+        "findings": [
+          {
+            "claim": "10:11:02 ngày 15/12: request lịch sử đơn của khách 5521 trả 200 sau 7980ms, khớp với mô tả khoảng 8 giây.",
+            "file": "order-service.log",
+            "quote": "2026-12-15 10:11:02 INFO  [req-9001] GET /customers/5521/orders 200 7980ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "10:11:40: khách khác (118) cũng mất 8120ms, nên độ chậm không chỉ xảy ra với một khách. Hai mẫu cách nhau 38 giây nên không cho thấy xu hướng theo tháng.",
+            "file": "order-service.log",
+            "quote": "2026-12-15 10:11:40 INFO  [req-9004] GET /customers/118/orders 200 8120ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "10:11:09: xem một đơn đơn lẻ chỉ mất 31ms.",
+            "file": "order-service.log",
+            "quote": "2026-12-15 10:11:09 INFO  [req-9002] GET /orders/90211 200 31ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "10:12:01: tạo đơn mất 88ms. Trong log chỉ có hai request không phải lịch sử đơn và cả hai đều nhanh.",
+            "file": "order-service.log",
+            "quote": "2026-12-15 10:12:01 INFO  [req-9005] POST /orders 201 88ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "Toàn bộ log chỉ có 4 dòng INFO ghi request, từ 10:11:02 đến 10:12:01. Không có SQL/ORM, số truy vấn mỗi request, tham số phân trang, kích thước kết quả, thời gian ở database, cảnh báo, lỗi, timeout hay mốc deploy. Vì vậy chưa thể xác nhận hay loại trừ thiếu index, N+1, tải toàn bộ đơn, chờ lock, chờ pool hay xử lý chậm ở ứng dụng.",
+            "file": "order-service.log",
+            "quote": "2026-12-15 10:11:02 INFO  [req-9001] GET /customers/5521/orders 200 7980ms",
+            "quote_ok": true
+          }
+        ],
+        "missing": "1) Slow query log của database và EXPLAIN (ANALYZE) cho truy vấn lịch sử đơn: quét cả bảng hay dùng index, số dòng quét và số dòng trả về, thời gian chờ lock. 2) Log SQL/ORM hoặc trace APM của một request như req-9001/req-9004: câu SQL sinh ra, số câu mỗi request (N+1), thời gian ở database, ở ứng dụng và chờ lấy kết nối. 3) Mã nguồn endpoint GET /customers/{id}/orders: có phân trang/LIMIT không, quan hệ nào được tải lazy. 4) Schema và index của bảng đơn hàng, chi tiết đơn; tốc độ tăng số dòng theo tháng; số đơn của khách 5521 và 118; kích thước response. 5) Metrics độ trễ endpoint này trong nhiều tháng và lịch sử deploy/migration để xác định thời điểm bắt đầu chậm."
+      },
+      "seconds": 12.1,
+      "calls": 1,
+      "tokens_in": 15065,
+      "tokens_out": 1568,
+      "usd": 0.022505800000000003,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "Glob",
+        "Grep",
+        "Read",
+        "StructuredOutput"
+      ],
+      "tools_used": [
+        {
+          "tool": "Glob",
+          "input": {
+            "pattern": "**/*"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/order-service.log"
+          }
+        }
+      ],
+      "step": "worker",
+      "worker": "w2",
+      "source": "log",
+      "question": "Hệ thống bán hàng Laptopshop. Sự cố (báo ngày 15/12/2026): truy vấn lấy lịch sử đơn hàng của khách chậm dần theo tháng, hiện mất khoảng 8 giây, các trang khác vẫn nhanh. Trong log ứng dụng, hãy tìm các request lịch sử đơn hàng: thời gian xử lý và xu hướng theo thời gian; câu SQL/ORM được sinh ra; số câu truy vấn trên mỗi request (dấu hiệu N+1); có phân trang hay tải toàn bộ đơn; kích thước kết quả; timeout/lỗi/cảnh báo; thời gian nằm ở database hay ở ứng dụng; có mốc deploy nào trùng lúc bắt đầu chậm không. Trích dẫn dòng log kèm thời điểm."
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "thieu_index",
+        "explanation": "Slow query lịch sử đơn chạy 7,91s với Lock_time 0, quét 6.120.448 dòng để trả 14 dòng; EXPLAIN cho thấy quét toàn bảng kèm filesort, và schema bảng orders không có index trên customer_id (w1). Log ứng dụng ghi request lịch sử đơn mất khoảng 8s trong khi các request khác chỉ 31–88ms, phù hợp với triệu chứng (w2). Việc chậm dần theo tháng do bảng lớn lên mới là suy luận vì chưa có số liệu tăng trưởng; nên thêm index (customer_id, created_at) rồi chạy lại EXPLAIN và đo lại.",
+        "used_workers": [
+          "w1",
+          "w2"
+        ]
+      },
+      "seconds": 4.0,
+      "calls": 1,
+      "tokens_in": 5749,
+      "tokens_out": 356,
+      "usd": 0.0209477,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "final"
+    }
+  ],
+  "dropped": []
+}

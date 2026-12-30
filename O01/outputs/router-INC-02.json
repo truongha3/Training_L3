@@ -1,0 +1,119 @@
+{
+  "system": "router",
+  "incident": "INC-02",
+  "seconds": 14.6,
+  "cause": "thieu_index",
+  "status": "ket_luan",
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "route": "db",
+        "reason": "Chỉ truy vấn lịch sử đơn của khách bị chậm, và chậm tăng dần theo tháng trong khi các trang khác vẫn nhanh. Điều này gợi ý dữ liệu đơn hàng lớn dần mà truy vấn thiếu index phù hợp và phải quét toàn bảng. Ảnh chụp database (slow query, schema, index) là nơi có khả năng cao nhất để xác nhận."
+      },
+      "seconds": 3.6,
+      "calls": 1,
+      "tokens_in": 1385,
+      "tokens_out": 226,
+      "usd": 0.0051635,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "route"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "thieu_index",
+        "findings": [
+          {
+            "claim": "Truy vấn lịch sử đơn của khách mất 7,91 giây, khớp với khoảng 8 giây được báo. Nó đọc hơn 6,1 triệu dòng để trả về 14 dòng, và gần như không phải chờ lock.",
+            "file": "slow-query.txt",
+            "quote": "# Query_time: 7.91  Lock_time: 0.00  Rows_sent: 14  Rows_examined: 6120448",
+            "quote_ok": true
+          },
+          {
+            "claim": "EXPLAIN cho thấy truy vấn quét cả bảng (type ALL), không có index nào dùng được, rồi còn phải filesort để sắp theo created_at.",
+            "file": "slow-query.txt",
+            "quote": "1   orders  ALL   NULL           NULL  6120448  Using where; Using filesort",
+            "quote_ok": true
+          },
+          {
+            "claim": "Truy vấn lọc theo customer_id và sắp theo created_at.",
+            "file": "slow-query.txt",
+            "quote": "SELECT * FROM orders WHERE customer_id=5521 ORDER BY created_at DESC LIMIT 20;",
+            "quote_ok": true
+          },
+          {
+            "claim": "Bảng orders chỉ có khóa chính (id) và một index phụ trên status, không có index nào trên customer_id. Thời gian quét vì thế tăng theo số đơn tích lũy, phù hợp với việc chậm dần theo tháng. Cách sửa đề xuất: thêm index (customer_id, created_at), rồi chạy lại EXPLAIN để xác nhận.",
+            "file": "schema.txt",
+            "quote": "KEY idx_orders_status (status)",
+            "quote_ok": true
+          },
+          {
+            "claim": "Không có giao dịch kéo dài hay lock đang chờ, nên loại được nguyên nhân giữ lock lâu.",
+            "file": "status.txt",
+            "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+            "quote_ok": true
+          },
+          {
+            "claim": "Đĩa mới dùng 41%, không phải do hết dung lượng.",
+            "file": "status.txt",
+            "quote": "-- Dung lượng đĩa: đã dùng 41%",
+            "quote_ok": true
+          }
+        ],
+        "missing": ""
+      },
+      "seconds": 11.0,
+      "calls": 1,
+      "tokens_in": 14940,
+      "tokens_out": 1287,
+      "usd": 0.021005399999999997,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "Glob",
+        "Grep",
+        "Read",
+        "StructuredOutput"
+      ],
+      "tools_used": [
+        {
+          "tool": "Glob",
+          "input": {
+            "pattern": "**/*"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/slow-query.txt"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/schema.txt"
+          }
+        },
+        {
+          "tool": "Read",
+          "input": {
+            "file_path": "<nguồn>/status.txt"
+          }
+        }
+      ],
+      "step": "worker",
+      "worker": "w1",
+      "source": "db"
+    }
+  ]
+}

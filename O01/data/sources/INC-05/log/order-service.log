@@ -1,0 +1,4 @@
+2026-12-18 09:15:22 ERROR [req-1203] kiểm tồn kho thất bại: I/O error on GET request
+2026-12-18 09:15:22 WARN  [req-1203] POST /orders 503 21ms
+2026-12-18 09:15:40 ERROR [req-1207] kiểm tồn kho thất bại: I/O error on GET request
+2026-12-18 09:16:02 INFO  [req-1210] GET /orders/90102 200 30ms

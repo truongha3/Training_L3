@@ -1,0 +1,8 @@
+2026-12-17 08:00:12 INFO  [main] order-service 2.15.0 khởi động xong
+2026-12-17 08:01:00 INFO  [req-0004] POST /orders 201 91ms
+2026-12-17 11:42:07 ERROR [req-6120] POST /orders 500 5002ms
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-17 11:42:09 ERROR [req-6121] GET /orders/90544 500 5001ms
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-17 11:50:31 INFO  [main] order-service 2.15.0 khởi động xong
+2026-12-17 11:51:00 INFO  [req-6200] POST /orders 201 89ms

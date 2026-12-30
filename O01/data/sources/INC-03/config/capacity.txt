@@ -1,0 +1,2 @@
+order-service: 1 instance, 200 luồng Tomcat
+Lượng request: ngày thường 40 rps, giờ cao điểm 20:00-21:00 khoảng 350 rps
