@@ -1,0 +1,4 @@
+{"t": 0.0, "event": "start", "case": "ghi xong mới treo, có key", "mode": "chinh-sach"}
+{"t": 2.0, "event": "tool_error", "tool": "POST /tickets", "attempt": 1, "key": "tool-ghi-timeout-chinh-sach:create_ticket", "kind": "transient", "http": null, "error": "lỗi mạng hoặc quá giờ: timed out", "retry_after": null, "decision": "thử lại", "wait": 0.43}
+{"t": 2.43, "event": "tool_ok", "tool": "POST /tickets", "attempt": 2, "key": "tool-ghi-timeout-chinh-sach:create_ticket"}
+{"t": 2.43, "event": "end", "case": "ghi-timeout", "mode": "chinh-sach", "result": "thành công", "requests": 2, "tickets": 1, "seconds": 2.4, "server_saw": [{"request": "POST /tickets", "key": "tool-ghi-timeout-chinh-sach:create_ticket", "status": 201, "hang": 4.0}, {"request": "POST /tickets", "key": "tool-ghi-timeout-chinh-sach:create_ticket", "status": 200, "hang": 0}]}

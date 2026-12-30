@@ -1,0 +1,6 @@
+{"t": 0.0, "event": "start", "case": "429, Retry-After 120 giây", "mode": "ngay-tho"}
+{"t": 0.02, "event": "tool_error", "tool": "GET /sources/INC-04/db", "attempt": 1, "error": "HTTP Error 429: Too Many Requests", "decision": "thử lại"}
+{"t": 0.06, "event": "tool_error", "tool": "GET /sources/INC-04/db", "attempt": 2, "error": "HTTP Error 429: Too Many Requests", "decision": "thử lại"}
+{"t": 0.07, "event": "tool_error", "tool": "GET /sources/INC-04/db", "attempt": 3, "error": "HTTP Error 429: Too Many Requests", "decision": "thử lại"}
+{"t": 0.17, "event": "tool_error", "tool": "GET /sources/INC-04/db", "attempt": 4, "error": "HTTP Error 429: Too Many Requests", "decision": "bỏ"}
+{"t": 0.17, "event": "end", "case": "retry-after-dai", "mode": "ngay-tho", "result": "lỗi: HTTP Error 429: Too Many Requests", "requests": 4, "tickets": 0, "seconds": 0.2, "server_saw": [{"request": "GET /sources/INC-04/db", "key": null, "status": 429, "hang": 0}, {"request": "GET /sources/INC-04/db", "key": null, "status": 429, "hang": 0}, {"request": "GET /sources/INC-04/db", "key": null, "status": 429, "hang": 0}, {"request": "GET /sources/INC-04/db", "key": null, "status": 429, "hang": 0}]}

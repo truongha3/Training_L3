@@ -1,0 +1,28 @@
+{
+  "case": "429-hai-lan",
+  "mode": "chinh-sach",
+  "result": "thành công",
+  "requests": 3,
+  "tickets": 0,
+  "seconds": 2.3,
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 429,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 429,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "403",
+  "mode": "chinh-sach",
+  "result": "dừng (permanent)",
+  "requests": 1,
+  "tickets": 0,
+  "seconds": 0.0,
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 403,
+      "hang": 0
+    }
+  ]
+}

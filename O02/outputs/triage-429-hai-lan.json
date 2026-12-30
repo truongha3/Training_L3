@@ -1,0 +1,74 @@
+{
+  "run_id": "triage-429-hai-lan",
+  "status": "ket_luan",
+  "cause": "ro_ri_ket_noi",
+  "basis": "bước tổng hợp",
+  "ticket": {
+    "id": "TCK-1",
+    "replayed": false
+  },
+  "needs_human": false,
+  "problems": [],
+  "budget": {
+    "limit": {
+      "tokens": 400000,
+      "seconds": 300,
+      "steps": 30
+    },
+    "used": {
+      "tokens": 68588,
+      "seconds": 41.6,
+      "steps": 11
+    },
+    "exhausted": null
+  },
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/log",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/config",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 429,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 429,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "POST /tickets",
+      "key": "triage-429-hai-lan:create_ticket",
+      "status": 201,
+      "hang": 0
+    }
+  ],
+  "tickets_on_server": [
+    {
+      "id": "TCK-1",
+      "key": "triage-429-hai-lan:create_ticket",
+      "body": {
+        "incident": "INC-04",
+        "cause": "ro_ri_ket_noi",
+        "status": "ket_luan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"t": 0.0, "event": "start", "case": "429 hai lần, Retry-After 1 giây", "mode": "chinh-sach"}
+{"t": 0.02, "event": "tool_error", "tool": "GET /sources/INC-04/db", "attempt": 1, "key": null, "kind": "transient", "http": 429, "error": "HTTP 429: {\"error\": \"lỗi được bơm vào\"}", "retry_after": 1.0, "decision": "thử lại", "wait": 1.07}
+{"t": 1.1, "event": "tool_error", "tool": "GET /sources/INC-04/db", "attempt": 2, "key": null, "kind": "transient", "http": 429, "error": "HTTP 429: {\"error\": \"lỗi được bơm vào\"}", "retry_after": 1.0, "decision": "thử lại", "wait": 1.16}
+{"t": 2.26, "event": "tool_ok", "tool": "GET /sources/INC-04/db", "attempt": 3, "key": null}
+{"t": 2.26, "event": "end", "case": "429-hai-lan", "mode": "chinh-sach", "result": "thành công", "requests": 3, "tickets": 0, "seconds": 2.3, "server_saw": [{"request": "GET /sources/INC-04/db", "key": null, "status": 429, "hang": 0}, {"request": "GET /sources/INC-04/db", "key": null, "status": 429, "hang": 0}, {"request": "GET /sources/INC-04/db", "key": null, "status": 200, "hang": 0}]}

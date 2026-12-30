@@ -1,0 +1,68 @@
+{
+  "run_id": "triage-ghi-timeout",
+  "status": "ket_luan",
+  "cause": "ro_ri_ket_noi",
+  "basis": "bước tổng hợp",
+  "ticket": {
+    "id": "TCK-1",
+    "replayed": true
+  },
+  "needs_human": false,
+  "problems": [],
+  "budget": {
+    "limit": {
+      "tokens": 400000,
+      "seconds": 300,
+      "steps": 30
+    },
+    "used": {
+      "tokens": 67447,
+      "seconds": 41.7,
+      "steps": 10
+    },
+    "exhausted": null
+  },
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/log",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/config",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "POST /tickets",
+      "key": "triage-ghi-timeout:create_ticket",
+      "status": 201,
+      "hang": 4.0
+    },
+    {
+      "request": "POST /tickets",
+      "key": "triage-ghi-timeout:create_ticket",
+      "status": 200,
+      "hang": 0
+    }
+  ],
+  "tickets_on_server": [
+    {
+      "id": "TCK-1",
+      "key": "triage-ghi-timeout:create_ticket",
+      "body": {
+        "incident": "INC-04",
+        "cause": "ro_ri_ket_noi",
+        "status": "ket_luan"
+      }
+    }
+  ]
+}

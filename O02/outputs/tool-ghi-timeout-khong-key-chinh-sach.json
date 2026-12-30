@@ -1,0 +1,16 @@
+{
+  "case": "ghi-timeout-khong-key",
+  "mode": "chinh-sach",
+  "result": "chưa rõ đã ghi chưa, báo người",
+  "requests": 1,
+  "tickets": 1,
+  "seconds": 2.1,
+  "server_saw": [
+    {
+      "request": "POST /tickets",
+      "key": null,
+      "status": 201,
+      "hang": 4.0
+    }
+  ]
+}

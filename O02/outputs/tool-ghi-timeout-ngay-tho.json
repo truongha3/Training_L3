@@ -1,0 +1,22 @@
+{
+  "case": "ghi-timeout",
+  "mode": "ngay-tho",
+  "result": "thành công",
+  "requests": 2,
+  "tickets": 2,
+  "seconds": 2.0,
+  "server_saw": [
+    {
+      "request": "POST /tickets",
+      "key": null,
+      "status": 201,
+      "hang": 4.0
+    },
+    {
+      "request": "POST /tickets",
+      "key": null,
+      "status": 201,
+      "hang": 0
+    }
+  ]
+}

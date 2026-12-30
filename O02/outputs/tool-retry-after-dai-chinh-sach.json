@@ -1,0 +1,16 @@
+{
+  "case": "retry-after-dai",
+  "mode": "chinh-sach",
+  "result": "dừng (transient)",
+  "requests": 1,
+  "tickets": 0,
+  "seconds": 0.0,
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 429,
+      "hang": 0
+    }
+  ]
+}

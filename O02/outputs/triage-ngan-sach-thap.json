@@ -1,0 +1,142 @@
+{
+  "run_id": "triage-ngan-sach-thap",
+  "status": "budget_exhausted",
+  "cause": "ro_ri_ket_noi",
+  "basis": "bước tổng hợp",
+  "ticket": null,
+  "needs_human": true,
+  "problems": [],
+  "budget": {
+    "limit": {
+      "tokens": 60000,
+      "seconds": 300,
+      "steps": 30
+    },
+    "used": {
+      "tokens": 47005,
+      "seconds": 36.8,
+      "steps": 7
+    },
+    "exhausted": "hết token trước worker_config: đã dùng 2674, đang giữ 50000, cần khoảng 25000, trần 60000"
+  },
+  "partial": {
+    "workers_done": [
+      {
+        "source": "log",
+        "cause": "khong_du_bang_chung",
+        "findings": [
+          {
+            "claim": "Lỗi 500 đầu tiên có trong log là POST /orders lúc 11:42:07 ngày 17/12, sau 5002ms. Log không có lỗi nào sớm hơn.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 11:42:07 ERROR [req-6120] POST /orders 500 5002ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "Lỗi là không lấy được kết nối từ HikariPool-1 sau 5000ms chờ. Log chỉ ghi dòng exception này, không có stack trace, nên không biết luồng code nào đang giữ kết nối.",
+            "file": "order-service.log",
+            "quote": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "GET /orders/90544 cũng lỗi 500 sau 2 giây, với cùng exception ở dòng kế tiếp. Vậy lỗi không chỉ xảy ra ở đặt hàng. Điều này khớp với việc pool dùng chung đã cạn, nhưng chưa cho biết vì sao cạn.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 11:42:09 ERROR [req-6121] GET /orders/90544 500 5001ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "Lần khởi động sớm nhất trong log là 08:00:12 ngày 17/12, phiên bản 2.15.0. Từ đó đến lỗi đầu tiên là 3 giờ 41 phút 55 giây. Log không cho biết đây là deploy hay khởi động lại.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 08:00:12 INFO  [main] order-service 2.15.0 khởi động xong",
+            "quote_ok": true
+          },
+          {
+            "claim": "Service khởi động lại lúc 11:50:31, 8 phút 24 giây sau lỗi đầu tiên, vẫn là phiên bản 2.15.0.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 11:50:31 INFO  [main] order-service 2.15.0 khởi động xong",
+            "quote_ok": true
+          },
+          {
+            "claim": "Sau khởi động lại chỉ có một request được ghi, POST /orders thành công lúc 11:51:00, rồi log kết thúc. Log chỉ có một đợt lỗi, nên chưa xác nhận được việc tái diễn theo chu kỳ.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 11:51:00 INFO  [req-6200] POST /orders 201 89ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "Request đặt hàng lúc 08:01 mất 91ms. Trong các dòng log hiện có không có cảnh báo nào trước lỗi: không có số active/idle/waiting, leak detection, request chậm, transaction dài, lock wait, too many connections hay gọi service ngoài timeout. Log quá thưa (từ 08:01 nhảy sang 11:42) nên việc không thấy chưa loại trừ được các khả năng này.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 08:01:00 INFO  [req-0004] POST /orders 201 91ms",
+            "quote_ok": true
+          }
+        ],
+        "quotes_ok": 7
+      },
+      {
+        "source": "db",
+        "cause": "khong_du_bang_chung",
+        "findings": [
+          {
+            "claim": "Ảnh chụp lúc 11:42 (file không ghi ngày) có 50 phiên của order_svc trong danh sách đã lọc theo user này. File chỉ liệt kê 5 phiên và tóm tắt 45 phiên còn lại.",
+            "file": "status-1142.txt",
+            "quote": "-- Chụp lúc 11:42, SHOW FULL PROCESSLIST lọc theo order_svc: 50 phiên",
+            "quote_ok": true
+          },
+          {
+            "claim": "Phiên lâu nhất (5101) đã Sleep 12930 giây, khoảng 3 giờ 35 phút, tức không nhận lệnh nào từ khoảng 08:06. Info là NULL nên không biết câu SQL cuối cùng.",
+            "file": "status-1142.txt",
+            "quote": "5101       order_svc  Sleep    12930        NULL   NULL",
+            "quote_ok": true
+          },
+          {
+            "claim": "Phiên có Time nhỏ nhất trong các dòng được liệt kê (5150) đã Sleep 598 giây. Cùng với dòng tóm tắt (640 đến 11500), không phiên order_svc nào chạy lệnh trong khoảng 10 phút trước lúc chụp. Nếu lúc đó vẫn có đơn đặt hàng, đây là dấu hiệu nghi các kết nối bị mượn mà không trả. Kết nối rỗi nằm sẵn trong pool khi ít tải cũng hiện y như vậy, nên chưa phân biệt được.",
+            "file": "status-1142.txt",
+            "quote": "5150       order_svc  Sleep    598          NULL   NULL",
+            "quote_ok": true
+          },
+          {
+            "claim": "45 phiên không liệt kê chi tiết cũng đều ở trạng thái Sleep.",
+            "file": "status-1142.txt",
+            "quote": "...        (45 phiên nữa, đều Sleep, Time từ 640 đến 11500)",
+            "quote_ok": true
+          },
+          {
+            "claim": "Tại thời điểm chụp không có giao dịch đang mở và không có lock đang chờ, nên không thấy phiên idle in transaction hay phiên nào chặn phiên khác. Ảnh chụp này không ủng hộ giả thuyết giữ lock lâu, nhưng chỉ phản ánh một thời điểm.",
+            "file": "status-1142.txt",
+            "quote": "-- INNODB: không có giao dịch đang mở, không có lock đang chờ",
+            "quote_ok": true
+          },
+          {
+            "claim": "Toàn database có 74 kết nối trên giới hạn 500 (khoảng 15%), nên lúc chụp server không cạn max_connections. Nếu lỗi là hết kết nối thì giới hạn bị chạm có thể nằm ở pool của order-service. 24 kết nối ngoài order_svc không được liệt kê.",
+            "file": "status-1142.txt",
+            "quote": "-- Threads_connected 74 / max_connections 500",
+            "quote_ok": true
+          }
+        ],
+        "quotes_ok": 6
+      }
+    ],
+    "workers_missing": [
+      "config"
+    ]
+  },
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/log",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/config",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    }
+  ],
+  "tickets_on_server": []
+}

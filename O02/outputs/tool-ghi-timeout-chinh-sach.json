@@ -1,0 +1,22 @@
+{
+  "case": "ghi-timeout",
+  "mode": "chinh-sach",
+  "result": "thành công",
+  "requests": 2,
+  "tickets": 1,
+  "seconds": 2.4,
+  "server_saw": [
+    {
+      "request": "POST /tickets",
+      "key": "tool-ghi-timeout-chinh-sach:create_ticket",
+      "status": 201,
+      "hang": 4.0
+    },
+    {
+      "request": "POST /tickets",
+      "key": "tool-ghi-timeout-chinh-sach:create_ticket",
+      "status": 200,
+      "hang": 0
+    }
+  ]
+}

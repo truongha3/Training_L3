@@ -1,0 +1,34 @@
+{
+  "case": "403",
+  "mode": "ngay-tho",
+  "result": "lỗi: HTTP Error 403: Forbidden",
+  "requests": 4,
+  "tickets": 0,
+  "seconds": 0.1,
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 403,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 403,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 403,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 403,
+      "hang": 0
+    }
+  ]
+}
