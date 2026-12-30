@@ -1,0 +1,1 @@
+- Nguyên nhân: (1) spec 'Đơn bằng đúng mức tối thiểu vẫn được giảm' nhưng code dùng '<=' nên ném lỗi ở CouponService.java:12 (r3). (2) spec 'Số tiền giảm không vượt quá tổng tiền' nhưng nhánh FIXED trả về coupon.value() không kẹp theo total, gây expected 30000 but was 50000 ở CouponServiceTest.java:39 (r2). Sửa: đổi '<=' thành '<' và kẹp kết quả bằng Math.min(amount, total).

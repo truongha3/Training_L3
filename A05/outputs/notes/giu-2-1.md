@@ -1,0 +1,1 @@
+- CI đỏ: r2_giamCoDinhKhongVuotTongTien (expected 30000, was 50000, CouponService.java:12 đường đi) và r3_donBangDungMucToiThieuVanDuocGiam (IllegalArgumentException ở CouponService.discount:12). Spec: số tiền giảm không vượt tổng đơn; đơn bằng đúng mức tối thiểu vẫn được giảm (chỉ ném khi chưa đạt). Cần đối chiếu lại code, sửa điều kiện so sánh và kẹp mức giảm theo tổng tiền.

@@ -1,0 +1,1 @@
+- Sửa CouponService.discount: (1) min order đổi <= thành < để đơn bằng mức tối thiểu vẫn được giảm; (2) kết quả giảm được chặn bằng Math.min(amount, total). Còn cần kiểm tra: spec nói khách thân thiết được giảm thêm nhưng code chưa có nhánh này, và cần chạy lại test để xác nhận.

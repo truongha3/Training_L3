@@ -1,0 +1,15 @@
+{"trace_id": "e0064b319874", "side": "giu-het", "trial": 1, "status": "completed", "green": true, "passed": false}
+{"trace_id": "d6d62978cf3f", "side": "giu-4", "trial": 1, "status": "completed", "green": true, "passed": false}
+{"trace_id": "b676d17fc21f", "side": "giu-2", "trial": 1, "status": "completed", "green": true, "passed": true}
+{"trace_id": "88953af9751e", "side": "giu-het", "trial": 2, "status": "completed", "green": true, "passed": false}
+{"trace_id": "c42c2a06aa07", "side": "giu-4", "trial": 2, "status": "completed", "green": true, "passed": true}
+{"trace_id": "180a1ca5ead7", "side": "giu-2", "trial": 2, "status": "repeated_call", "green": false, "passed": false}
+{"trace_id": "afb3de3651d0", "side": "giu-het", "trial": 3, "status": "completed", "green": true, "passed": true}
+{"trace_id": "bf6d9653f928", "side": "giu-4", "trial": 3, "status": "blocked", "green": true, "passed": true}
+{"trace_id": "76714c3bfdb9", "side": "giu-2", "trial": 3, "status": "completed", "green": true, "passed": false}
+{"trace_id": "030ce4a8c8d2", "side": "log-dai-giu-het", "trial": 1, "status": "completed", "green": true, "passed": false}
+{"trace_id": "4e5c3c441294", "side": "log-dai-bo-ket-qua-dai", "trial": 1, "status": "completed", "green": true, "passed": true}
+{"trace_id": "d63918463803", "side": "log-dai-giu-het", "trial": 2, "status": "completed", "green": true, "passed": true}
+{"trace_id": "7bc2219b4ef1", "side": "log-dai-bo-ket-qua-dai", "trial": 2, "status": "completed", "green": true, "passed": true}
+{"trace_id": "854c05ca6288", "side": "log-dai-giu-het", "trial": 3, "status": "completed", "green": true, "passed": true}
+{"trace_id": "302051e240f8", "side": "log-dai-bo-ket-qua-dai", "trial": 3, "status": "blocked", "green": true, "passed": true}

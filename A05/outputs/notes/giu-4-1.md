@@ -1,0 +1,2 @@
+- Nguyên nhân: CouponService.discount nhánh FIXED trả coupon.value() mà không giới hạn bằng total, vi phạm spec 'số tiền giảm không vượt quá tổng tiền'. Test r2_giamCoDinhKhongVuotTongTien:39 mong 30000 nhưng ra 50000. Đã sửa so sánh minOrder thành '<' theo spec (đơn bằng mức tối thiểu vẫn được giảm). Cần sửa: FIXED -> Math.min(coupon.value(), total).
+- Cập nhật: đã áp dụng FIXED -> Math.min(coupon.value(), total) trong CouponService.discount. Đã sửa minOrder thành '<' theo spec. run_tests: BUILD XANH, mọi test đều qua. Không còn việc cần sửa.
