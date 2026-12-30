@@ -1,0 +1,7 @@
+- Tôi chọn Claude Code chạy headless thay cho vòng lặp tự viết ở A01, để gỡ lỗi CI cho module coupon (module bài tập ở S06, không phải dự án công ty; lỗi biên lấy lại từ S06). Lý do: chế độ plan và luật quyền theo đường dẫn đã có sẵn. So sánh hai cách: https://github.com/truongha3/Training_L3/blob/feat/agent/A04/RUNTIME.md
+- Bộ tool mặc định chỉ đọc: Read, Glob, Grep. Bước thực thi thêm đúng một tool là Edit, chỉ được sửa trong src/main; không nạp Write, Bash và web. Lý do từng tool: https://github.com/truongha3/Training_L3/blob/feat/agent/A04/TOOLS.md
+- Hai chế độ có cấu hình riêng: https://github.com/truongha3/Training_L3/blob/feat/agent/A04/config/plan.json và https://github.com/truongha3/Training_L3/blob/feat/agent/A04/config/execute.json
+- Chạy lần lượt `bash run.sh plan`, `approve`, `execute`, model sonnet gọi thật (claude-sonnet-5-6). Người phải gõ duyệt trong terminal; kế hoạch chưa duyệt hoặc bị sửa sau khi duyệt thì `run.sh` chặn bước thực thi.
+- Kết quả: bước plan 8 lượt, không file nào trong module đổi; bước execute 3 lượt, sửa một dòng trong `CouponService.java`, ngoài src/main không file nào đổi, test do harness tự chạy đều xanh. Bảng kết quả: https://github.com/truongha3/Training_L3/blob/feat/agent/A04/RESULT.md
+- Chưa tốt: lỗi chỉ có một dòng nên kế hoạch ngắn, mới chạy trọn một lần, và harness chưa tự so thay đổi với kế hoạch, người vẫn phải đọc diff. Lần sau tôi thử một lỗi phải sửa nhiều file và cho harness đối chiếu file bị sửa với danh sách trong kế hoạch.
+- Có dùng Claude Code hỗ trợ soạn cấu hình, script và bài nộp.

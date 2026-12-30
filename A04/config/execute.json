@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": ["Read", "Glob", "Grep", "Edit(src/main/**)"],
+    "deny": ["Edit(src/test/**)", "Edit(specs/**)", "Edit(pom.xml)", "Bash", "WebFetch", "WebSearch"]
+  }
+}
