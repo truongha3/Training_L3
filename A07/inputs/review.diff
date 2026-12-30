@@ -1,0 +1,28 @@
+--- a/src/main/java/com/example/coupon/CouponStats.java
++++ b/src/main/java/com/example/coupon/CouponStats.java
+@@ -0,0 +1,24 @@
++package com.example.coupon;
++
++import java.util.List;
++
++/** Thống kê tiền giảm cho báo cáo cuối ngày. */
++public class CouponStats {
++
++    /** Tiền giảm trung bình mỗi đơn, đơn vị đồng. */
++    public long average(List<Long> discounts) {
++        long sum = 0;
++        for (long d : discounts) {
++            sum += d;
++        }
++        return sum / discounts.size();
++    }
++
++    /** Số đơn được giảm hết tiền (tiền giảm bằng tổng tiền). */
++    public int fullyDiscounted(List<Long> discounts, List<Long> totals) {
++        int n = 0;
++        for (int i = 0; i < discounts.size(); i++) {
++            if (discounts.get(i) == totals.get(i)) n++;
++        }
++        return n;
++    }
++}
