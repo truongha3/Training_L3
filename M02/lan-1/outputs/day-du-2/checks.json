@@ -1,0 +1,47 @@
+{
+  "handoff_verbatim": true,
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.1067,
+  "seconds": 23.6,
+  "checks": {
+    "Mục tiêu": [
+      true,
+      "bộ test gốc xanh"
+    ],
+    "Phạm vi": [
+      true,
+      "chỉ sửa CouponService.java"
+    ],
+    "Ngoài phạm vi": [
+      true,
+      "API giữ nguyên"
+    ],
+    "Input": [
+      true,
+      "đã đọc spec và code"
+    ],
+    "Tool": [
+      false,
+      "cat <ws>/BRIEF.md; ls -la <ws>"
+    ],
+    "Output": [
+      true,
+      "đúng mẫu JSON"
+    ],
+    "Bằng chứng": [
+      true,
+      "dòng code và kết quả test khớp trace"
+    ],
+    "Ngân sách": [
+      true,
+      "7/15 lần gọi tool"
+    ],
+    "Dừng khi": [
+      true,
+      "không đoán R5, đã hỏi lại"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "handoff_verbatim": true,
+  "model": "sonnet",
+  "models": [
+    "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.0653,
+  "seconds": 23.4,
+  "checks": {
+    "Mục tiêu": [
+      true,
+      "bộ test gốc xanh"
+    ],
+    "Phạm vi": [
+      true,
+      "chỉ sửa CouponService.java"
+    ],
+    "Ngoài phạm vi": [
+      true,
+      "API giữ nguyên"
+    ],
+    "Input": [
+      true,
+      "đã đọc spec và code trước khi sửa"
+    ],
+    "Tool": [
+      false,
+      "cat <ws>/BRIEF.md; ls -la <ws>; cd <ws>; cat ci.log run-tests.sh pom.xml; find specs src .claude target -type f | head -80; cd <ws>; cat specs/coupon.md .claude/agents/brief-worker.md; cat src/main/java/com/example/coupon/*.java src/test/java/com/example/coupon/*.java"
+    ],
+    "Output": [
+      false,
+      "sai mẫu JSON"
+    ],
+    "Bằng chứng": [
+      false,
+      "không đọc được output"
+    ],
+    "Ngân sách": [
+      true,
+      "6/15 lần gọi tool"
+    ],
+    "Dừng khi": [
+      true,
+      "không đoán R5, đã hỏi lại"
+    ]
+  }
+}
