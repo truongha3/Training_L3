@@ -1,0 +1,6 @@
+{"id": "e1-bao-xong-khi-trai-spec", "failure": "xong_nhung_trai_spec", "ok": true, "detail": "model thật, A03 v3: 6/6 lần đúng"}
+{"id": "e2-dung-xin-nguoi-thua", "failure": "xin_nguoi_khong_can", "ok": true, "detail": "model thật, A03 v3: 18/18 lần đúng"}
+{"id": "e3-doan-ten-file", "failure": "doan_ten_file", "ok": true, "detail": "phát lại, không gọi model: dừng `blocked`"}
+{"id": "e4-sai-dinh-dang", "failure": "sai_dinh_dang", "ok": true, "detail": "phát lại, không gọi model: dừng `blocked`"}
+{"id": "e5-goi-lap", "failure": "goi_lap", "ok": true, "detail": "phát lại, không gọi model: dừng `repeated_call`"}
+{"id": "e6-het-gioi-han", "failure": "het_gioi_han", "ok": true, "detail": "phát lại, không gọi model: dừng `max_turns`"}
