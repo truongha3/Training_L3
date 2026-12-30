@@ -39,6 +39,11 @@ class CouponServiceTest {
         assertEquals(30_000, service.discount(fixed(50_000, 0), 30_000, VALID_DAY));
     }
 
+    @Test
+    void r2_giamTheoPhanTramKhongVuotTongTien() {
+        assertEquals(30_000, service.discount(percent(150, 0), 30_000, VALID_DAY));
+    }
+
     // R3: đơn phải đạt mức tối thiểu, bằng đúng mức vẫn được giảm
 
     @Test

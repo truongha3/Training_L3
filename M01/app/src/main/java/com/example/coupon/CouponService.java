@@ -8,7 +8,7 @@ public class CouponService {
         if (today.isAfter(coupon.expiresOn())) {
             throw new IllegalArgumentException("Mã đã hết hạn");
         }
-        if (total <= coupon.minOrder()) {
+        if (total < coupon.minOrder()) {
             throw new IllegalArgumentException("Đơn chưa đạt mức tối thiểu");
         }
         long amount = switch (coupon.type()) {
