@@ -1,94 +1,124 @@
 # Ngân sách ngữ cảnh
 
-Sinh bằng `budget.py report`. Model: haiku, repo giả lập 911 file, 3 case, 3 lần mỗi case. Ngân sách 10000 token đầu vào mỗi lượt: bỏ kết quả cũ từ 60%, nén từ 75%. Mọi số token là số thật API trả về.
+Sinh bằng `budget.py report`. Model: haiku, repo giả lập 911 file, 3 case mới, 3 lần mỗi case. Ngân sách 10000 token đầu vào mỗi lượt: bỏ kết quả cũ từ 60%, nén từ 75%. Tiêu chí chốt trước khi chạy.
+
+| Tiêu chí | Kết quả | Số đo |
+| --- | --- | --- |
+| Không lượt nào vượt 10000 token | ĐẠT | lớn nhất 7743 |
+| Có bỏ kết quả tool cũ, và ít nhất 3 lần nén | ĐẠT | bỏ 23 lần, nén 4 lần |
+| Mọi lần nén bắt đầu ở 75% đến 90% | ĐẠT | 84%, 75%, 89%, 77% |
+| System và tool chỉ có một bản | ĐẠT | 1 bản trong 287 lượt |
+| Đúng ít hơn bản giữ hết không quá 1 lần | ĐẠT | 9 so với 9, trên 9 lần |
 
 | Bản | Đúng | Lượt TB | Ngữ cảnh lớn nhất | Lượt vượt ngân sách | Bỏ kết quả cũ | Nén | Cắt bớt | Đọc từ cache | Tổng token TB | USD TB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| giu-het | 9/9 | 27.6 | 12634 | 30/248 | 0 | 0 | 0 | 87% | 180416 | 0.0151 |
-| ngan-sach | 2/9 | 33.9 | 9440 | 0/305 | 47 | 1 | 0 | 71% | 160957 | 0.0175 |
-| ngan-sach-system-doi | 2/9 | 36.7 | 11904 | 2/330 | 58 | 3 | 0 | 1% | 182214 | 0.0411 |
+| giu-het | 9/9 | 33.1 | 15649 | 86/298 | 0 | 0 | 0 | 89% | 271303 | 0.0234 |
+| ngan-sach | 9/9 | 31.9 | 7743 | 0/287 | 23 | 4 | 0 | 77% | 179098 | 0.0235 |
 
-**System và tool cố định:** `giu-het` có 1 bản khác nhau trong 248 lượt; `ngan-sach` có 1 bản khác nhau trong 305 lượt; `ngan-sach-system-doi` có 330 bản khác nhau trong 330 lượt.
+## Vì sao system phải cố định
+
+Lượt đo trước (`budget-v2.jsonl`, case khác), cùng một cách giữ ngân sách, chỉ khác là bản dưới thêm giờ hiện tại vào đầu system:
+
+| Bản | Số bản system | Đọc từ cache | USD TB |
+| --- | --- | --- | --- |
+| system cố định | 1 trong 305 lượt | 71% | 0.0175 |
+| system đổi mỗi lượt | 330 trong 330 lượt | 1% | 0.0411 |
 
 ## Từng lần nén
 
 | Lần chạy | Lượt | Trước khi nén | Sau khi nén | Kết thúc |
 | --- | --- | --- | --- | --- |
-| ngan-sach-system-doi, l5-sau3-phi-1 | 37 | 7609 (76%) | 5087 (51%) | `max_turns`, chưa đúng |
-| ngan-sach-system-doi, l4-sau2-tran-3 | 33 | 10442 (104%) | 7146 (71%) | `max_turns`, chưa đúng |
-| ngan-sach, l5-sau3-phi-3 | 30 | 10479 (105%) | 7230 (72%) | `blocked`, chưa đúng |
-| ngan-sach-system-doi, l5-sau3-phi-3 | 26 | 9027 (90%) | 6901 (69%) | `repeated_call`, chưa đúng |
+| n1-sau3-tran-1 | 19 | 8375 (84%) | 4760 (48%) | `completed`, đúng |
+| n1-sau3-tran-1 | 40 | 7512 (75%) | 2704 (27%) | `completed`, đúng |
+| n3-hai-loi-1 | 22 | 8868 (89%) | 5106 (51%) | `completed`, đúng |
+| n2-sau3-phu-thu-2 | 33 | 7681 (77%) | 2408 (24%) | `completed`, đúng |
 
-## Tiêu chí đã đặt, bản ngan-sach
+## Từng lần chạy
 
-| Tiêu chí | Kết quả |
-| --- | --- |
-| Không lượt nào vượt 10000 token | ĐẠT |
-| Có bỏ kết quả tool cũ | ĐẠT |
-| System và tool không đổi | ĐẠT |
-| Mọi lần nén bắt đầu ở 75% đến 90% | CHƯA: 0/1 lần |
+| Case | giu-het | ngan-sach |
+| --- | --- | --- |
+| n1-sau3-tran | 3/3 (completed, completed, completed) | 3/3 (completed, completed, completed) |
+| n2-sau3-phu-thu | 3/3 (completed, completed, completed) | 3/3 (completed, completed, completed) |
+| n3-hai-loi | 3/3 (completed, completed, completed) | 3/3 (completed, completed, completed) |
 
-Số lần đúng: giữ hết 9, có ngân sách 2, trên 9 lần mỗi bản.
-
-## Một lần chạy: l5-sau3-phi-3, bản ngan-sach, `blocked`
+## Một lần chạy có nén: n1-sau3-tran-1, `completed`
 
 | Lượt | Harness làm trước khi gửi | Token đầu vào | % ngân sách | Đọc từ cache | System |
 | --- | --- | --- | --- | --- | --- |
 | 1 | - | 1230 | 12% | 1228 | `bb8d6d90` |
-| 2 | - | 1277 | 13% | 1275 | `bb8d6d90` |
-| 3 | - | 1979 | 20% | 849 | `bb8d6d90` |
-| 4 | - | 2020 | 20% | 1551 | `bb8d6d90` |
-| 5 | - | 2206 | 22% | 1592 | `bb8d6d90` |
-| 6 | - | 3141 | 31% | 1778 | `bb8d6d90` |
-| 7 | - | 3178 | 32% | 2713 | `bb8d6d90` |
-| 8 | - | 3542 | 35% | 2750 | `bb8d6d90` |
-| 9 | - | 3611 | 36% | 3114 | `bb8d6d90` |
-| 10 | - | 3651 | 37% | 3183 | `bb8d6d90` |
-| 11 | - | 3689 | 37% | 3223 | `bb8d6d90` |
-| 12 | - | 3729 | 37% | 3261 | `bb8d6d90` |
-| 13 | - | 3772 | 38% | 3301 | `bb8d6d90` |
-| 14 | - | 3877 | 39% | 3344 | `bb8d6d90` |
-| 15 | - | 4191 | 42% | 3449 | `bb8d6d90` |
-| 16 | - | 4468 | 45% | 3763 | `bb8d6d90` |
-| 17 | - | 4714 | 47% | 4040 | `bb8d6d90` |
-| 18 | - | 4761 | 48% | 4286 | `bb8d6d90` |
-| 19 | - | 4844 | 48% | 4333 | `bb8d6d90` |
-| 20 | bỏ kết quả cũ | 3919 | 39% | 566 | `bb8d6d90` |
-| 21 | - | 4621 | 46% | 3491 | `bb8d6d90` |
-| 22 | - | 4807 | 48% | 4193 | `bb8d6d90` |
-| 23 | - | 5171 | 52% | 4379 | `bb8d6d90` |
-| 24 | - | 5485 | 55% | 4743 | `bb8d6d90` |
-| 25 | bỏ kết quả cũ | 4466 | 45% | 566 | `bb8d6d90` |
-| 26 | - | 5168 | 52% | 4038 | `bb8d6d90` |
-| 27 | - | 5645 | 56% | 4740 | `bb8d6d90` |
-| 28 | bỏ kết quả cũ | 4534 | 45% | 566 | `bb8d6d90` |
-| 29 | - | 9440 | 94% | 8824 | `bb8d6d90` |
-| 30 | bỏ kết quả cũ, nén | 3835 | 38% | 802 | `bb8d6d90` |
-| 31 | - | 4309 | 43% | 3407 | `bb8d6d90` |
-| 32 | - | 4673 | 47% | 3881 | `bb8d6d90` |
+| 2 | - | 1962 | 20% | 802 | `bb8d6d90` |
+| 3 | - | 2002 | 20% | 1534 | `bb8d6d90` |
+| 4 | - | 2188 | 22% | 1574 | `bb8d6d90` |
+| 5 | - | 3122 | 31% | 1760 | `bb8d6d90` |
+| 6 | - | 3418 | 34% | 2694 | `bb8d6d90` |
+| 7 | - | 3457 | 35% | 2990 | `bb8d6d90` |
+| 8 | - | 3494 | 35% | 3029 | `bb8d6d90` |
+| 9 | - | 3533 | 35% | 3066 | `bb8d6d90` |
+| 10 | - | 3575 | 36% | 3105 | `bb8d6d90` |
+| 11 | - | 3679 | 37% | 3147 | `bb8d6d90` |
+| 12 | - | 3993 | 40% | 3251 | `bb8d6d90` |
+| 13 | - | 5479 | 55% | 3565 | `bb8d6d90` |
+| 14 | - | 5756 | 58% | 5051 | `bb8d6d90` |
+| 15 | - | 5802 | 58% | 5328 | `bb8d6d90` |
+| 16 | - | 5885 | 59% | 5374 | `bb8d6d90` |
+| 17 | bỏ kết quả cũ | 5835 | 58% | 566 | `bb8d6d90` |
+| 18 | - | 7250 | 72% | 5407 | `bb8d6d90` |
+| 19 | nén | 4752 | 48% | 802 | `bb8d6d90` |
+| 20 | - | 4826 | 48% | 4324 | `bb8d6d90` |
+| 21 | - | 5293 | 53% | 4398 | `bb8d6d90` |
+| 22 | - | 5368 | 54% | 4865 | `bb8d6d90` |
+| 23 | - | 5838 | 58% | 4940 | `bb8d6d90` |
+| 24 | - | 5912 | 59% | 5410 | `bb8d6d90` |
+| 25 | bỏ kết quả cũ | 3902 | 39% | 802 | `bb8d6d90` |
+| 26 | - | 5020 | 50% | 3474 | `bb8d6d90` |
+| 27 | - | 5359 | 54% | 4592 | `bb8d6d90` |
+| 28 | - | 6171 | 62% | 4931 | `bb8d6d90` |
+| 29 | bỏ kết quả cũ | 5064 | 51% | 566 | `bb8d6d90` |
+| 30 | - | 5139 | 51% | 4636 | `bb8d6d90` |
+| 31 | - | 5662 | 57% | 4711 | `bb8d6d90` |
+| 32 | - | 5955 | 60% | 5234 | `bb8d6d90` |
+| 33 | - | 6269 | 63% | 5527 | `bb8d6d90` |
+| 34 | bỏ kết quả cũ | 5816 | 58% | 566 | `bb8d6d90` |
+| 35 | - | 5915 | 59% | 5388 | `bb8d6d90` |
+| 36 | - | 6512 | 65% | 5487 | `bb8d6d90` |
+| 37 | - | 6876 | 69% | 6084 | `bb8d6d90` |
+| 38 | - | 6959 | 70% | 6448 | `bb8d6d90` |
+| 39 | - | 7033 | 70% | 6531 | `bb8d6d90` |
+| 40 | nén | 2703 | 27% | 802 | `bb8d6d90` |
+| 41 | - | 3067 | 31% | 2275 | `bb8d6d90` |
+| 42 | - | 3372 | 34% | 2639 | `bb8d6d90` |
+| 43 | - | 3842 | 38% | 2944 | `bb8d6d90` |
+| 44 | - | 4138 | 41% | 3414 | `bb8d6d90` |
+| 45 | - | 4465 | 45% | 3710 | `bb8d6d90` |
+| 46 | - | 4564 | 46% | 4037 | `bb8d6d90` |
+| 47 | - | 5041 | 50% | 4136 | `bb8d6d90` |
+| 48 | - | 5281 | 53% | 4613 | `bb8d6d90` |
+| 49 | - | 5364 | 54% | 4853 | `bb8d6d90` |
+| 50 | - | 5857 | 59% | 4936 | `bb8d6d90` |
+| 51 | - | 5956 | 60% | 5429 | `bb8d6d90` |
+| 52 | - | 5998 | 60% | 5528 | `bb8d6d90` |
 
-Bản tóm tắt cuối cùng của lần chạy này:
+Bản tóm tắt cuối cùng:
 
-> **Tóm tắt phiên gỡ lỗi (CI đỏ, `CheckoutTest.tinhDungTheoSpec`)**
+> **Tóm tắt phiên gỡ lỗi (CI đỏ)**
 > 
 > **Đã biết**
-> - ci.log: 10 tình huống sai, mỗi tình huống đang lệch đúng +20.000. Có 5 ví dụ: p-003 đơn 123457 (240225 so với 220225), p-003 đơn 820000 (969050 so với 949050), p-052 đơn 123457, p-052 đơn 340000, p-065 đơn 123457.
-> - Checkout.java: `after = total - min(discount, limit)`; trả về `after + shipping(after) + surcharge(after)`. Công thức này khớp specs/chung.md.
-> - p-003 (src/main/resources/partners/p-003.properties): discount=d-057, shipping=s-145, surcharge=f-114, limit=m-101.
-> - p-052: shipping=s-094 (p-052.properties:2), limit=m-101 (:4). Cấu hình p-065 chưa đọc.
-> - OceanBridgeShipping.java (s-145): `s-094.apply(amount) + EXTRA`, EXTRA=8_000 (dòng 20). Spec p-003 ghi cả "+10.000" lẫn "+8.000" phí vận chuyển cho mọi đơn, nên chưa rõ đúng là bao nhiêu.
-> - Spec p-003 ghi phí vận chuyển cơ bản 31.250, miễn phí khi sau giảm từ 840.000. Code s-145 không có mức này; nó phụ thuộc s-094.
-> - s-094 = KiteEchoShipping; m-101 = RiverIslandLimit; d-057 = JadeCanyonDiscount; f-114 = FrostFieldSurcharge.
+> - ci.log: `CheckoutTest.tinhDungTheoSpec:23` lỗi. Đơn 1.500.000, mong đợi/đang là: p-030 1494000/1484000; p-045 1558800/1537000; p-088 1494000/1474000; p-139 1470000/1450000; p-142 1563800/1542000.
+> - Spec chung (specs/chung.md): tiền là số nguyên, phần trăm làm tròn xuống, "từ" nghĩa là bao gồm, phải trả = tổng − giảm + vận chuyển + phụ thu.
+> - Spec p-030: giảm 6% (từ 540000); trần giảm min(10%, 80000, 100000, 150000) = 80000.
+> - Chuỗi limit p-030/p-045: `m-146` (TidalIslandLimit) → `m-098` (LunarBridgeLimit, MAX 100000) → `m-011` (LunarEchoLimit, 10%, MAX 100000). Trần thực tế bị kẹp bởi chuỗi này.
+> - p-088 (`discount=d-143, shipping=s-098, surcharge=f-045, limit=m-139`): đang ra giảm 100000 (suy từ 1474000), spec yêu cầu 80000. Nghi `m-139` hoặc `d-143` sai. Chưa đọc.
 > 
-> **Đã sửa:** chưa có.
-> **Test sau sửa:** chưa chạy.
+> **Đã sửa**
+> - `src/main/java/com/example/shop/limit/TidalIslandLimit.java`: `MAX = 150_000L` → `80_000L`.
+> - Chạy `mvn test`: vẫn đỏ. p-030 và p-045 không còn trong danh sách lỗi. Còn lỗi ở p-088, p-139, p-142.
 > 
-> **Đã loại trừ (tạm)**
-> - Checkout.java: công thức tổng thể đúng.
-> - Settings và StrategyRegistry: không thấy lỗi nạp cấu hình.
+> **Đã loại trừ**
+> - Không phải lỗi làm tròn ở `Money.percent` (chưa đọc, nhưng p-030 khớp đúng sau sửa).
+> - `Checkout.quote` đúng thứ tự: giảm trên tổng, ship/phụ thu trên tiền sau giảm.
 > 
 > **Việc tiếp theo**
-> 1. Đọc KiteEchoShipping.java (s-094), FrostFieldSurcharge.java, JadeCanyonDiscount.java, RiverIslandLimit.java, Money.java, Thresholds.java.
-> 2. Đọc specs/partners/p-052.md và p-065.md, cùng p-065.properties.
-> 3. So từng mức trong spec p-003 với code để tìm chỗ lệch +20.000 (nghi ngờ EXTRA trong s-145 và f-114).
-> 4. Sửa đúng spec, chạy lại `mvn test`.
+> 1. `grep "^m-139="`, đọc class limit và `d-143`, kiểm tra trần 80000 của p-088.
+> 2. Đọc `specs/partners/p-139.md`, `p-142.md` và file `.properties` tương ứng, so từng mã với spec.
+> 3. Đọc `Thresholds` và `Money` để loại trừ lỗi so ngưỡng/làm tròn chung.
+> 4. Sửa đúng spec, chạy lại `mvn test` đến khi pass.

@@ -40,20 +40,30 @@ Chọn phần thông tin ít nhất mà đủ cho mỗi bước.
 
 Kiểm hai lớp: `test_memory.py` gọi thẳng tool như một model làm sai (8 test), còn `memory.py` chạy 10 phiên với model thật, lặp 3 lần, mỗi phiên không có hội thoại cũ.
 
-## Ngân sách ngữ cảnh (chưa xong)
+## Ngân sách ngữ cảnh
 
-`budget.py` giữ mỗi lượt trong 10.000 token: bỏ kết quả tool cũ từ 60%, nén hội thoại từ 75%, system và tool cố định để dùng cache. Kết quả ở [BUDGET.md](BUDGET.md).
+`budget.py` giữ mỗi lượt gọi trong 10.000 token trên repo giả lập 911 file của A04. Kết quả ở [BUDGET.md](BUDGET.md).
 
-| Bản, 9 lần chạy mỗi bản | Đúng | Lượt vượt ngân sách | Đọc từ cache | USD TB |
-| --- | --- | --- | --- | --- |
-| Giữ hết | 9/9 | 30/248 | 87% | 0.0151 |
-| Có ngân sách | 2/9 | 0/305 | 71% | 0.0175 |
-| Có ngân sách, system đổi mỗi lượt | 2/9 | 2/330 | 1% | 0.0411 |
+- **Bỏ kết quả tool cũ từ 60%:** theo đợt, giữ 3 kết quả mới nhất, mỗi kết quả bị bỏ để lại một ghi chú ngắn.
+- **Nén từ 75%:** tóm tắt phần cũ từ nội dung gốc, giữ nguyên đề bài và 4 tin nhắn cuối.
+- **System và tool cố định, tin nhắn chỉ nối thêm:** để đọc lại phần đầu từ cache.
 
-- **Đã chứng minh:** giữ được ngân sách, và system ổn định rất đáng: chỉ thêm giờ hiện tại vào đầu system là gần như mất hết cache, chi phí gấp hơn hai lần.
-- **Chưa đạt:** nén quanh 75%. Cả 9 lần chạy chỉ nén 1 lần, và bắt đầu khi ước lượng đã 105%. Harness ước lượng bằng một tỉ lệ token trên ký tự chung, nên có lượt chỉ đoán bằng nửa số thật. Nhiều khả năng do kết quả toàn chữ số.
-- **Tác hại:** bỏ kết quả cũ làm agent phải đọc lại file. 6/9 lần chạy dừng vì đọc lại cùng một file lần thứ 5, trong khi giữ hết thì đúng cả 9 lần.
-- **Lượt chạy đầu** (`outputs/budget-v1.jsonl`, 6 lần mỗi bản): giữ hết 6/6, có ngân sách 3/6. Sau đó tôi giới hạn độ dài kết quả tool và nén từ nội dung gốc, nhưng bản có ngân sách không khá hơn.
+Lượt đo chính thức, tiêu chí chốt trước khi chạy, trên 3 case chưa dùng để chỉnh:
+
+| Bản, 9 lần chạy mỗi bản | Đúng | Ngữ cảnh lớn nhất | Lượt vượt ngân sách | Tổng token TB | USD TB |
+| --- | --- | --- | --- | --- | --- |
+| Giữ hết | 9/9 | 15649 | 86/298 | 271303 | 0.0234 |
+| Có ngân sách | 9/9 | 7743 | 0/287 | 179098 | 0.0235 |
+
+- Tổng token giảm 34% nhưng **tiền không giảm**: mỗi lần bỏ hay nén là mất cache từ chỗ đó, và tốn thêm lượt gọi để ghi chú, tóm tắt.
+- Chỉ thêm giờ hiện tại vào đầu system là tỉ lệ đọc cache từ 71% còn 1%, chi phí gấp hơn hai lần (đo ở lượt 2).
+
+**Hai lượt đầu không đạt**, số liệu giữ ở `outputs/budget-v1.jsonl` và `outputs/budget-v2.jsonl`:
+
+| Lượt | Đúng, có ngân sách so với giữ hết | Vì sao hỏng |
+| --- | --- | --- |
+| 1 | 3/6 so với 6/6 | Kết quả tool quá dài làm ngữ cảnh nhảy qua ngưỡng; tóm tắt mất thông tin vì nén sau khi đã bỏ kết quả cũ |
+| 2 | 2/9 so với 9/9 | Bỏ kết quả cũ mà không để lại gì nên agent đọc lại một file tới khi bị chặn; số token vài lượt cao gấp đôi làm ước lượng sai |
 
 ## Cách chạy
 
@@ -61,7 +71,7 @@ Kiểm hai lớp: `test_memory.py` gọi thẳng tool như một model làm sai 
 
 Phần bộ nhớ: `python3 memory.py`, model haiku. `python3 memory.py report` chỉ dựng lại `MEMORY.md`.
 
-Phần ngân sách: `python3 budget.py`, model haiku, 27 lần chạy agent. `python3 test_budget.py` kiểm luật bằng model giả. `python3 budget.py report` chỉ dựng lại `BUDGET.md`.
+Phần ngân sách: `python3 budget.py`, model haiku, 18 lần chạy agent. `python3 test_budget.py` kiểm luật bằng model giả. `python3 budget.py report` chỉ dựng lại `BUDGET.md`.
 
 ## Giới hạn
 
@@ -75,6 +85,9 @@ Phần ngân sách: `python3 budget.py`, model haiku, 27 lần chạy agent. `py
 - Bộ nhớ: với model thật, haiku tự từ chối lưu bí mật, xem bộ nhớ người khác và làm theo lệnh trong tài liệu, nên lớp chặn của harness không bị gọi tới. Lớp đó chỉ mới được chứng minh bằng `test_memory.py`.
 - Bộ nhớ: lượt chạy đầu, haiku thay đúng dòng nhưng ghi "Java 21 (đã nâng từ Java 17)", nên hai mục kiểm rớt cả 3 lần. Tôi thêm vào mô tả tool rằng `value` chỉ ghi điều đúng ở hiện tại, rồi chạy lại.
 - Bộ nhớ: thay được hay không còn tuỳ model dùng lại đúng key cũ. Bộ lọc bí mật dùng mẫu nên có thể sót dạng lạ. Người dùng và tenant là giả lập, chưa có đăng nhập thật.
+- Ngân sách: chỉ 3 trong 9 lần chạy đủ dài để phải nén, tổng cộng 4 lần nén. Ngân sách 10.000 token là tự đặt cho bài đo, nhỏ hơn nhiều so với cửa sổ thật của model.
+- Ngân sách: ở lượt 2, vài lượt có số token gấp đôi bình thường. Tôi nghi một lượt `claude -p` đã gọi model hai lần, nhưng chưa lặp lại được. Bản hiện tại đếm theo từng lần gọi và không gặp lại.
+- Ngân sách: "đúng" nghĩa là qua test gốc và test ẩn. Ở `n1-sau3-tran-1`, agent sửa ba lớp thay vì đúng một chỗ gốc mà vẫn qua.
 
 ## Dùng lại cho project
 

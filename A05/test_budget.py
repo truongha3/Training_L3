@@ -4,12 +4,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from budget import BUDGET, RESULT_CAP, TOOLS, Context
+from budget import BUDGET, RESULT_CAP, TOOLS, Context, guess
 
 
 def fake(system, blocks, model, timeout):
-    n = int((len(system) + sum(map(len, blocks))) * 0.4) + 700
-    return {"api_stop": "end_turn", "text": "tóm tắt", "cost": 0, "fresh": n, "write": 0, "read": 0, "out": 1}
+    n = 1200 + sum(map(guess, blocks))
+    return {"api_stop": "end_turn", "text": "tóm tắt", "cost": 0, "fresh": n, "write": 0, "read": 0, "out": 1, "context": n, "api_calls": 1}
 
 
 def talk(turns, chars):
