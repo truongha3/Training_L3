@@ -1,0 +1,17 @@
+{
+  "products": [
+    {"id": 1, "name": "Laptop A", "price": 15000000, "stock": 5},
+    {"id": 2, "name": "Chuột B", "price": 199999, "stock": 50}
+  ],
+  "coupons": [
+    {"code": "SALE10", "type": "PERCENT", "value": 10, "min_order": 199999, "expires_on": "2026-12-31", "max_uses": 100, "used": 0},
+    {"code": "BIG500K", "type": "FIXED", "value": 500000, "min_order": 0, "expires_on": "2026-12-31", "max_uses": 100, "used": 0},
+    {"code": "LAST1", "type": "FIXED", "value": 50000, "min_order": 0, "expires_on": "2026-12-31", "max_uses": 1, "used": 0},
+    {"code": "OLD", "type": "PERCENT", "value": 10, "min_order": 0, "expires_on": "2026-01-31", "max_uses": 100, "used": 0},
+    {"code": "FULL", "type": "PERCENT", "value": 10, "min_order": 0, "expires_on": "2026-12-31", "max_uses": 3, "used": 3},
+    {"code": "MIN20M", "type": "PERCENT", "value": 10, "min_order": 20000000, "expires_on": "2026-12-31", "max_uses": 100, "used": 0}
+  ],
+  "orders": [
+    {"id": 900, "user": "an", "status": "SHIPPING", "items": [{"product_id": 2, "quantity": 1}], "subtotal": 199999, "discount": 0, "total": 199999, "coupon_code": null}
+  ]
+}

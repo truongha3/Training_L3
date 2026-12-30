@@ -1,0 +1,400 @@
+{
+ "a": {
+  "lam-tron": 59999,
+  "toi-thieu-bang": "nhận",
+  "khong-am": [
+   199999,
+   0
+  ],
+  "ngay-cuoi": "nhận",
+  "qua-han": "EXPIRED",
+  "ly-do": [
+   "CODE_NOT_FOUND",
+   "EXPIRED",
+   "EXHAUSTED",
+   "MIN_ORDER"
+  ],
+  "don-luu-ma": [
+   "SALE10",
+   1500000,
+   13500000
+  ],
+  "dong-thoi": 1,
+  "tra-luot": true,
+  "tra-luot-mot-lan": [
+   true,
+   false
+  ],
+  "hoan-kho-mot-lan": [
+   true,
+   false
+  ],
+  "huy-xong": [
+   true,
+   "CANCELLED"
+  ],
+  "huy-dang-giao": "NOT_PENDING",
+  "don-nguoi-khac": [
+   false,
+   false,
+   "PENDING"
+  ],
+  "duong-dan": [
+   "POST /coupons/check",
+   "POST /orders",
+   "GET /orders/{id}",
+   "POST /orders/{id}/cancel"
+  ],
+  "http-ma-loi": [
+   422,
+   422,
+   409,
+   422
+  ],
+  "than-loi": {
+   "error": {
+    "code": "str",
+    "message": "str"
+   }
+  },
+  "dat-ma-hong": [
+   "EXPIRED",
+   422
+  ],
+  "http-dat": 201,
+  "http-nguoi-khac": [
+   404,
+   404
+  ],
+  "huy-lan-hai": [
+   "NOT_PENDING",
+   409
+  ],
+  "kiem-giu-luot": "nhận",
+  "chu-thuong": "nhận",
+  "khoang-trang": "nhận",
+  "dung-lai": "nhận",
+  "so-luong-0": [
+   false,
+   400
+  ],
+  "thu-tu-loi": "EXHAUSTED",
+  "truong-ma": [
+   [
+    "code"
+   ],
+   [
+    "code"
+   ]
+  ],
+  "san-pham-la": [
+   "UNKNOWN_PRODUCT",
+   422
+  ],
+  "truong-them-loi": [
+   [
+    "product_id"
+   ],
+   [
+    "available",
+    "product_id"
+   ],
+   [
+    "min_order",
+    "subtotal"
+   ],
+   [
+    "status"
+   ]
+  ],
+  "truong-thanh-toan": "payment_method",
+  "thanh-toan-don-cu": null,
+  "truong-don": [
+   "coupon_code",
+   "created_on",
+   "discount",
+   "id",
+   "items",
+   "recipient",
+   "status",
+   "subtotal",
+   "total",
+   "user"
+  ],
+  "nhieu-dong": [
+   true,
+   200
+  ],
+  "id-chu": [
+   "NOT_FOUND",
+   404
+  ],
+  "body-lon": [
+   "PAYLOAD_TOO_LARGE",
+   413
+  ]
+ },
+ "b": {
+  "lam-tron": 59999,
+  "toi-thieu-bang": "nhận",
+  "khong-am": [
+   199999,
+   0
+  ],
+  "ngay-cuoi": "nhận",
+  "qua-han": "EXPIRED",
+  "ly-do": [
+   "CODE_NOT_FOUND",
+   "EXPIRED",
+   "EXHAUSTED",
+   "MIN_ORDER"
+  ],
+  "don-luu-ma": [
+   "SALE10",
+   1500000,
+   13500000
+  ],
+  "dong-thoi": 1,
+  "tra-luot": true,
+  "tra-luot-mot-lan": [
+   true,
+   false
+  ],
+  "hoan-kho-mot-lan": [
+   true,
+   false
+  ],
+  "huy-xong": [
+   true,
+   "CANCELLED"
+  ],
+  "huy-dang-giao": "NOT_PENDING",
+  "don-nguoi-khac": [
+   false,
+   false,
+   "PENDING"
+  ],
+  "duong-dan": [
+   "POST /coupons/check",
+   "POST /orders",
+   "GET /orders/{id}",
+   "POST /orders/{id}/cancel"
+  ],
+  "http-ma-loi": [
+   422,
+   422,
+   422,
+   422
+  ],
+  "than-loi": {
+   "error": {
+    "code": "str",
+    "message": "str"
+   }
+  },
+  "dat-ma-hong": [
+   "EXPIRED",
+   422
+  ],
+  "http-dat": 201,
+  "http-nguoi-khac": [
+   404,
+   404
+  ],
+  "huy-lan-hai": [
+   "NOT_PENDING",
+   409
+  ],
+  "kiem-giu-luot": "nhận",
+  "chu-thuong": "nhận",
+  "khoang-trang": "nhận",
+  "dung-lai": "nhận",
+  "so-luong-0": [
+   false,
+   400
+  ],
+  "thu-tu-loi": "MIN_ORDER",
+  "truong-ma": [
+   [
+    "coupon_code"
+   ],
+   [
+    "coupon_code"
+   ]
+  ],
+  "san-pham-la": [
+   "PRODUCT_NOT_FOUND",
+   422
+  ],
+  "truong-them-loi": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "truong-thanh-toan": "payment.method",
+  "thanh-toan-don-cu": "COD",
+  "truong-don": [
+   "coupon_code",
+   "discount",
+   "id",
+   "items",
+   "recipient",
+   "status",
+   "subtotal",
+   "total"
+  ],
+  "nhieu-dong": [
+   false,
+   400
+  ],
+  "id-chu": [
+   "ORDER_NOT_FOUND",
+   404
+  ],
+  "body-lon": [
+   "BODY_TOO_LARGE",
+   413
+  ]
+ },
+ "final": {
+  "lam-tron": 59999,
+  "toi-thieu-bang": "nhận",
+  "khong-am": [
+   199999,
+   0
+  ],
+  "ngay-cuoi": "nhận",
+  "qua-han": "EXPIRED",
+  "ly-do": [
+   "CODE_NOT_FOUND",
+   "EXPIRED",
+   "EXHAUSTED",
+   "MIN_ORDER"
+  ],
+  "don-luu-ma": [
+   "SALE10",
+   1500000,
+   13500000
+  ],
+  "dong-thoi": 1,
+  "tra-luot": true,
+  "tra-luot-mot-lan": [
+   true,
+   false
+  ],
+  "hoan-kho-mot-lan": [
+   true,
+   false
+  ],
+  "huy-xong": [
+   true,
+   "CANCELLED"
+  ],
+  "huy-dang-giao": "NOT_PENDING",
+  "don-nguoi-khac": [
+   false,
+   false,
+   "PENDING"
+  ],
+  "duong-dan": [
+   "POST /coupons/check",
+   "POST /orders",
+   "GET /orders/{id}",
+   "POST /orders/{id}/cancel"
+  ],
+  "http-ma-loi": [
+   422,
+   422,
+   409,
+   422
+  ],
+  "than-loi": {
+   "error": {
+    "code": "str",
+    "message": "str"
+   }
+  },
+  "dat-ma-hong": [
+   "EXPIRED",
+   422
+  ],
+  "http-dat": 201,
+  "http-nguoi-khac": [
+   404,
+   404
+  ],
+  "huy-lan-hai": [
+   "NOT_PENDING",
+   409
+  ],
+  "kiem-giu-luot": "nhận",
+  "chu-thuong": "nhận",
+  "khoang-trang": "nhận",
+  "dung-lai": "nhận",
+  "so-luong-0": [
+   false,
+   400
+  ],
+  "thu-tu-loi": "EXHAUSTED",
+  "truong-ma": [
+   [
+    "coupon_code"
+   ],
+   [
+    "coupon_code"
+   ]
+  ],
+  "san-pham-la": [
+   "PRODUCT_NOT_FOUND",
+   422
+  ],
+  "truong-them-loi": [
+   [
+    "product_id"
+   ],
+   [
+    "available",
+    "product_id"
+   ],
+   [
+    "min_order",
+    "subtotal"
+   ],
+   [
+    "status"
+   ]
+  ],
+  "truong-thanh-toan": "payment_method",
+  "thanh-toan-don-cu": null,
+  "truong-don": [
+   "coupon_code",
+   "created_on",
+   "discount",
+   "id",
+   "items",
+   "recipient",
+   "status",
+   "subtotal",
+   "total",
+   "user"
+  ],
+  "nhieu-dong": [
+   true,
+   200
+  ],
+  "id-chu": [
+   "ORDER_NOT_FOUND",
+   404
+  ],
+  "body-lon": [
+   "PAYLOAD_TOO_LARGE",
+   413
+  ]
+ },
+ "digest": {
+  "a": "ec93c9b29079",
+  "b": "e9fcfa368012",
+  "final": "f59d29481529"
+ }
+}

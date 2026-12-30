@@ -1,0 +1,49 @@
+{
+  "owner": "BrianHo",
+  "decisions": {
+    "http-ma-loi": {
+      "choose": "a",
+      "reason": "Hết lượt là xung đột với trạng thái hiện tại, nên dùng 409 giống OUT_OF_STOCK và NOT_PENDING. Các lỗi mã còn lại giữ 422."
+    },
+    "thu-tu-loi": {
+      "choose": "a",
+      "reason": "Báo hết lượt trước, tránh việc khách mua thêm cho đủ mức tối thiểu rồi mới biết mã hết lượt."
+    },
+    "truong-ma": {
+      "choose": "b",
+      "reason": "coupon_code trùng tên với trường khi đặt hàng và trong đơn, client chỉ cần nhớ một tên."
+    },
+    "san-pham-la": {
+      "choose": "b",
+      "reason": "Cùng kiểu đặt tên với ORDER_NOT_FOUND và CODE_NOT_FOUND."
+    },
+    "truong-them-loi": {
+      "choose": "a",
+      "reason": "Client hiện được còn thiếu bao nhiêu hoặc còn mấy cái mà không phải tách chuỗi message."
+    },
+    "truong-thanh-toan": {
+      "choose": "a",
+      "reason": "Trùng tên với trường gửi lên khi đặt hàng."
+    },
+    "thanh-toan-don-cu": {
+      "choose": "a",
+      "reason": "Đơn cũ không có dữ liệu này, trả null thay vì tự coi là COD."
+    },
+    "truong-don": {
+      "choose": "a",
+      "reason": "Khách xem được ngày đặt (created_on)."
+    },
+    "nhieu-dong": {
+      "choose": "a",
+      "reason": "Đề không đặt giới hạn số dòng, body đã bị chặn ở 64 KB."
+    },
+    "id-chu": {
+      "choose": "b",
+      "reason": "Client chỉ cần xử lý một mã cho mọi trường hợp không thấy đơn."
+    },
+    "body-lon": {
+      "choose": "a",
+      "reason": "Gần tên chuẩn của HTTP 413."
+    }
+  }
+}
