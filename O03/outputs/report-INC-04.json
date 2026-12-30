@@ -1,0 +1,343 @@
+{
+  "incident": "INC-04",
+  "faults": [],
+  "status": "dat",
+  "stop": "dat",
+  "best_round": 1,
+  "final": {
+    "cause": "khong_du_bang_chung",
+    "sentences": [
+      {
+        "section": "su_viec",
+        "text": "Lúc 11:42 ngày 17/12, đặt hàng trả lỗi 500 vì order-service không mượn được kết nối từ pool trong thời hạn 5000ms, và API xem đơn hàng cũng lỗi tương tự.",
+        "sources": [
+          "log:1",
+          "log:2"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Sau khi khởi động lại lúc 11:50, đặt hàng thành công trở lại.",
+        "sources": [
+          "log:4"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Bản 2.15.0 thêm chức năng xuất hoá đơn được triển khai hôm thứ Ba 15/12 và không đổi file cấu hình.",
+        "sources": [
+          "config:1"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Giả thuyết đáng nghi nhất là rò rỉ kết nối, vì lỗi hết sau khi khởi động lại và ảnh chụp database lúc 11:42 có phiên đã rảnh khoảng 3,6 giờ, nhưng kết nối rảnh bình thường trong pool cũng hiện như vậy nên chưa chứng minh được.",
+        "sources": [
+          "log:4",
+          "config:3",
+          "db:2"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Ảnh chụp lúc 11:42 không cho thấy giao dịch đang mở, lock đang chờ hay việc chạm giới hạn kết nối của database, nhưng điều này chỉ đúng tại thời điểm chụp.",
+        "sources": [
+          "db:4",
+          "db:5"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Tải sáng 17/12 ổn định khoảng 35 rps và pool tối đa 50 kết nối chưa có dấu hiệu quá nhỏ, nhưng thiếu thời gian giữ kết nối nên chưa loại trừ hẳn.",
+        "sources": [
+          "config:2",
+          "config:3"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần lấy số kết nối active, idle, pending của pool và lưu lượng đơn hàng từ lúc khởi động đến lúc lỗi để xem active có tăng dần mà không giảm hay không.",
+        "sources": [
+          "log:3",
+          "db:3",
+          "log:thieu",
+          "db:thieu",
+          "config:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần so sánh mã nguồn 2.14.2 với 2.15.0, nhất là phần xuất hoá đơn, để tìm chỗ mượn kết nối mà không trả hoặc giao dịch bao cả thao tác chậm.",
+        "sources": [
+          "config:1",
+          "config:thieu",
+          "log:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Nên bật phát hiện rò rỉ của Hikari (đang tắt), ví dụ ngưỡng 30000 ms, và lấy thread dump khi lỗi tái diễn, trước khi khởi động lại.",
+        "sources": [
+          "config:4",
+          "config:thieu",
+          "log:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Khi lỗi tái diễn, cũng cần xem processlist, lock wait, giao dịch chạy lâu và slow query phía database để kiểm tra các khả năng còn lại.",
+        "sources": [
+          "db:4",
+          "log:thieu",
+          "config:thieu"
+        ]
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "report": {
+        "cause": "khong_du_bang_chung",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Lúc 11:42 ngày 17/12, đặt hàng trả lỗi 500 vì order-service không mượn được kết nối từ pool trong thời hạn 5000ms, và API xem đơn hàng cũng lỗi tương tự.",
+            "sources": [
+              "log:1",
+              "log:2"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Sau khi khởi động lại lúc 11:50, đặt hàng thành công trở lại.",
+            "sources": [
+              "log:4"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Bản 2.15.0 thêm chức năng xuất hoá đơn được triển khai hôm thứ Ba 15/12 và không đổi file cấu hình.",
+            "sources": [
+              "config:1"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Giả thuyết đáng nghi nhất là rò rỉ kết nối, vì lỗi hết sau khi khởi động lại và ảnh chụp database lúc 11:42 có phiên đã rảnh khoảng 3,6 giờ, nhưng kết nối rảnh bình thường trong pool cũng hiện như vậy nên chưa chứng minh được.",
+            "sources": [
+              "log:4",
+              "config:3",
+              "db:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Ảnh chụp lúc 11:42 không cho thấy giao dịch đang mở, lock đang chờ hay việc chạm giới hạn kết nối của database, nhưng điều này chỉ đúng tại thời điểm chụp.",
+            "sources": [
+              "db:4",
+              "db:5"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Tải sáng 17/12 ổn định khoảng 35 rps và pool tối đa 50 kết nối chưa có dấu hiệu quá nhỏ, nhưng thiếu thời gian giữ kết nối nên chưa loại trừ hẳn.",
+            "sources": [
+              "config:2",
+              "config:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy số kết nối active, idle, pending của pool và lưu lượng đơn hàng từ lúc khởi động đến lúc lỗi để xem active có tăng dần mà không giảm hay không.",
+            "sources": [
+              "log:3",
+              "db:3",
+              "log:thieu",
+              "db:thieu",
+              "config:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần so sánh mã nguồn 2.14.2 với 2.15.0, nhất là phần xuất hoá đơn, để tìm chỗ mượn kết nối mà không trả hoặc giao dịch bao cả thao tác chậm.",
+            "sources": [
+              "config:1",
+              "config:thieu",
+              "log:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Nên bật phát hiện rò rỉ của Hikari (đang tắt), ví dụ ngưỡng 30000 ms, và lấy thread dump khi lỗi tái diễn, trước khi khởi động lại.",
+            "sources": [
+              "config:4",
+              "config:thieu",
+              "log:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Khi lỗi tái diễn, cũng cần xem processlist, lock wait, giao dịch chạy lâu và slow query phía database để kiểm tra các khả năng còn lại.",
+            "sources": [
+              "db:4",
+              "log:thieu",
+              "config:thieu"
+            ]
+          }
+        ]
+      },
+      "score": 0.925,
+      "scores": {
+        "nguon": 1.0,
+        "nguyen_nhan": 1,
+        "day_du": 0.5,
+        "de_xuat": 1,
+        "ro_rang": 1
+      },
+      "flags": {},
+      "issues": [
+        "day_du: Báo cáo bỏ sót một bằng chứng quyết định. Ảnh chụp lúc 11:42 có 50 phiên của order_svc, bằng đúng kích thước pool tối đa 50, và cả phiên mới nhất cũng đã rảnh 598 giây, tức không phiên nào chạy truy vấn gần đây (db:1, db:3, config:3). Trong khi đó log ghi lỗi không mượn được kết nối đúng lúc 11:42 và tải sáng 17/12 ổn định khoảng 35 rps (log:1, config:2). Cần thêm ý này vào phần nguyên nhân, nêu rõ nó làm khả năng pool chỉ đang rảnh bình thường khó xảy ra hơn (câu 4), nhưng vẫn chưa chỉ ra được chỗ giữ kết nối."
+      ],
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "khong_du_bang_chung",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Lúc 11:42 ngày 17/12, đặt hàng trả lỗi 500 vì order-service không mượn được kết nối từ pool trong thời hạn 5000ms, và API xem đơn hàng cũng lỗi tương tự.",
+            "sources": [
+              "log:1",
+              "log:2"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Sau khi khởi động lại lúc 11:50, đặt hàng thành công trở lại.",
+            "sources": [
+              "log:4"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Bản 2.15.0 thêm chức năng xuất hoá đơn được triển khai hôm thứ Ba 15/12 và không đổi file cấu hình.",
+            "sources": [
+              "config:1"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Giả thuyết đáng nghi nhất là rò rỉ kết nối, vì lỗi hết sau khi khởi động lại và ảnh chụp database lúc 11:42 có phiên đã rảnh khoảng 3,6 giờ, nhưng kết nối rảnh bình thường trong pool cũng hiện như vậy nên chưa chứng minh được.",
+            "sources": [
+              "log:4",
+              "config:3",
+              "db:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Ảnh chụp lúc 11:42 không cho thấy giao dịch đang mở, lock đang chờ hay việc chạm giới hạn kết nối của database, nhưng điều này chỉ đúng tại thời điểm chụp.",
+            "sources": [
+              "db:4",
+              "db:5"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Tải sáng 17/12 ổn định khoảng 35 rps và pool tối đa 50 kết nối chưa có dấu hiệu quá nhỏ, nhưng thiếu thời gian giữ kết nối nên chưa loại trừ hẳn.",
+            "sources": [
+              "config:2",
+              "config:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy số kết nối active, idle, pending của pool và lưu lượng đơn hàng từ lúc khởi động đến lúc lỗi để xem active có tăng dần mà không giảm hay không.",
+            "sources": [
+              "log:3",
+              "db:3",
+              "log:thieu",
+              "db:thieu",
+              "config:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần so sánh mã nguồn 2.14.2 với 2.15.0, nhất là phần xuất hoá đơn, để tìm chỗ mượn kết nối mà không trả hoặc giao dịch bao cả thao tác chậm.",
+            "sources": [
+              "config:1",
+              "config:thieu",
+              "log:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Nên bật phát hiện rò rỉ của Hikari (đang tắt), ví dụ ngưỡng 30000 ms, và lấy thread dump khi lỗi tái diễn, trước khi khởi động lại.",
+            "sources": [
+              "config:4",
+              "config:thieu",
+              "log:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Khi lỗi tái diễn, cũng cần xem processlist, lock wait, giao dịch chạy lâu và slow query phía database để kiểm tra các khả năng còn lại.",
+            "sources": [
+              "db:4",
+              "log:thieu",
+              "config:thieu"
+            ]
+          }
+        ]
+      },
+      "seconds": 10.7,
+      "calls": 1,
+      "tokens_in": 6441,
+      "tokens_out": 1510,
+      "usd": 0.0343899,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "write1"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "unsupported": [],
+        "scores": {
+          "nguyen_nhan": 1,
+          "day_du": 0.5,
+          "de_xuat": 1,
+          "ro_rang": 1
+        },
+        "issues": [
+          "day_du: Báo cáo bỏ sót một bằng chứng quyết định. Ảnh chụp lúc 11:42 có 50 phiên của order_svc, bằng đúng kích thước pool tối đa 50, và cả phiên mới nhất cũng đã rảnh 598 giây, tức không phiên nào chạy truy vấn gần đây (db:1, db:3, config:3). Trong khi đó log ghi lỗi không mượn được kết nối đúng lúc 11:42 và tải sáng 17/12 ổn định khoảng 35 rps (log:1, config:2). Cần thêm ý này vào phần nguyên nhân, nêu rõ nó làm khả năng pool chỉ đang rảnh bình thường khó xảy ra hơn (câu 4), nhưng vẫn chưa chỉ ra được chỗ giữ kết nối."
+        ]
+      },
+      "seconds": 12.4,
+      "calls": 1,
+      "tokens_in": 8052,
+      "tokens_out": 1713,
+      "usd": 0.042275,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "judge1"
+    }
+  ]
+}

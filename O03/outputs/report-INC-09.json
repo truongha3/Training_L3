@@ -1,0 +1,337 @@
+{
+  "incident": "INC-09",
+  "faults": [],
+  "status": "dat",
+  "stop": "dat",
+  "best_round": 1,
+  "final": {
+    "cause": "cache_giu_ban_cu",
+    "sentences": [
+      {
+        "section": "su_viec",
+        "text": "Ngày 22/12 lúc 09:00 có thao tác quản trị cập nhật sản phẩm 31 thành công, nhưng log không cho biết có phải sửa giá hay không.",
+        "sources": [
+          "log:1"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Ảnh chụp database cho thấy máy chính và replica có cùng giá và cùng thời điểm cập nhật của sản phẩm 31, nhưng chưa rõ đó có phải giá mới nhân viên đã nhập.",
+        "sources": [
+          "db:1",
+          "db:2"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Nguyên nhân phù hợp nhất là cache sản phẩm đang bật và không bị xoá khi sản phẩm được cập nhật, nên giá cũ vẫn được dùng cho tới khi bản cache hết hạn.",
+        "sources": [
+          "config:1",
+          "config:2"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Thời hạn cache 24 giờ khớp với việc có sản phẩm tới hôm sau mới đổi giá.",
+        "sources": [
+          "config:3"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Kết luận này dựa trên cấu hình và chưa được kiểm chứng lúc chạy, vì log không ghi việc lấy từ cache hay giá trả về.",
+        "sources": [
+          "config:thieu",
+          "log:2",
+          "log:thieu"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Replica trễ là khả năng phụ chưa loại trừ được, vì replica không trễ lúc chụp nhưng chưa có số liệu quanh thời điểm sự cố.",
+        "sources": [
+          "config:4",
+          "db:3",
+          "db:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Trước khi sửa, hãy so giá của một sản phẩm đang lỗi trong máy chính, replica và cache, đồng thời xem lịch sử độ trễ replica quanh thời điểm sự cố.",
+        "sources": [
+          "config:thieu",
+          "db:3",
+          "db:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Kiểm tra code cập nhật giá có tự xoá cache hay không, và các lớp cache phía trước như CDN, gateway hoặc trình duyệt.",
+        "sources": [
+          "config:thieu",
+          "log:thieu",
+          "db:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Bật việc xoá cache khi cập nhật sản phẩm và cân nhắc giảm thời hạn cache.",
+        "sources": [
+          "config:2",
+          "config:3",
+          "config:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Khi nạp lại cache ngay sau cập nhật, cần tránh đọc phải giá cũ từ replica.",
+        "sources": [
+          "config:4",
+          "config:thieu"
+        ]
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "report": {
+        "cause": "cache_giu_ban_cu",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Ngày 22/12 lúc 09:00 có thao tác quản trị cập nhật sản phẩm 31 thành công, nhưng log không cho biết có phải sửa giá hay không.",
+            "sources": [
+              "log:1"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Ảnh chụp database cho thấy máy chính và replica có cùng giá và cùng thời điểm cập nhật của sản phẩm 31, nhưng chưa rõ đó có phải giá mới nhân viên đã nhập.",
+            "sources": [
+              "db:1",
+              "db:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Nguyên nhân phù hợp nhất là cache sản phẩm đang bật và không bị xoá khi sản phẩm được cập nhật, nên giá cũ vẫn được dùng cho tới khi bản cache hết hạn.",
+            "sources": [
+              "config:1",
+              "config:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Thời hạn cache 24 giờ khớp với việc có sản phẩm tới hôm sau mới đổi giá.",
+            "sources": [
+              "config:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Kết luận này dựa trên cấu hình và chưa được kiểm chứng lúc chạy, vì log không ghi việc lấy từ cache hay giá trả về.",
+            "sources": [
+              "config:thieu",
+              "log:2",
+              "log:thieu"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Replica trễ là khả năng phụ chưa loại trừ được, vì replica không trễ lúc chụp nhưng chưa có số liệu quanh thời điểm sự cố.",
+            "sources": [
+              "config:4",
+              "db:3",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Trước khi sửa, hãy so giá của một sản phẩm đang lỗi trong máy chính, replica và cache, đồng thời xem lịch sử độ trễ replica quanh thời điểm sự cố.",
+            "sources": [
+              "config:thieu",
+              "db:3",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Kiểm tra code cập nhật giá có tự xoá cache hay không, và các lớp cache phía trước như CDN, gateway hoặc trình duyệt.",
+            "sources": [
+              "config:thieu",
+              "log:thieu",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Bật việc xoá cache khi cập nhật sản phẩm và cân nhắc giảm thời hạn cache.",
+            "sources": [
+              "config:2",
+              "config:3",
+              "config:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Khi nạp lại cache ngay sau cập nhật, cần tránh đọc phải giá cũ từ replica.",
+            "sources": [
+              "config:4",
+              "config:thieu"
+            ]
+          }
+        ]
+      },
+      "score": 0.925,
+      "scores": {
+        "nguon": 1.0,
+        "nguyen_nhan": 1,
+        "day_du": 0.5,
+        "de_xuat": 1,
+        "ro_rang": 1
+      },
+      "flags": {},
+      "issues": [
+        "day_du: thêm một câu nêu tín hiệu lúc chạy từ log:2, log:3, log:5. GET sản phẩm 31 mất 2ms lúc 09:00:20 và 11:30 ngày 22/12, rồi 39ms sáng 23/12. Điều này phù hợp với giả thuyết cache cũ hết hạn nhưng chưa chứng minh được, vì log không ghi cache hit/miss hay giá trả về. Hiện báo cáo chỉ dùng log để nói phần chưa kiểm chứng và bỏ mất bằng chứng ủng hộ này."
+      ],
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "cache_giu_ban_cu",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Ngày 22/12 lúc 09:00 có thao tác quản trị cập nhật sản phẩm 31 thành công, nhưng log không cho biết có phải sửa giá hay không.",
+            "sources": [
+              "log:1"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Ảnh chụp database cho thấy máy chính và replica có cùng giá và cùng thời điểm cập nhật của sản phẩm 31, nhưng chưa rõ đó có phải giá mới nhân viên đã nhập.",
+            "sources": [
+              "db:1",
+              "db:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Nguyên nhân phù hợp nhất là cache sản phẩm đang bật và không bị xoá khi sản phẩm được cập nhật, nên giá cũ vẫn được dùng cho tới khi bản cache hết hạn.",
+            "sources": [
+              "config:1",
+              "config:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Thời hạn cache 24 giờ khớp với việc có sản phẩm tới hôm sau mới đổi giá.",
+            "sources": [
+              "config:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Kết luận này dựa trên cấu hình và chưa được kiểm chứng lúc chạy, vì log không ghi việc lấy từ cache hay giá trả về.",
+            "sources": [
+              "config:thieu",
+              "log:2",
+              "log:thieu"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Replica trễ là khả năng phụ chưa loại trừ được, vì replica không trễ lúc chụp nhưng chưa có số liệu quanh thời điểm sự cố.",
+            "sources": [
+              "config:4",
+              "db:3",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Trước khi sửa, hãy so giá của một sản phẩm đang lỗi trong máy chính, replica và cache, đồng thời xem lịch sử độ trễ replica quanh thời điểm sự cố.",
+            "sources": [
+              "config:thieu",
+              "db:3",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Kiểm tra code cập nhật giá có tự xoá cache hay không, và các lớp cache phía trước như CDN, gateway hoặc trình duyệt.",
+            "sources": [
+              "config:thieu",
+              "log:thieu",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Bật việc xoá cache khi cập nhật sản phẩm và cân nhắc giảm thời hạn cache.",
+            "sources": [
+              "config:2",
+              "config:3",
+              "config:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Khi nạp lại cache ngay sau cập nhật, cần tránh đọc phải giá cũ từ replica.",
+            "sources": [
+              "config:4",
+              "config:thieu"
+            ]
+          }
+        ]
+      },
+      "seconds": 9.1,
+      "calls": 1,
+      "tokens_in": 5587,
+      "tokens_out": 1307,
+      "usd": 0.0289439,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "write1"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "unsupported": [],
+        "scores": {
+          "nguyen_nhan": 1,
+          "day_du": 0.5,
+          "de_xuat": 1,
+          "ro_rang": 1
+        },
+        "issues": [
+          "day_du: thêm một câu nêu tín hiệu lúc chạy từ log:2, log:3, log:5. GET sản phẩm 31 mất 2ms lúc 09:00:20 và 11:30 ngày 22/12, rồi 39ms sáng 23/12. Điều này phù hợp với giả thuyết cache cũ hết hạn nhưng chưa chứng minh được, vì log không ghi cache hit/miss hay giá trả về. Hiện báo cáo chỉ dùng log để nói phần chưa kiểm chứng và bỏ mất bằng chứng ủng hộ này."
+        ]
+      },
+      "seconds": 13.7,
+      "calls": 1,
+      "tokens_in": 7022,
+      "tokens_out": 1815,
+      "usd": 0.039175,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "judge1"
+    }
+  ]
+}

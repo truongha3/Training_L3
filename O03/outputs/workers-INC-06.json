@@ -1,0 +1,209 @@
+[
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Đơn 91001: order-service gọi payment-service, bị Read timed out sau khoảng 3 giây (14:20:03 đến 14:20:06) nên giữ đơn ở PENDING_PAYMENT. Đây khớp với triệu chứng đơn 'chờ thanh toán'.",
+          "file": "order-service.log",
+          "quote": "2026-12-19 14:20:06 ERROR [req-4401] gọi payment-service thất bại: Read timed out. Giữ đơn 91001 ở PENDING_PAYMENT",
+          "quote_ok": true
+        },
+        {
+          "claim": "Đơn 91004 lặp lại đúng mẫu đó, cũng timeout sau khoảng 3 giây.",
+          "file": "order-service.log",
+          "quote": "2026-12-19 14:21:13 ERROR [req-4409] gọi payment-service thất bại: Read timed out. Giữ đơn 91004 ở PENDING_PAYMENT",
+          "quote_ok": true
+        },
+        {
+          "claim": "Một request đọc đơn của chính order-service vẫn trả 200 trong 28ms. Log này chỉ có một mẫu như vậy, chưa đủ để đánh giá toàn bộ service.",
+          "file": "order-service.log",
+          "quote": "2026-12-19 14:22:40 INFO  [req-4415] GET /orders/91001 200 28ms",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Log cho thấy cơ chế trực tiếp (gọi payment-service bị timeout, đơn giữ ở PENDING_PAYMENT) nhưng chưa cho thấy nguyên nhân gốc. Chưa phân biệt được dich_vu_dich_cham, timeout_qua_ngan hay lỗi khác nằm phía payment-service. Cần xem:\n1. Log payment-service cho đơn 91001 và 91004 (req-4401, req-4409): có nhận được request không, xử lý mất bao lâu, có trừ tiền thành công không, và chậm ở đâu (database, đối tác thanh toán...).\n2. Thời gian phản hồi của payment-service trước và sau khi sự cố bắt đầu, để biết nó chậm đi hay vẫn như cũ.\n3. Cấu hình read timeout của order-service (log gợi ý khoảng 3 giây) và lịch sử thay đổi hoặc deploy quanh thời điểm sự cố.\n4. Dữ liệu giao dịch của cổng thanh toán, để xác nhận khách thực sự bị trừ tiền. Log order-service không chứng minh điều này.\n5. Log từ chiều 18/12: báo cáo ngày 19/12 nói sự cố bắt đầu 'chiều qua', nhưng file chỉ có vài dòng từ 14:20 đến 14:22 ngày 19/12. Cần xác nhận lại mốc thời gian và lấy log đầy đủ.\n6. Cơ chế đối soát hoặc callback cập nhật trạng thái đơn sau khi timeout: log này không có dòng nào về việc đó."
+    },
+    "seconds": 12.1,
+    "calls": 1,
+    "tokens_in": 14305,
+    "tokens_out": 1466,
+    "usd": 0.0192453,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/order-service.log"
+        }
+      }
+    ],
+    "source": "log"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Thanh toán của đơn 91001 đã được ghi SUCCESS trong database, hoàn tất sau 5 giây. Vậy kết quả thanh toán đã về hệ thống; nghi vấn là ở bước cập nhật trạng thái đơn hoặc ở bước hiển thị. Ảnh chụp không có trạng thái của đơn này trong bảng orders.",
+          "file": "payments.txt",
+          "quote": "91001     SUCCESS  2026-12-19 14:20:03  2026-12-19 14:20:08",
+          "quote_ok": true
+        },
+        {
+          "claim": "Đơn 91004 cũng có thanh toán SUCCESS, hoàn tất sau 4 giây.",
+          "file": "payments.txt",
+          "quote": "91004     SUCCESS  2026-12-19 14:21:10  2026-12-19 14:21:14",
+          "quote_ok": true
+        },
+        {
+          "claim": "Thời gian hoàn tất thanh toán tháng 12 (p50 4.2 giây, p95 5.1 giây) không khác các tháng trước. Số liệu này không cho thấy cổng thanh toán chậm đi, nhưng là số gộp cả tháng nên có thể che mất biến động trong một hai ngày.",
+          "file": "payments.txt",
+          "quote": "2026-12  4.2  5.1",
+          "quote_ok": true
+        },
+        {
+          "claim": "Tại thời điểm chụp không có giao dịch chạy quá 1 giây và không có lock đang chờ, nên không thấy dấu hiệu giữ lock lâu. Ảnh chụp không nói về lock trong quá khứ.",
+          "file": "status.txt",
+          "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+          "quote_ok": true
+        },
+        {
+          "claim": "Đĩa mới dùng 41%, không phải hết dung lượng.",
+          "file": "status.txt",
+          "quote": "-- Dung lượng đĩa: đã dùng 41%",
+          "quote_ok": true
+        },
+        {
+          "claim": "Danh sách phiên rút gọn chỉ có ba phiên của order_svc, hai phiên Sleep và một phiên đang chạy truy vấn với Time 0. Không thấy truy vấn bị nghẽn, nhưng chừng này không đủ để đánh giá pool hay rò rỉ kết nối.",
+          "file": "status.txt",
+          "quote": "2102  order_svc  Query    0     executing SELECT * FROM orders WHERE id=88120",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Chưa xác định được nguyên nhân gốc: database cho thấy thanh toán thành công nhưng không cho biết vì sao đơn vẫn 'chờ thanh toán'. Cần xem thêm:\n1) Dòng orders của 91001 và 91004 (status, updated_at) trên cả máy chính và replica. Nếu máy chính đã đổi trạng thái thì nghi replica trễ hoặc cache cũ. Nếu chưa đổi thì nghi luồng cập nhật đơn.\n2) Log của order_svc và payment service quanh 14:20 ngày 19/12 và từ chiều 18/12: lời gọi hoặc sự kiện báo thanh toán thành công, lỗi (null, 404, từ chối kết nối, timeout, 401, chứng chỉ).\n3) Lịch sử deploy và thay đổi cấu hình từ chiều 18/12 (địa chỉ, cổng, timeout, khoá).\n4) Code xử lý callback/webhook thanh toán và code đọc trạng thái đơn (cache, replica).\n5) Trạng thái và độ trễ replica, slow query, schema: hai file được cấp không có các phần này.\nCần làm rõ mốc thời gian: sự cố báo ngày 19/12 và bắt đầu 'từ chiều qua' (tức 18/12), còn hai thanh toán mẫu là chiều 19/12. Cần kiểm tra lại ngày báo và lấy thêm danh sách đơn bị ảnh hưởng từ 18/12."
+    },
+    "seconds": 14.6,
+    "calls": 1,
+    "tokens_in": 14689,
+    "tokens_out": 1891,
+    "usd": 0.0246491,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/payments.txt"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/status.txt"
+        }
+      }
+    ],
+    "source": "db"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Nghi vấn hàng đầu: timeout gọi payment-service bị giảm từ 10000 ms xuống 3000 ms lúc 15:00 ngày 18/12. Thời điểm này khớp với báo cáo ngày 19/12 rằng lỗi bắt đầu từ chiều hôm trước. Nếu payment-service thường xử lý lâu hơn 3 giây, order-service có thể ngừng chờ trong khi tiền vẫn bị trừ, và đơn kẹt ở 'chờ thanh toán'. Đây mới là giả thuyết, chưa có số đo thời gian xử lý để xác nhận.",
+          "file": "changes.txt",
+          "quote": "2026-12-18 15:00  order-service.yml   clients.payment.read-timeout-ms: 10000 -> 3000 (ghi chú: giảm thời gian chờ cho khách)",
+          "quote_ok": true
+        },
+        {
+          "claim": "Cấu hình đang chạy đúng là 3000 ms cho payment-service, nên thay đổi trên đang có hiệu lực.",
+          "file": "order-service.yml",
+          "quote": "    read-timeout-ms: 3000",
+          "quote_ok": true
+        },
+        {
+          "claim": "Cùng lúc đó mức log gốc bị hạ từ DEBUG xuống INFO. Thay đổi này khó tự gây ra lỗi, nhưng có thể làm log sau 15:00 ngày 18/12 thiếu chi tiết khi điều tra.",
+          "file": "changes.txt",
+          "quote": "2026-12-18 15:00  order-service.yml   logging.level.root: DEBUG -> INFO",
+          "quote_ok": true
+        },
+        {
+          "claim": "Cache sản phẩm đang tắt. Cấu hình này không cho thấy cache nào làm trạng thái đơn bị cũ.",
+          "file": "order-service.yml",
+          "quote": "    enabled: false",
+          "quote_ok": true
+        }
+      ],
+      "missing": "1) Thời gian xử lý của payment-service (p50/p95/p99) trước và sau 15:00 ngày 18/12. Nếu phần đáng kể vượt 3 s mà vẫn dưới 10 s và không chậm hơn trước thì là timeout_qua_ngan. Nếu chậm lên bất thường thì là dich_vu_dich_cham.\n2) Log order-service: lỗi read timeout khi gọi payment, đối chiếu mã đơn bị kẹt với giao dịch đã trừ tiền bên payment-service hoặc đối tác.\n3) Cách code xử lý khi timeout (có đối soát, thử lại hay nhận callback/webhook không) và log callback. Cần để loại trừ lỗi code, callback không tới, khoá hết hạn hoặc đối tác giới hạn tần suất.\n4) Trạng thái database (lock, pool, đĩa, độ trễ replica) trong cùng khung giờ.\n5) Thông tin tải: đề bài có nhắc nhưng thư mục chỉ có order-service.yml và changes.txt, không có file tải."
+    },
+    "seconds": 12.3,
+    "calls": 1,
+    "tokens_in": 14582,
+    "tokens_out": 1593,
+    "usd": 0.021307399999999997,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/order-service.yml"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/changes.txt"
+        }
+      }
+    ],
+    "source": "config"
+  }
+]

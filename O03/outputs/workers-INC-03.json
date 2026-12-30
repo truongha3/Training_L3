@@ -1,0 +1,215 @@
+[
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Trước sự cố, đặt hàng chạy bình thường, mất 92ms.",
+          "file": "order-service.log",
+          "quote": "2026-12-16 20:00:04 INFO  [req-3001] POST /orders 201 92ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Lúc 20:04:51 POST /orders trả 500 sau khoảng 5 giây.",
+          "file": "order-service.log",
+          "quote": "2026-12-16 20:04:51 ERROR [req-3377] POST /orders 500 5003ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Lỗi là không mượn được kết nối từ pool trong 5000ms. Đây là triệu chứng pool đã cạn, chưa cho biết vì sao cạn.",
+          "file": "order-service.log",
+          "quote": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Ngay sau đó vẫn có request thành công nhưng mất gần 5 giây. Có thể chúng chờ kết nối gần hết hạn hoặc xử lý chậm, log không tách được hai phần này.",
+          "file": "order-service.log",
+          "quote": "2026-12-16 20:05:10 INFO  [req-3412] POST /orders 201 4710ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Đến 21:30 thời gian xử lý đã về 90ms. Log không ghi gì về khởi động lại hay thao tác can thiệp. Việc tự hồi phục khiến rò rỉ kết nối kéo dài ít khả năng hơn, nhưng chưa loại trừ được.",
+          "file": "order-service.log",
+          "quote": "2026-12-16 21:30:00 INFO  [req-5120] POST /orders 201 90ms",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Log ứng dụng chỉ cho thấy pool kết nối bị cạn. Chưa phân biệt được pool quá nhỏ so với tải, giữ lock lâu, truy vấn thiếu index, rò rỉ kết nối, hay gọi dịch vụ chậm trong khi đang giữ kết nối. Cần xem thêm trong khoảng 20:00–21:30 ngày 16/12:\n1) Metrics HikariCP (active, idle, pending, thời gian giữ kết nối), cấu hình maximumPoolSize và lưu lượng request so với các giờ cao điểm trước.\n2) Phía database: slow query log, lock wait và giao dịch chạy lâu, số kết nối, CPU, IO, dung lượng đĩa.\n3) Trace hoặc thread dump để biết luồng đang giữ kết nối làm gì, kể cả lời gọi sang dịch vụ khác và thời gian phản hồi của chúng.\n4) Lịch sử deploy, đổi cấu hình, job hoặc báo cáo chạy quanh 20:00, và việc có ai khởi động lại service không."
+    },
+    "seconds": 11.5,
+    "calls": 1,
+    "tokens_in": 14361,
+    "tokens_out": 1380,
+    "usd": 0.0186171,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/order-service.log"
+        }
+      }
+    ],
+    "source": "log"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Lúc 20:05, order_svc có đúng 10 phiên. Cả 10 dòng trong danh sách đều đang chạy lệnh với Time 0, không có phiên Sleep. Giả thuyết hàng đầu là pool của order_svc bị dùng hết (có thể giới hạn là 10). Đây là suy luận, vì ảnh chụp database không cho biết cấu hình pool.",
+          "file": "status-2005.txt",
+          "quote": "-- Chụp lúc 20:05, SHOW FULL PROCESSLIST lọc theo order_svc: 10 phiên",
+          "quote_ok": true
+        },
+        {
+          "claim": "Câu lệnh chạy nhanh, không có lock đang chờ và không có giao dịch dài. Tại thời điểm chụp, không thấy dấu hiệu giữ lock lâu hay truy vấn chậm do thiếu index.",
+          "file": "status-2005.txt",
+          "quote": "-- Thời gian mỗi câu lệnh: p95 18ms. Lock đang chờ: 0. Giao dịch dài nhất: 0.1 giây",
+          "quote_ok": true
+        },
+        {
+          "claim": "Máy database chưa chạm giới hạn kết nối (34/500) và CPU thấp. Nếu có nghẽn kết nối thì nhiều khả năng nằm ở phía ứng dụng, không phải ở max_connections của database.",
+          "file": "status-2005.txt",
+          "quote": "-- Threads_connected 34 / max_connections 500. CPU máy DB 22%",
+          "quote_ok": true
+        },
+        {
+          "claim": "Các phiên đang thực hiện công việc đặt hàng bình thường, không nằm im giữ kết nối. Điều này làm khả năng rò rỉ kết nối thấp đi, nhưng một ảnh chụp đơn lẻ chưa loại trừ hẳn được.",
+          "file": "status-2005.txt",
+          "quote": "4410  order_svc  Query    0     executing  INSERT INTO orders ...",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Để xác nhận hoặc bác bỏ giả thuyết pool quá nhỏ (pool_qua_nho), cần xem:\n1. Cấu hình pool của order_svc: maximumPoolSize (hoặc tương đương) có đúng là 10 không, số instance đang chạy, và thời gian chờ mượn kết nối.\n2. Log ứng dụng trong giờ lỗi: có lỗi kiểu \"timeout khi chờ kết nối từ pool\" không, hay là lỗi khác về kết nối database.\n3. Metrics pool (active, idle, pending) và lưu lượng request trong giờ cao điểm, so với các ngày trước. Cần xem thêm thời gian giữ mỗi kết nối phía ứng dụng, vì code có thể giữ kết nối trong lúc gọi dịch vụ khác.\n4. Ngày chụp và khung giờ lỗi: file chỉ ghi 20:05, chưa xác nhận được ảnh chụp đúng vào tối xảy ra sự cố.\n5. Lịch sử deploy hoặc thay đổi cấu hình gần đây.\n\nNguồn hiện có chỉ là một file ảnh chụp, không có schema, slow query, replica hay dữ liệu mẫu."
+    },
+    "seconds": 14.4,
+    "calls": 1,
+    "tokens_in": 14645,
+    "tokens_out": 1845,
+    "usd": 0.0240326,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/status-2005.txt"
+        }
+      }
+    ],
+    "source": "db"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Pool Hikari chỉ có tối đa 10 kết nối. Đây là nghi phạm hàng đầu nhưng chưa được chứng minh.",
+          "file": "order-service.yml",
+          "quote": "maximum-pool-size: 10",
+          "quote_ok": true
+        },
+        {
+          "claim": "Luồng chờ lấy kết nối quá 5 giây sẽ bị lỗi. Nếu pool cạn, lỗi này có thể thành HTTP 500.",
+          "file": "order-service.yml",
+          "quote": "connection-timeout: 5000",
+          "quote_ok": true
+        },
+        {
+          "claim": "Tải giờ cao điểm khoảng 350 rps, gần 9 lần ngày thường (40 rps). Nếu mỗi request dùng một kết nối, 10 kết nối chỉ đủ khi mỗi kết nối được giữ trung bình không quá khoảng 29 ms (10/350). Chưa có số đo thời gian giữ kết nối hay tỉ lệ request dùng database.",
+          "file": "capacity.txt",
+          "quote": "Lượng request: ngày thường 40 rps, giờ cao điểm 20:00-21:00 khoảng 350 rps",
+          "quote_ok": true
+        },
+        {
+          "claim": "Một instance có 200 luồng Tomcat cùng tranh 10 kết nối. Chênh lệch này tự nó chưa chứng tỏ pool quá nhỏ.",
+          "file": "capacity.txt",
+          "quote": "order-service: 1 instance, 200 luồng Tomcat",
+          "quote_ok": true
+        },
+        {
+          "claim": "Timeout gọi payment là 10 giây (inventory 5 giây). Nếu code giữ giao dịch database trong lúc gọi các dịch vụ này, dịch vụ chậm cũng có thể làm cạn pool. Cấu hình không cho biết code có làm vậy không.",
+          "file": "order-service.yml",
+          "quote": "read-timeout-ms: 10000",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Kết luận tạm: nghi nhiều nhất là pool_qua_nho, nhưng chưa loại trừ được ro_ri_ket_noi, giu_lock_lau, thieu_index, dich_vu_dich_cham (nếu gọi trong giao dịch) và het_dia.\n\nĐề bài có nhắc lịch sử thay đổi cấu hình, nhưng thư mục chỉ có order-service.yml và capacity.txt (tìm thêm file ẩn cũng không thấy). Vì vậy không biết pool hay timeout có vừa bị đổi không.\n\nCần xem thêm:\n1. Log order-service tối 16/12 (suy từ ngày báo 17/12): exception và stack trace đầy đủ, đặc biệt \"Connection is not available, request timed out\" cùng số total/active/idle/waiting.\n2. Metric Hikari: active, pending, thời gian giữ kết nối. Nếu active vẫn cao sau khi hết tải thì nghiêng về rò rỉ.\n3. MySQL: slow query log, lock wait/deadlock, số kết nối, dung lượng đĩa.\n4. Độ trễ của payment-service và inventory-service trong giờ lỗi.\n5. Code luồng đặt hàng: phạm vi @Transactional và việc đóng kết nối.\n6. Lịch sử thay đổi cấu hình và triển khai; tải thực tế tối hôm đó, so với các tối cao điểm trước không lỗi."
+    },
+    "seconds": 14.5,
+    "calls": 1,
+    "tokens_in": 20018,
+    "tokens_out": 1809,
+    "usd": 0.0248455,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/order-service.yml"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/capacity.txt"
+        }
+      },
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/.*"
+        }
+      }
+    ],
+    "source": "config"
+  }
+]

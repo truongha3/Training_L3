@@ -1,0 +1,327 @@
+{
+  "incident": "INC-06",
+  "faults": [],
+  "status": "dat",
+  "stop": "dat",
+  "best_round": 1,
+  "final": {
+    "cause": "timeout_qua_ngan",
+    "sentences": [
+      {
+        "section": "su_viec",
+        "text": "Với đơn 91001 và 91004, order-service gọi payment-service, bị hết thời gian chờ đọc sau khoảng 3 giây và giữ đơn ở trạng thái PENDING_PAYMENT.",
+        "sources": [
+          "log:1",
+          "log:2"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Database lại ghi thanh toán của hai đơn này là SUCCESS, hoàn tất sau 5 giây và 4 giây, tức là sau khi order-service đã ngừng chờ.",
+        "sources": [
+          "db:1",
+          "db:2",
+          "log:1",
+          "log:2"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Lúc 15:00 ngày 18/12, timeout gọi payment-service bị giảm từ 10000 ms xuống 3000 ms, khớp với mốc khách báo lỗi bắt đầu, và giá trị 3000 ms đang có hiệu lực.",
+        "sources": [
+          "config:1",
+          "config:2"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Thời gian hoàn tất thanh toán tháng 12 (p50 4.2 giây, p95 5.1 giây) không khác các tháng trước nhưng dài hơn timeout mới, nên nguyên nhân phù hợp nhất là timeout quá ngắn chứ không phải thanh toán chậm đi.",
+        "sources": [
+          "db:3",
+          "config:1",
+          "config:2"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Số liệu thời gian này được gộp cả tháng nên vẫn có thể che mất một đợt chậm trong một hai ngày.",
+        "sources": [
+          "db:3"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Đưa timeout gọi payment-service về lại 10000 ms.",
+        "sources": [
+          "config:1",
+          "config:2",
+          "db:3"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Đối chiếu các đơn kẹt từ 15:00 ngày 18/12 với giao dịch thanh toán SUCCESS và dữ liệu của cổng thanh toán, rồi cập nhật trạng thái cho những đơn đã bị trừ tiền.",
+        "sources": [
+          "config:1",
+          "db:1",
+          "db:2",
+          "log:thieu",
+          "db:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Kiểm tra code xử lý khi timeout và cơ chế callback hoặc đối soát, vì chưa có dữ liệu giải thích sao đơn không được cập nhật sau khi thanh toán thành công.",
+        "sources": [
+          "db:1",
+          "log:thieu",
+          "config:thieu",
+          "db:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Lấy thời gian phản hồi của payment-service trước và sau 15:00 ngày 18/12 để xác nhận kết luận và loại trừ khả năng dịch vụ này chậm bất thường.",
+        "sources": [
+          "config:thieu",
+          "log:thieu",
+          "db:3"
+        ]
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "report": {
+        "cause": "timeout_qua_ngan",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Với đơn 91001 và 91004, order-service gọi payment-service, bị hết thời gian chờ đọc sau khoảng 3 giây và giữ đơn ở trạng thái PENDING_PAYMENT.",
+            "sources": [
+              "log:1",
+              "log:2"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Database lại ghi thanh toán của hai đơn này là SUCCESS, hoàn tất sau 5 giây và 4 giây, tức là sau khi order-service đã ngừng chờ.",
+            "sources": [
+              "db:1",
+              "db:2",
+              "log:1",
+              "log:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Lúc 15:00 ngày 18/12, timeout gọi payment-service bị giảm từ 10000 ms xuống 3000 ms, khớp với mốc khách báo lỗi bắt đầu, và giá trị 3000 ms đang có hiệu lực.",
+            "sources": [
+              "config:1",
+              "config:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Thời gian hoàn tất thanh toán tháng 12 (p50 4.2 giây, p95 5.1 giây) không khác các tháng trước nhưng dài hơn timeout mới, nên nguyên nhân phù hợp nhất là timeout quá ngắn chứ không phải thanh toán chậm đi.",
+            "sources": [
+              "db:3",
+              "config:1",
+              "config:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Số liệu thời gian này được gộp cả tháng nên vẫn có thể che mất một đợt chậm trong một hai ngày.",
+            "sources": [
+              "db:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Đưa timeout gọi payment-service về lại 10000 ms.",
+            "sources": [
+              "config:1",
+              "config:2",
+              "db:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Đối chiếu các đơn kẹt từ 15:00 ngày 18/12 với giao dịch thanh toán SUCCESS và dữ liệu của cổng thanh toán, rồi cập nhật trạng thái cho những đơn đã bị trừ tiền.",
+            "sources": [
+              "config:1",
+              "db:1",
+              "db:2",
+              "log:thieu",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Kiểm tra code xử lý khi timeout và cơ chế callback hoặc đối soát, vì chưa có dữ liệu giải thích sao đơn không được cập nhật sau khi thanh toán thành công.",
+            "sources": [
+              "db:1",
+              "log:thieu",
+              "config:thieu",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Lấy thời gian phản hồi của payment-service trước và sau 15:00 ngày 18/12 để xác nhận kết luận và loại trừ khả năng dịch vụ này chậm bất thường.",
+            "sources": [
+              "config:thieu",
+              "log:thieu",
+              "db:3"
+            ]
+          }
+        ]
+      },
+      "score": 1.0,
+      "scores": {
+        "nguon": 1.0,
+        "nguyen_nhan": 1,
+        "day_du": 1,
+        "de_xuat": 1,
+        "ro_rang": 1
+      },
+      "flags": {},
+      "issues": [],
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "timeout_qua_ngan",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Với đơn 91001 và 91004, order-service gọi payment-service, bị hết thời gian chờ đọc sau khoảng 3 giây và giữ đơn ở trạng thái PENDING_PAYMENT.",
+            "sources": [
+              "log:1",
+              "log:2"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Database lại ghi thanh toán của hai đơn này là SUCCESS, hoàn tất sau 5 giây và 4 giây, tức là sau khi order-service đã ngừng chờ.",
+            "sources": [
+              "db:1",
+              "db:2",
+              "log:1",
+              "log:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Lúc 15:00 ngày 18/12, timeout gọi payment-service bị giảm từ 10000 ms xuống 3000 ms, khớp với mốc khách báo lỗi bắt đầu, và giá trị 3000 ms đang có hiệu lực.",
+            "sources": [
+              "config:1",
+              "config:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Thời gian hoàn tất thanh toán tháng 12 (p50 4.2 giây, p95 5.1 giây) không khác các tháng trước nhưng dài hơn timeout mới, nên nguyên nhân phù hợp nhất là timeout quá ngắn chứ không phải thanh toán chậm đi.",
+            "sources": [
+              "db:3",
+              "config:1",
+              "config:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Số liệu thời gian này được gộp cả tháng nên vẫn có thể che mất một đợt chậm trong một hai ngày.",
+            "sources": [
+              "db:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Đưa timeout gọi payment-service về lại 10000 ms.",
+            "sources": [
+              "config:1",
+              "config:2",
+              "db:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Đối chiếu các đơn kẹt từ 15:00 ngày 18/12 với giao dịch thanh toán SUCCESS và dữ liệu của cổng thanh toán, rồi cập nhật trạng thái cho những đơn đã bị trừ tiền.",
+            "sources": [
+              "config:1",
+              "db:1",
+              "db:2",
+              "log:thieu",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Kiểm tra code xử lý khi timeout và cơ chế callback hoặc đối soát, vì chưa có dữ liệu giải thích sao đơn không được cập nhật sau khi thanh toán thành công.",
+            "sources": [
+              "db:1",
+              "log:thieu",
+              "config:thieu",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Lấy thời gian phản hồi của payment-service trước và sau 15:00 ngày 18/12 để xác nhận kết luận và loại trừ khả năng dịch vụ này chậm bất thường.",
+            "sources": [
+              "config:thieu",
+              "log:thieu",
+              "db:3"
+            ]
+          }
+        ]
+      },
+      "seconds": 11.8,
+      "calls": 1,
+      "tokens_in": 6313,
+      "tokens_out": 1673,
+      "usd": 0.0355079,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "write1"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "unsupported": [],
+        "scores": {
+          "nguyen_nhan": 1,
+          "day_du": 1,
+          "de_xuat": 1,
+          "ro_rang": 1
+        },
+        "issues": []
+      },
+      "seconds": 13.2,
+      "calls": 1,
+      "tokens_in": 7774,
+      "tokens_out": 1824,
+      "usd": 0.042273000000000005,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "judge1"
+    }
+  ]
+}

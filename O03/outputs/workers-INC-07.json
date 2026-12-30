@@ -1,0 +1,209 @@
+[
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Đơn 92010 của khách 771 được tạo thành công (201) lúc 16:00:10.",
+          "file": "order-service.log",
+          "quote": "2026-12-20 16:00:10 INFO  [req-8101] POST /orders 201 95ms orderId=92010 customer=771",
+          "quote_ok": true
+        },
+        {
+          "claim": "3 giây sau, danh sách đơn trả 200 nhưng chỉ có 3 đơn. Phản hồi nhanh (40ms), dòng log không báo lỗi.",
+          "file": "order-service.log",
+          "quote": "2026-12-20 16:00:13 INFO  [req-8102] GET /customers/771/orders 200 40ms items=3",
+          "quote_ok": true
+        },
+        {
+          "claim": "70 giây sau khi tạo đơn, danh sách vẫn còn 3 đơn.",
+          "file": "order-service.log",
+          "quote": "2026-12-20 16:01:20 INFO  [req-8120] GET /customers/771/orders 200 38ms items=3",
+          "quote_ok": true
+        },
+        {
+          "claim": "Đến 16:03:05 danh sách có 4 đơn. Như vậy dữ liệu mới xuất hiện trong khoảng sau 16:01:20 đến 16:03:05, tức trễ hơn 70 giây và tối đa khoảng 175 giây (giả định đơn thứ tư là 92010, vì log không ghi ID các đơn trả về).",
+          "file": "order-service.log",
+          "quote": "2026-12-20 16:03:05 INFO  [req-8155] GET /customers/771/orders 200 41ms items=4",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Triệu chứng phù hợp với ít nhất hai nguyên nhân: cache_giu_ban_cu và replica_tre. Log ứng dụng không cho biết GET đọc từ cache, replica hay máy chính, nên chưa phân biệt được. Cần xem thêm: (1) Cấu hình và code của API danh sách đơn: có cache không, TTL bao lâu, POST /orders có xoá key của khách không; datasource đọc trỏ vào replica hay máy chính. (2) Log hoặc chỉ số của cache (hit/miss, thời điểm set và hết hạn của key khách 771) trong khoảng 16:00–16:03. (3) Độ trễ replication của database trong cùng khoảng đó. (4) Xác nhận đơn thứ tư trong phản hồi lúc 16:03:05 đúng là 92010."
+    },
+    "seconds": 10.2,
+    "calls": 1,
+    "tokens_in": 14203,
+    "tokens_out": 1207,
+    "usd": 0.017741,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/order-service.log"
+        }
+      }
+    ],
+    "source": "log"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Đơn 92010 có trên máy chính, tạo lúc 16:00:10. Vậy ít nhất đơn này đã được ghi vào db-main. Nguồn này không cho biết đó có đúng là đơn của khách báo lỗi hay không.",
+          "file": "main.txt",
+          "quote": "92010  771  2026-12-20 16:00:10",
+          "quote_ok": true
+        },
+        {
+          "claim": "Lúc 16:01 replica chậm 148 giây so với máy chính, tức dữ liệu trên replica mới đến khoảng 15:58:32. Suy ra đơn 92010 rất có thể chưa có trên replica lúc đó. Đây là giả thuyết mạnh nhất (replica_tre), khớp với triệu chứng vài phút sau mới thấy đơn.",
+          "file": "replica.txt",
+          "quote": "Seconds_Behind_Source: 148",
+          "quote_ok": true
+        },
+        {
+          "claim": "Cả hai luồng replication vẫn chạy, nên replica đang bị trễ chứ không dừng đồng bộ.",
+          "file": "replica.txt",
+          "quote": "Replica_SQL_Running: Yes",
+          "quote_ok": true
+        },
+        {
+          "claim": "Chưa kết luận được vì ảnh chụp database không cho biết API danh sách đơn đọc từ replica hay máy chính. Cũng chưa loại trừ được cache giữ danh sách cũ (cache_giu_ban_cu), vì triệu chứng của hai nguyên nhân này giống nhau.",
+          "file": "replica.txt",
+          "quote": "-- db-replica, SHOW REPLICA STATUS lúc 16:01",
+          "quote_ok": true
+        }
+      ],
+      "missing": "1) Code hoặc cấu hình datasource: API danh sách đơn đọc từ db-replica hay db-main, và có cơ chế đọc máy chính ngay sau khi ghi không. 2) Cache của danh sách đơn: có cache không, TTL bao lâu, có xoá khi tạo đơn không. 3) Log request của khách 771 (cần xác nhận đúng khách báo lỗi): thời điểm gọi danh sách đơn, nguồn đọc, cache hit hay miss. Nếu request đọc từ replica trong lúc đang trễ thì kết luận được là replica_tre. 4) Nếu đúng là replica trễ: xem thêm vì sao trễ 148 giây (tải ghi, giao dịch lớn, tài nguyên của replica) qua metric theo thời gian."
+    },
+    "seconds": 13.8,
+    "calls": 1,
+    "tokens_in": 14420,
+    "tokens_out": 1605,
+    "usd": 0.022198999999999997,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/main.txt"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/replica.txt"
+        }
+      }
+    ],
+    "source": "db"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Giao dịch chỉ đọc được định tuyến sang datasource read. Nếu API danh sách đơn chạy trong giao dịch read-only thì nó đọc từ replica. Đây là giả thuyết hàng đầu (replica_tre), nhưng chưa được xác nhận.",
+          "file": "order-service.yml",
+          "quote": "read-only-transactions: read",
+          "quote_ok": true
+        },
+        {
+          "claim": "Datasource read trỏ tới db-replica, một máy khác với máy ghi db-main.",
+          "file": "order-service.yml",
+          "quote": "url: jdbc:mysql://db-replica:3306/laptopshop",
+          "quote_ok": true
+        },
+        {
+          "claim": "Datasource ghi trỏ tới db-main, nên đơn mới được ghi ở máy chính nếu luồng đặt hàng dùng datasource write.",
+          "file": "order-service.yml",
+          "quote": "url: jdbc:mysql://db-main:3306/laptopshop",
+          "quote_ok": true
+        },
+        {
+          "claim": "Cache danh sách đơn (order-list) đang tắt (enabled: false ngay dưới khóa order-list), nên theo cấu hình này TTL 5m của nó không có hiệu lực. Điều này chưa loại trừ cache trong code, ở gateway/CDN hoặc phía client.",
+          "file": "order-service.yml",
+          "quote": "order-list:",
+          "quote_ok": true
+        },
+        {
+          "claim": "Không có thay đổi cấu hình trong 30 ngày qua, nên chưa thấy thay đổi cấu hình nào gắn với sự cố.",
+          "file": "changes.txt",
+          "quote": "30 ngày qua không có thay đổi cấu hình.",
+          "quote_ok": true
+        }
+      ],
+      "missing": "1) Số đo độ trễ replication của db-replica (Seconds_Behind_Source) quanh thời điểm khách báo lỗi ngày 20/12/2026, xem có trễ tới vài phút không. 2) Code API danh sách đơn: có chạy trong giao dịch read-only (đọc replica) không, và có cache riêng trong code không. 3) Code và log đặt hàng: đơn được commit ngay khi trả kết quả cho khách, hay được xử lý bất đồng bộ qua hàng đợi. 4) Log request của một đơn bị báo mất: truy vấn đi tới datasource nào, và có bị cache ở gateway/CDN/client không. 5) Thông tin tải: đề bài có nhắc nhưng thư mục chỉ có order-service.yml và changes.txt."
+    },
+    "seconds": 12.5,
+    "calls": 1,
+    "tokens_in": 14444,
+    "tokens_out": 1436,
+    "usd": 0.0206869,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/order-service.yml"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/changes.txt"
+        }
+      }
+    ],
+    "source": "config"
+  }
+]

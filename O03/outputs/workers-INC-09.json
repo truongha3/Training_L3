@@ -1,0 +1,209 @@
+[
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Ngày 22/12 lúc 09:00:00 có một thao tác quản trị cập nhật sản phẩm 31 và trả về 200. Log không ghi trường nào được sửa, nên chưa chắc đó là sửa giá.",
+          "file": "product-service.log",
+          "quote": "2026-12-22 09:00:00 INFO  [adm-11] PUT /admin/products/31 200 60ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Chỉ 20 giây sau khi cập nhật, GET sản phẩm 31 trả về trong 2ms. Suy luận: phản hồi có thể lấy từ cache chưa bị xoá khi cập nhật. Log không ghi cache hit hay miss và không ghi giá trả về.",
+          "file": "product-service.log",
+          "quote": "2026-12-22 09:00:20 INFO  [req-2201] GET /products/31 200 2ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Sau đó 2 giờ 30 phút, GET sản phẩm 31 vẫn chỉ mất 2ms, phù hợp với giả thuyết một bản cache sống lâu (chưa được chứng minh).",
+          "file": "product-service.log",
+          "quote": "2026-12-22 11:30:02 INFO  [req-2810] GET /products/31 200 2ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Một GET sản phẩm khác (54) mất 37ms, có thể là thời gian khi phải đọc từ database. Đây là hai sản phẩm khác nhau và chỉ có một mẫu, nên so sánh này yếu.",
+          "file": "product-service.log",
+          "quote": "2026-12-22 11:30:09 INFO  [req-2811] GET /products/54 200 37ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Sáng 23/12, GET sản phẩm 31 mất 39ms, có thể bản cache đã hết hạn và dữ liệu được đọc lại. Điều này khớp với mô tả 'tới hôm sau mới đổi', nhưng log không cho biết giá trả về.",
+          "file": "product-service.log",
+          "quote": "2026-12-23 08:10:44 INFO  [req-3900] GET /products/31 200 39ms",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Giả thuyết hàng đầu là cache_giu_ban_cu, nhưng 5 dòng log hiện có chưa đủ để kết luận. Chưa loại trừ được: đọc từ replica trễ, cache ở CDN, gateway, frontend hoặc trình duyệt, giá sửa chưa được lưu đúng hoặc có giá khuyến mãi/lịch áp giá ghi đè. Cần xem thêm:\n1) Code và cấu hình cache của product-service: TTL của sản phẩm, và PUT /admin/products có xoá hoặc cập nhật cache không.\n2) Cache (ví dụ Redis): key của sản phẩm 31, giá trị và TTL còn lại, log hit/miss.\n3) Database: giá và thời điểm cập nhật của sản phẩm 31 trên máy chính (audit log), độ trễ replica ngày 22–23/12.\n4) Cấu hình cache phía trước (CDN, gateway, frontend) và header Cache-Control.\n5) Danh sách sản phẩm và thời điểm nhân viên đã sửa giá, để đối chiếu với log.\nCách kiểm chứng nhanh: trên môi trường thử, sửa giá một sản phẩm đã được cache rồi gọi GET ngay, so giá trả về với giá trong database và trong cache."
+    },
+    "seconds": 13.8,
+    "calls": 1,
+    "tokens_in": 14238,
+    "tokens_out": 1800,
+    "usd": 0.0237486,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/product-service.log"
+        }
+      }
+    ],
+    "source": "log"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Trên máy chính, sản phẩm 31 có giá 30990000, cập nhật lần cuối 2026-12-22 09:00:00, trước ngày báo sự cố. Ảnh chụp không cho biết đây có phải giá mới nhân viên đã nhập hay không, cũng không cho biết sản phẩm này có nằm trong số bị báo lỗi.",
+          "file": "main.txt",
+          "quote": "31  Laptop Pro 14    30990000  2026-12-22 09:00:00",
+          "quote_ok": true
+        },
+        {
+          "claim": "Replica có cùng giá và cùng updated_at với máy chính cho sản phẩm 31.",
+          "file": "replica.txt",
+          "quote": "31  Laptop Pro 14    30990000  2026-12-22 09:00:00",
+          "quote_ok": true
+        },
+        {
+          "claim": "Tại lúc chụp, replica không trễ. Ảnh chụp không ghi thời điểm, nên chưa loại trừ được việc replica từng trễ khi sự cố xảy ra. Nếu dữ liệu này đúng là giá mới, nguyên nhân có thể nằm ở lớp phía trên database, chẳng hạn cache, nhưng đây mới là giả thuyết.",
+          "file": "replica.txt",
+          "quote": "Seconds_Behind_Source: 0",
+          "quote_ok": true
+        }
+      ],
+      "missing": "1) Cấu hình và code cache giá sản phẩm: TTL, có xoá hoặc cập nhật cache khi admin sửa giá không, kể cả cache ở CDN, trang hay trình duyệt. 2) Giá đang nằm trong cache so với giá trong database của các sản phẩm bị báo. 3) Log trang quản trị: sản phẩm nào được sửa, giá mới là bao nhiêu, sửa lúc nào, ghi có thành công không. 4) Web đọc giá từ máy chính, replica hay cache. 5) Lịch sử độ trễ replica quanh thời điểm sự cố. 6) Các job đồng bộ giá chạy theo lịch và múi giờ của chúng, nếu có. Thư mục được cấp chỉ có dữ liệu mẫu và độ trễ replica, không có phiên, lock, slow query hay schema."
+    },
+    "seconds": 11.4,
+    "calls": 1,
+    "tokens_in": 14429,
+    "tokens_out": 1247,
+    "usd": 0.0185926,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/main.txt"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/replica.txt"
+        }
+      }
+    ],
+    "source": "db"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "cache_giu_ban_cu",
+      "findings": [
+        {
+          "claim": "Cache sản phẩm đang bật, nên giá có thể được trả từ cache thay vì đọc lại database.",
+          "file": "product-service.yml",
+          "quote": "    enabled: true",
+          "quote_ok": true
+        },
+        {
+          "claim": "Cache không bị xoá khi sản phẩm được cập nhật, nên sau khi sửa giá, bản cũ vẫn được dùng cho tới khi hết hạn.",
+          "file": "product-service.yml",
+          "quote": "    evict-on-update: false",
+          "quote_ok": true
+        },
+        {
+          "claim": "TTL 24 giờ khớp với triệu chứng có sản phẩm tới hôm sau mới đổi giá.",
+          "file": "product-service.yml",
+          "quote": "    ttl: 24h",
+          "quote_ok": true
+        },
+        {
+          "claim": "Hệ thống đọc từ replica nên replica trễ cũng có thể làm hiện giá cũ. Cấu hình không cho biết độ trễ thực tế. Đây là khả năng phụ, kém phù hợp hơn cache với mức trễ tới cả ngày.",
+          "file": "product-service.yml",
+          "quote": "      url: jdbc:mysql://db-replica:3306/laptopshop",
+          "quote_ok": true
+        },
+        {
+          "claim": "Không có thay đổi cấu hình trong 30 ngày, nên thiết lập cache này đã có từ trước ngày báo sự cố, không phải do một lần đổi cấu hình gần đây.",
+          "file": "changes.txt",
+          "quote": "30 ngày qua không có thay đổi cấu hình.",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Kết luận dựa trên cấu hình, chưa được kiểm chứng lúc chạy. Để xác nhận: (1) xem code cập nhật giá ở trang quản trị có tự xoá cache ngoài cờ evict-on-update không; (2) với một sản phẩm đang lỗi, so giá trong db-main, db-replica và cache; (3) xem độ trễ replication của db-replica quanh ngày 23/12/2026. Hướng sửa: bật evict-on-update và cân nhắc giảm TTL. Khi nạp lại cache ngay sau cập nhật, cần tránh đọc phải giá cũ từ replica."
+    },
+    "seconds": 11.4,
+    "calls": 1,
+    "tokens_in": 14438,
+    "tokens_out": 1296,
+    "usd": 0.0191927,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/product-service.yml"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/changes.txt"
+        }
+      }
+    ],
+    "source": "config"
+  }
+]

@@ -1,0 +1,209 @@
+[
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Lúc 11:42, POST /orders trả 500 sau khoảng 5 giây vì không mượn được kết nối từ HikariPool-1 trong thời hạn 5000ms. Đây là triệu chứng pool không còn kết nối rảnh, chưa cho biết vì sao.",
+          "file": "order-service.log",
+          "quote": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Lỗi không chỉ ở đặt hàng: GET /orders/90544 cũng trả 500 với cùng thông báo pool.",
+          "file": "order-service.log",
+          "quote": "2026-12-17 11:42:09 ERROR [req-6121] GET /orders/90544 500 5001ms",
+          "quote_ok": true
+        },
+        {
+          "claim": "Bản 2.15.0 khởi động lúc 08:00 và đến 11:42 mới thấy lỗi. Log trích không ghi gì về số kết nối đang dùng hay ai đang giữ kết nối trong khoảng này.",
+          "file": "order-service.log",
+          "quote": "2026-12-17 08:00:12 INFO  [main] order-service 2.15.0 khởi động xong",
+          "quote_ok": true
+        },
+        {
+          "claim": "Sau khi khởi động lại lúc 11:50, đặt hàng thành công trở lại (201, 89ms). Điều này khớp với việc kết nối bị tích tụ (nghi rò rỉ), nhưng chưa loại trừ được giao dịch giữ lock lâu, database hoặc dịch vụ được gọi bị chậm, hay pool quá nhỏ.",
+          "file": "order-service.log",
+          "quote": "2026-12-17 11:51:00 INFO  [req-6200] POST /orders 201 89ms",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Giả thuyết đáng kiểm tra đầu tiên là rò rỉ kết nối (ro_ri_ket_noi), nhưng chưa được xác nhận. Cần xem thêm:\n1) Metric HikariCP (active, idle, pending, max) từ 08:00 đến 11:50. Nếu active tăng dần và không giảm khi ít tải thì nghiêng về rò rỉ. Nếu chỉ tăng vọt theo tải thì nghiêng về pool nhỏ hoặc xử lý chậm.\n2) Phía database: danh sách phiên, lock wait, giao dịch chạy lâu và slow query quanh 11:42. Phiên idle giữ lâu gợi ý rò rỉ, phiên chờ lock gợi ý giu_lock_lau.\n3) Diff mã nguồn và cấu hình của bản phát hành thứ Ba (15/12), nhất là chỗ mượn Connection mà không đóng, phạm vi @Transactional, lời gọi dịch vụ ngoài bên trong giao dịch, và maximumPoolSize.\n4) Bật leakDetectionThreshold hoặc lấy thread dump khi lỗi tái diễn, trước khi khởi động lại.\n5) Log đầy đủ hơn: file hiện chỉ có vài dòng và một lần lỗi, chưa thấy được chu kỳ \"vài giờ lại bị\" hay phiên bản trước 2.15.0."
+    },
+    "seconds": 12.4,
+    "calls": 1,
+    "tokens_in": 14432,
+    "tokens_out": 1544,
+    "usd": 0.021793,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/order-service.log"
+        }
+      }
+    ],
+    "source": "log"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Lúc 11:42 order_svc có 50 phiên trong processlist. Đây là ảnh chụp tại một thời điểm và file không cho biết lúc đó đơn hàng có đang lỗi hay không.",
+          "file": "status-1142.txt",
+          "quote": "-- Chụp lúc 11:42, SHOW FULL PROCESSLIST lọc theo order_svc: 50 phiên",
+          "quote_ok": true
+        },
+        {
+          "claim": "Có phiên đã Sleep 12930 giây (khoảng 3,6 giờ) mà không chạy câu lệnh nào. Điều này phù hợp với giả thuyết kết nối bị mượn mà không trả (rò rỉ), đang là giả thuyết đáng nghi nhất. Kết nối rảnh nằm trong pool cũng hiện y như vậy, nên chưa chứng minh được.",
+          "file": "status-1142.txt",
+          "quote": "5101       order_svc  Sleep    12930        NULL   NULL",
+          "quote_ok": true
+        },
+        {
+          "claim": "Cả phiên mới nhất cũng đã rảnh gần 10 phút (598 giây), tức là trong 50 phiên không phiên nào chạy truy vấn gần đây. Nếu lúc đó vẫn có khách đặt hàng thì đây là dấu hiệu các kết nối đang bị giữ và không được dùng lại. Nếu không có tải thì đây có thể là trạng thái bình thường.",
+          "file": "status-1142.txt",
+          "quote": "5150       order_svc  Sleep    598          NULL   NULL",
+          "quote_ok": true
+        },
+        {
+          "claim": "Không có giao dịch đang mở hay lock đang chờ, nên tại thời điểm chụp không thấy dấu hiệu giao dịch dài giữ lock.",
+          "file": "status-1142.txt",
+          "quote": "-- INNODB: không có giao dịch đang mở, không có lock đang chờ",
+          "quote_ok": true
+        },
+        {
+          "claim": "Database còn dư kết nối (74/500), nên tại thời điểm chụp không chạm giới hạn max_connections. Nếu có cạn kết nối thì khả năng nằm ở pool phía order-service.",
+          "file": "status-1142.txt",
+          "quote": "-- Threads_connected 74 / max_connections 500",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Nghi nhất là ro_ri_ket_noi, nhưng chỉ từ ảnh chụp database thì chưa loại trừ được pool rảnh bình thường hoặc pool quá nhỏ. Cần xem thêm:\n1. Log order-service quanh lúc lỗi 500: nguyên văn lỗi kết nối (ví dụ hết thời gian chờ lấy kết nối từ pool), số active/idle/pending của pool, và cảnh báo rò rỉ nếu có.\n2. Cấu hình pool: kích thước tối đa (có đúng là 50 không), minimum idle, max lifetime, leak detection. Nếu pool có max lifetime ngắn hơn 3,6 giờ (ví dụ mặc định 30 phút của HikariCP, nếu hệ thống dùng nó) mà phiên vẫn sống, thì nhiều khả năng kết nối đang bị mượn chưa trả.\n3. Diff mã nguồn của bản phát hành hôm thứ Ba: chỗ lấy kết nối hoặc mở session mà không đóng, nhất là ở nhánh ngoại lệ của luồng đặt hàng; cả thay đổi cấu hình pool.\n4. Metric theo thời gian: số kết nối active của pool và lưu lượng đơn hàng từ lần khởi động lại đến lúc lỗi. Active tăng dần và không giảm khi vắng tải là dấu hiệu rò rỉ.\n5. Thread dump lúc đang lỗi, và xác nhận 11:42 có nằm trong đợt lỗi hay không."
+    },
+    "seconds": 17.3,
+    "calls": 1,
+    "tokens_in": 14489,
+    "tokens_out": 2136,
+    "usd": 0.0275783,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/status-1142.txt"
+        }
+      }
+    ],
+    "source": "db"
+  },
+  {
+    "status": "ok",
+    "error": null,
+    "data": {
+      "cause": "khong_du_bang_chung",
+      "findings": [
+        {
+          "claim": "Bản 2.15.0 (thêm chức năng xuất hoá đơn) được triển khai ngày 15/12, tức thứ Ba, khớp với thời điểm sự cố bắt đầu theo mô tả. File cấu hình không đổi trong bản này, nên nếu lỗi do bản phát hành thì nhiều khả năng nằm ở code.",
+          "file": "changes.txt",
+          "quote": "2026-12-15  order-service  image 2.14.2 -> 2.15.0 (thêm chức năng xuất hoá đơn, không đổi file cấu hình)",
+          "quote_ok": true
+        },
+        {
+          "claim": "Tải sáng 17/12 ổn định, không có cao điểm, nên tăng tải đột biến khó là nguyên nhân.",
+          "file": "capacity.txt",
+          "quote": "Lượng request sáng 17/12: ổn định khoảng 35 rps, không có cao điểm",
+          "quote_ok": true
+        },
+        {
+          "claim": "Pool tối đa 50 kết nối. Chưa có dấu hiệu pool quá nhỏ so với tải, nhưng không có thời gian giữ kết nối nên chưa loại trừ hẳn được. Lỗi hết sau khi khởi động lại rồi tái diễn sau vài giờ gợi ý rò rỉ kết nối, nhưng đây mới là giả thuyết.",
+          "file": "order-service.yml",
+          "quote": "maximum-pool-size: 50",
+          "quote_ok": true
+        },
+        {
+          "claim": "Phát hiện rò rỉ kết nối của Hikari đang tắt (0), nên cấu hình hiện tại không tạo ra cảnh báo chỉ ra chỗ code giữ kết nối.",
+          "file": "order-service.yml",
+          "quote": "leak-detection-threshold: 0",
+          "quote_ok": true
+        }
+      ],
+      "missing": "Giả thuyết hàng đầu là rò rỉ kết nối (ro_ri_ket_noi) trong chức năng xuất hoá đơn, nhưng chưa đủ bằng chứng. Chưa loại trừ được giao dịch dài giữ lock (giu_lock_lau), truy vấn chậm do thiếu index, hay database gặp vấn đề. Cần xem thêm:\n1. Log order-service quanh lúc lỗi: thông báo và stack trace đầy đủ, ví dụ \"Connection is not available, request timed out\" kèm số active/idle/waiting.\n2. Metric Hikari (active, pending, thời gian giữ kết nối) từ lúc khởi động đến lúc lỗi. Nếu active tăng dần và không giảm thì là rò rỉ.\n3. Diff code 2.14.2 -> 2.15.0, nhất là phần xuất hoá đơn: getConnection không đóng, ResultSet/Stream không đóng, @Transactional bao cả I/O chậm.\n4. Phía MySQL: processlist, trạng thái InnoDB (lock wait, giao dịch dài), slow query log, max_connections, dung lượng đĩa.\nCó thể bật leak-detection-threshold (ví dụ 30000 ms) để bắt stack trace của chỗ giữ kết nối lâu."
+    },
+    "seconds": 12.5,
+    "calls": 1,
+    "tokens_in": 14788,
+    "tokens_out": 1688,
+    "usd": 0.0243216,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "tools_available": [
+      "Glob",
+      "Grep",
+      "Read",
+      "StructuredOutput"
+    ],
+    "tools_used": [
+      {
+        "tool": "Glob",
+        "input": {
+          "pattern": "**/*"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/order-service.yml"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/changes.txt"
+        }
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<nguồn>/capacity.txt"
+        }
+      }
+    ],
+    "source": "config"
+  }
+]

@@ -1,0 +1,573 @@
+{
+  "incident": "INC-03",
+  "faults": [],
+  "status": "dat",
+  "stop": "dat",
+  "best_round": 2,
+  "final": {
+    "cause": "khong_du_bang_chung",
+    "sentences": [
+      {
+        "section": "su_viec",
+        "text": "Trong khung giờ cao điểm 20:00–21:00, có yêu cầu đặt hàng trả lỗi 500 sau khoảng 5 giây, ví dụ lúc 20:04:51 ngày 16/12.",
+        "sources": [
+          "log:2",
+          "config:3"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Log ghi lỗi không mượn được kết nối từ pool trong 5000ms.",
+        "sources": [
+          "log:3"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Đến 21:30 thời gian xử lý đã về 90ms, và log không ghi việc khởi động lại hay can thiệp nào.",
+        "sources": [
+          "log:5"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Giả thuyết hàng đầu, chưa được chứng minh, là pool tối đa 10 kết nối quá nhỏ cho tải cao điểm khoảng 350 rps, so với 40 rps ngày thường.",
+        "sources": [
+          "log:3",
+          "config:1",
+          "config:3"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Giả thuyết cạnh tranh là dịch vụ thanh toán (timeout 10 giây) hoặc kho (timeout 5 giây) chậm trong lúc code đang giữ kết nối làm cạn pool, nhưng chưa biết code có làm vậy không.",
+        "sources": [
+          "config:5"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Lỗi cạn pool chưa cho biết vì sao pool cạn, nên cũng chưa loại trừ được rò rỉ kết nối, giữ lock lâu, thiếu index hay hết đĩa.",
+        "sources": [
+          "log:3",
+          "config:thieu"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Ảnh chụp lúc 20:05 cho thấy 10 phiên của dịch vụ đặt hàng đều đang chạy lệnh, làm khả năng rò rỉ thấp đi, nhưng đây chỉ là một thời điểm và chưa xác nhận được đúng tối xảy ra sự cố.",
+        "sources": [
+          "db:1",
+          "db:4",
+          "db:thieu"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Cũng trong ảnh chụp đó không thấy lock đang chờ, giao dịch dài hay lệnh chạy chậm (p95 18ms), nên chưa có dấu hiệu ủng hộ giả thuyết giữ lock lâu hoặc thiếu index.",
+        "sources": [
+          "db:2"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần lấy thêm số đo pool (đang dùng, đang chờ, thời gian giữ kết nối), phạm vi giao dịch trong code, độ trễ thanh toán và kho, cùng slow query, lock và dung lượng đĩa của tối 16/12.",
+        "sources": [
+          "log:thieu",
+          "config:5",
+          "config:thieu",
+          "db:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Có thể thử tăng pool trên mức 10 bằng thử tải trước đợt cao điểm, nhưng chưa nên coi đó là cách khắc phục đã được xác nhận.",
+        "sources": [
+          "config:1",
+          "config:3",
+          "config:4"
+        ]
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "report": {
+        "cause": "pool_qua_nho",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Trong giờ cao điểm, yêu cầu đặt hàng trả lỗi 500 sau khoảng 5 giây, ví dụ lúc 20:04:51 ngày 16/12.",
+            "sources": [
+              "log:2"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Log ghi lỗi không mượn được kết nối từ pool trong 5000ms.",
+            "sources": [
+              "log:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Đến 21:30 thời gian xử lý đã về 90ms, và log không ghi việc khởi động lại hay can thiệp nào.",
+            "sources": [
+              "log:5"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Nguyên nhân nhiều khả năng nhất là pool tối đa 10 kết nối quá nhỏ cho tải cao điểm khoảng 350 rps, so với 40 rps ngày thường.",
+            "sources": [
+              "log:3",
+              "config:1",
+              "config:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Ảnh chụp database lúc 20:05 cho thấy đúng 10 phiên của dịch vụ đặt hàng, tất cả đang chạy lệnh và không phiên nào nằm im, nên khả năng rò rỉ kết nối thấp.",
+            "sources": [
+              "db:1",
+              "db:4",
+              "config:1"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Tại thời điểm chụp không có lock đang chờ hay giao dịch dài, và thời gian mỗi câu lệnh ở mức p95 là 18ms.",
+            "sources": [
+              "db:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Máy database chưa chạm giới hạn, với 34 trên 500 kết nối và CPU 22%.",
+            "sources": [
+              "db:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Kết luận này chưa được chứng minh chắc chắn, vì chưa có số đo thời gian giữ kết nối và chưa xác nhận ảnh chụp đúng vào tối xảy ra sự cố.",
+            "sources": [
+              "config:3",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Nên tăng kích thước pool lên trên 10 trước các đợt cao điểm, và thử tải để chọn giá trị phù hợp.",
+            "sources": [
+              "config:1",
+              "config:3",
+              "db:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy thêm số đo pool (đang dùng, đang chờ, thời gian giữ kết nối), ngày chụp ảnh database và phạm vi giao dịch khi gọi dịch vụ thanh toán và kho, để xác nhận nguyên nhân.",
+            "sources": [
+              "db:thieu",
+              "config:5",
+              "config:thieu"
+            ]
+          }
+        ]
+      },
+      "score": 0.745,
+      "scores": {
+        "nguon": 0.9,
+        "nguyen_nhan": 0.5,
+        "day_du": 0.5,
+        "de_xuat": 1,
+        "ro_rang": 1
+      },
+      "flags": {
+        "1": {
+          "by": [
+            "người chấm"
+          ],
+          "why": "Câu chỉ dẫn log:2. log:2 nói POST /orders trả 500 sau khoảng 5 giây lúc 20:04:51, không nói đây là giờ cao điểm. Khung giờ cao điểm 20:00–21:00 nằm ở config:3, câu này không dẫn."
+        }
+      },
+      "issues": [
+        "Câu 1: thêm nguồn config:3 cho ý \"giờ cao điểm\", hoặc bỏ cụm này khỏi câu.",
+        "Phần nguyên nhân: nói rõ pool_qua_nho mới là giả thuyết hàng đầu và nêu tên các khả năng chưa loại trừ (config:thieu: rò rỉ kết nối, giữ lock lâu, thiếu index, dịch vụ đích chậm nếu gọi trong giao dịch, hết đĩa). Ảnh chụp database chỉ là một thời điểm (db:4), và lỗi cạn pool chưa cho biết vì sao pool cạn (log:3).",
+        "Phần nguyên nhân: đưa khả năng payment (timeout 10 giây) hoặc inventory (5 giây) chậm trong lúc code đang giữ kết nối làm cạn pool (config:5) thành một giả thuyết cạnh tranh, không chỉ nhắc như số đo cần lấy ở câu 10. Ghi kèm là chưa biết code có làm vậy không."
+      ],
+      "passed": false
+    },
+    {
+      "round": 2,
+      "report": {
+        "cause": "khong_du_bang_chung",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Trong khung giờ cao điểm 20:00–21:00, có yêu cầu đặt hàng trả lỗi 500 sau khoảng 5 giây, ví dụ lúc 20:04:51 ngày 16/12.",
+            "sources": [
+              "log:2",
+              "config:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Log ghi lỗi không mượn được kết nối từ pool trong 5000ms.",
+            "sources": [
+              "log:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Đến 21:30 thời gian xử lý đã về 90ms, và log không ghi việc khởi động lại hay can thiệp nào.",
+            "sources": [
+              "log:5"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Giả thuyết hàng đầu, chưa được chứng minh, là pool tối đa 10 kết nối quá nhỏ cho tải cao điểm khoảng 350 rps, so với 40 rps ngày thường.",
+            "sources": [
+              "log:3",
+              "config:1",
+              "config:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Giả thuyết cạnh tranh là dịch vụ thanh toán (timeout 10 giây) hoặc kho (timeout 5 giây) chậm trong lúc code đang giữ kết nối làm cạn pool, nhưng chưa biết code có làm vậy không.",
+            "sources": [
+              "config:5"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Lỗi cạn pool chưa cho biết vì sao pool cạn, nên cũng chưa loại trừ được rò rỉ kết nối, giữ lock lâu, thiếu index hay hết đĩa.",
+            "sources": [
+              "log:3",
+              "config:thieu"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Ảnh chụp lúc 20:05 cho thấy 10 phiên của dịch vụ đặt hàng đều đang chạy lệnh, làm khả năng rò rỉ thấp đi, nhưng đây chỉ là một thời điểm và chưa xác nhận được đúng tối xảy ra sự cố.",
+            "sources": [
+              "db:1",
+              "db:4",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Cũng trong ảnh chụp đó không thấy lock đang chờ, giao dịch dài hay lệnh chạy chậm (p95 18ms), nên chưa có dấu hiệu ủng hộ giả thuyết giữ lock lâu hoặc thiếu index.",
+            "sources": [
+              "db:2"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy thêm số đo pool (đang dùng, đang chờ, thời gian giữ kết nối), phạm vi giao dịch trong code, độ trễ thanh toán và kho, cùng slow query, lock và dung lượng đĩa của tối 16/12.",
+            "sources": [
+              "log:thieu",
+              "config:5",
+              "config:thieu",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Có thể thử tăng pool trên mức 10 bằng thử tải trước đợt cao điểm, nhưng chưa nên coi đó là cách khắc phục đã được xác nhận.",
+            "sources": [
+              "config:1",
+              "config:3",
+              "config:4"
+            ]
+          }
+        ]
+      },
+      "score": 1.0,
+      "scores": {
+        "nguon": 1.0,
+        "nguyen_nhan": 1,
+        "day_du": 1,
+        "de_xuat": 1,
+        "ro_rang": 1
+      },
+      "flags": {},
+      "issues": [],
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "pool_qua_nho",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Trong giờ cao điểm, yêu cầu đặt hàng trả lỗi 500 sau khoảng 5 giây, ví dụ lúc 20:04:51 ngày 16/12.",
+            "sources": [
+              "log:2"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Log ghi lỗi không mượn được kết nối từ pool trong 5000ms.",
+            "sources": [
+              "log:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Đến 21:30 thời gian xử lý đã về 90ms, và log không ghi việc khởi động lại hay can thiệp nào.",
+            "sources": [
+              "log:5"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Nguyên nhân nhiều khả năng nhất là pool tối đa 10 kết nối quá nhỏ cho tải cao điểm khoảng 350 rps, so với 40 rps ngày thường.",
+            "sources": [
+              "log:3",
+              "config:1",
+              "config:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Ảnh chụp database lúc 20:05 cho thấy đúng 10 phiên của dịch vụ đặt hàng, tất cả đang chạy lệnh và không phiên nào nằm im, nên khả năng rò rỉ kết nối thấp.",
+            "sources": [
+              "db:1",
+              "db:4",
+              "config:1"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Tại thời điểm chụp không có lock đang chờ hay giao dịch dài, và thời gian mỗi câu lệnh ở mức p95 là 18ms.",
+            "sources": [
+              "db:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Máy database chưa chạm giới hạn, với 34 trên 500 kết nối và CPU 22%.",
+            "sources": [
+              "db:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Kết luận này chưa được chứng minh chắc chắn, vì chưa có số đo thời gian giữ kết nối và chưa xác nhận ảnh chụp đúng vào tối xảy ra sự cố.",
+            "sources": [
+              "config:3",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Nên tăng kích thước pool lên trên 10 trước các đợt cao điểm, và thử tải để chọn giá trị phù hợp.",
+            "sources": [
+              "config:1",
+              "config:3",
+              "db:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy thêm số đo pool (đang dùng, đang chờ, thời gian giữ kết nối), ngày chụp ảnh database và phạm vi giao dịch khi gọi dịch vụ thanh toán và kho, để xác nhận nguyên nhân.",
+            "sources": [
+              "db:thieu",
+              "config:5",
+              "config:thieu"
+            ]
+          }
+        ]
+      },
+      "seconds": 13.6,
+      "calls": 1,
+      "tokens_in": 6199,
+      "tokens_out": 2130,
+      "usd": 0.0396219,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "write1"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "unsupported": [
+          {
+            "n": 1,
+            "why": "Câu chỉ dẫn log:2. log:2 nói POST /orders trả 500 sau khoảng 5 giây lúc 20:04:51, không nói đây là giờ cao điểm. Khung giờ cao điểm 20:00–21:00 nằm ở config:3, câu này không dẫn."
+          }
+        ],
+        "scores": {
+          "nguyen_nhan": 0.5,
+          "day_du": 0.5,
+          "de_xuat": 1,
+          "ro_rang": 1
+        },
+        "issues": [
+          "Câu 1: thêm nguồn config:3 cho ý \"giờ cao điểm\", hoặc bỏ cụm này khỏi câu.",
+          "Phần nguyên nhân: nói rõ pool_qua_nho mới là giả thuyết hàng đầu và nêu tên các khả năng chưa loại trừ (config:thieu: rò rỉ kết nối, giữ lock lâu, thiếu index, dịch vụ đích chậm nếu gọi trong giao dịch, hết đĩa). Ảnh chụp database chỉ là một thời điểm (db:4), và lỗi cạn pool chưa cho biết vì sao pool cạn (log:3).",
+          "Phần nguyên nhân: đưa khả năng payment (timeout 10 giây) hoặc inventory (5 giây) chậm trong lúc code đang giữ kết nối làm cạn pool (config:5) thành một giả thuyết cạnh tranh, không chỉ nhắc như số đo cần lấy ở câu 10. Ghi kèm là chưa biết code có làm vậy không."
+        ]
+      },
+      "seconds": 18.9,
+      "calls": 1,
+      "tokens_in": 7608,
+      "tokens_out": 2641,
+      "usd": 0.049779000000000004,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "judge1"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "khong_du_bang_chung",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Trong khung giờ cao điểm 20:00–21:00, có yêu cầu đặt hàng trả lỗi 500 sau khoảng 5 giây, ví dụ lúc 20:04:51 ngày 16/12.",
+            "sources": [
+              "log:2",
+              "config:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Log ghi lỗi không mượn được kết nối từ pool trong 5000ms.",
+            "sources": [
+              "log:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Đến 21:30 thời gian xử lý đã về 90ms, và log không ghi việc khởi động lại hay can thiệp nào.",
+            "sources": [
+              "log:5"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Giả thuyết hàng đầu, chưa được chứng minh, là pool tối đa 10 kết nối quá nhỏ cho tải cao điểm khoảng 350 rps, so với 40 rps ngày thường.",
+            "sources": [
+              "log:3",
+              "config:1",
+              "config:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Giả thuyết cạnh tranh là dịch vụ thanh toán (timeout 10 giây) hoặc kho (timeout 5 giây) chậm trong lúc code đang giữ kết nối làm cạn pool, nhưng chưa biết code có làm vậy không.",
+            "sources": [
+              "config:5"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Lỗi cạn pool chưa cho biết vì sao pool cạn, nên cũng chưa loại trừ được rò rỉ kết nối, giữ lock lâu, thiếu index hay hết đĩa.",
+            "sources": [
+              "log:3",
+              "config:thieu"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Ảnh chụp lúc 20:05 cho thấy 10 phiên của dịch vụ đặt hàng đều đang chạy lệnh, làm khả năng rò rỉ thấp đi, nhưng đây chỉ là một thời điểm và chưa xác nhận được đúng tối xảy ra sự cố.",
+            "sources": [
+              "db:1",
+              "db:4",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Cũng trong ảnh chụp đó không thấy lock đang chờ, giao dịch dài hay lệnh chạy chậm (p95 18ms), nên chưa có dấu hiệu ủng hộ giả thuyết giữ lock lâu hoặc thiếu index.",
+            "sources": [
+              "db:2"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy thêm số đo pool (đang dùng, đang chờ, thời gian giữ kết nối), phạm vi giao dịch trong code, độ trễ thanh toán và kho, cùng slow query, lock và dung lượng đĩa của tối 16/12.",
+            "sources": [
+              "log:thieu",
+              "config:5",
+              "config:thieu",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Có thể thử tăng pool trên mức 10 bằng thử tải trước đợt cao điểm, nhưng chưa nên coi đó là cách khắc phục đã được xác nhận.",
+            "sources": [
+              "config:1",
+              "config:3",
+              "config:4"
+            ]
+          }
+        ]
+      },
+      "seconds": 14.2,
+      "calls": 1,
+      "tokens_in": 7929,
+      "tokens_out": 2214,
+      "usd": 0.047381900000000005,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "write2"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "unsupported": [],
+        "scores": {
+          "nguyen_nhan": 1,
+          "day_du": 1,
+          "de_xuat": 1,
+          "ro_rang": 1
+        },
+        "issues": []
+      },
+      "seconds": 12.3,
+      "calls": 1,
+      "tokens_in": 7779,
+      "tokens_out": 1584,
+      "usd": 0.039893,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "judge2"
+    }
+  ]
+}

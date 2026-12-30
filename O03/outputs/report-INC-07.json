@@ -1,0 +1,315 @@
+{
+  "incident": "INC-07",
+  "faults": [],
+  "status": "dat",
+  "stop": "dat",
+  "best_round": 1,
+  "final": {
+    "cause": "khong_du_bang_chung",
+    "sentences": [
+      {
+        "section": "su_viec",
+        "text": "Đơn 92010 của khách 771 được tạo thành công lúc 16:00:10 ngày 20/12/2026 và có trên máy chính, nhưng chưa xác nhận đây là khách đã báo lỗi.",
+        "sources": [
+          "log:1",
+          "db:1"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Danh sách đơn của khách này vẫn chỉ có 3 đơn lúc 16:00:13 và 16:01:20, đến 16:03:05 mới có 4 đơn, dù log không ghi đơn thứ tư có phải là 92010 hay không.",
+        "sources": [
+          "log:2",
+          "log:3",
+          "log:4"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Giả thuyết hàng đầu là replica trễ: lúc 16:01 replica chậm 148 giây so với máy chính trong khi replication vẫn chạy, khớp với việc đơn mới hiện ra muộn.",
+        "sources": [
+          "db:2",
+          "db:3",
+          "log:3",
+          "log:4"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Cấu hình chuyển giao dịch chỉ đọc sang db-replica, nhưng chưa biết API danh sách đơn có chạy trong giao dịch chỉ đọc hay không.",
+        "sources": [
+          "config:1",
+          "config:2",
+          "db:4"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Cache order-list đang tắt trong cấu hình, nhưng chưa loại trừ được cache trong code, ở gateway/CDN hoặc phía client.",
+        "sources": [
+          "config:4",
+          "db:4"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần xem code và cấu hình datasource của API danh sách đơn để biết nó đọc từ replica hay máy chính, và có đọc máy chính ngay sau khi ghi hay không.",
+        "sources": [
+          "config:1",
+          "db:4"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần lấy log request lúc khách gọi danh sách đơn, có ghi nguồn đọc, cache hit hay miss và ID các đơn trả về.",
+        "sources": [
+          "log:4",
+          "db:4",
+          "config:4"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần xác nhận khách và đơn bị báo lỗi có đúng là khách 771 và đơn 92010 hay không.",
+        "sources": [
+          "db:1",
+          "log:4"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Nếu xác nhận API đọc từ replica trong lúc trễ, cần xem số đo theo thời gian về độ trễ, tải ghi, giao dịch lớn và tài nguyên replica để tìm lý do trễ.",
+        "sources": [
+          "db:2",
+          "config:1"
+        ]
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "report": {
+        "cause": "khong_du_bang_chung",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Đơn 92010 của khách 771 được tạo thành công lúc 16:00:10 ngày 20/12/2026 và có trên máy chính, nhưng chưa xác nhận đây là khách đã báo lỗi.",
+            "sources": [
+              "log:1",
+              "db:1"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Danh sách đơn của khách này vẫn chỉ có 3 đơn lúc 16:00:13 và 16:01:20, đến 16:03:05 mới có 4 đơn, dù log không ghi đơn thứ tư có phải là 92010 hay không.",
+            "sources": [
+              "log:2",
+              "log:3",
+              "log:4"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Giả thuyết hàng đầu là replica trễ: lúc 16:01 replica chậm 148 giây so với máy chính trong khi replication vẫn chạy, khớp với việc đơn mới hiện ra muộn.",
+            "sources": [
+              "db:2",
+              "db:3",
+              "log:3",
+              "log:4"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Cấu hình chuyển giao dịch chỉ đọc sang db-replica, nhưng chưa biết API danh sách đơn có chạy trong giao dịch chỉ đọc hay không.",
+            "sources": [
+              "config:1",
+              "config:2",
+              "db:4"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Cache order-list đang tắt trong cấu hình, nhưng chưa loại trừ được cache trong code, ở gateway/CDN hoặc phía client.",
+            "sources": [
+              "config:4",
+              "db:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần xem code và cấu hình datasource của API danh sách đơn để biết nó đọc từ replica hay máy chính, và có đọc máy chính ngay sau khi ghi hay không.",
+            "sources": [
+              "config:1",
+              "db:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy log request lúc khách gọi danh sách đơn, có ghi nguồn đọc, cache hit hay miss và ID các đơn trả về.",
+            "sources": [
+              "log:4",
+              "db:4",
+              "config:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần xác nhận khách và đơn bị báo lỗi có đúng là khách 771 và đơn 92010 hay không.",
+            "sources": [
+              "db:1",
+              "log:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Nếu xác nhận API đọc từ replica trong lúc trễ, cần xem số đo theo thời gian về độ trễ, tải ghi, giao dịch lớn và tài nguyên replica để tìm lý do trễ.",
+            "sources": [
+              "db:2",
+              "config:1"
+            ]
+          }
+        ]
+      },
+      "score": 1.0,
+      "scores": {
+        "nguon": 1.0,
+        "nguyen_nhan": 1,
+        "day_du": 1,
+        "de_xuat": 1,
+        "ro_rang": 1
+      },
+      "flags": {},
+      "issues": [],
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "khong_du_bang_chung",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Đơn 92010 của khách 771 được tạo thành công lúc 16:00:10 ngày 20/12/2026 và có trên máy chính, nhưng chưa xác nhận đây là khách đã báo lỗi.",
+            "sources": [
+              "log:1",
+              "db:1"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Danh sách đơn của khách này vẫn chỉ có 3 đơn lúc 16:00:13 và 16:01:20, đến 16:03:05 mới có 4 đơn, dù log không ghi đơn thứ tư có phải là 92010 hay không.",
+            "sources": [
+              "log:2",
+              "log:3",
+              "log:4"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Giả thuyết hàng đầu là replica trễ: lúc 16:01 replica chậm 148 giây so với máy chính trong khi replication vẫn chạy, khớp với việc đơn mới hiện ra muộn.",
+            "sources": [
+              "db:2",
+              "db:3",
+              "log:3",
+              "log:4"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Cấu hình chuyển giao dịch chỉ đọc sang db-replica, nhưng chưa biết API danh sách đơn có chạy trong giao dịch chỉ đọc hay không.",
+            "sources": [
+              "config:1",
+              "config:2",
+              "db:4"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Cache order-list đang tắt trong cấu hình, nhưng chưa loại trừ được cache trong code, ở gateway/CDN hoặc phía client.",
+            "sources": [
+              "config:4",
+              "db:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần xem code và cấu hình datasource của API danh sách đơn để biết nó đọc từ replica hay máy chính, và có đọc máy chính ngay sau khi ghi hay không.",
+            "sources": [
+              "config:1",
+              "db:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy log request lúc khách gọi danh sách đơn, có ghi nguồn đọc, cache hit hay miss và ID các đơn trả về.",
+            "sources": [
+              "log:4",
+              "db:4",
+              "config:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần xác nhận khách và đơn bị báo lỗi có đúng là khách 771 và đơn 92010 hay không.",
+            "sources": [
+              "db:1",
+              "log:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Nếu xác nhận API đọc từ replica trong lúc trễ, cần xem số đo theo thời gian về độ trễ, tải ghi, giao dịch lớn và tài nguyên replica để tìm lý do trễ.",
+            "sources": [
+              "db:2",
+              "config:1"
+            ]
+          }
+        ]
+      },
+      "seconds": 9.6,
+      "calls": 1,
+      "tokens_in": 5363,
+      "tokens_out": 1335,
+      "usd": 0.028327900000000003,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "write1"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "unsupported": [],
+        "scores": {
+          "nguyen_nhan": 1,
+          "day_du": 1,
+          "de_xuat": 1,
+          "ro_rang": 1
+        },
+        "issues": []
+      },
+      "seconds": 9.0,
+      "calls": 1,
+      "tokens_in": 6738,
+      "tokens_out": 1154,
+      "usd": 0.031429,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "judge1"
+    }
+  ]
+}

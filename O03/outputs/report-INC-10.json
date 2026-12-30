@@ -1,0 +1,349 @@
+{
+  "incident": "INC-10",
+  "faults": [],
+  "status": "dat",
+  "stop": "dat",
+  "best_round": 1,
+  "final": {
+    "cause": "khong_du_bang_chung",
+    "sentences": [
+      {
+        "section": "su_viec",
+        "text": "Báo cáo tuần 14/12 - 20/12 được tạo lúc 01:00 ngày 21/12, lấy 18204 đơn ở ba trạng thái PAID, SHIPPED, DONE và không ghi nhận lỗi.",
+        "sources": [
+          "log:1",
+          "log:2",
+          "log:3"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Truy vấn chạy tay trên database ngày 22/12 cho tổng 412880500000 với 18204 đơn, khớp với số trên báo cáo tuần.",
+        "sources": [
+          "db:1",
+          "db:2",
+          "db:3"
+        ]
+      },
+      {
+        "section": "su_viec",
+        "text": "Chưa có file số liệu của kế toán, nên chưa biết kế toán cao hơn hay thấp hơn và chưa biết số nào đúng.",
+        "sources": [
+          "db:2",
+          "db:3"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Một giả thuyết chưa kiểm chứng là kế toán tính theo bộ trạng thái hoặc cách xử lý hoàn, huỷ khác với báo cáo.",
+        "sources": [
+          "config:1",
+          "log:2"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Một giả thuyết khác là đơn đổi trạng thái sau khi job chạy, do thanh toán muộn, huỷ hoặc hoàn, mà báo cáo không được tính lại.",
+        "sources": [
+          "config:3",
+          "log:1"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Lệch múi giờ hoặc mốc chốt kỳ chưa thể xác nhận hay loại trừ, vì job dùng Asia/Ho_Chi_Minh và database đặt +07:00 nhưng chưa biết kế toán cắt kỳ thế nào.",
+        "sources": [
+          "config:2",
+          "db:4"
+        ]
+      },
+      {
+        "section": "nguyen_nhan",
+        "text": "Cấu hình không thay đổi trong 30 ngày qua, nhưng điều này không loại trừ thay đổi về code hoặc dữ liệu.",
+        "sources": [
+          "config:4"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần lấy số liệu của kế toán theo ngày và theo mã đơn để đối chiếu từng đơn, xác định chiều lệch và đơn nào gây lệch.",
+        "sources": [
+          "db:thieu",
+          "log:thieu",
+          "config:thieu",
+          "db:3"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần hỏi kế toán định nghĩa doanh thu gồm trạng thái được tính, ngày ghi nhận, hoàn huỷ, giảm giá, thuế, phí vận chuyển, múi giờ và giờ chốt kỳ.",
+        "sources": [
+          "config:1",
+          "config:2",
+          "db:4",
+          "db:thieu"
+        ]
+      },
+      {
+        "section": "de_xuat",
+        "text": "Cần xem câu truy vấn hoặc code của job để biết cột ngày và mốc đầu cuối kỳ, đồng thời xem lịch sử đổi trạng thái đơn sau 01:00 ngày 21/12.",
+        "sources": [
+          "db:1",
+          "config:3",
+          "log:thieu",
+          "config:thieu"
+        ]
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "report": {
+        "cause": "khong_du_bang_chung",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Báo cáo tuần 14/12 - 20/12 được tạo lúc 01:00 ngày 21/12, lấy 18204 đơn ở ba trạng thái PAID, SHIPPED, DONE và không ghi nhận lỗi.",
+            "sources": [
+              "log:1",
+              "log:2",
+              "log:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Truy vấn chạy tay trên database ngày 22/12 cho tổng 412880500000 với 18204 đơn, khớp với số trên báo cáo tuần.",
+            "sources": [
+              "db:1",
+              "db:2",
+              "db:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Chưa có file số liệu của kế toán, nên chưa biết kế toán cao hơn hay thấp hơn và chưa biết số nào đúng.",
+            "sources": [
+              "db:2",
+              "db:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Một giả thuyết chưa kiểm chứng là kế toán tính theo bộ trạng thái hoặc cách xử lý hoàn, huỷ khác với báo cáo.",
+            "sources": [
+              "config:1",
+              "log:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Một giả thuyết khác là đơn đổi trạng thái sau khi job chạy, do thanh toán muộn, huỷ hoặc hoàn, mà báo cáo không được tính lại.",
+            "sources": [
+              "config:3",
+              "log:1"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Lệch múi giờ hoặc mốc chốt kỳ chưa thể xác nhận hay loại trừ, vì job dùng Asia/Ho_Chi_Minh và database đặt +07:00 nhưng chưa biết kế toán cắt kỳ thế nào.",
+            "sources": [
+              "config:2",
+              "db:4"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Cấu hình không thay đổi trong 30 ngày qua, nhưng điều này không loại trừ thay đổi về code hoặc dữ liệu.",
+            "sources": [
+              "config:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy số liệu của kế toán theo ngày và theo mã đơn để đối chiếu từng đơn, xác định chiều lệch và đơn nào gây lệch.",
+            "sources": [
+              "db:thieu",
+              "log:thieu",
+              "config:thieu",
+              "db:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần hỏi kế toán định nghĩa doanh thu gồm trạng thái được tính, ngày ghi nhận, hoàn huỷ, giảm giá, thuế, phí vận chuyển, múi giờ và giờ chốt kỳ.",
+            "sources": [
+              "config:1",
+              "config:2",
+              "db:4",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần xem câu truy vấn hoặc code của job để biết cột ngày và mốc đầu cuối kỳ, đồng thời xem lịch sử đổi trạng thái đơn sau 01:00 ngày 21/12.",
+            "sources": [
+              "db:1",
+              "config:3",
+              "log:thieu",
+              "config:thieu"
+            ]
+          }
+        ]
+      },
+      "score": 0.925,
+      "scores": {
+        "nguon": 1.0,
+        "nguyen_nhan": 1,
+        "day_du": 0.5,
+        "de_xuat": 1,
+        "ro_rang": 1
+      },
+      "flags": {},
+      "issues": [
+        "day_du: ở câu 5 (hoặc một câu ngay sau), nêu bằng chứng trái chiều. Truy vấn chạy tay ngày 22/12 vẫn ra 18204 đơn và khớp với báo cáo (db:1, db:2, db:3), nên chưa thấy dấu hiệu thay đổi trạng thái giữa lúc job chạy và 22/12 làm lệch tổng. Giả thuyết này vẫn còn mở với các thay đổi sau 22/12, hoặc nếu kế toán chốt số theo dữ liệu khác."
+      ],
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "cause": "khong_du_bang_chung",
+        "sentences": [
+          {
+            "section": "su_viec",
+            "text": "Báo cáo tuần 14/12 - 20/12 được tạo lúc 01:00 ngày 21/12, lấy 18204 đơn ở ba trạng thái PAID, SHIPPED, DONE và không ghi nhận lỗi.",
+            "sources": [
+              "log:1",
+              "log:2",
+              "log:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Truy vấn chạy tay trên database ngày 22/12 cho tổng 412880500000 với 18204 đơn, khớp với số trên báo cáo tuần.",
+            "sources": [
+              "db:1",
+              "db:2",
+              "db:3"
+            ]
+          },
+          {
+            "section": "su_viec",
+            "text": "Chưa có file số liệu của kế toán, nên chưa biết kế toán cao hơn hay thấp hơn và chưa biết số nào đúng.",
+            "sources": [
+              "db:2",
+              "db:3"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Một giả thuyết chưa kiểm chứng là kế toán tính theo bộ trạng thái hoặc cách xử lý hoàn, huỷ khác với báo cáo.",
+            "sources": [
+              "config:1",
+              "log:2"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Một giả thuyết khác là đơn đổi trạng thái sau khi job chạy, do thanh toán muộn, huỷ hoặc hoàn, mà báo cáo không được tính lại.",
+            "sources": [
+              "config:3",
+              "log:1"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Lệch múi giờ hoặc mốc chốt kỳ chưa thể xác nhận hay loại trừ, vì job dùng Asia/Ho_Chi_Minh và database đặt +07:00 nhưng chưa biết kế toán cắt kỳ thế nào.",
+            "sources": [
+              "config:2",
+              "db:4"
+            ]
+          },
+          {
+            "section": "nguyen_nhan",
+            "text": "Cấu hình không thay đổi trong 30 ngày qua, nhưng điều này không loại trừ thay đổi về code hoặc dữ liệu.",
+            "sources": [
+              "config:4"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần lấy số liệu của kế toán theo ngày và theo mã đơn để đối chiếu từng đơn, xác định chiều lệch và đơn nào gây lệch.",
+            "sources": [
+              "db:thieu",
+              "log:thieu",
+              "config:thieu",
+              "db:3"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần hỏi kế toán định nghĩa doanh thu gồm trạng thái được tính, ngày ghi nhận, hoàn huỷ, giảm giá, thuế, phí vận chuyển, múi giờ và giờ chốt kỳ.",
+            "sources": [
+              "config:1",
+              "config:2",
+              "db:4",
+              "db:thieu"
+            ]
+          },
+          {
+            "section": "de_xuat",
+            "text": "Cần xem câu truy vấn hoặc code của job để biết cột ngày và mốc đầu cuối kỳ, đồng thời xem lịch sử đổi trạng thái đơn sau 01:00 ngày 21/12.",
+            "sources": [
+              "db:1",
+              "config:3",
+              "log:thieu",
+              "config:thieu"
+            ]
+          }
+        ]
+      },
+      "seconds": 7.5,
+      "calls": 1,
+      "tokens_in": 5776,
+      "tokens_out": 1134,
+      "usd": 0.0279699,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "write1"
+    },
+    {
+      "status": "ok",
+      "error": null,
+      "data": {
+        "unsupported": [],
+        "scores": {
+          "nguyen_nhan": 1,
+          "day_du": 0.5,
+          "de_xuat": 1,
+          "ro_rang": 1
+        },
+        "issues": [
+          "day_du: ở câu 5 (hoặc một câu ngay sau), nêu bằng chứng trái chiều. Truy vấn chạy tay ngày 22/12 vẫn ra 18204 đơn và khớp với báo cáo (db:1, db:2, db:3), nên chưa thấy dấu hiệu thay đổi trạng thái giữa lúc job chạy và 22/12 làm lệch tổng. Giả thuyết này vẫn còn mở với các thay đổi sau 22/12, hoặc nếu kế toán chốt số theo dữ liệu khác."
+        ]
+      },
+      "seconds": 11.3,
+      "calls": 1,
+      "tokens_in": 7333,
+      "tokens_out": 1576,
+      "usd": 0.038029,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "tools_available": [
+        "StructuredOutput"
+      ],
+      "tools_used": [],
+      "step": "judge1"
+    }
+  ]
+}
