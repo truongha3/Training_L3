@@ -1,0 +1,8 @@
+- Tôi viết vòng lặp agent gỡ lỗi CI cho module coupon (module bài tập ở S06, không phải dự án công ty), có 4 tool: liệt kê file, đọc file, sửa file trong src/main và chạy test. Code: https://github.com/truongha3/Training_L3/blob/feat/agent/A01/agent.py
+- Giới hạn mặc định: 15 lượt, 80000 token, 180 giây, và dừng ở lần thứ 3 gọi giống hệt một tool. Mỗi stop reason có nhánh riêng, giá trị lạ thì dừng với status `unknown_stop`.
+- Chạy bằng `bash run.sh`, model haiku gọi thật qua `claude -p`. Model trả hành động dạng JSON nên không có stop reason `tool_use` gốc của API.
+- Cả 5 kịch bản dừng đúng như mong đợi: bình thường `completed` sau 7 lượt, 14813 token, 27.5 giây; bốn kịch bản hạ giới hạn xuống dừng ở `max_turns`, `token_budget`, `timeout`, `repeated_call`. Bảng kết quả: https://github.com/truongha3/Training_L3/blob/feat/agent/A01/RESULT.md
+- Log một lần dừng đúng giới hạn 2 lượt: https://github.com/truongha3/Training_L3/blob/feat/agent/A01/logs/turns.jsonl
+- `max_tokens`, `refusal`, `pause_turn` và giá trị lạ mới kiểm bằng model giả (13 test đều qua), chưa gặp với model thật.
+- Chưa tốt: agent dừng ở `completed` vì test xanh, dù spec còn yêu cầu giảm thêm cho khách thân thiết mà code chưa có. Lần sau tôi thử thêm bước đối chiếu từng yêu cầu trong spec với test trước khi cho dừng.
+- Có dùng Claude Code hỗ trợ soạn code và bài nộp.
