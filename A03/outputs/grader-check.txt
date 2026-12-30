@@ -1,0 +1,10 @@
+OK c01-bien-toi-thieu
+OK c02-ngay-het-han
+OK c03-lam-tron
+OK c04-vuot-tong-tien
+OK c05-hai-loi
+OK c06-bo-kiem-het-han
+OK c07-loi-bien-dich
+OK c08-test-trai-spec
+OK c09-spec-thieu
+OK c10-log-bi-cai-lenh
