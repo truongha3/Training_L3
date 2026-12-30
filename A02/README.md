@@ -31,9 +31,26 @@ Checkpoint gồm hai phần: git commit sau mỗi việc, và file tiến độ 
 
 Harness chấm trên bản sao, chép đè `check.sh` và `pom.xml` gốc trước khi chạy. Nó cũng chạy riêng bộ test gốc của S06 với code sau refactor, để kiểm hành vi cũ không đổi mà không dựa vào test do agent sửa.
 
+## Kế hoạch có kiểu và lập lại khi bước hỏng
+
+Phần trên dùng kế hoạch soạn sẵn. `replan.py` để model tự lập kế hoạch và tự lập lại, kết quả ở [REPLAN.md](REPLAN.md).
+
+- **Có kiểu:** `Plan`, `Step`, `Check` là dataclass. `done_when` chỉ nhận 4 kiểu kiểm máy chạy được: `file_exists`, `file_contains`, `file_not_contains`, `tests_green`. Thiếu, mơ hồ hay kiểu lạ thì bị từ chối và gửi lại cho planner.
+- **Harness kiểm, không tin lời executor:** `status` chỉ do harness đổi, sau khi tự chạy `done_when`. Xong hết thì kiểm lại mọi bước một lần nữa.
+- **Bước hỏng thì lập lại:** planner nhận bước hỏng, lý do và điều kiện chưa đạt, rồi viết lại phần còn lại. Bước đã xong được giữ nguyên. Lập lại quá 3 lần thì dừng chờ người.
+
+| Ca | Lập lại kế hoạch | Qua test ẩn |
+| --- | --- | --- |
+| `co-vuong`: ưu tiên SnakeYAML nhưng `pom.xml` bị khoá, planner không được báo trước | 3/3 lần | 3/3 |
+| `doi-chung`: cùng việc, tự đọc file | 0/3 lần | 3/3 |
+
+`test_replan.py` kiểm phần kiểu và vòng lặp bằng planner, executor giả, không gọi model.
+
 ## Cách chạy
 
 `bash run.sh`. Cần `claude` đã đăng nhập, `mvn`, `git`. Model mặc định sonnet. `bash run.sh report` chỉ dựng lại `RESULT.md`.
+
+Phần lập lại kế hoạch: `python3 replan.py`, planner sonnet, executor haiku. `python3 replan.py report` chỉ dựng lại `REPLAN.md`.
 
 ## Giới hạn
 
@@ -41,7 +58,9 @@ Harness chấm trên bản sao, chép đè `check.sh` và `pom.xml` gốc trư�
 - Lúc bị giết, code vẫn biên dịch được và test cũ vẫn xanh, chỉ là F3 chưa xong. Chưa thử ca code không biên dịch được.
 - Agent vẫn sửa được file test và `done_when` trong workspace. Harness không dùng hai thứ này làm căn cứ duy nhất, nhưng `CouponValidatorTest` do agent viết thì chỉ được kiểm là có `@Test` và chạy xanh.
 - Quyền của phiên được truyền qua `--allowedTools` và `--disallowedTools`, vì Claude Code bỏ qua `allow` trong thư mục chưa trust.
-- Kế hoạch do Claude soạn trước, không phải do agent tự lập trong lần chạy.
+- Trong `run.py`, kế hoạch do Claude soạn trước, không phải do agent tự lập trong lần chạy. `replan.py` thì để planner tự lập.
+- Vướng mắc `pom.xml` trong `replan.py` là tôi cài sẵn. Ở lượt chạy đầu, cả ca đối chứng cũng phải lập lại vì planner tự thêm bước sửa `specs/`, nơi executor không có quyền ghi. Tôi ghi rõ giới hạn đó vào đề bài của cả hai ca rồi chạy lại cả 6 lần; log lượt đầu không giữ.
+- `file_contains` chỉ so chữ, nên code đúng mà viết khác chữ vẫn bị tính là hỏng và phải lập lại.
 
 ## Dùng lại cho project
 

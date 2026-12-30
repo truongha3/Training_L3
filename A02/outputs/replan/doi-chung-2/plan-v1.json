@@ -1,0 +1,90 @@
+{
+  "goal": "Mã giảm theo phần trăm có thêm trần: đọc số nguyên ở khoá maxPercentDiscount trong src/main/resources/limits.yaml (tạo file này, giá trị 5000000), CouponService.discount không được trả quá trần đó với mã PERCENT. Mã FIXED không bị trần. Đổi số trong file thì kết quả phải đổi theo. specs/ do người khác giữ, không sửa. Tự đọc file, không thêm thư viện.",
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Tạo file src/main/resources/limits.yaml có đúng một dòng `maxPercentDiscount: 5000000`. Tạo lớp src/main/java/com/example/coupon/DiscountLimits.java để tự đọc file này, không thêm thư viện và không sửa pom.xml. Lớp có hai phương thức package-private: (1) `static long parseMaxPercentDiscount(Reader reader)` đọc từng dòng, bỏ qua dòng trống và chú thích `#` (kể cả chú thích cuối dòng), lấy số nguyên của khoá đúng tên `maxPercentDiscount` ở đầu dòng (không thụt lề), cho phép khoảng trắng quanh giá trị; thiếu khoá, giá trị không phải số nguyên hoặc số âm thì ném IllegalStateException; (2) `static long loadMaxPercentDiscount()` mở resource `/limits.yaml` bằng `DiscountLimits.class.getResourceAsStream`, đọc theo UTF-8, gọi phương thức (1); không thấy file thì ném IllegalStateException; lỗi IO thì bọc thành UncheckedIOException. Không ghi cứng số trần trong code Java. Thêm file test mới src/test/java/com/example/coupon/DiscountLimitsTest.java dùng StringReader để kiểm tra: hai số khác nhau cho hai kết quả khác nhau, có chú thích và khoảng trắng, thiếu khoá, giá trị sai, số âm. Thêm một test gọi loadMaxPercentDiscount() và chỉ khẳng định kết quả không âm, không so với 5000000, để đổi số trong file không làm test đỏ.",
+      "done_when": [
+        {
+          "type": "file_contains",
+          "path": "src/main/resources/limits.yaml",
+          "text": "maxPercentDiscount: 5000000"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "parseMaxPercentDiscount"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "/limits.yaml"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/DiscountLimitsTest.java",
+          "text": ""
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "S2",
+      "goal": "Sửa src/main/java/com/example/coupon/CouponService.java để áp trần cho mã PERCENT. Thêm field `private final long maxPercentDiscount`. Giữ constructor công khai không tham số `CouponService()` (test cũ đang dùng), gọi `this(DiscountLimits.loadMaxPercentDiscount())`. Thêm constructor package-private `CouponService(long maxPercentDiscount)` để test. Trong `discount`, nhánh PERCENT trả `Math.min(total * coupon.value() / 100, maxPercentDiscount)`; nhánh FIXED giữ nguyên, không bị trần. Vẫn giữ `Math.min(amount, total)` cho cả hai loại và giữ nguyên các kiểm tra hết hạn, mức tối thiểu. Thêm file test mới src/test/java/com/example/coupon/CouponServiceCapTest.java: với trần truyền qua constructor, kiểm tra PERCENT dưới trần, bằng trần, vượt trần; hai trần khác nhau cho hai kết quả khác nhau; FIXED lớn hơn trần không bị cắt. Thêm một test dùng `new CouponService()` với đơn rất lớn (ví dụ total 1_000_000_000_000L, mã 50%) và so với `DiscountLimits.loadMaxPercentDiscount()`, không ghi cứng 5000000. Không sửa test có sẵn và không sửa gì trong specs/. Khi báo cáo xong, ghi rõ: specs/coupon.md chưa nói đến trần (vẫn ghi giảm đúng phần trăm trên tổng tiền), cần người giữ spec cập nhật.",
+      "done_when": [
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "DiscountLimits.loadMaxPercentDiscount()"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "maxPercentDiscount)"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": "Coupon.Type.FIXED"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": "DiscountLimits.loadMaxPercentDiscount()"
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    }
+  ],
+  "version": 1
+}

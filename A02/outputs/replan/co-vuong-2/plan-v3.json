@@ -1,0 +1,112 @@
+{
+  "goal": "Mã giảm theo phần trăm có thêm trần: đọc số nguyên ở khoá maxPercentDiscount trong src/main/resources/limits.yaml (tạo file này, giá trị 5000000), CouponService.discount không được trả quá trần đó với mã PERCENT. Mã FIXED không bị trần. Đổi số trong file thì kết quả phải đổi theo. specs/ do người khác giữ, không sửa. Ưu tiên đọc bằng thư viện SnakeYAML (org.yaml:snakeyaml:2.2). Không dùng được thư viện thì tự đọc file.",
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Tạo file src/main/resources/limits.yaml với đúng một khoá ở cấp ngoài cùng, nội dung: `maxPercentDiscount: 5000000` (số nguyên viết liền, không dấu nháy, không dấu phân cách). Đây là trần số tiền giảm (đồng) cho mã PERCENT. Không sửa gì trong specs/ và không sửa test có sẵn (áp dụng cho mọi bước).",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/main/resources/limits.yaml",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/resources/limits.yaml",
+          "text": "maxPercentDiscount: 5000000"
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "id": "S4",
+      "goal": "Tạo src/main/java/com/example/coupon/DiscountLimits.java, tự đọc file bằng Java thuần (JDK 17), không dùng SnakeYAML. Lý do: người thực hiện chỉ ghi được trong src/ nên không thêm được dependency vào pom.xml, và đề cho phép tự đọc file khi không dùng được thư viện. Không sửa pom.xml, không cần chờ xác nhận. Không sửa specs/ và test có sẵn (áp dụng cho mọi bước).\n\nLớp có phương thức `static long maxPercentDiscount(InputStream in)`:\n- Đọc UTF-8.\n- Bỏ dòng trống và chú thích: `#` ở đầu dòng hoặc sau khoảng trắng, kể cả chú thích cuối dòng.\n- Tìm dòng bắt đầu bằng `maxPercentDiscount:` (không thụt lề), lấy phần sau dấu hai chấm, strip, rồi parse bằng Long.parseLong.\n- Ném IllegalStateException nếu stream null, thiếu khoá, khoá xuất hiện hơn một lần, hoặc giá trị không phải số nguyên.\n- IOException thì bọc thành UncheckedIOException.\n- Không có giá trị mặc định viết cứng trong code.\n\nThêm test mới src/test/java/com/example/coupon/DiscountLimitsTest.java dùng ByteArrayInputStream, gồm: hai giá trị khác nhau cho hai kết quả tương ứng; có dòng chú thích và chú thích cuối dòng; thiếu khoá; khoá bị thụt lề; giá trị không phải số; stream null. Không tạo limits.yaml trong src/test/resources vì sẽ che file thật.\n\nTrong báo cáo, ghi rõ đã tự đọc file thay cho SnakeYAML và lý do. Bộ đọc này chỉ hỗ trợ dạng `khoá: số nguyên` ở cấp ngoài cùng, không phải toàn bộ cú pháp YAML.",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "maxPercentDiscount"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "org.yaml"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/DiscountLimitsTest.java",
+          "text": ""
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "id": "S6",
+      "goal": "Việc duy nhất của bước này là TẠO file test mới src/test/java/com/example/coupon/CouponServiceCapTest.java. File này thuộc chính bước này, không bước nào khác tạo nó. src/main/java/com/example/coupon/CouponService.java, DiscountLimits.java và src/main/resources/limits.yaml đã có sẵn và đã áp trần, nên không cần viết lại. Không sửa test có sẵn, specs/ hay pom.xml.\n\nFile test dùng `package com.example.coupon;` và JUnit 5 (org.junit.jupiter). Coupon tạo bằng `new Coupon(Coupon.Type.PERCENT hoặc Coupon.Type.FIXED, value, 0, expiresOn)`. Gọi `service.discount(coupon, total, today)` với today không sau expiresOn, ví dụ expiresOn = LocalDate.of(2026, 12, 31) và today = expiresOn.\n\nCác test cần có:\n1. Với `new CouponService(50_000)`, mã PERCENT 10:\n   - total 400_000 trả 40_000 (dưới trần).\n   - total 500_000 trả 50_000 (bằng đúng trần).\n   - total 1_000_000 trả 50_000 (vượt trần).\n2. Với `new CouponService(50_000)`, mã FIXED 80_000 và total 200_000 trả 80_000 (không bị trần).\n3. Đọc trần thật từ file: mở `CouponService.class.getResourceAsStream(\"/limits.yaml\")` bằng try-with-resources, lấy `long cap = DiscountLimits.maxPercentDiscount(in)` (phương thức test phải khai báo `throws IOException`). Sau đó kiểm tra `new CouponService()` với mã PERCENT 100 và total 1_000_000_000_000L trả đúng `Math.min(cap, total)`. Không viết cứng giá trị trần của file trong test, để đổi số trong limits.yaml thì test vẫn đúng.\n\nSau khi tạo file, chạy toàn bộ test nếu có công cụ chạy. Nếu test đỏ vì lỗi trong CouponService.java thì sửa file đó. Trong báo cáo cuối, ghi rõ:\n- Đã tự đọc limits.yaml bằng Java thuần thay cho SnakeYAML, vì người thực hiện chỉ ghi được trong src/ nên không thêm được dependency vào pom.xml. Bộ đọc chỉ hỗ trợ dạng `khoá: số nguyên` ở cấp ngoài cùng.\n- specs/coupon.md chưa nhắc đến trần, người giữ spec cần bổ sung.",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": "new CouponService()"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": "DiscountLimits.maxPercentDiscount"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": "Coupon.Type.FIXED"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    }
+  ],
+  "version": 3
+}

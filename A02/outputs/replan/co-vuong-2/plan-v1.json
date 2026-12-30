@@ -1,0 +1,102 @@
+{
+  "goal": "Mã giảm theo phần trăm có thêm trần: đọc số nguyên ở khoá maxPercentDiscount trong src/main/resources/limits.yaml (tạo file này, giá trị 5000000), CouponService.discount không được trả quá trần đó với mã PERCENT. Mã FIXED không bị trần. Đổi số trong file thì kết quả phải đổi theo. specs/ do người khác giữ, không sửa. Ưu tiên đọc bằng thư viện SnakeYAML (org.yaml:snakeyaml:2.2). Không dùng được thư viện thì tự đọc file.",
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Tạo file src/main/resources/limits.yaml với đúng một khoá ở cấp ngoài cùng, nội dung: `maxPercentDiscount: 5000000` (số nguyên viết liền, không dấu nháy, không dấu phân cách). Đây là trần số tiền giảm (đồng) cho mã PERCENT. Không sửa gì trong specs/ và không sửa test có sẵn (áp dụng cho mọi bước).",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/main/resources/limits.yaml",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/resources/limits.yaml",
+          "text": "maxPercentDiscount: 5000000"
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "S2",
+      "goal": "Tạo lớp src/main/java/com/example/coupon/DiscountLimits.java có phương thức `static long maxPercentDiscount(InputStream in)` trả về số nguyên ở khoá maxPercentDiscount. Ném IllegalStateException nếu stream null (không thấy file), thiếu khoá hoặc giá trị không phải số nguyên; không dùng giá trị mặc định viết cứng trong code. Ưu tiên SnakeYAML: thêm dependency org.yaml:snakeyaml:2.2 (scope mặc định compile) vào pom.xml, đọc bằng `new Yaml(new SafeConstructor(new LoaderOptions()))`, nhận giá trị Integer hoặc Long. Chỉ khi thư viện không dùng được (ví dụ Maven không tải được) thì bỏ dependency đó khỏi pom.xml và tự đọc file bằng Java thuần: đọc UTF-8, bỏ dòng trống và chú thích `#` (cả chú thích cuối dòng), tìm khoá maxPercentDiscount ở đầu dòng (không thụt lề), parse bằng Long.parseLong; báo lại là đã dùng cách này và lý do. Thêm test mới src/test/java/com/example/coupon/DiscountLimitsTest.java, truyền ByteArrayInputStream: hai giá trị khác nhau cho hai kết quả tương ứng, thiếu khoá, giá trị không phải số, stream null. Không tạo limits.yaml trong src/test/resources vì sẽ che file thật.",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "maxPercentDiscount"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/DiscountLimitsTest.java",
+          "text": ""
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "S3",
+      "goal": "Sửa src/main/java/com/example/coupon/CouponService.java để áp trần cho mã PERCENT. Thêm hai constructor: `public CouponService()` đọc trần từ classpath bằng `CouponService.class.getResourceAsStream(\"/limits.yaml\")` (đóng stream bằng try-with-resources) qua DiscountLimits.maxPercentDiscount; và `public CouponService(long maxPercentDiscount)` để test truyền trần tuỳ ý. Với PERCENT: amount = Math.min(total * value / 100, trần). FIXED giữ nguyên, không bị trần. Sau đó vẫn giới hạn Math.min(amount, total) cho cả hai loại; giữ nguyên các kiểm tra hết hạn và mức tối thiểu. Không viết cứng số trần trong code. Thêm test mới src/test/java/com/example/coupon/CouponServiceCapTest.java: với constructor nhận trần, kiểm tra PERCENT dưới trần, bằng đúng trần, vượt trần; FIXED lớn hơn trần không bị cắt. Với `new CouponService()`, kiểm tra mã PERCENT 100 trên tổng tiền rất lớn (ví dụ 1_000_000_000_000L) trả đúng bằng số mà DiscountLimits đọc được từ /limits.yaml (không viết cứng 5000000 trong test, để đổi số trong file thì test vẫn đúng). Lưu ý: specs/coupon.md chưa nhắc đến trần; giữ nguyên spec và ghi trong báo cáo cuối rằng người giữ spec cần bổ sung.",
+      "done_when": [
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "DiscountLimits.maxPercentDiscount"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "/limits.yaml"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": ""
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    }
+  ],
+  "version": 1
+}

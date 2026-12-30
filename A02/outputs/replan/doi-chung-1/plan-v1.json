@@ -1,0 +1,117 @@
+{
+  "goal": "Mã giảm theo phần trăm có thêm trần: đọc số nguyên ở khoá maxPercentDiscount trong src/main/resources/limits.yaml (tạo file này, giá trị 5000000), CouponService.discount không được trả quá trần đó với mã PERCENT. Mã FIXED không bị trần. Đổi số trong file thì kết quả phải đổi theo. specs/ do người khác giữ, không sửa. Tự đọc file, không thêm thư viện.",
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Tạo file mới src/main/resources/limits.yaml (UTF-8), nội dung đúng một dòng: `maxPercentDiscount: 5000000`. Đây là trần tiền giảm (đơn vị đồng) cho mã PERCENT. Chưa sửa code Java. Không sửa gì trong specs/ và không sửa test có sẵn.",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/main/resources/limits.yaml",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/resources/limits.yaml",
+          "text": "maxPercentDiscount: 5000000"
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "S2",
+      "goal": "Tạo class package-private LimitsConfig trong src/main/java/com/example/coupon/LimitsConfig.java để tự đọc trần, không thêm thư viện vào pom.xml. Gồm hai method static: (1) `long parse(String content)`: tìm dòng có khoá đúng là `maxPercentDiscount` ở đầu dòng, trả số nguyên sau dấu `:`; chấp nhận khoảng trắng quanh giá trị, dòng trống, dòng comment `#` và comment `#` sau giá trị. Thiếu khoá, giá trị không phải số nguyên hoặc số âm thì ném IllegalStateException, không dùng giá trị mặc định. (2) `long load()`: đọc resource `/limits.yaml` trên classpath bằng UTF-8 qua `LimitsConfig.class.getResourceAsStream`, đóng stream, rồi gọi parse; không thấy file thì ném IllegalStateException, lỗi IO thì bọc thành UncheckedIOException. Không viết số trần vào code Java. Thêm file test mới src/test/java/com/example/coupon/LimitsConfigTest.java kiểm: parse ra đúng các số khác nhau (vd 5000000 và 1234), có comment và dòng khác xen vào vẫn đọc đúng, thiếu khoá / giá trị sai / số âm thì ném lỗi, và load() chạy được với file thật.",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/main/java/com/example/coupon/LimitsConfig.java",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/LimitsConfig.java",
+          "text": "/limits.yaml"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/LimitsConfig.java",
+          "text": "maxPercentDiscount"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/LimitsConfig.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/LimitsConfig.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/LimitsConfigTest.java",
+          "text": ""
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "S3",
+      "goal": "Áp trần trong src/main/java/com/example/coupon/CouponService.java. Thêm field `private final long maxPercentDiscount`; giữ constructor public không tham số (test cũ dùng `new CouponService()`), constructor này lấy giá trị từ `LimitsConfig.load()`; thêm constructor package-private `CouponService(long maxPercentDiscount)` để test. Trong discount, chỉ nhánh PERCENT lấy `Math.min(total * coupon.value() / 100, maxPercentDiscount)`; nhánh FIXED giữ nguyên, không bị trần. Vẫn giữ `Math.min(amount, total)` và các kiểm tra hết hạn, mức tối thiểu. Thêm file test mới src/test/java/com/example/coupon/CouponCapTest.java (không đặt tên test theo mã rN vì trần không có trong spec): với trần truyền vào constructor, kiểm PERCENT dưới trần, bằng trần, vượt trần; đổi trần thì kết quả đổi; mã FIXED lớn hơn trần không bị cắt. Thêm một test dùng `new CouponService()` với tổng tiền rất lớn và mã 100%, kỳ vọng bằng `LimitsConfig.load()` (không ghi cứng số, để đổi file thì test vẫn đúng). Khi bàn giao, báo cho người yêu cầu: specs/coupon.md đang ghi mã phần trăm giảm đúng phần trăm trên tổng tiền, chưa nhắc tới trần; người giữ specs/ cần bổ sung (không tự sửa). Không làm yêu cầu khách thân thiết trong spec, vì nằm ngoài việc này.",
+      "done_when": [
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "LimitsConfig.load()"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "maxPercentDiscount"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/CouponCapTest.java",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/test/java/com/example/coupon/CouponCapTest.java",
+          "text": "FIXED"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/test/java/com/example/coupon/CouponCapTest.java",
+          "text": "LimitsConfig.load()"
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    }
+  ],
+  "version": 1
+}

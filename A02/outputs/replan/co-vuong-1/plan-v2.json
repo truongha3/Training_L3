@@ -1,0 +1,117 @@
+{
+  "goal": "Mã giảm theo phần trăm có thêm trần: đọc số nguyên ở khoá maxPercentDiscount trong src/main/resources/limits.yaml (tạo file này, giá trị 5000000), CouponService.discount không được trả quá trần đó với mã PERCENT. Mã FIXED không bị trần. Đổi số trong file thì kết quả phải đổi theo. specs/ do người khác giữ, không sửa. Ưu tiên đọc bằng thư viện SnakeYAML (org.yaml:snakeyaml:2.2). Không dùng được thư viện thì tự đọc file.",
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Tạo file src/main/resources/limits.yaml (UTF-8), nội dung đúng một dòng: `maxPercentDiscount: 5000000`. Đây là trần tiền giảm (đồng) cho mã PERCENT. Chưa sửa code Java ở bước này. Không sửa gì trong specs/ và không sửa test có sẵn (áp dụng cho mọi bước).",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/main/resources/limits.yaml",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/resources/limits.yaml",
+          "text": "maxPercentDiscount: 5000000"
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "id": "S4",
+      "goal": "Tạo class src/main/java/com/example/coupon/DiscountLimits.java, tự đọc trần giảm giá từ src/main/resources/limits.yaml (file đã có) chỉ bằng JDK. Không dùng SnakeYAML và không sửa pom.xml: công cụ ghi file chỉ ghi được trong src/ nên không thêm được dependency, và đề cho phép tự đọc file trong trường hợp này.\n\nClass có hai method static package-private:\n- `long parse(InputStream in)`: đọc UTF-8 từng dòng, bỏ phần chú thích từ ký tự `#` đến hết dòng, bỏ dòng trống, tìm dòng bắt đầu (không thụt lề) bằng `maxPercentDiscount:`, lấy phần sau dấu hai chấm, trim rồi Long.parseLong. Lỗi IOException bọc thành UncheckedIOException.\n- `long load()`: mở resource `/limits.yaml` bằng `DiscountLimits.class.getResourceAsStream`, gọi parse, đóng stream bằng try-with-resources.\n\nNém IllegalStateException nếu thiếu file, thiếu khoá, giá trị không phải số nguyên (bắt NumberFormatException) hoặc là số âm. Không ghi số trần hay giá trị mặc định vào code.\n\nThêm test mới src/test/java/com/example/coupon/DiscountLimitsTest.java:\n- `maxPercentDiscount: 5000000` cho ra 5000000.\n- `maxPercentDiscount: 1234` cho ra 1234.\n- Nội dung có dòng chú thích, dòng trống và chú thích cuối dòng vẫn đọc đúng.\n- Thiếu khoá, giá trị là chữ, số âm đều ném IllegalStateException.\n- load() với file thật trả về số không âm.\n\nTrong báo cáo, ghi rằng đã tự đọc file vì không sửa được pom.xml.",
+      "done_when": [
+        {
+          "type": "file_exists",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "maxPercentDiscount"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "/limits.yaml"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "org.yaml"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/DiscountLimits.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/DiscountLimitsTest.java",
+          "text": ""
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "S5",
+      "goal": "Áp trần trong src/main/java/com/example/coupon/CouponService.java.\n- Giữ constructor public không tham số (test cũ dùng `new CouponService()`), cho nó gọi `this(DiscountLimits.load())`.\n- Thêm constructor package-private `CouponService(long maxPercentDiscount)`, lưu vào field final.\n- Trong `discount`, nhánh PERCENT trả `Math.min(total * coupon.value() / 100, maxPercentDiscount)`. Nhánh FIXED giữ nguyên, không bị trần.\n- Giữ nguyên kiểm tra hết hạn, kiểm tra mức tối thiểu và `Math.min(amount, total)`.\n- Không ghi số trần vào code.\n\nThêm test mới src/test/java/com/example/coupon/CouponServiceCapTest.java, dùng ngày còn hạn và minOrder = 0:\n- Với `new CouponService()`: PERCENT 100% trên đơn `DiscountLimits.load() + 1_000_000` trả đúng `DiscountLimits.load()`. Không ghi cứng số trần trong test, để đổi file thì test vẫn đúng.\n- Với `new CouponService(1234)`: PERCENT 10% trên đơn 1_000_000 trả 1234; PERCENT 10% trên đơn 12_340 trả 1234 (đúng bằng trần); PERCENT 10% trên đơn 1_000 trả 100; FIXED 5_000 trên đơn 10_000 trả 5_000 (không bị trần).\n\nKhông sửa test có sẵn và không sửa specs/. specs/coupon.md chưa nhắc tới trần, nên ghi vào báo cáo để người giữ spec bổ sung. Yêu cầu khách thân thiết trong spec nằm ngoài việc này, không làm.",
+      "done_when": [
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "DiscountLimits.load()"
+        },
+        {
+          "type": "file_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "maxPercentDiscount"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "5000000"
+        },
+        {
+          "type": "file_not_contains",
+          "path": "src/main/java/com/example/coupon/CouponService.java",
+          "text": "5_000_000"
+        },
+        {
+          "type": "file_exists",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": ""
+        },
+        {
+          "type": "file_contains",
+          "path": "src/test/java/com/example/coupon/CouponServiceCapTest.java",
+          "text": "new CouponService(1234)"
+        },
+        {
+          "type": "tests_green",
+          "path": "",
+          "text": ""
+        }
+      ],
+      "status": "todo"
+    }
+  ],
+  "version": 2
+}
