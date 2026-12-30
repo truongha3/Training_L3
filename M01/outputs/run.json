@@ -1,0 +1,194 @@
+{
+ "model": "sonnet",
+ "base": "68e07aa",
+ "sessions": {
+  "test": {
+   "start": 0.7,
+   "subtype": "success",
+   "denied": 0,
+   "session": "d0efaca7-6903-4ea1-ac6e-09cecd3586f4",
+   "model": "claude-sonnet-5-6",
+   "turns": 10,
+   "cost_usd": 0.0653,
+   "tokens_in": 48728,
+   "tokens_out": 2258,
+   "end": 24.7,
+   "outside": [],
+   "committed": true,
+   "branch": "m01/test",
+   "sha": "016a30a",
+   "files": [
+    "M01/app/src/main/java/com/example/coupon/CouponService.java",
+    "M01/app/src/test/java/com/example/coupon/CouponServiceTest.java"
+   ]
+  },
+  "docs": {
+   "start": 0.7,
+   "subtype": "success",
+   "denied": 0,
+   "session": "231e2e80-b4f7-497c-acb4-d2da7c45b35e",
+   "model": "claude-sonnet-5-6",
+   "turns": 6,
+   "cost_usd": 0.0616,
+   "tokens_in": 38354,
+   "tokens_out": 2702,
+   "end": 20.7,
+   "outside": [],
+   "committed": true,
+   "branch": "m01/docs",
+   "sha": "9c6e496",
+   "files": [
+    "M01/app/docs/API.md"
+   ]
+  },
+  "review": {
+   "start": 0.7,
+   "subtype": "success",
+   "denied": 0,
+   "session": "50e01557-7169-4a4f-a692-921508bb6994",
+   "model": "claude-sonnet-5-6",
+   "turns": 9,
+   "cost_usd": 0.0767,
+   "tokens_in": 41838,
+   "tokens_out": 3376,
+   "end": 25.7,
+   "outside": [],
+   "committed": true,
+   "branch": "m01/review",
+   "sha": "e355e84",
+   "files": [
+    "M01/app/docs/REVIEW-API.md"
+   ]
+  }
+ },
+ "merges": [
+  {
+   "branch": "m01/test",
+   "ok": true
+  },
+  {
+   "branch": "m01/docs",
+   "ok": true
+  },
+  {
+   "branch": "m01/review",
+   "ok": true
+  }
+ ],
+ "merged_sha": "64eb943",
+ "checks": {
+  "gốc": {
+   "mvn": {
+    "ok": false,
+    "passed": 8,
+    "total": 9
+   },
+   "original": {
+    "ok": false,
+    "passed": 8,
+    "total": 9
+   },
+   "docs": null,
+   "review": null
+  },
+  "test": {
+   "mvn": {
+    "ok": true,
+    "passed": 10,
+    "total": 10
+   },
+   "original": {
+    "ok": true,
+    "passed": 9,
+    "total": 9
+   },
+   "docs": null,
+   "review": null
+  },
+  "docs": {
+   "mvn": {
+    "ok": false,
+    "passed": 8,
+    "total": 9
+   },
+   "original": {
+    "ok": false,
+    "passed": 8,
+    "total": 9
+   },
+   "docs": {
+    "ok": false,
+    "shape": true,
+    "passed": 7,
+    "total": 8,
+    "wrong": [
+     {
+      "example": [
+       "PERCENT",
+       "10",
+       "500000",
+       "500000",
+       "2026-12-31",
+       "2026-12-30"
+      ],
+      "docs": "50000",
+      "code": "IllegalArgumentException"
+     }
+    ]
+   },
+   "review": null
+  },
+  "review": {
+   "mvn": {
+    "ok": false,
+    "passed": 8,
+    "total": 9
+   },
+   "original": {
+    "ok": false,
+    "passed": 8,
+    "total": 9
+   },
+   "docs": null,
+   "review": {
+    "ok": true,
+    "passed": 7,
+    "total": 7,
+    "levels": {
+     "Cao": 2,
+     "Vừa": 1,
+     "Thấp": 4
+    }
+   }
+  },
+  "gộp": {
+   "mvn": {
+    "ok": true,
+    "passed": 10,
+    "total": 10
+   },
+   "original": {
+    "ok": true,
+    "passed": 9,
+    "total": 9
+   },
+   "docs": {
+    "ok": true,
+    "shape": true,
+    "passed": 8,
+    "total": 8,
+    "wrong": []
+   },
+   "review": {
+    "ok": true,
+    "passed": 7,
+    "total": 7,
+    "levels": {
+     "Cao": 2,
+     "Vừa": 1,
+     "Thấp": 4
+    }
+   }
+  }
+ }
+}

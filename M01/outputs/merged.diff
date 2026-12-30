@@ -1,0 +1,114 @@
+diff --git a/M01/app/docs/API.md b/M01/app/docs/API.md
+new file mode 100644
+index 0000000..68c918f
+--- /dev/null
++++ b/M01/app/docs/API.md
+@@ -0,0 +1,58 @@
++# API: CouponService
++
++## Chữ ký
++
++```java
++// package com.example.coupon
++public long discount(Coupon coupon, long total, LocalDate today)
++
++public record Coupon(Type type, long value, long minOrder, LocalDate expiresOn) {
++    public enum Type { PERCENT, FIXED }
++}
++```
++
++Trả về **số tiền được giảm** (đơn vị đồng), không phải số tiền còn phải trả.
++
++## Tham số
++
++- `coupon`: mã giảm giá.
++  - `type`: `PERCENT` (giảm theo phần trăm) hoặc `FIXED` (giảm số tiền cố định).
++  - `value`: số phần trăm nếu là `PERCENT` (10 nghĩa là 10%), số tiền (đồng) nếu là `FIXED`.
++  - `minOrder`: mức tổng tiền tối thiểu của đơn để dùng được mã (đồng).
++  - `expiresOn`: ngày hết hạn.
++- `total`: tổng tiền của đơn (đồng).
++- `today`: ngày dùng mã.
++
++## Quy tắc tính
++
++- `PERCENT`: giảm đúng `value` phần trăm trên `total`, làm tròn xuống đến đồng.
++- `FIXED`: giảm `value` đồng.
++- Số tiền giảm không vượt quá `total`.
++- `total` phải đạt `minOrder`. Bằng đúng `minOrder` vẫn được giảm.
++- Mã dùng được đến hết ngày `expiresOn`.
++
++## Lỗi ném ra
++
++`IllegalArgumentException` khi:
++
++- `total` chưa đạt `minOrder`.
++- `today` sau `expiresOn`.
++
++## Ví dụ
++
++| Loại | Giá trị | Mức tối thiểu | Tổng tiền | Hết hạn | Ngày dùng | Kết quả |
++| --- | --- | --- | --- | --- | --- | --- |
++| PERCENT | 10 | 0 | 1000000 | 2026-12-31 | 2026-12-30 | 100000 |
++| PERCENT | 15 | 0 | 99999 | 2026-12-31 | 2026-12-30 | 14999 |
++| PERCENT | 10 | 500000 | 500000 | 2026-12-31 | 2026-12-30 | 50000 |
++| PERCENT | 10 | 500000 | 499999 | 2026-12-31 | 2026-12-30 | IllegalArgumentException |
++| PERCENT | 20 | 0 | 200000 | 2026-12-31 | 2026-12-31 | 40000 |
++| PERCENT | 20 | 0 | 200000 | 2026-12-31 | 2027-01-01 | IllegalArgumentException |
++| FIXED | 50000 | 200000 | 300000 | 2026-12-31 | 2026-12-30 | 50000 |
++| FIXED | 100000 | 0 | 60000 | 2026-12-31 | 2026-12-30 | 60000 |
++
++## Chưa xác định
++
++- Khách thân thiết được giảm thêm: chưa xác định mức giảm, cách nhận biết khách thân thiết và cách kết hợp với mã. Chữ ký hiện tại không có tham số nào cho thông tin này.
++- Hành vi khi `value`, `minOrder` hoặc `total` âm, hoặc `PERCENT` có `value` trên 100 (ngoài giới hạn không vượt quá `total`): chưa xác định.
++- Hành vi khi tham số là `null`: chưa xác định.
+diff --git a/M01/app/docs/REVIEW-API.md b/M01/app/docs/REVIEW-API.md
+new file mode 100644
+index 0000000..d22e84c
+--- /dev/null
++++ b/M01/app/docs/REVIEW-API.md
+@@ -0,0 +1,15 @@
++# Review API: CouponService và Coupon
++
++> Đây là review trên bản **trước khi gộp các nhánh** (nhánh `m01/review`). Số dòng và nhận xét có thể không còn đúng sau khi gộp.
++
++Đối chiếu với `specs/coupon.md`. Kết luận rút ra từ việc đọc code, chưa chạy test.
++
++| Mức | Vị trí | Vấn đề | Đề xuất |
++| --- | --- | --- | --- |
++| Cao | `CouponService.java:11` | `total = 200000`, `minOrder = 200000` bị ném `IllegalArgumentException`, trong khi spec nói bằng đúng mức tối thiểu vẫn được giảm. Test `r3_donBangDungMucToiThieuVanDuocGiam` mâu thuẫn với code này | Đổi điều kiện thành `total < coupon.minOrder()` |
++| Cao | `Coupon.java:6` | `value` không được kiểm tra. `PERCENT` hoặc `FIXED` với `value = -10` cho số tiền giảm âm. `PERCENT` với `value = 1000` (gõ nhầm) giảm toàn bộ đơn mà không báo lỗi | Thêm compact constructor: `value >= 0`, và `value <= 100` khi là `PERCENT` |
++| Vừa | `CouponService.java:7` | Spec yêu cầu khách thân thiết được giảm thêm, nhưng chữ ký không nhận thông tin khách nên khách thân thiết chỉ được giảm như khách thường | Chốt mức giảm thêm và cách nhận biết khách trong spec, rồi bổ sung tham số và logic |
++| Thấp | `CouponService.java:15` | `total * value` tràn `long` mà không báo lỗi. Ví dụ `total = 1000000000000000000`, `value = 10` cho số tiền giảm âm. Chỉ xảy ra với số tiền lớn phi thực tế | Tính `total / 100 * value + total % 100 * value / 100` sau khi đã chặn `value` trong khoảng 0 đến 100 |
++| Thấp | `CouponService.java:7` | `total` âm và `minOrder` âm không bị chặn. `total = -100`, `minOrder = -1000`, giảm 10% trả về `-10` | Từ chối `total < 0` trong `discount` và `minOrder < 0` trong constructor của `Coupon` |
++| Thấp | `Coupon.java:6` | `type` và `expiresOn` nhận `null`, lỗi chỉ lộ ra dưới dạng `NullPointerException` khi gọi `discount`. `coupon` hoặc `today` bằng `null` cũng vậy | Dùng `Objects.requireNonNull` kèm tên trường trong constructor và đầu `discount` |
++| Thấp | `Coupon.java:6` | `value` và `minOrder` cùng kiểu `long` và đứng cạnh nhau, `value` lại đổi nghĩa theo `type`. Đảo hai đối số vẫn biên dịch được và cho số tiền giảm sai | Thêm factory đặt tên rõ như `Coupon.percent(...)`, `Coupon.fixed(...)`, hoặc tách kiểu cho tiền và phần trăm |
+diff --git a/M01/app/src/main/java/com/example/coupon/CouponService.java b/M01/app/src/main/java/com/example/coupon/CouponService.java
+index bef3463..9fa0cb5 100644
+--- a/M01/app/src/main/java/com/example/coupon/CouponService.java
++++ b/M01/app/src/main/java/com/example/coupon/CouponService.java
+@@ -8,7 +8,7 @@ public class CouponService {
+         if (today.isAfter(coupon.expiresOn())) {
+             throw new IllegalArgumentException("Mã đã hết hạn");
+         }
+-        if (total <= coupon.minOrder()) {
++        if (total < coupon.minOrder()) {
+             throw new IllegalArgumentException("Đơn chưa đạt mức tối thiểu");
+         }
+         long amount = switch (coupon.type()) {
+diff --git a/M01/app/src/test/java/com/example/coupon/CouponServiceTest.java b/M01/app/src/test/java/com/example/coupon/CouponServiceTest.java
+index 7357d5c..6608116 100644
+--- a/M01/app/src/test/java/com/example/coupon/CouponServiceTest.java
++++ b/M01/app/src/test/java/com/example/coupon/CouponServiceTest.java
+@@ -39,6 +39,11 @@ class CouponServiceTest {
+         assertEquals(30_000, service.discount(fixed(50_000, 0), 30_000, VALID_DAY));
+     }
+ 
++    @Test
++    void r2_giamTheoPhanTramKhongVuotTongTien() {
++        assertEquals(30_000, service.discount(percent(150, 0), 30_000, VALID_DAY));
++    }
++
+     // R3: đơn phải đạt mức tối thiểu, bằng đúng mức vẫn được giảm
+ 
+     @Test
