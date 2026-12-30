@@ -1,0 +1,10 @@
+OK  | test đỏ thì chặn, gửi log lỗi cho Claude
+OK  | test xanh thì cho dừng, không nói gì
+OK  | đỏ mãi: chặn 3 lần, lần 4 cho dừng kèm báo CHƯA XONG, sau đó đếm lại từ đầu
+OK  | phiên khác không dùng chung số lần chặn
+OK  | xanh một lần thì đếm lại từ đầu
+OK  | test treo thì dừng test và chặn
+OK  | đầu vào hỏng thì chặn
+OK  | máy không có python3 thì chặn
+OK  | không có pom.xml thì cho qua
+TỔNG | cổng hoàn thành | 9/9
