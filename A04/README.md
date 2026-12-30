@@ -24,6 +24,8 @@ Cùng việc gỡ lỗi CI như A01, nhưng chạy trên Claude Code và tách h
 | [TOOLS.md](TOOLS.md) | Từng tool, vì sao cần, quyền ở mỗi chế độ |
 | `config/plan.json`, `config/execute.json` | Quyền của hai chế độ |
 | `run.sh` | Điều phối plan → người duyệt → execute |
+| `baseline.py`, [BASELINE.md](BASELINE.md) | So workflow cố định với agent trên 10 case của A03 |
+| `baseline_large.py`, [BASELINE-LARGE.md](BASELINE-LARGE.md) | So lại trên repo giả lập 911 file |
 
 ## Cách chạy
 
