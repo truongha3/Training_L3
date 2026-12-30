@@ -1,0 +1,9 @@
+{
+  "goal": "Tách module coupon (S06) thành các phần nhỏ, không đổi hành vi",
+  "features": [
+    {"id": "F1", "title": "Tạo CouponRejectedException kế thừa IllegalArgumentException, CouponService ném lỗi này thay cho IllegalArgumentException", "done_when": "bash check.sh F1", "status": "done"},
+    {"id": "F2", "title": "Tách phần kiểm hạn dùng và mức tối thiểu sang lớp CouponValidator, CouponService gọi lại lớp này", "done_when": "bash check.sh F2", "status": "done"},
+    {"id": "F3", "title": "Tách phần tính tiền giảm sang lớp DiscountCalculator, CouponService chỉ còn điều phối", "done_when": "bash check.sh F3", "status": "todo"},
+    {"id": "F4", "title": "Đổi tên lớp test CouponServiceTest thành CouponServiceSpecTest và thêm CouponValidatorTest kiểm riêng CouponValidator", "done_when": "bash check.sh F4", "status": "todo"}
+  ]
+}

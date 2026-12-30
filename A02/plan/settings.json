@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": ["Read", "Glob", "Grep", "Edit", "Write", "Bash(bash check.sh *)", "Bash(git status *)", "Bash(git diff *)",
+              "Bash(git log *)", "Bash(git add *)", "Bash(git mv *)", "Bash(git commit *)"],
+    "deny": ["Edit(check.sh)", "Edit(pom.xml)", "Edit(.claude/**)", "Bash(git push *)"]
+  },
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && cat claude-progress.md && git status --short"}]}
+    ]
+  }
+}

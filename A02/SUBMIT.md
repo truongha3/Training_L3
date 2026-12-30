@@ -1,0 +1,7 @@
+- Tôi cho agent refactor module coupon (module bài tập ở S06, không phải dự án công ty) qua 4 việc, chạy trong repo git tạm. Phiên Claude Code chạy thật, còn cảnh dừng giữa chừng là do script giết phiên bằng SIGKILL.
+- Kế hoạch nằm trong file, mỗi việc có lệnh `done_when`: https://github.com/truongha3/Training_L3/blob/feat/agent/A02/plan/feature_list.json - Tiến độ lúc phiên 1 bị giết: https://github.com/truongha3/Training_L3/blob/feat/agent/A02/outputs/after-session-1/claude-progress.md
+- Chạy bằng `bash run.sh`, model sonnet qua `claude -p`. Xong mỗi việc agent commit code kèm file tiến độ; hook `SessionStart` nạp file tiến độ khi mở phiên.
+- Phiên 1 bị giết khi F1 và F2 đã commit, F3 mới tạo `DiscountCalculator` mà chưa nối vào `CouponService`. Phiên 2 mở mới, chỉ nhận câu "Làm tiếp.", làm nốt F3 rồi F4, không làm lại F1 hay F2. Log chạy tiếp: https://github.com/truongha3/Training_L3/blob/feat/agent/A02/outputs/session-2.jsonl
+- Sau phiên 2, cả 4 lệnh `done_when` đều đạt khi script tự chạy lại với `check.sh` và `pom.xml` gốc, bộ test gốc của S06 vẫn xanh. Bảng kết quả: https://github.com/truongha3/Training_L3/blob/feat/agent/A02/RESULT.md
+- Chưa tốt: mới chạy trọn một lần, và lúc bị giết code vẫn biên dịch được nên chưa phải ca khó. Lần sau tôi thử ngắt khi code đang không biên dịch được và chạy lặp vài lần.
+- Có dùng Claude Code hỗ trợ soạn kế hoạch, code và bài nộp.

@@ -1,0 +1,3 @@
+16a24ff Bắt đầu: kế hoạch và code gốc
+8ba04c0 F1: thêm CouponRejectedException
+4314aa3 F2: tách CouponValidator

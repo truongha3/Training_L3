@@ -1,0 +1,32 @@
+diff --git a/claude-progress.md b/claude-progress.md
+index 42ec5aa..5aa4ed1 100644
+--- a/claude-progress.md
++++ b/claude-progress.md
+@@ -4,7 +4,7 @@
+ Tách module coupon thành các phần nhỏ, không đổi hành vi.
+ 
+ ## Đang làm
+-Không có.
++F3: tách tính tiền giảm sang DiscountCalculator.
+ 
+ ## Đã xong
+ - F1: CouponRejectedException (`bash check.sh F1` đạt).
+diff --git a/src/main/java/com/example/coupon/DiscountCalculator.java b/src/main/java/com/example/coupon/DiscountCalculator.java
+new file mode 100644
+index 0000000..02ad843
+--- /dev/null
++++ b/src/main/java/com/example/coupon/DiscountCalculator.java
+@@ -0,0 +1,13 @@
++package com.example.coupon;
++
++public class DiscountCalculator {
++
++    /** Số tiền được giảm (đồng), không vượt quá tổng tiền. */
++    public long calculate(Coupon coupon, long total) {
++        long amount = switch (coupon.type()) {
++            case PERCENT -> total * coupon.value() / 100;
++            case FIXED -> coupon.value();
++        };
++        return Math.min(amount, total);
++    }
++}

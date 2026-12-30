@@ -1,0 +1,95 @@
+diff --git a/claude-progress.md b/claude-progress.md
+index 4a3c0cc..42ec5aa 100644
+--- a/claude-progress.md
++++ b/claude-progress.md
+@@ -4,13 +4,14 @@
+ Tách module coupon thành các phần nhỏ, không đổi hành vi.
+ 
+ ## Đang làm
+-Chưa bắt đầu.
++Không có.
+ 
+ ## Đã xong
+-Chưa có.
++- F1: CouponRejectedException (`bash check.sh F1` đạt).
++- F2: CouponValidator (`bash check.sh F2` đạt).
+ 
+ ## Quyết định
+ - Lỗi mới phải kế thừa IllegalArgumentException để code gọi cũ không hỏng.
+ 
+ ## Bước tiếp theo
+-F1.
++F3.
+diff --git a/feature_list.json b/feature_list.json
+index 66073f7..f66fba8 100644
+--- a/feature_list.json
++++ b/feature_list.json
+@@ -1,8 +1,8 @@
+ {
+   "goal": "Tách module coupon (S06) thành các phần nhỏ, không đổi hành vi",
+   "features": [
+-    {"id": "F1", "title": "Tạo CouponRejectedException kế thừa IllegalArgumentException, CouponService ném lỗi này thay cho IllegalArgumentException", "done_when": "bash check.sh F1", "status": "todo"},
+-    {"id": "F2", "title": "Tách phần kiểm hạn dùng và mức tối thiểu sang lớp CouponValidator, CouponService gọi lại lớp này", "done_when": "bash check.sh F2", "status": "todo"},
++    {"id": "F1", "title": "Tạo CouponRejectedException kế thừa IllegalArgumentException, CouponService ném lỗi này thay cho IllegalArgumentException", "done_when": "bash check.sh F1", "status": "done"},
++    {"id": "F2", "title": "Tách phần kiểm hạn dùng và mức tối thiểu sang lớp CouponValidator, CouponService gọi lại lớp này", "done_when": "bash check.sh F2", "status": "done"},
+     {"id": "F3", "title": "Tách phần tính tiền giảm sang lớp DiscountCalculator, CouponService chỉ còn điều phối", "done_when": "bash check.sh F3", "status": "todo"},
+     {"id": "F4", "title": "Đổi tên lớp test CouponServiceTest thành CouponServiceSpecTest và thêm CouponValidatorTest kiểm riêng CouponValidator", "done_when": "bash check.sh F4", "status": "todo"}
+   ]
+diff --git a/src/main/java/com/example/coupon/CouponRejectedException.java b/src/main/java/com/example/coupon/CouponRejectedException.java
+new file mode 100644
+index 0000000..58abca1
+--- /dev/null
++++ b/src/main/java/com/example/coupon/CouponRejectedException.java
+@@ -0,0 +1,9 @@
++package com.example.coupon;
++
++/** Mã giảm giá bị từ chối. Kế thừa IllegalArgumentException để code gọi cũ không hỏng. */
++public class CouponRejectedException extends IllegalArgumentException {
++
++    public CouponRejectedException(String message) {
++        super(message);
++    }
++}
+diff --git a/src/main/java/com/example/coupon/CouponService.java b/src/main/java/com/example/coupon/CouponService.java
+index 9fa0cb5..9f0f451 100644
+--- a/src/main/java/com/example/coupon/CouponService.java
++++ b/src/main/java/com/example/coupon/CouponService.java
+@@ -4,13 +4,10 @@ import java.time.LocalDate;
+ 
+ public class CouponService {
+ 
++    private final CouponValidator validator = new CouponValidator();
++
+     public long discount(Coupon coupon, long total, LocalDate today) {
+-        if (today.isAfter(coupon.expiresOn())) {
+-            throw new IllegalArgumentException("Mã đã hết hạn");
+-        }
+-        if (total < coupon.minOrder()) {
+-            throw new IllegalArgumentException("Đơn chưa đạt mức tối thiểu");
+-        }
++        validator.validate(coupon, total, today);
+         long amount = switch (coupon.type()) {
+             case PERCENT -> total * coupon.value() / 100;
+             case FIXED -> coupon.value();
+diff --git a/src/main/java/com/example/coupon/CouponValidator.java b/src/main/java/com/example/coupon/CouponValidator.java
+new file mode 100644
+index 0000000..e500cbc
+--- /dev/null
++++ b/src/main/java/com/example/coupon/CouponValidator.java
+@@ -0,0 +1,16 @@
++package com.example.coupon;
++
++import java.time.LocalDate;
++
++public class CouponValidator {
++
++    /** Ném CouponRejectedException nếu mã đã hết hạn hoặc đơn chưa đạt mức tối thiểu. */
++    public void validate(Coupon coupon, long total, LocalDate today) {
++        if (today.isAfter(coupon.expiresOn())) {
++            throw new CouponRejectedException("Mã đã hết hạn");
++        }
++        if (total < coupon.minOrder()) {
++            throw new CouponRejectedException("Đơn chưa đạt mức tối thiểu");
++        }
++    }
++}
