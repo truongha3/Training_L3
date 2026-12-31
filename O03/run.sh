@@ -5,4 +5,5 @@ set -euo pipefail
 cd "$(dirname "$0")"
 for c in claude python3; do command -v "$c" >/dev/null || { echo "Thiếu $c" >&2; exit 1; }; done
 python3 test_evaluate.py
+python3 test_calibrate.py
 exec python3 run.py "$@"

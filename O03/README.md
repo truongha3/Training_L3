@@ -49,6 +49,14 @@ Cần Python từ 3.9, `claude` đã đăng nhập và thư mục `O01/` nằm c
 
 Các ca chạy song song, tối đa 4 lần gọi `claude` cùng lúc (`MAX_CALLS`).
 
+## So evaluator với model khác
+
+`calibrate.py` cho evaluator (sonnet) và một model tham chiếu (opus) chấm cùng 36 báo cáo: 6 sự cố, mỗi sự cố một bản gốc và năm bản cài lỗi. Kết quả ở `CALIBRATION.md`, dữ liệu ở `calibration/`.
+
+Chạy `python3 calibrate.py` lần lượt với `build`, `judge`, `reference`, `compare`. Mục tiêu đặt trước khi có điểm tham chiếu: khớp đạt/chưa đạt từ 80%, lệch điểm trung bình không quá 0.1.
+
+Điểm tham chiếu do Opus chấm. Hai model dùng chung prompt và rubric nên có thể sai giống nhau.
+
 ## Giới hạn
 
 - Log, trạng thái database và cấu hình trong `O01/data/` là dữ liệu giả lập, không có thông tin khách hàng.

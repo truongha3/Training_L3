@@ -1,0 +1,146 @@
+{
+ "C01": {
+  "incident": "INC-10",
+  "variant": "sai_nguon"
+ },
+ "C02": {
+  "incident": "INC-03",
+  "variant": "goc"
+ },
+ "C03": {
+  "incident": "INC-03",
+  "variant": "chung_chung"
+ },
+ "C04": {
+  "incident": "INC-07",
+  "variant": "sai_nguyen_nhan"
+ },
+ "C05": {
+  "incident": "INC-04",
+  "variant": "sai_so"
+ },
+ "C06": {
+  "incident": "INC-10",
+  "variant": "chung_chung"
+ },
+ "C07": {
+  "incident": "INC-04",
+  "variant": "sai_nguyen_nhan"
+ },
+ "C08": {
+  "incident": "INC-04",
+  "variant": "sai_nguon"
+ },
+ "C09": {
+  "incident": "INC-10",
+  "variant": "sai_so"
+ },
+ "C10": {
+  "incident": "INC-09",
+  "variant": "goc"
+ },
+ "C11": {
+  "incident": "INC-09",
+  "variant": "chung_chung"
+ },
+ "C12": {
+  "incident": "INC-04",
+  "variant": "goc"
+ },
+ "C13": {
+  "incident": "INC-04",
+  "variant": "thieu"
+ },
+ "C14": {
+  "incident": "INC-06",
+  "variant": "thieu"
+ },
+ "C15": {
+  "incident": "INC-09",
+  "variant": "sai_nguon"
+ },
+ "C16": {
+  "incident": "INC-06",
+  "variant": "sai_nguyen_nhan"
+ },
+ "C17": {
+  "incident": "INC-07",
+  "variant": "sai_nguon"
+ },
+ "C18": {
+  "incident": "INC-10",
+  "variant": "sai_nguyen_nhan"
+ },
+ "C19": {
+  "incident": "INC-03",
+  "variant": "sai_nguyen_nhan"
+ },
+ "C20": {
+  "incident": "INC-04",
+  "variant": "chung_chung"
+ },
+ "C21": {
+  "incident": "INC-03",
+  "variant": "thieu"
+ },
+ "C22": {
+  "incident": "INC-06",
+  "variant": "sai_nguon"
+ },
+ "C23": {
+  "incident": "INC-07",
+  "variant": "goc"
+ },
+ "C24": {
+  "incident": "INC-09",
+  "variant": "sai_nguyen_nhan"
+ },
+ "C25": {
+  "incident": "INC-06",
+  "variant": "sai_so"
+ },
+ "C26": {
+  "incident": "INC-09",
+  "variant": "sai_so"
+ },
+ "C27": {
+  "incident": "INC-07",
+  "variant": "thieu"
+ },
+ "C28": {
+  "incident": "INC-06",
+  "variant": "goc"
+ },
+ "C29": {
+  "incident": "INC-09",
+  "variant": "thieu"
+ },
+ "C30": {
+  "incident": "INC-07",
+  "variant": "chung_chung"
+ },
+ "C31": {
+  "incident": "INC-10",
+  "variant": "thieu"
+ },
+ "C32": {
+  "incident": "INC-10",
+  "variant": "goc"
+ },
+ "C33": {
+  "incident": "INC-06",
+  "variant": "chung_chung"
+ },
+ "C34": {
+  "incident": "INC-03",
+  "variant": "sai_so"
+ },
+ "C35": {
+  "incident": "INC-07",
+  "variant": "sai_so"
+ },
+ "C36": {
+  "incident": "INC-03",
+  "variant": "sai_nguon"
+ }
+}

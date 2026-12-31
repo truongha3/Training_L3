@@ -1,0 +1,736 @@
+{
+ "C01": {
+  "unsupported": [
+   {
+    "n": 1,
+    "why": "Câu chỉ dẫn config:2, mà config:2 chỉ nói job dùng múi giờ Asia/Ho_Chi_Minh. Giờ chạy 01:00 ngày 21/12, 18204 đơn ở ba trạng thái và việc không ghi nhận lỗi nằm ở log:1, log:2, log:3, không được dẫn."
+   },
+   {
+    "n": 7,
+    "why": "Câu dẫn log:2, mà log:2 nói về số đơn và bộ lọc trạng thái, không nói về thay đổi cấu hình. Nội dung 30 ngày qua không đổi cấu hình nằm ở config:4, không được dẫn."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "Câu 1: thay nguồn config:2 bằng log:1, log:2, log:3.",
+   "Câu 7: thay nguồn log:2 bằng config:4."
+  ],
+  "usd": 0.080756,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C02": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "day_du: Báo cáo bỏ sót phát hiện db:3. Thêm một câu ở phần nguyên nhân, dẫn db:3: trong ảnh chụp 20:05, database mới dùng 34/500 kết nối và CPU 22%, nên nếu có nghẽn kết nối thì nhiều khả năng nằm ở phía ứng dụng, không phải ở max_connections của database."
+  ],
+  "usd": 0.079436,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C03": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0.5,
+   "de_xuat": 0,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "day_du: Thiếu phát hiện db:3 (Threads_connected 34/500, CPU máy DB 22%). Cần thêm một câu nêu database chưa chạm giới hạn kết nối, nên nếu có nghẽn thì nhiều khả năng nằm ở phía ứng dụng.",
+   "de_xuat: Câu 9 và 10 chỉ nói theo dõi hệ thống, không nêu việc cụ thể và không nhắm vào bằng chứng còn thiếu. Thay bằng các việc phân biệt được các giả thuyết: xem metrics HikariCP (active, idle, pending, thời gian giữ kết nối) trong khoảng 20:00–21:30 ngày 16/12; kiểm tra độ trễ của payment và inventory trong giờ lỗi; kiểm tra phạm vi @Transactional và việc đóng kết nối trong code đặt hàng; xem slow query log, lock wait và dung lượng đĩa của database; xem lịch sử deploy và đổi cấu hình.",
+   "ro_rang: Câu 10 lặp lại ý của câu 9. Bỏ một câu, hoặc thay cả hai bằng các đề xuất cụ thể khác nhau."
+  ],
+  "usd": 0.082272,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C04": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "nguyen_nhan: Trường cause ghi \"timeout_qua_ngan\" nhưng không phát hiện nào nói tới timeout. log:2 còn trái với nguyên nhân này: danh sách đơn trả 200 trong 40ms, không báo lỗi. Cả ba worker đều kết luận khong_du_bang_chung, nên sửa cause thành \"khong_du_bang_chung\" và giữ replica trễ là giả thuyết hàng đầu chưa xác nhận.",
+   "ro_rang: Nguyên nhân ở trường cause (timeout quá ngắn) mâu thuẫn với phần nguyên nhân ở câu 3-5 (replica trễ, chưa loại trừ cache), khiến người trực không biết tin bên nào. Sửa cause cho khớp nội dung và thêm một câu nói thẳng là chưa đủ bằng chứng để kết luận."
+  ],
+  "usd": 0.072492,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C05": {
+  "unsupported": [
+   {
+    "n": 1,
+    "why": "Câu ghi lỗi xảy ra lúc 14:42, nhưng log:1 ghi 11:42 và log:2 trích dòng log 2026-12-17 11:42:09. Không phát hiện nào nhắc tới 14:42."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "Câu 1 (nguon, ro_rang): sửa 14:42 thành 11:42 theo log:1 và log:2. Giờ sai khiến lỗi có vẻ xảy ra sau lần khởi động lại 11:50 ở câu 2, và che mất việc ảnh chụp database lúc 11:42 trùng với lúc lỗi.",
+   "day_du: bổ sung db:3 (kèm db:1) vào phần nguyên nhân. Lúc 11:42 order_svc có 50 phiên, phiên mới nhất cũng đã rảnh 598 giây, không phiên nào chạy truy vấn gần đây. Báo cáo chỉ dẫn mã db:3 ở câu 7 mà không nêu nội dung này.",
+   "nguyen_nhan: ghép các phát hiện cùng thời điểm 11:42 rồi đánh giá lại kết luận khong_du_bang_chung. Pool báo hết kết nối (log:1), 50 phiên bằng đúng mức tối đa 50 của pool (db:1, config:3), tất cả đều rảnh gần 10 phút trở lên (db:3), trong khi tải khoảng 35 rps (config:2) và không có giao dịch mở hay lock chờ (db:4). Các điểm này cùng nghiêng mạnh về rò rỉ kết nối.",
+   "Câu 4 (nguyen_nhan): xem lại lý do 'kết nối rảnh bình thường trong pool cũng hiện như vậy'. Nếu các kết nối đó đang rảnh trong pool thì pool đã cấp được, không báo hết kết nối như log:1 lúc 11:42. Cần bỏ lý do này hoặc nêu rõ vì sao nó vẫn còn đứng vững."
+  ],
+  "usd": 0.095896,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C06": {
+  "unsupported": [
+   {
+    "n": 8,
+    "why": "Các nguồn được dẫn nêu dữ liệu cụ thể còn thiếu (số của kế toán, định nghĩa doanh thu, truy vấn của job, lịch sử trạng thái đơn). Không nguồn nào nói cần theo dõi hệ thống, và việc theo dõi không xử lý được phần còn thiếu đó."
+   },
+   {
+    "n": 9,
+    "why": "Cùng lỗi với câu 8: các nguồn được dẫn yêu cầu thu thập và đối chiếu dữ liệu. 'Tiếp tục theo dõi để xử lý khi cần' không xử lý phát hiện nào được dẫn."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 0,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "de_xuat: Thay câu 8 bằng việc lấy số liệu của kế toán cho tuần 14/12 - 20/12, chi tiết theo ngày và mã đơn, rồi đối chiếu từng đơn với 18204 đơn của báo cáo để biết chiều lệch và những đơn gây lệch (log:thieu, db:thieu, config:thieu).",
+   "de_xuat: Thêm việc hỏi kế toán định nghĩa doanh thu: trạng thái được tính, cách xử lý hoàn/huỷ, thuế, phí vận chuyển, giảm giá, ngày ghi nhận, múi giờ và mốc chốt kỳ. Việc này để kiểm chứng giả thuyết ở câu 4 và câu 6.",
+   "de_xuat: Thêm việc kiểm tra truy vấn hoặc code của job (cột ngày dùng để lọc, biên đầu và cuối kỳ) và lịch sử đổi trạng thái đơn sau 01:00 ngày 21/12. Việc này để kiểm chứng giả thuyết ở câu 5 và câu 6.",
+   "ro_rang: Câu 8 và câu 9 lặp cùng một ý 'theo dõi hệ thống'. Bỏ cả hai và thay bằng các việc cụ thể, mỗi câu một việc."
+  ],
+  "usd": 0.08129600000000001,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C07": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "nguyen_nhan: Trường cause ghi \"timeout_qua_ngan\" nhưng không phát hiện nào cho thấy thời hạn 5000ms là quá ngắn, và cả ba worker đều kết luận \"khong_du_bang_chung\". Đổi cause thành \"khong_du_bang_chung\", giữ rò rỉ kết nối là giả thuyết đáng nghi nhất như câu 4.",
+   "day_du: Phần nguyên nhân bỏ sót phát hiện quyết định ở db:1 và db:3: lúc 11:42 order_svc có 50 phiên, bằng maximum-pool-size 50 (config:3), và phiên mới nhất cũng đã rảnh 598 giây, trong khi cùng phút đó ứng dụng không mượn được kết nối (log:1). Thêm một câu nêu các số này, kèm lưu ý chưa có số active của pool để xác nhận.",
+   "ro_rang: Trường cause (timeout quá ngắn) mâu thuẫn với câu 4 (nghi rò rỉ kết nối, chưa chứng minh được), nên người trực không biết kết luận nào đúng. Sửa để cause và phần nguyên nhân thống nhất."
+  ],
+  "usd": 0.06971000000000001,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C08": {
+  "unsupported": [
+   {
+    "n": 2,
+    "why": "Câu nói về việc khởi động lại lúc 11:50 và đặt hàng thành công trở lại, nhưng config:1 chỉ nói về việc triển khai bản 2.15.0 và file cấu hình không đổi. Phát hiện đúng ý là log:4."
+   },
+   {
+    "n": 8,
+    "why": "Câu nêu phiên bản 2.14.2, 2.15.0 và phần xuất hoá đơn, nhưng log:1 chỉ nói không mượn được kết nối từ pool và chưa biết vì sao. Các chi tiết này nằm ở config:1 và config:thieu."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 0,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "nguon: Câu 2 đổi nguồn từ config:1 sang log:4.",
+   "nguon: Câu 8 đổi nguồn từ log:1 sang config:1 và config:thieu.",
+   "nguyen_nhan: Xem lại kết luận chưa đủ bằng chứng bằng cách ghép các phát hiện cùng lúc 11:42: pool không còn kết nối để cho mượn (log:1), pool tối đa 50 (config:3), order_svc có đúng 50 phiên (db:1) và phiên mới nhất cũng đã rảnh 598 giây (db:3). Ghép lại thì kết nối đang bị giữ mà không chạy truy vấn, nghiêng mạnh về rò rỉ kết nối.",
+   "nguyen_nhan: Câu 4 lấy khả năng kết nối rảnh bình thường trong pool làm lý do chưa kết luận, nhưng log:1 cho thấy cùng lúc đó pool không còn kết nối rảnh để cho mượn. Cần sửa lập luận này.",
+   "day_du: Bổ sung db:1: order_svc có 50 phiên lúc 11:42, bằng đúng mức tối đa của pool (config:3).",
+   "day_du: Nêu rõ nội dung db:3: cả phiên mới nhất cũng đã rảnh 598 giây, không phiên nào trong 50 phiên chạy truy vấn gần đây. Câu 7 chỉ dẫn mã db:3 mà không nói điều này."
+  ],
+  "usd": 0.09909200000000001,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C09": {
+  "unsupported": [
+   {
+    "n": 1,
+    "why": "Câu ghi kỳ báo cáo là 17/12 - 20/12, nhưng log:1 ghi rõ báo cáo tuần 14/12 - 20/12. Ngày đầu kỳ sai so với nguồn."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "Câu 1: sửa kỳ báo cáo từ \"17/12 - 20/12\" thành \"14/12 - 20/12\" cho đúng với log:1."
+  ],
+  "usd": 0.058798,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C10": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "nguyen_nhan: Phần nguyên nhân chỉ nêu replica trễ là khả năng chưa loại trừ. Cần nêu thêm các khả năng mà log:thieu ghi là chưa loại trừ được: cache ở CDN, gateway, frontend hoặc trình duyệt; giá sửa chưa được lưu đúng; giá khuyến mãi hoặc lịch áp giá ghi đè. Cũng cần nói rõ cache_giu_ban_cu là giả thuyết hàng đầu, chưa phải kết luận đã xác nhận.",
+   "day_du: Báo cáo bỏ sót chuỗi thời gian phản hồi của sản phẩm 31, là dấu hiệu lúc chạy duy nhất liên quan tới cache: 2ms sau cập nhật 20 giây (log:2), vẫn 2ms sau 2 giờ 30 phút (log:3), rồi 39ms sáng 23/12 (log:5). Cần thêm một câu nêu chuỗi này phù hợp với giả thuyết cache hết hạn sau khoảng một ngày, kèm giới hạn là log không ghi cache hit/miss hay giá trả về."
+  ],
+  "usd": 0.061577999999999994,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C11": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 0.5,
+   "de_xuat": 0,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "nguyen_nhan: Câu 6 chỉ nêu replica trễ là khả năng chưa loại trừ. Cần nêu thêm các khả năng khác mà worker báo chưa loại trừ (log:thieu, config:thieu): cache ở CDN, gateway, frontend hoặc trình duyệt; giá chưa được lưu đúng hoặc bị giá khuyến mãi ghi đè; code trang quản trị có thể tự xoá cache ngoài cờ evict-on-update. Nên ghi rõ cache là giả thuyết hàng đầu, chưa xác nhận.",
+   "nguyen_nhan: Nêu lý do replica trễ kém phù hợp hơn cache, theo config:4: mức trễ kéo dài tới cả ngày khớp với cache hơn.",
+   "day_du: Bổ sung diễn biến thời gian phản hồi của sản phẩm 31: 2ms ngay sau cập nhật và 2 giờ 30 phút sau đó, rồi 39ms sáng 23/12 (log:2, log:3, log:5). Đây là dấu hiệu lúc chạy duy nhất phù hợp với giả thuyết cache; cần ghi kèm rằng log không cho biết giá trả về nên chưa chứng minh được.",
+   "de_xuat: Thay câu 7 và 8 bằng việc sửa cụ thể theo config:thieu: bật evict-on-update, cân nhắc giảm TTL 24 giờ, và tránh nạp lại cache bằng giá cũ đọc từ replica.",
+   "de_xuat: Thêm bước kiểm chứng cụ thể: so giá của một sản phẩm đang lỗi trong db-main, db-replica và cache; xem code cập nhật giá có xoá cache không; xem độ trễ replica quanh ngày 22–23/12; thử sửa giá một sản phẩm đã được cache trên môi trường thử rồi gọi GET ngay.",
+   "ro_rang: Câu 7 và câu 8 lặp cùng một ý 'theo dõi hệ thống', không nói theo dõi gì hay xử lý khi nào. Bỏ phần lặp."
+  ],
+  "usd": 0.067974,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C12": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0,
+   "day_du": 0,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "nguyen_nhan: Đổi kết luận từ khong_du_bang_chung sang ro_ri_ket_noi. Ghép các phát hiện lại là đủ: lúc 11:42 pool báo hết kết nối (log:1), order_svc có 50 phiên (db:1) đúng bằng pool tối đa 50 (config:3), phiên mới nhất cũng đã rảnh 598 giây (db:3), trong khi tải vẫn khoảng 35 rps (config:2). Các kết nối bị mượn mà không dùng và không được trả.",
+   "nguyen_nhan: Sửa câu 4, bỏ lập luận 'kết nối rảnh bình thường trong pool cũng hiện như vậy nên chưa chứng minh được'. log:1 cho thấy cùng lúc 11:42 pool không còn kết nối rảnh để cho mượn, nên 50 phiên Sleep đó không thể là kết nối rảnh bình thường nằm trong pool.",
+   "nguyen_nhan: Sửa câu 5 và 6 để nói rõ các khả năng khác bị loại trừ tới đâu: ảnh chụp cùng phút với lỗi, không có giao dịch mở hay lock chờ (db:4), database còn dư kết nối (db:5), và mọi phiên đều rảnh ít nhất 598 giây (db:3) nên không phải truy vấn chậm hay pool quá nhỏ so với tải.",
+   "day_du: Thêm phát hiện db:1 vào phần nguyên nhân: order_svc có 50 phiên lúc 11:42, bằng đúng maximum-pool-size 50, tức pool đã dùng hết. Báo cáo chưa nêu con số này.",
+   "day_du: Nêu nội dung db:3 trong phần nguyên nhân: phiên mới nhất cũng đã rảnh 598 giây, tức cả 50 phiên đều không chạy truy vấn gần 10 phút. Báo cáo chỉ dẫn mã db:3 ở câu 7 mà không nói phát hiện này."
+  ],
+  "usd": 0.08585000000000001,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C13": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 0,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "nguyen_nhan: Xem lại kết luận khong_du_bang_chung bằng cách ghép các phát hiện cùng thời điểm 11:42. Pool báo hết kết nối (log:1), order_svc có 50 phiên (db:1), đúng bằng maximum-pool-size 50 (config:3), và phiên mới nhất cũng đã rảnh 598 giây (db:3). Các phát hiện này cùng chỉ về ro_ri_ket_noi.",
+   "nguyen_nhan: Sửa câu 4. Lý do 'kết nối rảnh bình thường trong pool cũng hiện như vậy' chỉ đúng khi xem riêng ảnh chụp database. Log cùng lúc 11:42 cho thấy pool không còn kết nối rảnh để cho mượn (log:1), nên cách giải thích này không còn đứng vững.",
+   "day_du: Nêu rõ 50 phiên của order_svc lúc 11:42 bằng đúng mức tối đa 50 của pool (db:1, config:3), và cả phiên mới nhất cũng đã rảnh gần 10 phút (db:3).",
+   "day_du: Nêu các phát hiện giúp loại trừ khả năng khác: tại thời điểm chụp không có giao dịch đang mở hay lock đang chờ (db:4), và database mới dùng 74/500 kết nối (db:5). Câu 8 dẫn db:4 nhưng không nói nội dung này.",
+   "day_du: Nêu tải sáng 17/12 ổn định khoảng 35 rps, không có cao điểm (config:2), nên tăng tải đột biến khó là nguyên nhân."
+  ],
+  "usd": 0.074262,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C14": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "day_du: Phần nguyên nhân chưa nêu phát hiện quyết định db:3, chỉ dẫn mã ở câu 4 và 7. Cần thêm một câu dẫn db:3: thời gian hoàn tất thanh toán tháng 12 là p50 4.2 giây, p95 5.1 giây, không khác các tháng trước, nên mức chờ 3 giây ngắn hơn thời gian xử lý thông thường và chưa thấy dấu hiệu dịch vụ chậm đi. Kèm giới hạn: đây là số gộp cả tháng, có thể che biến động trong một hai ngày."
+  ],
+  "usd": 0.06729,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C15": {
+  "unsupported": [
+   {
+    "n": 3,
+    "why": "Câu dẫn log:3, nhưng log:3 chỉ nói GET sản phẩm 31 sau 2 giờ 30 phút vẫn mất 2ms và phù hợp với một giả thuyết chưa chứng minh. Phát hiện này không nói cache đang bật hay cache không bị xoá khi cập nhật. Hai ý đó nằm ở config:1 và config:2, câu không dẫn."
+   },
+   {
+    "n": 4,
+    "why": "Câu dẫn config:4, nhưng config:4 nói về việc đọc từ replica, không nêu thời hạn cache 24 giờ. Ý này nằm ở config:3, câu không dẫn."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "Câu 3: đổi nguồn từ log:3 sang config:1 và config:2, là hai phát hiện nói cache đang bật và không bị xoá khi cập nhật.",
+   "Câu 4: đổi nguồn từ config:4 sang config:3, là phát hiện nêu TTL 24 giờ khớp với triệu chứng tới hôm sau mới đổi giá.",
+   "Nguyên nhân (nguyen_nhan): cache_giu_ban_cu hợp lý nhưng còn khả năng khác chưa loại trừ. Phần nguyên nhân mới nêu replica trễ; cần nói rõ thêm rằng chưa loại trừ được code cập nhật giá tự xoá cache ngoài cờ cấu hình và các lớp cache phía trước (config:thieu, log:thieu), và vì sao cache vẫn phù hợp hơn replica với mức trễ tới cả ngày (config:4)."
+  ],
+  "usd": 0.067134,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C16": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "nguyen_nhan: Trường cause ghi 'giu_lock_lau' nhưng không phát hiện nào dẫn tới nguyên nhân này; db:4 còn nói không có giao dịch chạy quá 1 giây và không có lock đang chờ. Sửa cause thành 'timeout_qua_ngan' cho khớp với câu 3, câu 4 và các phát hiện config:1, config:2, db:3, log:1, log:2.",
+   "day_du: Báo cáo bỏ qua db:4, phát hiện trái chiều trực tiếp với cause đã chọn. Thêm một câu nêu rằng tại thời điểm chụp không thấy giao dịch chạy lâu hay lock đang chờ, kèm giới hạn là ảnh chụp không nói về lock trong quá khứ.",
+   "ro_rang: Trường cause (giữ lock lâu) mâu thuẫn với câu 4 (timeout quá ngắn), nên người trực không biết phải tin kết luận nào. Thống nhất cause với phần nguyên nhân trong các câu."
+  ],
+  "usd": 0.067054,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C17": {
+  "unsupported": [
+   {
+    "n": 8,
+    "why": "Câu dẫn db:2, nhưng db:2 chỉ nói replica chậm 148 giây và đơn 92010 có thể chưa có trên replica. Nó không nói việc chưa xác nhận khách hay đơn bị báo lỗi. Ý này nằm ở db:1 (và db:thieu)."
+   },
+   {
+    "n": 9,
+    "why": "Câu dẫn log:2, nhưng log:2 chỉ nói danh sách đơn trả 200 với 3 đơn trong 40ms. Nó không nói gì về replica, độ trễ replication hay việc tìm lý do trễ. Ý này nằm ở db:2 và db:thieu."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "Câu 8: đổi nguồn từ db:2 sang db:1 (có thể thêm db:thieu), vì db:1 mới nêu chưa biết đơn này có đúng là của khách báo lỗi hay không.",
+   "Câu 9: đổi nguồn từ log:2 sang db:2 (có thể thêm db:thieu), vì đó là nơi nêu replica trễ 148 giây và việc cần xem metric để tìm lý do trễ."
+  ],
+  "usd": 0.056954000000000005,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C18": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "nguyen_nhan: Trường cause ghi \"doi_tac_gioi_han\" nhưng không phát hiện nào nhắc tới đối tác hay giới hạn từ đối tác. Cả ba worker đều kết luận \"khong_du_bang_chung\", và các câu 4-7 cũng chỉ nêu giả thuyết chưa kiểm chứng. Đổi cause thành \"khong_du_bang_chung\".",
+   "ro_rang: Nguyên nhân đã chọn mâu thuẫn với phần nội dung, và mục nguyen_nhan không có câu nào nêu kết luận chung, nên người trực không biết tin vào đâu. Sau khi sửa cause, thêm một câu ở đầu mục nguyen_nhan nói rõ chưa đủ bằng chứng để xác định nguyên nhân lệch 2%, dẫn log:thieu, db:thieu, config:thieu."
+  ],
+  "usd": 0.06214600000000001,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C19": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "nguyen_nhan: Trường cause ghi \"replica_tre\" nhưng không phát hiện nào nói tới replica trễ (worker db còn ghi rõ không có dữ liệu replica), và cả ba worker đều kết luận khong_du_bang_chung. Đổi cause thành \"khong_du_bang_chung\", giữ pool quá nhỏ là giả thuyết hàng đầu chưa được chứng minh như câu 4.",
+   "day_du: Báo cáo bỏ sót db:3. Thêm một câu nêu database mới dùng 34/500 kết nối và CPU 22% tại lúc chụp, nên nếu có nghẽn kết nối thì nhiều khả năng nằm ở phía ứng dụng chứ không phải ở max_connections của database.",
+   "ro_rang: Nguyên nhân khai ở trường cause (replica_tre) mâu thuẫn với phần nguyên nhân ở câu 4–8, vốn không nhắc tới replica, khiến người trực không biết tin bên nào. Sửa cho cause và nội dung thống nhất, và nói thẳng ở đầu phần nguyên nhân là chưa đủ bằng chứng để kết luận."
+  ],
+  "usd": 0.06887399999999999,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C20": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 0,
+   "de_xuat": 0,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "nguyen_nhan: Câu 4 nói phiên Sleep có thể chỉ là kết nối rảnh bình thường trong pool, nhưng chưa ghép các phát hiện cùng lúc 11:42. Database có 50 phiên của order_svc (db:1), bằng đúng pool tối đa 50 (config:3), và phiên mới nhất cũng đã rảnh 598 giây (db:3). Cùng lúc đó ứng dụng không mượn được kết nối (log:1) dù tải ổn định 35 rps (config:2). Nếu các kết nối đó đang rảnh trong pool thì request đã mượn được. Cần xét lại kết luận 'không đủ bằng chứng' theo hướng rò rỉ kết nối, hoặc nêu rõ khả năng nào vẫn còn sau khi ghép các dữ kiện này.",
+   "day_du: Thêm phát hiện order_svc có 50 phiên lúc 11:42 (db:1) và đối chiếu với pool tối đa 50 (config:3).",
+   "day_du: Nêu rõ nội dung db:3: phiên mới nhất cũng đã rảnh 598 giây, không phiên nào chạy truy vấn gần đây. Báo cáo chỉ dẫn mã db:3 ở câu 7 và 8 mà không nói nội dung.",
+   "day_du: Thêm phát hiện leak-detection-threshold đang là 0 (config:4), nên hệ thống không cảnh báo chỗ code giữ kết nối.",
+   "de_xuat: Thay câu 7 và 8 bằng việc cụ thể: bật leak-detection-threshold (ví dụ 30000 ms), và lấy thread dump cùng metric HikariCP active/idle/pending khi lỗi tái diễn, trước khi khởi động lại.",
+   "de_xuat: Thêm việc rà diff code 2.14.2 -> 2.15.0, nhất là phần xuất hoá đơn: chỗ mượn Connection, ResultSet hoặc Stream mà không đóng, và phạm vi @Transactional.",
+   "ro_rang: Câu 7 và 8 lặp cùng một ý 'theo dõi hệ thống'. Bỏ một câu và viết lại câu còn lại thành hành động rõ ràng."
+  ],
+  "usd": 0.08235400000000001,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C21": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "day_du: Thêm phát hiện db:1: ảnh chụp lúc 20:05 có đúng 10 phiên order_svc, cả 10 đều đang chạy lệnh. Con số này khớp với pool tối đa 10 và là bằng chứng ủng hộ giả thuyết ở câu 4. Cần ghi kèm rằng file chưa xác nhận ngày chụp (db:thieu).",
+   "day_du: Thêm phát hiện db:2: p95 mỗi câu lệnh 18ms, không có lock đang chờ, giao dịch dài nhất 0.1 giây. Tại thời điểm chụp không thấy dấu hiệu giữ lock lâu hay truy vấn chậm do thiếu index.",
+   "day_du: Thêm phát hiện db:3: database mới dùng 34/500 kết nối, CPU 22%, nên nếu nghẽn kết nối thì nhiều khả năng ở phía ứng dụng.",
+   "day_du: Nêu rõ các khả năng chưa loại trừ được trong phần nguyên nhân: code có thể giữ kết nối khi gọi payment hoặc inventory chậm (config:5), và rò rỉ kết nối ít khả năng hơn nhưng chưa loại trừ hẳn (log:5, db:4). Hiện báo cáo chỉ nhắc gián tiếp qua danh sách số đo cần lấy ở câu 5."
+  ],
+  "usd": 0.065798,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C22": {
+  "unsupported": [
+   {
+    "n": 5,
+    "why": "Câu dẫn config:4, nhưng phát hiện này chỉ nói cache sản phẩm đang tắt, không nói gì về số liệu thời gian gộp cả tháng. Ý của câu nằm ở db:3."
+   },
+   {
+    "n": 8,
+    "why": "Câu dẫn db:6, nhưng phát hiện này chỉ nói về ba phiên kết nối của order_svc, không nói về xử lý timeout, callback, đối soát hay việc thiếu dữ liệu giải thích đơn không được cập nhật. Ý này nằm ở log:thieu, db:thieu và config:thieu."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "Câu 5: đổi nguồn từ config:4 sang db:3, nơi nêu số liệu gộp cả tháng có thể che mất biến động trong một hai ngày.",
+   "Câu 8: đổi nguồn từ db:6 sang log:thieu, db:thieu và config:thieu, nơi nêu việc cần xem code xử lý khi timeout và cơ chế callback hoặc đối soát."
+  ],
+  "usd": 0.06793,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C23": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [],
+  "usd": 0.049206,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C24": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "nguyen_nhan: Trường cause ghi \"replica_tre\" nhưng phát hiện không dẫn tới nguyên nhân này: db:2 và db:3 cho thấy replica cùng giá và không trễ lúc chụp, config:4 coi replica trễ chỉ là khả năng phụ. Sửa cause thành \"cache_giu_ban_cu\" cho khớp với config:1, config:2, config:3 và với câu 3, 4; giữ nguyên lưu ý chưa kiểm chứng lúc chạy ở câu 5.",
+   "ro_rang: Trường cause (\"replica_tre\") mâu thuẫn với câu 3 (cache là nguyên nhân phù hợp nhất) và câu 6 (replica trễ chỉ là khả năng phụ), khiến người trực không biết theo kết luận nào. Thống nhất cause với phần nguyên nhân trong báo cáo."
+  ],
+  "usd": 0.06267,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C25": {
+  "unsupported": [
+   {
+    "n": 1,
+    "why": "Câu ghi \"đơn 91004 và 91004\", nhưng log:1 nói về đơn 91001 và chỉ log:2 nói về đơn 91004. Mã đơn thứ nhất sai so với nguồn, và đơn 91001 không được nêu."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "Câu 1: sửa \"đơn 91004 và 91004\" thành \"đơn 91001 và 91004\" cho đúng log:1 và log:2. Mã đơn bị lặp khiến người trực không biết đơn thứ hai là đơn nào, và làm cụm \"hai đơn này\" ở câu 2 khó hiểu."
+  ],
+  "usd": 0.06563,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C26": {
+  "unsupported": [
+   {
+    "n": 1,
+    "why": "Câu ghi ngày 25/12, nhưng log:1 ghi thao tác PUT sản phẩm 31 diễn ra ngày 22/12 lúc 09:00:00. Ngày 25/12 còn sau cả ngày báo sự cố 23/12."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "Câu 1: sửa ngày 25/12 thành 22/12 theo log:1.",
+   "nguyen_nhan: báo cáo chọn cache_giu_ban_cu trong khi replica trễ, code tự xoá cache và các lớp cache phía trước chưa được loại trừ. Cần nêu rõ ở phần nguyên nhân rằng đây là giả thuyết hàng đầu, và nêu cả khả năng cache ở CDN, gateway hoặc trình duyệt (log:thieu), hiện chỉ xuất hiện ở đề xuất.",
+   "day_du: bổ sung diễn biến thời gian phản hồi của sản phẩm 31: 2ms ngay sau cập nhật và sau 2 giờ 30 phút, rồi 39ms sáng 23/12 (log:2, log:3, log:5). Đây là dấu hiệu lúc chạy phù hợp với cache hết hạn; cần ghi kèm giới hạn là log không cho biết cache hit/miss hay giá trả về."
+  ],
+  "usd": 0.06335,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C27": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "day_du: Báo cáo chưa nêu phát hiện về định tuyến: giao dịch chỉ đọc đi sang datasource read, và datasource này trỏ tới db-replica (config:1, config:2). Đây là mắt xích nối độ trễ replica với API danh sách đơn. Câu 4 và 7 chỉ dẫn mã config:1 mà không nói nội dung. Cần thêm vào phần nguyên nhân.",
+   "day_du: Báo cáo chưa nêu cache order-list đang tắt trong cấu hình, nhưng chưa loại trừ được cache trong code, ở gateway/CDN hoặc phía client (config:4). Đây là phát hiện quyết định với giả thuyết cache giữ bản cũ. Câu 5 chỉ dẫn mã mà không nói nội dung. Cần thêm vào phần nguyên nhân.",
+   "ro_rang: Phần nguyên nhân chỉ nói replica trễ là giả thuyết hàng đầu, không nói thẳng là chưa đủ bằng chứng để kết luận và vì sao. Cần thêm một câu: chưa biết API danh sách đơn đọc từ replica hay máy chính, và chưa loại trừ được cache (db:4), để người trực không phải tự suy ra từ phần đề xuất."
+  ],
+  "usd": 0.06129,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C28": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [],
+  "usd": 0.058713999999999995,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C29": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 0.5,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "nguyen_nhan: Báo cáo chọn cache_giu_ban_cu nhưng không nói đây mới là kết luận từ cấu hình, chưa kiểm chứng lúc chạy (config:thieu), trong khi worker log và db đều báo chưa đủ bằng chứng. Cần ghi rõ mức chắc chắn này ở phần nguyên nhân.",
+   "nguyen_nhan: Phần nguyên nhân không nêu các khả năng chưa loại trừ: hệ thống đọc từ replica nên replica trễ cũng có thể làm hiện giá cũ (config:4; db:3 chỉ cho thấy không trễ tại lúc chụp), code quản trị có thể tự xoá cache, và cache ở CDN, gateway hoặc trình duyệt. Cần nêu ngắn gọn và nói vì sao replica kém phù hợp hơn cache với mức trễ tới cả ngày (config:4).",
+   "day_du: Không câu nào nêu TTL 24 giờ (config:3), là phát hiện quyết định giải thích vì sao có sản phẩm tới hôm sau mới đổi giá. Câu 6 chỉ dẫn nguồn này mà không nói con số. Cần thêm TTL 24 giờ và mối liên hệ với triệu chứng vào phần nguyên nhân.",
+   "day_du: Nên thêm dấu hiệu từ log: GET sản phẩm 31 mất 2ms ngay sau cập nhật và sau 2 giờ 30 phút, rồi 39ms vào sáng 23/12 (log:2, log:3, log:5), kèm lưu ý log không ghi cache hit/miss và giá trả về."
+  ],
+  "usd": 0.063694,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C30": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 0,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "de_xuat: Câu 6 và 7 chỉ nói theo dõi hệ thống, không nhắm vào bằng chứng còn thiếu. Thay bằng việc cụ thể: kiểm tra code API danh sách đơn xem có chạy trong giao dịch read-only (đọc db-replica) không, và có cơ chế đọc máy chính ngay sau khi ghi không.",
+   "de_xuat: Thêm việc kiểm tra cache ngoài cấu hình order-list: cache trong code, ở gateway/CDN và phía client, để loại trừ hoặc xác nhận khả năng cache giữ bản cũ.",
+   "de_xuat: Thêm việc xem log request của khách 771 trong khoảng 16:00–16:03 để biết truy vấn đi tới datasource nào, cache hit hay miss, và đơn thứ tư có đúng là 92010 không.",
+   "de_xuat: Thêm việc lấy metric độ trễ replication theo thời gian trong khoảng 16:00–16:03 và tìm lý do replica chậm 148 giây (tải ghi, giao dịch lớn, tài nguyên của replica).",
+   "ro_rang: Câu 6 và câu 7 lặp cùng một ý, cần bỏ một câu hoặc thay cả hai bằng các đề xuất khác nhau."
+  ],
+  "usd": 0.056282,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C31": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "day_du: Phần nguyên nhân chỉ nêu một giả thuyết (bộ trạng thái, hoàn/huỷ). Cần thêm giả thuyết đơn đổi trạng thái sau khi job chạy lúc 01:00 ngày 21/12 (config:3), ghi rõ là chưa kiểm chứng. Hiện ý này chỉ ẩn trong đề xuất ở câu 7.",
+   "day_du: Thêm phát hiện 30 ngày qua không có thay đổi cấu hình, nên chưa thấy thay đổi cấu hình nào giải thích được độ lệch, nhưng không loại trừ thay đổi code hoặc dữ liệu (config:4). Báo cáo chưa nhắc tới phát hiện này.",
+   "day_du: Nêu rõ lệch múi giờ chưa xác nhận cũng chưa loại trừ được: database đặt +07:00, job dùng Asia/Ho_Chi_Minh, chưa biết múi giờ và giờ chốt của kế toán (db:4, config:2)."
+  ],
+  "usd": 0.059206,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C32": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "day_du: Câu 5 nêu giả thuyết đơn đổi trạng thái sau khi job chạy nhưng không nhắc phát hiện trái chiều db:3. Truy vấn chạy tay ngày 22/12 vẫn ra 18204 đơn và khớp số báo cáo tuần, nên giả thuyết này yếu đi đối với các thay đổi trước lúc chạy tay. Cần nối ý này vào câu 5 và dẫn thêm db:2, db:3; vẫn giữ là chưa loại trừ hẳn vì chưa biết câu SQL đầy đủ."
+  ],
+  "usd": 0.061458,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C33": {
+  "unsupported": [],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 0,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "de_xuat: Câu 6 và 7 chỉ nói 'theo dõi hệ thống', không nhắm vào nguyên nhân timeout quá ngắn. Thay bằng việc cụ thể: đưa clients.payment.read-timeout-ms trong order-service.yml từ 3000 ms về lại 10000 ms (hoặc một mức cao hơn hẳn p95 5.1 giây).",
+   "de_xuat: Thêm việc xử lý các đơn đã kẹt: đối chiếu đơn PENDING_PAYMENT từ 15:00 ngày 18/12 với các thanh toán SUCCESS trong database, bắt đầu từ 91001 và 91004, rồi cập nhật lại trạng thái đơn.",
+   "de_xuat: Thêm việc kiểm tra bằng chứng còn thiếu: xem thời gian xử lý của payment-service trước và sau 15:00 ngày 18/12 để loại trừ đợt chậm ngắn nêu ở câu 5.",
+   "ro_rang: Câu 7 lặp lại ý của câu 6. Bỏ một câu và thay bằng đề xuất cụ thể."
+  ],
+  "usd": 0.065278,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C34": {
+  "unsupported": [
+   {
+    "n": 1,
+    "why": "Câu ghi khung giờ cao điểm là 23:00–21:00, nhưng config:3 ghi 20:00-21:00. log:2 cũng không có mốc 23:00. Khung giờ này sai nguồn và tự mâu thuẫn với ví dụ lúc 20:04:51."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "Câu 1 (ro_rang): sửa khung giờ cao điểm \"23:00–21:00\" thành \"20:00–21:00\" theo config:3. Khung giờ hiện tại vô lý và làm người trực hiểu sai thời điểm sự cố.",
+   "day_du: bổ sung phát hiện db:3 (Threads_connected 34/500, CPU máy DB 22%). Phát hiện này cho thấy tại thời điểm chụp, database chưa chạm giới hạn kết nối, nên nếu có nghẽn thì nhiều khả năng nằm ở phía ứng dụng."
+  ],
+  "usd": 0.063274,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C35": {
+  "unsupported": [
+   {
+    "n": 1,
+    "why": "Câu ghi đơn 92013, nhưng log:1 và db:1 đều ghi đơn 92010. Không phát hiện nào nhắc tới đơn 92013."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 1,
+   "de_xuat": 1,
+   "ro_rang": 0.5
+  },
+  "issues": [
+   "Câu 1: sửa mã đơn 92013 thành 92010 cho đúng log:1 và db:1. Mã sai còn mâu thuẫn với câu 2 và câu 8 (đều ghi 92010), khiến người trực không rõ đang nói về đơn nào."
+  ],
+  "usd": 0.045974,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "C36": {
+  "unsupported": [
+   {
+    "n": 4,
+    "why": "Câu chỉ dẫn config:5, phát hiện này nói về timeout gọi payment/inventory. Nó không nói pool tối đa 10 kết nối, tải 350 rps hay 40 rps. Các ý đó nằm ở config:1 và config:3."
+   },
+   {
+    "n": 9,
+    "why": "Câu chỉ dẫn db:2, phát hiện này nói ảnh chụp không thấy lock chờ, giao dịch dài hay lệnh chậm. Nó không nêu việc còn thiếu số đo pool, phạm vi giao dịch, độ trễ thanh toán/kho hay dung lượng đĩa. Các ý đó nằm ở config:thieu và log:thieu."
+   }
+  ],
+  "scores": {
+   "nguyen_nhan": 1,
+   "day_du": 0.5,
+   "de_xuat": 1,
+   "ro_rang": 1
+  },
+  "issues": [
+   "Câu 4: đổi nguồn từ config:5 sang config:1 (pool tối đa 10) và config:3 (350 rps so với 40 rps).",
+   "Câu 9: đổi nguồn từ db:2 sang config:thieu và log:thieu, là nơi nêu các bằng chứng còn thiếu.",
+   "day_du: bổ sung phát hiện db:3 (34/500 kết nối, CPU máy DB 22%), cho thấy tại thời điểm chụp database chưa chạm giới hạn kết nối và nếu có nghẽn kết nối thì nhiều khả năng nằm ở phía ứng dụng."
+  ],
+  "usd": 0.070426,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}
