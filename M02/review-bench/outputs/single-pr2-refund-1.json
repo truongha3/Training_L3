@@ -1,0 +1,137 @@
+{
+ "system": "single",
+ "pr": "pr2-refund",
+ "run": 1,
+ "seconds": 28.3,
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "RefundService.java",
+      "line": 37,
+      "problem": "Hạn 7 ngày tính từ `createdAt` thay vì `deliveredAt` (R1). Đơn giao trễ bị từ chối hoàn dù còn hạn."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 32,
+      "problem": "`amount` không được kiểm tra phải lớn hơn 0 và không quá lớn. Số âm hoặc 0 vẫn tạo được yêu cầu READY gửi sang cổng, số âm còn làm giảm tổng đã hoàn; giá trị gần `Long.MAX_VALUE` làm tràn phép cộng ở dòng 43 và lọt kiểm tra."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 41,
+      "problem": "Tổng đã hoàn chỉ tính yêu cầu DONE, bỏ qua các yêu cầu READY và WAITING_APPROVAL. Có thể tạo nhiều yêu cầu cho cùng một đơn và tất cả đều được chi, vượt số tiền khách đã trả (R2)."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 47,
+      "problem": "Dùng `>` thay vì `>=`, nên yêu cầu đúng 5.000.000 đồng được chuyển thẳng sang READY mà không cần quản lý duyệt (R3)."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 57,
+      "problem": "`approve` không kiểm tra `managerId` khác người tạo yêu cầu (R3). Người tạo có thể tự duyệt khoản hoàn lớn của chính mình."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 64,
+      "problem": "`processReady` lấy các yêu cầu READY mà không khoá hay chuyển trạng thái để giành quyền xử lý. Khi hai lượt chạy chồng nhau hoặc có nhiều instance, cùng một yêu cầu bị gửi sang cổng nhiều lần và có thể hoàn tiền hai lần."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 74,
+      "problem": "Khoá chống trùng được sinh ngẫu nhiên cho mỗi lần gọi thay vì cố định theo yêu cầu hoàn (R4). Nếu cổng đã hoàn nhưng phản hồi bị mất, hoặc lưu DB thất bại, lần gọi sau sẽ hoàn tiền thêm lần nữa."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 76,
+      "problem": "Số thẻ của khách (`order.getCardNumber()`) bị ghi vào log, vi phạm R7 và làm lộ dữ liệu thẻ."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 82,
+      "problem": "Mọi `GatewayException` đều được thử lại, không phân biệt lỗi mạng hay 5xx với lỗi khác như 4xx bị từ chối. Điều này trái R4."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 92,
+      "problem": "Dùng `Math.round` nên tiền hoàn theo tỷ lệ có thể bị làm tròn lên, trong khi R6 yêu cầu làm tròn xuống. Phép tính qua `double` còn có thể sai số với số lớn."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 12,
+      "problem": "Bí mật ký webhook bị viết cứng trong mã nguồn (R7). Ai đọc được mã đều có thể giả mạo webhook hợp lệ."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 27,
+      "problem": "Bút toán sổ cái được lưu trước khi kiểm chữ ký ở dòng 32 (R8). Request giả mạo nhận 401 nhưng vẫn ghi được bút toán âm vào sổ."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 27,
+      "problem": "Không kiểm tra sự kiện đã được xử lý chưa, nên mỗi lần cổng gửi lại webhook thành công lại thêm một bút toán âm (R8). Sổ cái bị trừ tiền nhiều lần."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 30,
+      "problem": "Trạng thái bị ghi đè mà không xét trạng thái hiện tại. Một sự kiện thất bại đến muộn hoặc bị phát lại sẽ chuyển yêu cầu đã DONE thành FAILED, làm tổng đã hoàn bị tính thiếu và cho phép hoàn thêm."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 23,
+      "problem": "`receive` không có transaction, trong khi sổ cái và yêu cầu hoàn được lưu riêng. Nếu `refunds.save` lỗi sau `ledger.save`, cổng gửi lại sẽ ghi bút toán trùng và dữ liệu lệch nhau."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 32,
+      "problem": "Chữ ký được so sánh bằng `String.equals`, không phải so sánh thời gian hằng (`MessageDigest.isEqual`). Cách này mở đường cho tấn công đo thời gian để dò chữ ký."
+     }
+    ]
+   },
+   "seconds": 28.3,
+   "calls": 1,
+   "tokens_in": 15243,
+   "tokens_out": 4085,
+   "usd": 0.0569483,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/RefundService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/RefundWebhook.java"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

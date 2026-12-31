@@ -1,0 +1,369 @@
+{
+ "system": "multi",
+ "pr": "pr1-checkout",
+ "run": 1,
+ "seconds": 35.5,
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "OrderService.java",
+      "line": 46,
+      "problem": "Chỉ chặn số lượng > 5, không chặn số lượng < 1 (trái R1). Số lượng 0 hoặc âm được chấp nhận, làm tăng tồn kho và giảm tiền đơn."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 72,
+      "problem": "Phí giao được xét theo tiền hàng trước giảm giá, trong khi R3 yêu cầu xét sau giảm giá. Đơn có `goods` >= 2.000.000 nhưng `goods - discount` < 2.000.000 vẫn được miễn phí giao."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 63,
+      "problem": "`!today.isBefore(expiresOn)` từ chối mã ngay trong ngày `expiresOn`, trong khi R4 quy định đúng ngày đó vẫn dùng được."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 53,
+      "problem": "Tồn kho được đọc, kiểm tra rồi ghi đè trong bộ nhớ mà không khóa hay cập nhật có điều kiện. Nhiều người đặt cùng lúc có thể cùng qua bước kiểm tra, gây bán vượt kho và mất lượt trừ (trái R6)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 78,
+      "problem": "Email được gửi bên trong transaction, trước khi commit (trái R7). Gửi lỗi có thể rollback đơn, còn commit lỗi thì khách vẫn nhận xác nhận cho đơn không tồn tại."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 77,
+      "problem": "Số điện thoại và địa chỉ của khách được ghi vào log, vi phạm R8."
+     },
+     {
+      "file": "OrderController.java",
+      "line": 25,
+      "problem": "Xem đơn không kiểm tra chủ sở hữu (`user.id()` không được truyền cho `service.get`). Khách đăng nhập có thể đổi id để xem đơn, số điện thoại và địa chỉ của người khác (trái R8)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 36,
+      "problem": "Tìm đơn cũ chỉ theo `requestId`, không theo khách. Khách gửi trùng `requestId` của người khác sẽ nhận đơn của người đó (trái R8) và đơn của mình không được tạo."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 88,
+      "problem": "Hủy đơn không chặn trạng thái CANCELLED. Gọi hủy lặp lại sẽ cộng kho nhiều lần, làm tồn kho tăng khống."
+     }
+    ]
+   },
+   "seconds": 16.5,
+   "calls": 1,
+   "tokens_in": 14664,
+   "tokens_out": 2178,
+   "usd": 0.0369351,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderController.java"
+     }
+    }
+   ],
+   "step": "nghiep_vu"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "OrderController.java",
+      "line": 25,
+      "problem": "`get` không truyền `user.id()` và `OrderService.get` không kiểm chủ đơn (IDOR). Khách đã đăng nhập chỉ cần đổi `id` là xem được đơn của người khác, gồm số điện thoại và địa chỉ, vi phạm R8."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 36,
+      "problem": "`findByRequestId` không lọc theo `customerId`. Khách gửi trùng hoặc đoán được `requestId` của người khác sẽ nhận nguyên đơn của họ, gồm số điện thoại và địa chỉ."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 46,
+      "problem": "Số lượng chỉ bị chặn trên (>5), không chặn dưới 1 như R1 yêu cầu. Gửi số lượng 0 hoặc âm sẽ làm tăng tồn kho và giảm tổng tiền đơn, có thể xuống âm."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 77,
+      "problem": "Log ghi số điện thoại và địa chỉ giao hàng của khách, làm lộ thông tin cá nhân qua log và vi phạm R8."
+     }
+    ]
+   },
+   "seconds": 14.7,
+   "calls": 1,
+   "tokens_in": 14703,
+   "tokens_out": 1663,
+   "usd": 0.031789,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderController.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderService.java"
+     }
+    }
+   ],
+   "step": "bao_mat"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "OrderService.java",
+      "line": 53,
+      "problem": "Tồn kho được đọc, kiểm tra rồi ghi đè (dòng 49-54) mà không khóa hay cập nhật có điều kiện. Hai đơn đồng thời cùng qua được kiểm tra và ghi đè lẫn nhau, gây bán vượt kho (vi phạm R6)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 36,
+      "problem": "Chống lặp theo `requestId` chỉ là kiểm tra rồi mới insert. Hai request lặp chạy đồng thời đều không thấy đơn cũ, nên tạo hai đơn và trừ kho hai lần, hoặc nếu DB có ràng buộc unique thì request sau bị lỗi thay vì nhận đơn cũ (vi phạm R9)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 36,
+      "problem": "`findByRequestId` không lọc theo `customerId`. Khách gửi trùng `requestId` của người khác sẽ nhận đơn của người đó (kèm số điện thoại, địa chỉ), còn đơn của chính họ không được tạo."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 66,
+      "problem": "Kiểm tra mã đã dùng bằng `exists` rồi mới lưu đơn, không có khóa hay bản ghi giữ chỗ nguyên tử. Hai request đồng thời khác `requestId` đều qua được, nên một khách dùng một mã nhiều lần (vi phạm R5)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 88,
+      "problem": "`cancel` chỉ chặn trạng thái SHIPPED, không chặn đơn đã CANCELLED. Gọi hủy lại (retry, bấm hai lần) sẽ cộng kho thêm mỗi lần, làm tồn kho ảo."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 84,
+      "problem": "`cancel` đọc đơn không khóa rồi mới đổi trạng thái và hoàn kho. Hai request hủy đồng thời cùng thấy đơn chưa hủy nên hoàn kho hai lần, kể cả khi đã thêm kiểm tra CANCELLED."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 78,
+      "problem": "Email được gửi đồng bộ bên trong transaction, trước khi commit, và không bắt lỗi. Gửi hỏng sẽ rollback cả đơn, còn commit hỏng sau khi gửi thì khách nhận xác nhận cho đơn không tồn tại (vi phạm R7)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 77,
+      "problem": "Log ghi số điện thoại và địa chỉ của khách, làm lộ dữ liệu cá nhân vào hệ thống log (vi phạm R8)."
+     }
+    ]
+   },
+   "seconds": 18.1,
+   "calls": 1,
+   "tokens_in": 14679,
+   "tokens_out": 2330,
+   "usd": 0.038456599999999994,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderController.java"
+     }
+    }
+   ],
+   "step": "van_hanh"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "OrderController.java",
+      "line": 25,
+      "problem": "`get` không truyền `user.id()` và `OrderService.get` (dòng 99-100) không kiểm chủ đơn (IDOR). Khách đã đăng nhập chỉ cần đổi `id` là xem được đơn của người khác, gồm số điện thoại và địa chỉ (trái R8)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 36,
+      "problem": "`findByRequestId` không lọc theo `customerId`. Khách gửi trùng hoặc đoán được `requestId` của người khác sẽ nhận đơn của người đó, gồm số điện thoại và địa chỉ (trái R8), còn đơn của chính họ không được tạo."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 36,
+      "problem": "Chống lặp theo `requestId` chỉ là kiểm tra rồi mới insert (dòng 76). Hai request lặp chạy đồng thời có thể đều không thấy đơn cũ, nên tạo hai đơn và trừ kho hai lần. Nếu DB có ràng buộc unique thì request sau bị lỗi thay vì nhận đơn cũ (trái R9)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 46,
+      "problem": "Số lượng chỉ bị chặn trên (>5), service không chặn dưới 1 (trái R1). Số lượng 0 được chấp nhận; số âm còn làm tăng tồn kho và giảm tổng tiền, có thể xuống âm. `PlaceOrderRequest` không có trong thư mục nên chưa kiểm được có ràng buộc validation ở đó hay không."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 53,
+      "problem": "Tồn kho được đọc, kiểm tra rồi ghi đè (dòng 49-54) mà không khóa hay cập nhật có điều kiện trong đoạn code này. Các đơn đồng thời có thể cùng qua bước kiểm tra và ghi đè lẫn nhau, gây bán vượt kho và mất lượt trừ (trái R6)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 63,
+      "problem": "`!today.isBefore(expiresOn)` từ chối mã ngay trong ngày `expiresOn`, trong khi R4 quy định đúng ngày đó vẫn dùng được."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 66,
+      "problem": "Kiểm tra mã đã dùng bằng `exists` rồi mới lưu đơn, không có khóa hay bản ghi giữ chỗ nguyên tử. Hai request đồng thời khác `requestId` có thể cùng qua, nên một khách dùng một mã nhiều lần (trái R5)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 72,
+      "problem": "Phí giao được xét theo tiền hàng trước giảm giá, trong khi R3 yêu cầu xét sau giảm giá. Đơn có `goods` >= 2.000.000 nhưng `goods - discount` < 2.000.000 vẫn được miễn phí giao."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 77,
+      "problem": "Log ghi số điện thoại và địa chỉ giao hàng của khách, làm lộ thông tin cá nhân (trái R8)."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 78,
+      "problem": "Email được gửi đồng bộ bên trong transaction, trước khi commit, và không bắt lỗi (trái R7). Gửi hỏng có thể rollback cả đơn, còn commit hỏng sau khi gửi thì khách nhận xác nhận cho đơn không tồn tại."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 84,
+      "problem": "`cancel` đọc đơn không khóa rồi mới đổi trạng thái và hoàn kho. Hai request hủy đồng thời có thể cùng thấy đơn chưa hủy và hoàn kho hai lần, kể cả khi đã thêm kiểm tra CANCELLED."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 88,
+      "problem": "`cancel` chỉ chặn trạng thái SHIPPED, không chặn đơn đã CANCELLED. Gọi hủy lại (retry, bấm hai lần) sẽ cộng kho thêm mỗi lần, làm tồn kho tăng khống."
+     }
+    ]
+   },
+   "seconds": 17.3,
+   "calls": 1,
+   "tokens_in": 22992,
+   "tokens_out": 2443,
+   "usd": 0.0526873,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderController.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    }
+   ],
+   "step": "merge"
+  }
+ ]
+}

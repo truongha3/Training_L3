@@ -1,0 +1,122 @@
+{
+ "system": "single",
+ "pr": "pr1-checkout",
+ "run": 2,
+ "seconds": 22.4,
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "OrderController.java",
+      "line": 25,
+      "problem": "Vi phạm R8: `get` không truyền `user.id()` và `OrderService.get` không kiểm tra chủ đơn. Khách nào đăng nhập cũng xem được đơn của người khác, gồm số điện thoại và địa chỉ, bằng cách đổi `id`."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 36,
+      "problem": "`findByRequestId` không lọc theo `customerId`. Khách gửi `requestId` trùng với của người khác sẽ nhận nguyên đơn của họ (lộ dữ liệu cá nhân), còn đơn của mình không được tạo."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 36,
+      "problem": "Vi phạm R9 khi request đồng thời: kiểm tra `requestId` rồi mới lưu không nguyên tử, nên hai request lặp cùng lúc đều thấy chưa có đơn. Kết quả là tạo hai đơn và trừ kho hai lần, hoặc nếu DB có ràng buộc unique thì một request bị lỗi thay vì nhận đơn cũ."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 46,
+      "problem": "Vi phạm R1: service chỉ chặn số lượng lớn hơn 5, không chặn số lượng 0 hoặc âm. Số lượng âm làm tăng tồn kho và giảm tổng tiền của đơn."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 53,
+      "problem": "Vi phạm R6: trừ kho theo kiểu đọc, kiểm tra rồi ghi, không khóa dòng và không cập nhật có điều kiện. Nhiều người đặt cùng lúc đều qua được bước kiểm tra, dẫn đến bán vượt kho và mất cập nhật tồn."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 63,
+      "problem": "Vi phạm R4: `!today.isBefore(expiresOn)` từ chối mã ngay trong ngày `expiresOn`, trong khi ngày đó vẫn phải dùng được."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 66,
+      "problem": "Vi phạm R5 khi đồng thời: kiểm tra mã đã dùng rồi mới lưu đơn, không khóa. Hai đơn khác `requestId` gửi cùng lúc đều qua kiểm tra, nên một khách dùng được một mã nhiều lần."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 72,
+      "problem": "Vi phạm R3: ngưỡng miễn phí giao so với `goods` trước giảm giá thay vì `goods - discount`. Đơn có tiền hàng sau giảm dưới 2.000.000 vẫn được miễn phí 30.000."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 77,
+      "problem": "Vi phạm R8: số điện thoại và địa chỉ của khách bị ghi vào log."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 78,
+      "problem": "Vi phạm R7: email được gửi bên trong transaction, trước khi commit. Nếu commit thất bại, khách vẫn nhận xác nhận cho một đơn không tồn tại."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 78,
+      "problem": "Vi phạm R7: lỗi từ `sendConfirmation` không được bắt, nên gửi mail hỏng sẽ ném ra khỏi `place`. Khi đó transaction bị rollback (với unchecked exception) và đơn bị mất."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 88,
+      "problem": "`cancel` chỉ chặn trạng thái SHIPPED, không chặn đơn đã CANCELLED. Gọi hủy lặp lại sẽ cộng kho nhiều lần, tạo ra tồn kho ảo."
+     },
+     {
+      "file": "OrderService.java",
+      "line": 84,
+      "problem": "Đơn được đọc không khóa trước khi kiểm tra và đổi trạng thái. Hai request hủy đồng thời đều thấy đơn chưa hủy và cùng gọi `addStock`, làm kho bị cộng hai lần."
+     }
+    ]
+   },
+   "seconds": 22.4,
+   "calls": 1,
+   "tokens_in": 15003,
+   "tokens_out": 3030,
+   "usd": 0.0454578,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderController.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderService.java"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "system": "single",
+ "pr": "pr4-export",
+ "run": 2,
+ "seconds": 30.7,
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "OrderSearch.java",
+      "line": 27,
+      "problem": "Nhân viên thường bị lọc theo `q.storeId()` do client gửi chứ không theo cửa hàng của `staff` (trái R1). Họ truyền mã cửa hàng khác thì xem và xuất được đơn của cửa hàng đó, bỏ trống thì thấy đơn của mọi cửa hàng."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 36,
+      "problem": "Điều kiện `created_at <= start(to)` chỉ lấy đến 00:00 của ngày `to`, nên gần như toàn bộ đơn trong ngày cuối bị mất (trái R2). Cần `< start(to.plusDays(1))`."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 58,
+      "problem": "Mốc đầu ngày dùng `ZoneId.systemDefault()` thay vì `Asia/Ho_Chi_Minh`. Trên máy chủ chạy UTC, khoảng lọc và doanh thu theo ngày bị lệch 7 giờ."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 40,
+      "problem": "`keyword` được nối thẳng vào câu SQL nên bị SQL injection. Kẻ tấn công có thể phá điều kiện lọc cửa hàng và đọc dữ liệu tuỳ ý, còn tên có dấu nháy đơn thì làm truy vấn lỗi."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 42,
+      "problem": "`q.sort()` được nối thẳng vào ORDER BY mà không giới hạn trong `createdAt`/`total` (trái R4). Điều này cho phép SQL injection hoặc sắp xếp theo cột tuỳ ý."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 42,
+      "problem": "ORDER BY không có khoá phụ duy nhất như `id`, nên các đơn trùng `created_at` hoặc `total` có thứ tự không ổn định giữa các trang. Phân trang và file xuất có thể lặp hoặc sót đơn."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 44,
+      "problem": "`size` lấy từ client mà không chặn tối đa 100 (`MAX_SIZE` chỉ dùng làm mặc định) và không chặn giá trị âm hoặc 0 (trái R3). Một request có thể kéo hàng triệu dòng hoặc gây lỗi SQL."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 46,
+      "problem": "OFFSET tính là `page * size` trong khi trang đầu là 1 (trái R3), và `page` không được kiểm tra. Trang 1 bỏ qua `size` dòng đầu, nên file xuất luôn thiếu 100 đơn đầu tiên."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 52,
+      "problem": "Doanh thu dùng `status <> 'CANCELLED'` nên tính cả các trạng thái khác ngoài PAID, SHIPPED, DONE (ví dụ đơn chờ thanh toán), trái R9 và làm doanh thu bị thổi phồng."
+     },
+     {
+      "file": "OrderSearch.java",
+      "line": 54,
+      "problem": "`SUM` trả về NULL khi ngày đó không có đơn, và việc unbox `Long` sang `long` ném NullPointerException thay vì trả 0."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 35,
+      "problem": "Xuất file bằng nhiều truy vấn LIMIT/OFFSET rời nhau, không có snapshot hay keyset. Đơn mới chèn vào hoặc đơn đổi giá trị trong lúc xuất làm các trang bị dịch, khiến file lặp hoặc sót đơn."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 36,
+      "problem": "Toàn bộ đơn được gom vào list `all` trước khi ghi file (trái R7). Xuất 500.000 đơn, nhất là nhiều request cùng lúc, dễ gây OutOfMemoryError."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 40,
+      "problem": "`fileName` do người dùng đặt được ghép vào đường dẫn mà không kiểm tra, nên chuỗi chứa `../` cho phép ghi đè file `.csv` ngoài thư mục exports."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 40,
+      "problem": "Tên file không duy nhất theo người tạo hay lần xuất, nên hai lần xuất cùng `fileName` ghi đè hoặc ghi xen vào nhau. Người trước sẽ tải phải dữ liệu của người (cửa hàng) khác."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 41,
+      "problem": "`PrintWriter` không nằm trong try-with-resources, nên khi có exception giữa chừng (ví dụ ở `mask`) file handle bị rò và file dở dang chứa dữ liệu khách hàng nằm lại, không được dọn."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 46,
+      "problem": "`PrintWriter` nuốt IOException và code không gọi `checkError()`. Khi đầy đĩa hoặc lỗi ghi, file bị cụt vẫn được lưu và trả về như xuất thành công."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 47,
+      "problem": "Nếu `exports.save` thất bại thì file đã ghi không được xoá. `cleanUp` chỉ duyệt bản ghi trong DB nên file chứa dữ liệu khách hàng tồn tại mãi (trái R8)."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 44,
+      "problem": "Không vô hiệu hoá ô bắt đầu bằng `=`, `+`, `-`, `@` (trái R5). Tên khách hàng độc hại sẽ được chạy như công thức khi mở file bằng Excel."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 51,
+      "problem": "`quote` không xét ký tự `\\r`, nên giá trị chứa CR không được bọc và làm vỡ dòng CSV (trái R5)."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 52,
+      "problem": "Dấu nháy kép bên trong giá trị không được nhân đôi thành `\"\"`, nên CSV sai chuẩn và lệch cột (trái R5)."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 58,
+      "problem": "`mask` không xử lý số điện thoại null hoặc ngắn hơn 3 ký tự. Chỉ một dòng như vậy đã ném NullPointerException hoặc IllegalArgumentException và làm hỏng cả lần xuất."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 63,
+      "problem": "`download` không kiểm tra `staff` có phải người tạo file hay không (trái R8). Bất kỳ nhân viên nào đoán `exportId` đều tải được file của người khác."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 63,
+      "problem": "`readAllBytes` nạp cả file xuất vào bộ nhớ. Với file 500.000 đơn và nhiều lượt tải đồng thời, dễ gây OutOfMemoryError (trái R7)."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 69,
+      "problem": "`toDays() > 1` chỉ đúng khi file đã đủ 48 giờ, nên file không bị xoá sau 24 giờ (trái R8). `download` cũng không chặn file quá hạn."
+     },
+     {
+      "file": "ExportService.java",
+      "line": 70,
+      "problem": "`Files.delete` ném exception khi file đã mất hoặc không xoá được, làm cả vòng dọn dừng lại và bản ghi lỗi không bị xoá. Lần chạy sau lại kẹt ở đó, nên các file hết hạn phía sau không được xoá."
+     }
+    ]
+   },
+   "seconds": 30.7,
+   "calls": 1,
+   "tokens_in": 15000,
+   "tokens_out": 4683,
+   "usd": 0.061967999999999995,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/ExportService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/OrderSearch.java"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

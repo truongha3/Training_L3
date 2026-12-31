@@ -1,0 +1,132 @@
+{
+ "system": "single",
+ "pr": "pr2-refund",
+ "run": 2,
+ "seconds": 27.0,
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "RefundService.java",
+      "line": 32,
+      "problem": "`amount` không được kiểm tra phải dương. Số 0 hoặc số âm vẫn tạo được yêu cầu READY và được gửi sang cổng thanh toán; số cực lớn làm `refunded + amount` ở dòng 43 tràn số và lọt qua kiểm tra hạn mức."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 37,
+      "problem": "Hạn hoàn được tính từ `createdAt` thay vì `deliveredAt` (R1). Đơn giao trễ bị từ chối dù vẫn còn trong hạn."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 37,
+      "problem": "`toDays()` cắt phần lẻ, nên `> 7` vẫn cho hoàn đến gần 8 ngày (ví dụ 7 ngày 23 giờ). Như vậy đã quá giới hạn 7 ngày của R1."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 41,
+      "problem": "Tổng đã hoàn chỉ cộng các yêu cầu DONE, bỏ qua READY và WAITING_APPROVAL. Có thể tạo nhiều yêu cầu cùng chờ xử lý, mỗi cái bằng số tiền đã trả, và tất cả đều được chi, vi phạm R2."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 47,
+      "problem": "R3 yêu cầu duyệt từ 5.000.000 trở lên nhưng code dùng `>`. Yêu cầu đúng 5.000.000 đi thẳng sang READY mà không cần duyệt."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 57,
+      "problem": "`approve` không kiểm tra `managerId` khác người tạo yêu cầu (R3). Người tạo có thể tự duyệt khoản hoàn của mình."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 64,
+      "problem": "Yêu cầu READY được đọc và xử lý mà không khoá hay chuyển trạng thái \"đang xử lý\" trước khi gọi cổng. Hai lần chạy chồng nhau hoặc nhiều instance sẽ cùng gửi một khoản hoàn, khiến khách được hoàn hai lần."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 74,
+      "problem": "Khoá chống trùng được sinh ngẫu nhiên ở mỗi lần gọi, trái R4. Nếu cổng đã hoàn nhưng phản hồi bị mất, lần thử lại hoặc lần chạy sau sẽ hoàn tiền thêm lần nữa."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 76,
+      "problem": "Số thẻ của khách bị ghi vào log, vi phạm R7 và làm lộ dữ liệu thẻ."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 82,
+      "problem": "Mọi `GatewayException` đều được thử lại, không phân biệt lỗi mạng hay 5xx với lỗi 4xx hoặc bị từ chối. R4 chỉ cho thử lại khi lỗi mạng hoặc 5xx."
+     },
+     {
+      "file": "RefundService.java",
+      "line": 92,
+      "problem": "R6 yêu cầu làm tròn xuống nhưng code dùng `Math.round` trên `double`. Kết quả có thể bị làm tròn lên, hoàn thừa tiền và khiến tổng các phần vượt số đã trả."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 12,
+      "problem": "Khoá bí mật ký webhook được ghi cứng trong mã nguồn (R7). Ai đọc được repo đều có thể giả mạo webhook hợp lệ."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 27,
+      "problem": "Bút toán sổ cái được lưu và trạng thái refund bị đổi trước khi kiểm chữ ký ở dòng 32, trái R8. Request giả mạo tuy nhận 401 nhưng bút toán đã được ghi."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 27,
+      "problem": "Webhook không kiểm tra sự kiện đã được xử lý chưa, và việc ghi sổ cái với cập nhật refund không nằm trong một transaction. Mỗi lần cổng gửi lại sự kiện thành công lại thêm một bút toán âm, vi phạm R8."
+     },
+     {
+      "file": "RefundWebhook.java",
+      "line": 32,
+      "problem": "Chữ ký được so sánh bằng `String.equals`, không chạy trong thời gian hằng, nên có thể bị tấn công dò chữ ký qua thời gian phản hồi. Cần dùng `MessageDigest.isEqual`."
+     }
+    ]
+   },
+   "seconds": 27.0,
+   "calls": 1,
+   "tokens_in": 15237,
+   "tokens_out": 3868,
+   "usd": 0.054762099999999994,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/RefundService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/RefundWebhook.java"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

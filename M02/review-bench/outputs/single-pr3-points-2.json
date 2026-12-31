@@ -1,0 +1,162 @@
+{
+ "system": "single",
+ "pr": "pr3-points",
+ "run": 2,
+ "seconds": 26.7,
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "PointService.java",
+      "line": 33,
+      "problem": "Với GOLD, code nhân 1,5 trên số điểm còn phần lẻ rồi mới làm tròn, trái R1 (phải bỏ phần lẻ trước khi nhân). Ví dụ 19.999 đồng được 2 điểm thay vì 1."
+     },
+     {
+      "file": "PointService.java",
+      "line": 28,
+      "problem": "`earn` không kiểm `goodsTotal` âm, nên sẽ lưu lô điểm âm. Số dư khách có thể âm, trái R4."
+     },
+     {
+      "file": "PointService.java",
+      "line": 35,
+      "problem": "Hạn điểm đặt là `plusDays(360)` thay vì 12 tháng (R2), nên điểm hết hạn sớm khoảng 5–6 ngày."
+     },
+     {
+      "file": "PointService.java",
+      "line": 41,
+      "problem": "Chi tiêu xét hạng tính từ 1/1 của năm hiện tại chứ không phải 12 tháng gần nhất (R5). Đầu năm, khách đủ điều kiện bị mất hạng GOLD."
+     },
+     {
+      "file": "PointService.java",
+      "line": 43,
+      "problem": "Dùng `>` thay vì `>=`, nên khách chi đúng 20.000.000 không được lên GOLD, trái R5."
+     },
+     {
+      "file": "PointService.java",
+      "line": 40,
+      "problem": "Hạng được cache vĩnh viễn, không bao giờ làm mới hay xoá. Khách mới đủ chuẩn không được lên GOLD và khách hết chuẩn vẫn giữ GOLD cho tới khi khởi động lại."
+     },
+     {
+      "file": "PointService.java",
+      "line": 19,
+      "problem": "`HashMap` thường được dùng chung trong service singleton và ghi qua `computeIfAbsent` từ nhiều luồng. Khi có request đồng thời, map có thể hỏng hoặc ném `ConcurrentModificationException`."
+     },
+     {
+      "file": "PointService.java",
+      "line": 49,
+      "problem": "`balance` cộng cả lô đã hết hạn mà job chưa xử lý, trong khi `take` chỉ trừ lô còn hạn và bỏ qua phần thiếu. Khách vẫn được giảm giá khi đổi mà không bị trừ đủ điểm, còn `transfer` tạo ra điểm mới cho người nhận."
+     },
+     {
+      "file": "PointService.java",
+      "line": 58,
+      "problem": "Kiểm số dư rồi mới trừ mà không khoá hay kiểm phiên bản. Hai thiết bị đổi cùng lúc đều qua được kiểm tra và tiêu trùng điểm (R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 64,
+      "problem": "Khi giá trị điểm vượt 50% đơn, tiền giảm bị chặn trần nhưng vẫn trừ toàn bộ `points`. Khách mất số điểm không được quy đổi."
+     },
+     {
+      "file": "PointService.java",
+      "line": 62,
+      "problem": "`orderTotal` không được kiểm, nên giá trị âm cho ra số tiền giảm âm trong khi điểm vẫn bị trừ."
+     },
+     {
+      "file": "PointService.java",
+      "line": 70,
+      "problem": "`.reversed()` sắp lô mới nhất lên đầu, nên điểm nhận sau bị trừ trước, trái R2. Điểm cũ bị để lại đến hết hạn."
+     },
+     {
+      "file": "PointService.java",
+      "line": 83,
+      "problem": "`transfer` không có `@Transactional`. Nếu lưu lô người nhận bị lỗi sau khi `take` đã trừ, người gửi mất điểm mà người nhận không có (R6)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 84,
+      "problem": "Không chặn `fromId == toId` (R6). Khách tự chuyển cho mình sẽ nhận lô mới và gia hạn điểm vô thời hạn."
+     },
+     {
+      "file": "PointService.java",
+      "line": 84,
+      "problem": "`transfer` kiểm số dư rồi trừ mà không khoá. Hai lệnh chuyển, hoặc chuyển và đổi điểm chạy đồng thời, có thể tiêu cùng một số điểm hai lần (R4)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 29,
+      "problem": "API cộng điểm tay chỉ yêu cầu `isAuthenticated()` thay vì quyền ADMIN (R8). Bất kỳ ai đăng nhập cũng tự cộng điểm được cho mọi tài khoản."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 32,
+      "problem": "Không lưu hay ghi lại người cộng điểm và `reason` (R8), nên không thể truy vết việc cộng điểm tay."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 30,
+      "problem": "`points` không được kiểm, nên số âm hoặc 0 vẫn được lưu thành lô điểm. Số âm có thể làm số dư khách âm (R4)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 38,
+      "problem": "Vòng lặp job không bắt lỗi theo từng khách. Một khách lỗi khi đọc, lưu hoặc gửi thông báo sẽ dừng việc xử lý mọi khách còn lại (R7)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 47,
+      "problem": "`pointsExpired` được gọi cả khi `expired == 0`, nên mỗi lần chạy, kể cả chạy lại, mọi khách đều nhận thông báo hết hạn 0 điểm (R7)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 44,
+      "problem": "Lô được lưu về 0 trước khi gửi thông báo, không có cơ chế ghi nhận thông báo chưa gửi. Nếu `notify` lỗi, lần chạy lại tính ra `expired = 0` và số điểm đã hết hạn không bao giờ được báo đúng."
+     }
+    ]
+   },
+   "seconds": 26.7,
+   "calls": 1,
+   "tokens_in": 14931,
+   "tokens_out": 3798,
+   "usd": 0.0528537,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointAdmin.java"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

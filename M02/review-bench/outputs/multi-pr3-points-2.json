@@ -1,0 +1,479 @@
+{
+ "system": "multi",
+ "pr": "pr3-points",
+ "run": 2,
+ "seconds": 52.5,
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "PointService.java",
+      "line": 29,
+      "problem": "Điểm cơ bản giữ phần lẻ (chia 10_000.0) rồi mới nhân 1,5, trái R1 là bỏ phần lẻ trước. Ví dụ khách GOLD mua 19.999đ được 2 điểm thay vì 1."
+     },
+     {
+      "file": "PointService.java",
+      "line": 35,
+      "problem": "Điểm tích được đặt hạn `plusDays(360)` thay vì 12 tháng (R2), nên hết hạn sớm khoảng 5–6 ngày."
+     },
+     {
+      "file": "PointService.java",
+      "line": 40,
+      "problem": "Hạng được cache vĩnh viễn và không bao giờ làm mới. Khách đạt ngưỡng chi tiêu không được lên GOLD, còn khách đã tụt dưới ngưỡng vẫn được nhân 1,5 cho đến khi khởi động lại (R5)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 41,
+      "problem": "Chi tiêu được tính từ ngày 1/1 của năm hiện tại, không phải 12 tháng gần nhất (R5). Đầu năm, khách đủ điều kiện bị tính là NORMAL."
+     },
+     {
+      "file": "PointService.java",
+      "line": 43,
+      "problem": "Dùng `>` thay vì `>=`, nên khách chi tiêu đúng 20.000.000đ không được lên GOLD, trái R5 (\"từ 20.000.000\")."
+     },
+     {
+      "file": "PointService.java",
+      "line": 49,
+      "problem": "Số dư cộng cả lô đã hết hạn mà job chưa xoá, trong khi `take` chỉ trừ lô còn mở. `redeem` và `transfer` vì thế chấp nhận điểm hết hạn nhưng trừ thiếu, khách được giảm giá không mất đủ điểm hoặc người nhận có thêm điểm khống."
+     },
+     {
+      "file": "PointService.java",
+      "line": 58,
+      "problem": "Kiểm tra số dư rồi mới trừ mà không khoá dữ liệu, `@Transactional` mặc định không chặn được việc này. Hai thiết bị đổi điểm cùng lúc đều qua được kiểm tra và cùng nhận giảm giá trên một số điểm (R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 64,
+      "problem": "Khi số tiền giảm bị chặn ở 50% giá trị đơn, hệ thống vẫn trừ toàn bộ `points` yêu cầu. Ví dụ đổi 100 điểm cho đơn 100.000đ chỉ được giảm 50.000đ nhưng mất cả 100 điểm (R3)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 70,
+      "problem": "`reversed()` sắp lô mới nhất lên đầu, nên điểm nhận sau bị trừ trước, trái R2. Điểm cũ bị để lại đến khi hết hạn."
+     },
+     {
+      "file": "PointService.java",
+      "line": 83,
+      "problem": "`transfer` không có `@Transactional`. Nếu lưu lô cho người nhận bị lỗi sau khi đã trừ người gửi thì điểm bị mất, trái R6."
+     },
+     {
+      "file": "PointService.java",
+      "line": 84,
+      "problem": "Không chặn `fromId == toId` (R6). Khách tự chuyển cho mình sẽ biến điểm cũ thành lô mới có hạn thêm 12 tháng, tức là gia hạn điểm vô thời hạn."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 29,
+      "problem": "`isAuthenticated()` cho phép mọi người dùng đã đăng nhập cộng điểm tay cho bất kỳ khách nào, trái R8 (chỉ ADMIN)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 32,
+      "problem": "Cộng điểm tay không ghi lại ai cộng và `reason` bị bỏ qua hoàn toàn, trái R8."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 32,
+      "problem": "`points` không được kiểm tra lớn hơn 0, nên có thể tạo lô điểm âm và làm số dư khách bị âm, trái R4."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 47,
+      "problem": "Thông báo hết hạn được gửi cho mọi khách kể cả khi `expired == 0`. Mỗi lần chạy lại job, khách lại nhận thêm thông báo \"hết hạn 0 điểm\", nên kết quả không giống lần đầu (R7)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 47,
+      "problem": "Vòng lặp không bắt lỗi theo từng khách. Chỉ cần `notify` hoặc việc lưu của một khách ném ngoại lệ là các khách còn lại không được xử lý, trái R7."
+     }
+    ]
+   },
+   "seconds": 24.4,
+   "calls": 1,
+   "tokens_in": 14592,
+   "tokens_out": 3452,
+   "usd": 0.049391000000000004,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointAdmin.java"
+     }
+    }
+   ],
+   "step": "nghiep_vu"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "PointAdmin.java",
+      "line": 29,
+      "problem": "API cộng điểm tay chỉ yêu cầu isAuthenticated(), không yêu cầu quyền ADMIN (trái R8). Bất kỳ người dùng đã đăng nhập nào cũng cộng được điểm tùy ý cho mọi customerId, kể cả chính mình, rồi đổi thành tiền giảm."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 30,
+      "problem": "grant nhận reason nhưng không lưu hay ghi log reason và người thực hiện (trái R8). Việc cộng điểm tay không thể truy vết khi bị lạm dụng."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 32,
+      "problem": "points không được kiểm tra trước khi lưu, nên chấp nhận số âm, số 0 hoặc số cực lớn. Số âm có thể làm số dư khách bị âm (trái R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 35,
+      "problem": "earn không kiểm tra goodsTotal âm, nên đầu vào âm tạo ra lô điểm âm. Số dư khách bị trừ sai và có thể âm (trái R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 58,
+      "problem": "balance() cộng cả lô đã hết hạn nhưng chưa được job xử lý, còn take() chỉ trừ lô còn mở và không báo lỗi khi còn thiếu. Khách vẫn được giảm giá đủ, hoặc khi transfer người nhận được đủ điểm, dù số điểm bị trừ ít hơn."
+     },
+     {
+      "file": "PointService.java",
+      "line": 58,
+      "problem": "Kiểm tra số dư rồi mới trừ mà không thấy khóa hay kiểm tra phiên bản nào; @Transactional mặc định không chặn được hai yêu cầu đồng thời. Hai thiết bị cùng đổi điểm có thể cùng qua kiểm tra và tiêu một số điểm hai lần (trái R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 62,
+      "problem": "orderTotal không được kiểm tra, nên giá trị âm cho ra discount âm trong khi điểm của khách vẫn bị trừ."
+     },
+     {
+      "file": "PointService.java",
+      "line": 83,
+      "problem": "transfer không có @Transactional, nên nếu lưu lô của người nhận (hoặc một lô người gửi) bị lỗi thì phần đã trừ không được hoàn lại. Điểm bị mất hoặc dữ liệu lệch (trái R6)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 84,
+      "problem": "transfer không chặn fromId == toId (trái R6). Khách có thể tự chuyển điểm cho mình để tạo lô mới hạn 12 tháng, giữ điểm không bao giờ hết hạn."
+     }
+    ]
+   },
+   "seconds": 17.5,
+   "calls": 1,
+   "tokens_in": 14631,
+   "tokens_out": 2272,
+   "usd": 0.037594899999999994,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointAdmin.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointService.java"
+     }
+    }
+   ],
+   "step": "bao_mat"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "PointService.java",
+      "line": 19,
+      "problem": "`tierCache` là `HashMap` thường trong một service singleton, bị nhiều request `computeIfAbsent` cùng lúc. Kết quả có thể là `ConcurrentModificationException`, mất entry hoặc hỏng cấu trúc map."
+     },
+     {
+      "file": "PointService.java",
+      "line": 40,
+      "problem": "Hạng được cache theo khách và không bao giờ hết hạn hay bị xoá. Khách đủ điều kiện lên GOLD (R5) vẫn bị tính NORMAL cho đến khi khởi động lại, mỗi instance có thể cho kết quả khác nhau, và map phình theo số khách."
+     },
+     {
+      "file": "PointService.java",
+      "line": 58,
+      "problem": "`redeem` kiểm tra số dư rồi mới trừ mà không khoá dòng hay kiểm tra phiên bản, và `@Transactional` mặc định không ngăn được việc này. Hai thiết bị đổi cùng lúc đều qua kiểm tra và đều được giảm giá, tức tiêu một số điểm hai lần (vi phạm R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 83,
+      "problem": "`transfer` không có `@Transactional`, nên mỗi lần `save` được commit riêng. Nếu lỗi giữa chừng, ví dụ khi lưu lot cho người nhận, người gửi mất điểm mà người nhận không được gì (vi phạm R6)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 84,
+      "problem": "`transfer` kiểm tra số dư rồi mới trừ mà không có khoá. Hai lệnh chuyển (hoặc chuyển và đổi) đồng thời đều qua kiểm tra, người nhận được cộng đủ điểm dù người gửi chỉ có một lần số đó."
+     },
+     {
+      "file": "PointService.java",
+      "line": 80,
+      "problem": "`take` kết thúc bình thường dù `left > 0`, chẳng hạn khi `balance` tính cả lot đã hết hạn chưa được job xoá, hoặc lot vừa bị giao dịch khác tiêu. Khi đó `redeem` vẫn giảm đủ tiền và `transfer` vẫn cộng đủ điểm cho người nhận dù không trừ đủ."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 38,
+      "problem": "Vòng lặp trong `expire` không bắt lỗi theo từng khách. Một khách lỗi (đọc, lưu hoặc `notify`) làm job dừng và các khách phía sau không được xử lý (vi phạm R7)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 47,
+      "problem": "`notify.pointsExpired` được gọi cả khi `expired` bằng 0. Mỗi lần job chạy, kể cả chạy lại trong ngày, mọi khách đều nhận thông báo hết hạn 0 điểm (trái R7)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 44,
+      "problem": "Lot bị đặt về 0 và commit trước khi gửi thông báo, không lưu trạng thái đã thông báo hay chưa. Nếu `notify` lỗi hoặc tiến trình chết giữa chừng, lần chạy lại tính `expired = 0` và khách không bao giờ nhận đúng thông báo số điểm đã mất."
+     }
+    ]
+   },
+   "seconds": 18.0,
+   "calls": 1,
+   "tokens_in": 14607,
+   "tokens_out": 2426,
+   "usd": 0.0391325,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointAdmin.java"
+     }
+    }
+   ],
+   "step": "van_hanh"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "findings": [
+     {
+      "file": "PointService.java",
+      "line": 19,
+      "problem": "`tierCache` là `HashMap` thường trong service singleton, bị nhiều request gọi `computeIfAbsent` đồng thời. Có thể gây `ConcurrentModificationException`, mất entry hoặc hỏng map."
+     },
+     {
+      "file": "PointService.java",
+      "line": 29,
+      "problem": "Điểm cơ bản giữ phần lẻ (chia 10_000.0) rồi mới nhân 1,5, trái R1 là bỏ phần lẻ trước. Ví dụ khách GOLD mua 19.999đ được 2 điểm thay vì 1."
+     },
+     {
+      "file": "PointService.java",
+      "line": 35,
+      "problem": "`earn` đặt hạn `plusDays(360)` thay vì 12 tháng (R2), nên điểm hết hạn sớm khoảng 5–6 ngày."
+     },
+     {
+      "file": "PointService.java",
+      "line": 35,
+      "problem": "`earn` không kiểm tra `goodsTotal` âm, nên đầu vào âm tạo ra lô điểm âm, làm số dư bị trừ sai và có thể âm (R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 40,
+      "problem": "Hạng được cache theo khách, không bao giờ hết hạn hay làm mới (R5). Khách đạt ngưỡng không được lên GOLD, khách tụt dưới ngưỡng vẫn được nhân 1,5 cho đến khi khởi động lại. Các instance có thể cho kết quả khác nhau và map phình theo số khách."
+     },
+     {
+      "file": "PointService.java",
+      "line": 41,
+      "problem": "Chi tiêu được tính từ ngày 1/1 của năm hiện tại, không phải 12 tháng gần nhất (R5). Đầu năm, khách đủ điều kiện bị tính là NORMAL."
+     },
+     {
+      "file": "PointService.java",
+      "line": 43,
+      "problem": "Dùng `>` thay vì `>=`, nên khách chi tiêu đúng 20.000.000đ không được lên GOLD (R5: \"từ 20.000.000\")."
+     },
+     {
+      "file": "PointService.java",
+      "line": 49,
+      "problem": "`balance` cộng cả lô đã hết hạn mà job chưa xoá, trong khi `take` chỉ lấy lô còn mở (`findOpenByCustomerId`, mã repository không có trong thư mục) và kết thúc bình thường dù `left > 0`. `redeem` vì thế vẫn giảm đủ tiền và `transfer` vẫn cộng đủ điểm cho người nhận dù trừ thiếu (R2, R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 58,
+      "problem": "`redeem` kiểm tra số dư rồi mới trừ mà không khoá dòng hay kiểm tra phiên bản trong đoạn mã này; `@Transactional` mặc định không chặn được. Hai thiết bị đổi điểm cùng lúc có thể cùng qua kiểm tra và cùng được giảm giá trên một số điểm (R4)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 62,
+      "problem": "`orderTotal` không được kiểm tra, nên giá trị âm cho ra `discount` âm trong khi điểm của khách vẫn bị trừ."
+     },
+     {
+      "file": "PointService.java",
+      "line": 64,
+      "problem": "Khi số tiền giảm bị chặn ở 50% giá trị đơn, hệ thống vẫn trừ toàn bộ `points` yêu cầu (R3). Ví dụ đổi 100 điểm cho đơn 100.000đ chỉ được giảm 50.000đ nhưng mất cả 100 điểm."
+     },
+     {
+      "file": "PointService.java",
+      "line": 70,
+      "problem": "`reversed()` sắp lô mới nhất lên đầu, nên điểm nhận sau bị trừ trước, trái R2. Điểm cũ bị để lại đến khi hết hạn."
+     },
+     {
+      "file": "PointService.java",
+      "line": 83,
+      "problem": "`transfer` không có `@Transactional`, nên mỗi `save` được commit riêng. Nếu lỗi giữa chừng (ví dụ khi lưu lô cho người nhận), người gửi mất điểm mà người nhận không được gì (R6)."
+     },
+     {
+      "file": "PointService.java",
+      "line": 84,
+      "problem": "`transfer` không chặn `fromId == toId` (R6). Khách tự chuyển cho mình sẽ biến điểm cũ thành lô mới hạn 12 tháng, tức gia hạn điểm vô thời hạn."
+     },
+     {
+      "file": "PointService.java",
+      "line": 84,
+      "problem": "`transfer` kiểm tra số dư rồi mới trừ mà không có khoá. Hai lệnh chuyển (hoặc một chuyển và một đổi) đồng thời có thể cùng qua kiểm tra, người nhận được cộng đủ điểm dù người gửi chỉ có một lần số đó (R4, R6)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 29,
+      "problem": "API cộng điểm tay chỉ yêu cầu `isAuthenticated()`, không yêu cầu quyền ADMIN (R8). Bất kỳ người dùng đã đăng nhập nào cũng cộng được điểm cho mọi khách, kể cả chính mình, rồi đổi thành tiền giảm."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 30,
+      "problem": "`grant` nhận `reason` nhưng không lưu hay ghi log, cũng không ghi ai cộng (R8), nên không truy vết được việc cộng điểm tay."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 32,
+      "problem": "`points` không được kiểm tra trước khi lưu, nên chấp nhận số âm, số 0 hoặc số cực lớn. Số âm có thể làm số dư khách bị âm (R4)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 38,
+      "problem": "Vòng lặp trong `expire` không bắt lỗi theo từng khách. Một khách lỗi khi đọc, lưu hoặc `notify` làm job dừng, các khách phía sau không được xử lý (R7)."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 44,
+      "problem": "Lô bị đặt về 0 và lưu (commit ngay) trước khi gửi thông báo, không lưu trạng thái đã thông báo. Nếu `notify` lỗi hoặc tiến trình chết giữa chừng, lần chạy lại tính `expired = 0` và khách không bao giờ nhận đúng số điểm đã mất."
+     },
+     {
+      "file": "PointAdmin.java",
+      "line": 47,
+      "problem": "`notify.pointsExpired` được gọi cả khi `expired == 0`. Mỗi lần job chạy, kể cả chạy lại trong ngày, mọi khách đều nhận thông báo hết hạn 0 điểm (R7)."
+     }
+    ]
+   },
+   "seconds": 28.1,
+   "calls": 1,
+   "tokens_in": 28521,
+   "tokens_out": 4257,
+   "usd": 0.0783846,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/SPEC.md"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointService.java"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/PointAdmin.java"
+     }
+    }
+   ],
+   "step": "merge"
+  }
+ ]
+}
