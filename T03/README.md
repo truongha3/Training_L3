@@ -59,6 +59,10 @@ Test ở [PermissionTest.java](src/test/java/com/example/specpilot/PermissionTes
 
 Lần đo này cho model thấy cả tool xoá, khác với `settings.json`, để đo đủ 4 tool. Server vẫn chỉ đọc.
 
+### Vòng lặp tool use
+
+[agent/](agent/README.md) nối server này với Messages API: trả `tool_result` đúng id, gộp kết quả song song, `tool_choice` auto hoặc none, strict. Đã chạy với model local; phần strict của Claude mới kiểm bằng API giả.
+
 ### Token
 
 - [mcp.json](mcp.json) chỉ ghi `${SPECPILOT_DB_TOKEN}`, giá trị thật nằm trong biến môi trường. Server dùng nó làm mật khẩu database H2.

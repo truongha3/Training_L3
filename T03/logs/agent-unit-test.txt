@@ -1,0 +1,15 @@
+test_api_gia_tu_choi_request_sai (__main__.LoopTest) ... ok
+test_auto_ma_model_khong_goi_tool_thi_nhac_mot_lan (__main__.LoopTest) ... ok
+test_ep_goi_tool_bi_chan_truoc_khi_gui (__main__.LoopTest) ... ok
+test_goi_song_song_tra_chung_mot_message_dung_id (__main__.LoopTest) ... ok
+test_luot_cuoi_dung_none (__main__.LoopTest) ... ok
+test_moi_tool_cua_server_deu_doi_duoc_sang_strict (__main__.LoopTest) ... ok
+test_mot_tool_loi_khong_lam_mat_ket_qua_khac (__main__.LoopTest) ... ok
+test_request_dung_auto_va_strict (__main__.LoopTest) ... ok
+test_stop_reason_khac_tool_use_thi_khong_chay_tool (__main__.LoopTest) ... ok
+test_tool_treo_hoac_no_van_thanh_is_error (__main__.LoopTest) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.092s
+
+OK

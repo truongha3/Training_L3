@@ -1,0 +1,52 @@
+{
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 1024,
+  "system": "You answer questions about a database. Call the tools to look things up, never guess columns. When you need several independent lookups, call all of them in the same turn. If a tool returns an error, read the message, fix the input and call again.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Describe the tables orders and customers. Which columns are NOT NULL in each? Look up both tables in the same turn."
+    }
+  ],
+  "tools": [
+    {
+      "name": "db_describe_table",
+      "description": "Xem cấu trúc của một bảng: tên cột, kiểu, cho phép null, khoá chính. Gọi khi đã biết tên bảng chính xác. Chưa biết thì dùng db_search_tables trước. Không trả về dữ liệu trong bảng, nên không dùng để đếm hay tìm bản ghi.",
+      "strict": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Tên bảng chính xác, ví dụ: orders"
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "db_search_tables",
+      "description": "Tìm bảng theo một từ khoá có trong tên bảng hoặc tên cột. Gọi khi chưa biết tên bảng chính xác. Đã biết tên bảng thì dùng db_describe_table. Trả về tên các bảng khớp, không trả về dữ liệu trong bảng. Nhiều bảng khớp quá thì kết quả bị cắt và có ghi tổng số.",
+      "strict": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "Một từ khoá tiếng Anh, ví dụ: customer"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "auto"
+  }
+}
