@@ -1,0 +1,2786 @@
+== 2026-12-22 00:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8221   order_svc     Sleep    20               NULL
+6924   order_svc     Sleep    31               NULL
+2156   order_svc     Sleep    55               NULL
+2879   order_svc     Sleep    13               NULL
+9310   order_svc     Sleep    21               NULL
+4247   order_svc     Sleep    55               NULL
+1784   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94427
+4831   order_svc     Query    0     executing  INSERT INTO orders ...
+4005   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=382
+7970   order_svc     Query    0     executing  INSERT INTO orders ...
+9777   payment_svc   Sleep    39               NULL
+2271   payment_svc   Sleep    37               NULL
+5561   payment_svc   Sleep    5                NULL
+3906   customer_svc  Sleep    46               NULL
+9530   customer_svc  Sleep    29               NULL
+3800   customer_svc  Sleep    10               NULL
+4008   customer_svc  Sleep    35               NULL
+3928   customer_svc  Sleep    30               NULL
+9445   catalog_svc   Sleep    19               NULL
+9914   catalog_svc   Sleep    47               NULL
+1165   catalog_svc   Sleep    42               NULL
+3334   catalog_svc   Sleep    5                NULL
+2205   catalog_svc   Sleep    26               NULL
+5988   catalog_svc   Sleep    49               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 00:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8707   order_svc     Sleep    9                NULL
+1437   order_svc     Sleep    32               NULL
+2973   order_svc     Sleep    38               NULL
+2792   order_svc     Sleep    53               NULL
+7318   order_svc     Sleep    51               NULL
+6704   order_svc     Sleep    30               NULL
+3159   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=182
+2078   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94170
+1986   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=191
+6876   order_svc     Query    0     executing  INSERT INTO orders ...
+9026   payment_svc   Sleep    14               NULL
+4365   payment_svc   Sleep    6                NULL
+6062   payment_svc   Sleep    0                NULL
+6545   payment_svc   Sleep    40               NULL
+7189   customer_svc  Sleep    19               NULL
+6115   customer_svc  Sleep    13               NULL
+6782   customer_svc  Sleep    22               NULL
+5703   customer_svc  Sleep    29               NULL
+9328   customer_svc  Sleep    25               NULL
+1330   catalog_svc   Sleep    5                NULL
+1308   catalog_svc   Sleep    24               NULL
+2077   catalog_svc   Sleep    31               NULL
+1975   catalog_svc   Sleep    20               NULL
+6280   catalog_svc   Sleep    20               NULL
+4952   catalog_svc   Sleep    19               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 00:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9390   order_svc     Sleep    15               NULL
+4479   order_svc     Sleep    10               NULL
+9308   order_svc     Sleep    39               NULL
+5786   order_svc     Sleep    29               NULL
+7701   order_svc     Sleep    42               NULL
+8664   order_svc     Sleep    55               NULL
+5816   order_svc     Sleep    15               NULL
+6421   order_svc     Sleep    12               NULL
+1744   order_svc     Sleep    34               NULL
+2988   order_svc     Sleep    7                NULL
+9325   order_svc     Sleep    22               NULL
+4933   order_svc     Sleep    26               NULL
+4446   order_svc     Query    0     executing  INSERT INTO orders ...
+3690   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95492
+6585   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=175
+4525   payment_svc   Sleep    3                NULL
+5621   payment_svc   Sleep    1                NULL
+9877   payment_svc   Sleep    42               NULL
+5952   payment_svc   Sleep    15               NULL
+8221   customer_svc  Sleep    8                NULL
+3776   customer_svc  Sleep    15               NULL
+2853   customer_svc  Sleep    21               NULL
+9765   customer_svc  Sleep    30               NULL
+2000   catalog_svc   Sleep    2                NULL
+9085   catalog_svc   Sleep    37               NULL
+9753   catalog_svc   Sleep    32               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 00:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+1392   order_svc     Sleep    20               NULL
+5078   order_svc     Sleep    25               NULL
+1338   order_svc     Sleep    29               NULL
+3319   order_svc     Sleep    26               NULL
+5567   order_svc     Sleep    38               NULL
+1025   order_svc     Sleep    31               NULL
+5723   order_svc     Sleep    33               NULL
+9239   order_svc     Sleep    44               NULL
+2365   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=317
+1008   payment_svc   Sleep    29               NULL
+3951   payment_svc   Sleep    47               NULL
+7590   payment_svc   Sleep    6                NULL
+3694   payment_svc   Sleep    34               NULL
+8507   customer_svc  Sleep    5                NULL
+2842   customer_svc  Sleep    31               NULL
+8001   customer_svc  Sleep    46               NULL
+8644   catalog_svc   Sleep    19               NULL
+2949   catalog_svc   Sleep    7                NULL
+7818   catalog_svc   Sleep    4                NULL
+4687   catalog_svc   Sleep    18               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 27 / 500. Đĩa đã dùng 61%
+== 2026-12-22 01:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8362   order_svc     Sleep    39               NULL
+3469   order_svc     Sleep    54               NULL
+6732   order_svc     Sleep    30               NULL
+6157   order_svc     Sleep    1                NULL
+1531   order_svc     Sleep    4                NULL
+3851   order_svc     Sleep    37               NULL
+7977   order_svc     Sleep    35               NULL
+9062   order_svc     Sleep    32               NULL
+1186   order_svc     Sleep    35               NULL
+3633   order_svc     Sleep    19               NULL
+1744   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95920
+3695   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=104
+6052   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=179
+8363   order_svc     Query    0     executing  INSERT INTO orders ...
+4123   payment_svc   Sleep    1                NULL
+8251   payment_svc   Sleep    0                NULL
+6597   payment_svc   Sleep    1                NULL
+5040   payment_svc   Sleep    50               NULL
+7496   customer_svc  Sleep    43               NULL
+8352   customer_svc  Sleep    3                NULL
+8701   customer_svc  Sleep    21               NULL
+1778   customer_svc  Sleep    21               NULL
+3307   catalog_svc   Sleep    47               NULL
+4302   catalog_svc   Sleep    19               NULL
+1036   catalog_svc   Sleep    14               NULL
+4136   catalog_svc   Sleep    44               NULL
+8168   catalog_svc   Sleep    18               NULL
+4961   catalog_svc   Sleep    9                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 01:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9796   order_svc     Sleep    11               NULL
+5684   order_svc     Sleep    1                NULL
+2013   order_svc     Sleep    37               NULL
+1335   order_svc     Sleep    28               NULL
+6044   order_svc     Sleep    11               NULL
+1014   order_svc     Sleep    54               NULL
+7299   order_svc     Sleep    21               NULL
+1213   order_svc     Sleep    19               NULL
+2493   order_svc     Query    0     executing  INSERT INTO orders ...
+1022   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=234
+8666   payment_svc   Sleep    44               NULL
+5150   payment_svc   Sleep    18               NULL
+8843   payment_svc   Sleep    16               NULL
+1746   customer_svc  Sleep    5                NULL
+8266   customer_svc  Sleep    48               NULL
+7062   customer_svc  Sleep    41               NULL
+7158   catalog_svc   Sleep    34               NULL
+9419   catalog_svc   Sleep    20               NULL
+3577   catalog_svc   Sleep    39               NULL
+5208   catalog_svc   Sleep    31               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 28 / 500. Đĩa đã dùng 61%
+== 2026-12-22 01:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7639   order_svc     Sleep    41               NULL
+8488   order_svc     Sleep    38               NULL
+4797   order_svc     Sleep    44               NULL
+4896   order_svc     Sleep    37               NULL
+2402   order_svc     Sleep    20               NULL
+1456   order_svc     Sleep    21               NULL
+3585   order_svc     Sleep    43               NULL
+7435   order_svc     Sleep    32               NULL
+8885   order_svc     Query    0     executing  INSERT INTO orders ...
+4824   order_svc     Query    0     executing  INSERT INTO orders ...
+6782   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94169
+2755   payment_svc   Sleep    20               NULL
+3236   payment_svc   Sleep    22               NULL
+3900   payment_svc   Sleep    35               NULL
+2673   customer_svc  Sleep    43               NULL
+1093   customer_svc  Sleep    16               NULL
+1847   customer_svc  Sleep    21               NULL
+8903   customer_svc  Sleep    42               NULL
+8691   customer_svc  Sleep    48               NULL
+5801   customer_svc  Sleep    49               NULL
+3637   catalog_svc   Sleep    28               NULL
+7621   catalog_svc   Sleep    26               NULL
+6677   catalog_svc   Sleep    27               NULL
+5403   catalog_svc   Sleep    17               NULL
+5740   catalog_svc   Sleep    0                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 01:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8680   order_svc     Sleep    32               NULL
+1327   order_svc     Sleep    28               NULL
+8171   order_svc     Sleep    54               NULL
+2653   order_svc     Sleep    8                NULL
+7344   order_svc     Sleep    46               NULL
+8393   order_svc     Sleep    39               NULL
+2831   order_svc     Sleep    9                NULL
+1844   order_svc     Query    0     executing  INSERT INTO orders ...
+6165   order_svc     Query    0     executing  INSERT INTO orders ...
+7196   order_svc     Query    0     executing  INSERT INTO orders ...
+3033   payment_svc   Sleep    48               NULL
+1390   payment_svc   Sleep    43               NULL
+5360   payment_svc   Sleep    25               NULL
+2049   payment_svc   Sleep    13               NULL
+4231   payment_svc   Sleep    5                NULL
+9762   payment_svc   Sleep    48               NULL
+1169   customer_svc  Sleep    45               NULL
+8868   customer_svc  Sleep    42               NULL
+4732   customer_svc  Sleep    20               NULL
+4495   customer_svc  Sleep    6                NULL
+7828   customer_svc  Sleep    17               NULL
+1085   catalog_svc   Sleep    38               NULL
+7871   catalog_svc   Sleep    21               NULL
+8952   catalog_svc   Sleep    20               NULL
+1399   catalog_svc   Sleep    7                NULL
+6606   catalog_svc   Sleep    45               NULL
+1858   catalog_svc   Sleep    10               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 02:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9791   order_svc     Sleep    6                NULL
+2615   order_svc     Sleep    10               NULL
+8875   order_svc     Sleep    1                NULL
+7803   order_svc     Sleep    14               NULL
+2381   order_svc     Sleep    44               NULL
+9510   order_svc     Sleep    15               NULL
+6602   order_svc     Sleep    35               NULL
+5103   order_svc     Sleep    33               NULL
+8836   order_svc     Sleep    8                NULL
+9847   order_svc     Sleep    25               NULL
+4693   order_svc     Sleep    48               NULL
+1609   order_svc     Sleep    29               NULL
+6395   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93418
+2274   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95002
+4371   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93519
+2747   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=227
+2444   payment_svc   Sleep    46               NULL
+2070   payment_svc   Sleep    32               NULL
+2664   payment_svc   Sleep    33               NULL
+2044   payment_svc   Sleep    18               NULL
+3854   customer_svc  Sleep    49               NULL
+7425   customer_svc  Sleep    3                NULL
+2179   customer_svc  Sleep    32               NULL
+6170   customer_svc  Sleep    24               NULL
+9989   catalog_svc   Sleep    20               NULL
+5115   catalog_svc   Sleep    2                NULL
+7372   catalog_svc   Sleep    46               NULL
+4981   catalog_svc   Sleep    29               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 37 / 500. Đĩa đã dùng 61%
+== 2026-12-22 02:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3919   order_svc     Sleep    36               NULL
+9333   order_svc     Sleep    0                NULL
+7723   order_svc     Sleep    3                NULL
+1835   order_svc     Sleep    19               NULL
+2852   order_svc     Sleep    6                NULL
+7292   order_svc     Sleep    37               NULL
+2031   order_svc     Sleep    19               NULL
+1501   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95437
+9188   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95096
+3337   order_svc     Query    0     executing  INSERT INTO orders ...
+3076   payment_svc   Sleep    21               NULL
+1207   payment_svc   Sleep    41               NULL
+3443   payment_svc   Sleep    13               NULL
+6239   payment_svc   Sleep    42               NULL
+8915   payment_svc   Sleep    31               NULL
+3932   payment_svc   Sleep    18               NULL
+1104   customer_svc  Sleep    8                NULL
+2295   customer_svc  Sleep    10               NULL
+4111   customer_svc  Sleep    18               NULL
+4915   catalog_svc   Sleep    14               NULL
+9425   catalog_svc   Sleep    6                NULL
+3946   catalog_svc   Sleep    23               NULL
+8457   catalog_svc   Sleep    19               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 02:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5353   order_svc     Sleep    50               NULL
+9514   order_svc     Sleep    32               NULL
+5647   order_svc     Sleep    31               NULL
+8444   order_svc     Sleep    18               NULL
+8886   order_svc     Sleep    29               NULL
+4003   order_svc     Sleep    17               NULL
+9280   order_svc     Sleep    39               NULL
+4622   order_svc     Sleep    38               NULL
+6725   order_svc     Sleep    13               NULL
+3594   order_svc     Sleep    32               NULL
+9975   order_svc     Sleep    37               NULL
+8079   order_svc     Query    0     executing  INSERT INTO orders ...
+4958   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95915
+9915   order_svc     Query    0     executing  INSERT INTO orders ...
+1293   payment_svc   Sleep    49               NULL
+8422   payment_svc   Sleep    33               NULL
+4175   payment_svc   Sleep    37               NULL
+9367   payment_svc   Sleep    39               NULL
+3244   customer_svc  Sleep    2                NULL
+6320   customer_svc  Sleep    15               NULL
+8413   customer_svc  Sleep    38               NULL
+1122   catalog_svc   Sleep    7                NULL
+2908   catalog_svc   Sleep    22               NULL
+5953   catalog_svc   Sleep    2                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 02:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6129   order_svc     Sleep    45               NULL
+4525   order_svc     Sleep    4                NULL
+9986   order_svc     Sleep    9                NULL
+6345   order_svc     Sleep    24               NULL
+9419   order_svc     Sleep    29               NULL
+7475   order_svc     Sleep    0                NULL
+1122   order_svc     Sleep    53               NULL
+7620   order_svc     Sleep    28               NULL
+3578   order_svc     Sleep    26               NULL
+9323   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93978
+5641   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93710
+7342   order_svc     Query    0     executing  INSERT INTO orders ...
+5424   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94355
+2404   payment_svc   Sleep    42               NULL
+5311   payment_svc   Sleep    16               NULL
+2910   payment_svc   Sleep    38               NULL
+2798   payment_svc   Sleep    2                NULL
+5640   customer_svc  Sleep    10               NULL
+8066   customer_svc  Sleep    2                NULL
+3008   customer_svc  Sleep    50               NULL
+3878   customer_svc  Sleep    9                NULL
+1342   customer_svc  Sleep    41               NULL
+7673   customer_svc  Sleep    18               NULL
+4053   catalog_svc   Sleep    15               NULL
+7573   catalog_svc   Sleep    9                NULL
+4499   catalog_svc   Sleep    3                NULL
+1082   catalog_svc   Sleep    46               NULL
+4966   catalog_svc   Sleep    9                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 03:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8289   order_svc     Sleep    12               NULL
+9746   order_svc     Sleep    5                NULL
+3966   order_svc     Sleep    37               NULL
+6365   order_svc     Sleep    27               NULL
+6026   order_svc     Sleep    37               NULL
+5292   order_svc     Sleep    8                NULL
+3831   order_svc     Sleep    51               NULL
+9155   order_svc     Sleep    39               NULL
+7446   order_svc     Sleep    0                NULL
+4796   order_svc     Sleep    20               NULL
+7405   order_svc     Sleep    21               NULL
+2884   order_svc     Sleep    18               NULL
+2243   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=144
+1665   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=133
+8973   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=217
+6438   payment_svc   Sleep    38               NULL
+3639   payment_svc   Sleep    30               NULL
+1069   payment_svc   Sleep    0                NULL
+7972   payment_svc   Sleep    43               NULL
+5162   customer_svc  Sleep    36               NULL
+1961   customer_svc  Sleep    1                NULL
+2714   customer_svc  Sleep    47               NULL
+4976   catalog_svc   Sleep    50               NULL
+4297   catalog_svc   Sleep    9                NULL
+8219   catalog_svc   Sleep    31               NULL
+5338   catalog_svc   Sleep    2                NULL
+1451   catalog_svc   Sleep    47               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 03:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3921   order_svc     Sleep    39               NULL
+6952   order_svc     Sleep    15               NULL
+7140   order_svc     Sleep    7                NULL
+5972   order_svc     Sleep    6                NULL
+2250   order_svc     Sleep    16               NULL
+7000   order_svc     Sleep    46               NULL
+8837   order_svc     Sleep    50               NULL
+3043   order_svc     Sleep    35               NULL
+9075   order_svc     Sleep    50               NULL
+3787   order_svc     Sleep    7                NULL
+8655   order_svc     Sleep    10               NULL
+1874   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=143
+2856   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94484
+9333   payment_svc   Sleep    29               NULL
+4367   payment_svc   Sleep    12               NULL
+6518   payment_svc   Sleep    47               NULL
+4579   customer_svc  Sleep    21               NULL
+8506   customer_svc  Sleep    31               NULL
+3307   customer_svc  Sleep    1                NULL
+2655   catalog_svc   Sleep    26               NULL
+8759   catalog_svc   Sleep    26               NULL
+2409   catalog_svc   Sleep    33               NULL
+4011   catalog_svc   Sleep    48               NULL
+6245   catalog_svc   Sleep    40               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 03:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6988   order_svc     Sleep    45               NULL
+8487   order_svc     Sleep    40               NULL
+1470   order_svc     Sleep    23               NULL
+3997   order_svc     Sleep    25               NULL
+5318   order_svc     Sleep    52               NULL
+6635   order_svc     Sleep    6                NULL
+5440   order_svc     Sleep    16               NULL
+9230   order_svc     Sleep    30               NULL
+2531   order_svc     Sleep    22               NULL
+9585   order_svc     Sleep    31               NULL
+6827   order_svc     Sleep    50               NULL
+4510   order_svc     Sleep    51               NULL
+6263   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94464
+4962   order_svc     Query    0     executing  INSERT INTO orders ...
+8699   payment_svc   Sleep    35               NULL
+7858   payment_svc   Sleep    14               NULL
+3022   payment_svc   Sleep    47               NULL
+3692   customer_svc  Sleep    36               NULL
+3335   customer_svc  Sleep    5                NULL
+3917   customer_svc  Sleep    19               NULL
+8306   catalog_svc   Sleep    38               NULL
+9076   catalog_svc   Sleep    23               NULL
+9764   catalog_svc   Sleep    1                NULL
+1023   catalog_svc   Sleep    35               NULL
+3141   catalog_svc   Sleep    36               NULL
+7801   catalog_svc   Sleep    12               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 03:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9640   order_svc     Sleep    55               NULL
+6059   order_svc     Sleep    24               NULL
+3076   order_svc     Sleep    4                NULL
+3135   order_svc     Sleep    46               NULL
+9838   order_svc     Sleep    37               NULL
+9740   order_svc     Sleep    4                NULL
+6778   order_svc     Sleep    27               NULL
+1165   order_svc     Sleep    7                NULL
+9623   order_svc     Sleep    7                NULL
+7350   order_svc     Sleep    54               NULL
+7086   order_svc     Sleep    16               NULL
+2534   order_svc     Sleep    34               NULL
+1353   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93601
+3623   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93239
+8230   order_svc     Query    0     executing  INSERT INTO orders ...
+7448   payment_svc   Sleep    25               NULL
+7620   payment_svc   Sleep    9                NULL
+7162   payment_svc   Sleep    40               NULL
+5099   customer_svc  Sleep    41               NULL
+7768   customer_svc  Sleep    29               NULL
+7845   customer_svc  Sleep    19               NULL
+4051   customer_svc  Sleep    50               NULL
+3396   customer_svc  Sleep    18               NULL
+9575   customer_svc  Sleep    48               NULL
+1262   catalog_svc   Sleep    48               NULL
+3119   catalog_svc   Sleep    1                NULL
+1696   catalog_svc   Sleep    36               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 04:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6146   order_svc     Sleep    41               NULL
+9267   order_svc     Sleep    17               NULL
+3558   order_svc     Sleep    35               NULL
+8416   order_svc     Sleep    37               NULL
+1505   order_svc     Sleep    45               NULL
+6625   order_svc     Sleep    20               NULL
+3743   order_svc     Sleep    48               NULL
+8740   order_svc     Sleep    25               NULL
+7601   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=277
+2701   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93484
+6801   order_svc     Query    0     executing  INSERT INTO orders ...
+7508   order_svc     Query    0     executing  INSERT INTO orders ...
+6601   payment_svc   Sleep    17               NULL
+3054   payment_svc   Sleep    9                NULL
+8092   payment_svc   Sleep    8                NULL
+4542   payment_svc   Sleep    12               NULL
+9958   payment_svc   Sleep    24               NULL
+4416   payment_svc   Sleep    18               NULL
+8949   customer_svc  Sleep    4                NULL
+1249   customer_svc  Sleep    6                NULL
+2639   customer_svc  Sleep    48               NULL
+8028   customer_svc  Sleep    10               NULL
+7034   catalog_svc   Sleep    22               NULL
+1678   catalog_svc   Sleep    37               NULL
+6835   catalog_svc   Sleep    30               NULL
+5026   catalog_svc   Sleep    5                NULL
+4920   catalog_svc   Sleep    17               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 04:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5905   order_svc     Sleep    22               NULL
+9280   order_svc     Sleep    12               NULL
+1075   order_svc     Sleep    23               NULL
+7624   order_svc     Sleep    25               NULL
+1011   order_svc     Sleep    0                NULL
+1824   order_svc     Sleep    46               NULL
+4495   order_svc     Sleep    49               NULL
+8955   order_svc     Sleep    1                NULL
+2614   order_svc     Sleep    28               NULL
+2661   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93073
+3675   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=375
+6911   order_svc     Query    0     executing  INSERT INTO orders ...
+8521   payment_svc   Sleep    24               NULL
+7412   payment_svc   Sleep    10               NULL
+1641   payment_svc   Sleep    28               NULL
+4112   customer_svc  Sleep    15               NULL
+4969   customer_svc  Sleep    1                NULL
+7368   customer_svc  Sleep    30               NULL
+7201   catalog_svc   Sleep    26               NULL
+7044   catalog_svc   Sleep    34               NULL
+6091   catalog_svc   Sleep    19               NULL
+1846   catalog_svc   Sleep    25               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 29 / 500. Đĩa đã dùng 61%
+== 2026-12-22 04:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+1854   order_svc     Sleep    1                NULL
+1379   order_svc     Sleep    32               NULL
+3614   order_svc     Sleep    45               NULL
+7562   order_svc     Sleep    41               NULL
+1047   order_svc     Sleep    5                NULL
+6779   order_svc     Sleep    43               NULL
+7178   order_svc     Sleep    15               NULL
+9345   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95532
+6375   payment_svc   Sleep    7                NULL
+5850   payment_svc   Sleep    24               NULL
+4021   payment_svc   Sleep    1                NULL
+5962   payment_svc   Sleep    24               NULL
+1159   payment_svc   Sleep    9                NULL
+4226   customer_svc  Sleep    26               NULL
+1623   customer_svc  Sleep    29               NULL
+4793   customer_svc  Sleep    21               NULL
+3727   customer_svc  Sleep    34               NULL
+7404   customer_svc  Sleep    40               NULL
+5587   catalog_svc   Sleep    20               NULL
+1728   catalog_svc   Sleep    2                NULL
+4370   catalog_svc   Sleep    25               NULL
+3962   catalog_svc   Sleep    9                NULL
+5603   catalog_svc   Sleep    28               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 28 / 500. Đĩa đã dùng 61%
+== 2026-12-22 04:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5548   order_svc     Sleep    43               NULL
+8495   order_svc     Sleep    13               NULL
+8859   order_svc     Sleep    33               NULL
+1944   order_svc     Sleep    43               NULL
+4518   order_svc     Sleep    18               NULL
+2975   order_svc     Sleep    47               NULL
+2440   order_svc     Sleep    12               NULL
+9706   order_svc     Sleep    33               NULL
+8305   order_svc     Sleep    15               NULL
+3241   order_svc     Sleep    7                NULL
+2668   order_svc     Sleep    47               NULL
+7686   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93744
+7216   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=237
+8713   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=82
+3499   order_svc     Query    0     executing  INSERT INTO orders ...
+9700   payment_svc   Sleep    21               NULL
+1945   payment_svc   Sleep    32               NULL
+2398   payment_svc   Sleep    25               NULL
+1240   payment_svc   Sleep    40               NULL
+1856   customer_svc  Sleep    18               NULL
+6959   customer_svc  Sleep    16               NULL
+6062   customer_svc  Sleep    29               NULL
+1558   customer_svc  Sleep    3                NULL
+8487   catalog_svc   Sleep    42               NULL
+1764   catalog_svc   Sleep    28               NULL
+6176   catalog_svc   Sleep    26               NULL
+1882   catalog_svc   Sleep    44               NULL
+3502   catalog_svc   Sleep    3                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 37 / 500. Đĩa đã dùng 61%
+== 2026-12-22 05:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9483   order_svc     Sleep    44               NULL
+3528   order_svc     Sleep    24               NULL
+8024   order_svc     Sleep    26               NULL
+7761   order_svc     Sleep    49               NULL
+2810   order_svc     Sleep    30               NULL
+9809   order_svc     Sleep    9                NULL
+9135   order_svc     Sleep    31               NULL
+3310   order_svc     Sleep    48               NULL
+6338   order_svc     Sleep    54               NULL
+4315   order_svc     Sleep    27               NULL
+5251   order_svc     Query    0     executing  INSERT INTO orders ...
+7009   payment_svc   Sleep    16               NULL
+1806   payment_svc   Sleep    16               NULL
+4466   payment_svc   Sleep    18               NULL
+7604   payment_svc   Sleep    49               NULL
+1069   payment_svc   Sleep    33               NULL
+2923   payment_svc   Sleep    15               NULL
+8303   customer_svc  Sleep    41               NULL
+2152   customer_svc  Sleep    28               NULL
+8452   customer_svc  Sleep    49               NULL
+9310   catalog_svc   Sleep    20               NULL
+5882   catalog_svc   Sleep    9                NULL
+1040   catalog_svc   Sleep    29               NULL
+7024   catalog_svc   Sleep    30               NULL
+5848   catalog_svc   Sleep    35               NULL
+7355   catalog_svc   Sleep    6                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 05:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9754   order_svc     Sleep    14               NULL
+1833   order_svc     Sleep    36               NULL
+1489   order_svc     Sleep    1                NULL
+1710   order_svc     Sleep    54               NULL
+4706   order_svc     Sleep    3                NULL
+7214   order_svc     Sleep    22               NULL
+2829   order_svc     Sleep    4                NULL
+7572   order_svc     Sleep    31               NULL
+5394   order_svc     Sleep    50               NULL
+1206   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=59
+6071   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=259
+9252   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94502
+1850   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=57
+6998   payment_svc   Sleep    26               NULL
+4479   payment_svc   Sleep    3                NULL
+1525   payment_svc   Sleep    4                NULL
+7818   payment_svc   Sleep    10               NULL
+6351   payment_svc   Sleep    47               NULL
+7432   payment_svc   Sleep    3                NULL
+5549   customer_svc  Sleep    1                NULL
+5906   customer_svc  Sleep    38               NULL
+5953   customer_svc  Sleep    50               NULL
+6331   customer_svc  Sleep    12               NULL
+2697   customer_svc  Sleep    44               NULL
+4975   customer_svc  Sleep    50               NULL
+8781   catalog_svc   Sleep    12               NULL
+2365   catalog_svc   Sleep    45               NULL
+4140   catalog_svc   Sleep    25               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 05:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+1119   order_svc     Sleep    6                NULL
+6374   order_svc     Sleep    13               NULL
+2511   order_svc     Sleep    18               NULL
+9318   order_svc     Sleep    1                NULL
+3176   order_svc     Sleep    31               NULL
+5053   order_svc     Sleep    45               NULL
+7621   order_svc     Sleep    50               NULL
+3887   order_svc     Sleep    9                NULL
+4032   order_svc     Sleep    42               NULL
+3032   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=237
+5881   payment_svc   Sleep    10               NULL
+8152   payment_svc   Sleep    6                NULL
+8048   payment_svc   Sleep    2                NULL
+9664   payment_svc   Sleep    23               NULL
+1738   payment_svc   Sleep    3                NULL
+3399   customer_svc  Sleep    48               NULL
+5680   customer_svc  Sleep    49               NULL
+5008   customer_svc  Sleep    37               NULL
+5178   catalog_svc   Sleep    44               NULL
+1817   catalog_svc   Sleep    7                NULL
+5628   catalog_svc   Sleep    26               NULL
+9787   catalog_svc   Sleep    23               NULL
+1559   catalog_svc   Sleep    26               NULL
+5044   catalog_svc   Sleep    7                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 05:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+2360   order_svc     Sleep    32               NULL
+1818   order_svc     Sleep    25               NULL
+7973   order_svc     Sleep    43               NULL
+3417   order_svc     Sleep    26               NULL
+2672   order_svc     Sleep    7                NULL
+5092   order_svc     Sleep    46               NULL
+2566   order_svc     Sleep    53               NULL
+1665   order_svc     Query    0     executing  INSERT INTO orders ...
+7529   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95050
+3971   payment_svc   Sleep    32               NULL
+2083   payment_svc   Sleep    21               NULL
+3878   payment_svc   Sleep    11               NULL
+2860   payment_svc   Sleep    32               NULL
+5182   payment_svc   Sleep    46               NULL
+4717   customer_svc  Sleep    44               NULL
+6873   customer_svc  Sleep    12               NULL
+5333   customer_svc  Sleep    48               NULL
+2094   catalog_svc   Sleep    35               NULL
+6273   catalog_svc   Sleep    48               NULL
+5145   catalog_svc   Sleep    0                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 29 / 500. Đĩa đã dùng 61%
+== 2026-12-22 06:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+1730   order_svc     Sleep    55               NULL
+1610   order_svc     Sleep    0                NULL
+2764   order_svc     Sleep    28               NULL
+8043   order_svc     Sleep    24               NULL
+9765   order_svc     Sleep    34               NULL
+7825   order_svc     Sleep    15               NULL
+3258   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93180
+2007   order_svc     Query    0     executing  INSERT INTO orders ...
+2393   order_svc     Query    0     executing  INSERT INTO orders ...
+5468   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94647
+6482   payment_svc   Sleep    33               NULL
+5402   payment_svc   Sleep    25               NULL
+5685   payment_svc   Sleep    38               NULL
+5615   payment_svc   Sleep    13               NULL
+9287   payment_svc   Sleep    15               NULL
+2132   payment_svc   Sleep    37               NULL
+4619   customer_svc  Sleep    2                NULL
+7040   customer_svc  Sleep    17               NULL
+6949   customer_svc  Sleep    42               NULL
+2564   catalog_svc   Sleep    9                NULL
+9539   catalog_svc   Sleep    28               NULL
+7062   catalog_svc   Sleep    40               NULL
+3108   catalog_svc   Sleep    9                NULL
+3809   catalog_svc   Sleep    10               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 28 / 500. Đĩa đã dùng 61%
+== 2026-12-22 06:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+1133   order_svc     Sleep    10               NULL
+3961   order_svc     Sleep    11               NULL
+9925   order_svc     Sleep    1                NULL
+8711   order_svc     Sleep    14               NULL
+7343   order_svc     Sleep    17               NULL
+9977   order_svc     Sleep    9                NULL
+7540   order_svc     Sleep    8                NULL
+7836   order_svc     Sleep    10               NULL
+5891   order_svc     Query    0     executing  INSERT INTO orders ...
+6345   order_svc     Query    0     executing  INSERT INTO orders ...
+5056   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94273
+4763   payment_svc   Sleep    35               NULL
+8220   payment_svc   Sleep    20               NULL
+1377   payment_svc   Sleep    48               NULL
+2020   customer_svc  Sleep    7                NULL
+6940   customer_svc  Sleep    18               NULL
+1467   customer_svc  Sleep    47               NULL
+4875   customer_svc  Sleep    8                NULL
+1372   customer_svc  Sleep    4                NULL
+1384   customer_svc  Sleep    46               NULL
+8983   catalog_svc   Sleep    39               NULL
+7805   catalog_svc   Sleep    45               NULL
+9092   catalog_svc   Sleep    37               NULL
+3004   catalog_svc   Sleep    47               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 06:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3722   order_svc     Sleep    33               NULL
+7138   order_svc     Sleep    7                NULL
+6366   order_svc     Sleep    13               NULL
+4540   order_svc     Sleep    8                NULL
+8192   order_svc     Sleep    30               NULL
+5742   order_svc     Sleep    22               NULL
+9497   order_svc     Sleep    33               NULL
+3791   order_svc     Sleep    0                NULL
+7004   order_svc     Sleep    34               NULL
+7384   order_svc     Sleep    39               NULL
+5592   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95363
+8529   order_svc     Query    0     executing  INSERT INTO orders ...
+1072   payment_svc   Sleep    24               NULL
+5533   payment_svc   Sleep    40               NULL
+6706   payment_svc   Sleep    5                NULL
+2888   payment_svc   Sleep    2                NULL
+8800   payment_svc   Sleep    9                NULL
+5100   payment_svc   Sleep    8                NULL
+9287   customer_svc  Sleep    35               NULL
+3243   customer_svc  Sleep    42               NULL
+2570   customer_svc  Sleep    29               NULL
+1365   catalog_svc   Sleep    6                NULL
+7526   catalog_svc   Sleep    34               NULL
+7475   catalog_svc   Sleep    19               NULL
+6208   catalog_svc   Sleep    34               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 29 / 500. Đĩa đã dùng 61%
+== 2026-12-22 06:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9377   order_svc     Sleep    16               NULL
+3281   order_svc     Sleep    5                NULL
+5006   order_svc     Sleep    27               NULL
+9214   order_svc     Sleep    54               NULL
+2360   order_svc     Sleep    25               NULL
+6840   order_svc     Sleep    49               NULL
+4161   order_svc     Sleep    37               NULL
+1400   order_svc     Sleep    41               NULL
+5998   order_svc     Sleep    0                NULL
+6688   order_svc     Sleep    40               NULL
+4880   order_svc     Sleep    30               NULL
+9230   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=9
+3233   payment_svc   Sleep    39               NULL
+5752   payment_svc   Sleep    45               NULL
+3217   payment_svc   Sleep    20               NULL
+2278   payment_svc   Sleep    42               NULL
+6490   payment_svc   Sleep    50               NULL
+7082   customer_svc  Sleep    39               NULL
+2223   customer_svc  Sleep    25               NULL
+8824   customer_svc  Sleep    42               NULL
+9570   customer_svc  Sleep    22               NULL
+2878   customer_svc  Sleep    41               NULL
+7859   customer_svc  Sleep    27               NULL
+4564   catalog_svc   Sleep    6                NULL
+1329   catalog_svc   Sleep    36               NULL
+7516   catalog_svc   Sleep    31               NULL
+7903   catalog_svc   Sleep    30               NULL
+5473   catalog_svc   Sleep    19               NULL
+5829   catalog_svc   Sleep    44               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 07:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6970   order_svc     Sleep    21               NULL
+8348   order_svc     Sleep    32               NULL
+9728   order_svc     Sleep    7                NULL
+8780   order_svc     Sleep    8                NULL
+4927   order_svc     Sleep    19               NULL
+7703   order_svc     Sleep    25               NULL
+6130   order_svc     Sleep    36               NULL
+6253   order_svc     Sleep    54               NULL
+9049   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93482
+3175   payment_svc   Sleep    44               NULL
+4877   payment_svc   Sleep    10               NULL
+8655   payment_svc   Sleep    5                NULL
+1675   customer_svc  Sleep    16               NULL
+1062   customer_svc  Sleep    12               NULL
+6836   customer_svc  Sleep    36               NULL
+7928   customer_svc  Sleep    39               NULL
+6565   catalog_svc   Sleep    41               NULL
+2656   catalog_svc   Sleep    44               NULL
+5271   catalog_svc   Sleep    11               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 27 / 500. Đĩa đã dùng 61%
+== 2026-12-22 07:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8071   order_svc     Sleep    14               NULL
+2347   order_svc     Sleep    34               NULL
+4863   order_svc     Sleep    26               NULL
+1044   order_svc     Sleep    55               NULL
+3798   order_svc     Sleep    6                NULL
+5591   order_svc     Sleep    8                NULL
+9655   order_svc     Sleep    33               NULL
+2254   order_svc     Sleep    4                NULL
+3137   order_svc     Sleep    41               NULL
+3715   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=38
+9545   payment_svc   Sleep    36               NULL
+9686   payment_svc   Sleep    32               NULL
+5773   payment_svc   Sleep    48               NULL
+5404   customer_svc  Sleep    18               NULL
+3659   customer_svc  Sleep    0                NULL
+6384   customer_svc  Sleep    4                NULL
+8712   customer_svc  Sleep    45               NULL
+4524   customer_svc  Sleep    37               NULL
+6834   catalog_svc   Sleep    31               NULL
+2835   catalog_svc   Sleep    37               NULL
+4536   catalog_svc   Sleep    24               NULL
+9377   catalog_svc   Sleep    17               NULL
+7583   catalog_svc   Sleep    38               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 07:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3457   order_svc     Sleep    33               NULL
+5505   order_svc     Sleep    32               NULL
+5241   order_svc     Sleep    24               NULL
+5769   order_svc     Sleep    21               NULL
+9024   order_svc     Sleep    41               NULL
+7746   order_svc     Sleep    24               NULL
+9266   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95252
+8674   order_svc     Query    0     executing  INSERT INTO orders ...
+4683   order_svc     Query    0     executing  INSERT INTO orders ...
+4380   payment_svc   Sleep    11               NULL
+3050   payment_svc   Sleep    16               NULL
+5891   payment_svc   Sleep    45               NULL
+4460   payment_svc   Sleep    29               NULL
+4994   customer_svc  Sleep    30               NULL
+1793   customer_svc  Sleep    29               NULL
+7556   customer_svc  Sleep    17               NULL
+6204   catalog_svc   Sleep    4                NULL
+7282   catalog_svc   Sleep    33               NULL
+3469   catalog_svc   Sleep    7                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 26 / 500. Đĩa đã dùng 61%
+== 2026-12-22 07:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6622   order_svc     Sleep    25               NULL
+3835   order_svc     Sleep    27               NULL
+2215   order_svc     Sleep    29               NULL
+3109   order_svc     Sleep    25               NULL
+9620   order_svc     Sleep    55               NULL
+9360   order_svc     Sleep    55               NULL
+7208   order_svc     Sleep    40               NULL
+8815   order_svc     Sleep    3                NULL
+4614   order_svc     Sleep    52               NULL
+1699   order_svc     Sleep    41               NULL
+8737   order_svc     Query    0     executing  INSERT INTO orders ...
+9264   payment_svc   Sleep    28               NULL
+3728   payment_svc   Sleep    8                NULL
+7268   payment_svc   Sleep    15               NULL
+8362   payment_svc   Sleep    15               NULL
+3361   payment_svc   Sleep    47               NULL
+5536   customer_svc  Sleep    39               NULL
+2098   customer_svc  Sleep    7                NULL
+1509   customer_svc  Sleep    8                NULL
+2164   customer_svc  Sleep    27               NULL
+7692   customer_svc  Sleep    38               NULL
+7236   catalog_svc   Sleep    38               NULL
+7602   catalog_svc   Sleep    42               NULL
+4904   catalog_svc   Sleep    50               NULL
+4379   catalog_svc   Sleep    2                NULL
+7125   catalog_svc   Sleep    13               NULL
+4930   catalog_svc   Sleep    23               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 36 / 500. Đĩa đã dùng 61%
+== 2026-12-22 08:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4263   order_svc     Sleep    26               NULL
+6590   order_svc     Sleep    28               NULL
+3492   order_svc     Sleep    5                NULL
+3390   order_svc     Sleep    21               NULL
+9963   order_svc     Sleep    52               NULL
+3408   order_svc     Sleep    48               NULL
+2152   order_svc     Sleep    11               NULL
+6521   order_svc     Sleep    0                NULL
+8541   order_svc     Sleep    0                NULL
+7251   order_svc     Sleep    35               NULL
+5802   order_svc     Sleep    17               NULL
+9882   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94091
+8016   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=115
+5058   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94095
+7667   payment_svc   Sleep    35               NULL
+5738   payment_svc   Sleep    19               NULL
+1918   payment_svc   Sleep    48               NULL
+4145   payment_svc   Sleep    37               NULL
+7909   payment_svc   Sleep    3                NULL
+8899   payment_svc   Sleep    40               NULL
+9032   customer_svc  Sleep    39               NULL
+3031   customer_svc  Sleep    15               NULL
+6712   customer_svc  Sleep    16               NULL
+8074   customer_svc  Sleep    24               NULL
+5111   customer_svc  Sleep    47               NULL
+8583   customer_svc  Sleep    3                NULL
+9978   catalog_svc   Sleep    42               NULL
+9044   catalog_svc   Sleep    22               NULL
+8825   catalog_svc   Sleep    38               NULL
+1590   catalog_svc   Sleep    31               NULL
+2421   catalog_svc   Sleep    27               NULL
+4667   catalog_svc   Sleep    50               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 36 / 500. Đĩa đã dùng 61%
+== 2026-12-22 08:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4585   order_svc     Sleep    41               NULL
+9973   order_svc     Sleep    31               NULL
+2262   order_svc     Sleep    7                NULL
+7155   order_svc     Sleep    40               NULL
+1526   order_svc     Sleep    48               NULL
+2085   order_svc     Sleep    17               NULL
+7963   order_svc     Sleep    50               NULL
+1589   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=277
+8798   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94150
+9499   order_svc     Query    0     executing  INSERT INTO orders ...
+7777   payment_svc   Sleep    19               NULL
+3737   payment_svc   Sleep    9                NULL
+8888   payment_svc   Sleep    46               NULL
+2860   payment_svc   Sleep    47               NULL
+6721   payment_svc   Sleep    17               NULL
+7773   payment_svc   Sleep    42               NULL
+2414   customer_svc  Sleep    23               NULL
+4449   customer_svc  Sleep    49               NULL
+6829   customer_svc  Sleep    36               NULL
+4162   catalog_svc   Sleep    50               NULL
+1394   catalog_svc   Sleep    15               NULL
+1134   catalog_svc   Sleep    41               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 26 / 500. Đĩa đã dùng 61%
+== 2026-12-22 08:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8766   order_svc     Sleep    12               NULL
+5552   order_svc     Sleep    10               NULL
+7282   order_svc     Sleep    53               NULL
+9847   order_svc     Sleep    6                NULL
+7940   order_svc     Sleep    15               NULL
+1293   order_svc     Sleep    30               NULL
+1159   order_svc     Sleep    28               NULL
+3119   order_svc     Sleep    15               NULL
+7283   order_svc     Sleep    23               NULL
+4042   order_svc     Query    0     executing  INSERT INTO orders ...
+2946   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=152
+5066   payment_svc   Sleep    44               NULL
+8121   payment_svc   Sleep    13               NULL
+3664   payment_svc   Sleep    35               NULL
+9983   payment_svc   Sleep    9                NULL
+6646   payment_svc   Sleep    30               NULL
+5367   payment_svc   Sleep    46               NULL
+4933   customer_svc  Sleep    24               NULL
+3410   customer_svc  Sleep    14               NULL
+7805   customer_svc  Sleep    40               NULL
+7725   customer_svc  Sleep    13               NULL
+8735   customer_svc  Sleep    30               NULL
+6614   catalog_svc   Sleep    25               NULL
+9471   catalog_svc   Sleep    6                NULL
+4620   catalog_svc   Sleep    37               NULL
+2169   catalog_svc   Sleep    48               NULL
+5672   catalog_svc   Sleep    30               NULL
+7959   catalog_svc   Sleep    14               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 08:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+2771   order_svc     Sleep    49               NULL
+4134   order_svc     Sleep    47               NULL
+9115   order_svc     Sleep    3                NULL
+7446   order_svc     Sleep    8                NULL
+7154   order_svc     Sleep    11               NULL
+9343   order_svc     Sleep    6                NULL
+7693   order_svc     Query    0     executing  INSERT INTO orders ...
+1901   order_svc     Query    0     executing  INSERT INTO orders ...
+3685   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=389
+7815   payment_svc   Sleep    20               NULL
+1783   payment_svc   Sleep    48               NULL
+2086   payment_svc   Sleep    29               NULL
+7674   payment_svc   Sleep    21               NULL
+7235   payment_svc   Sleep    2                NULL
+9105   customer_svc  Sleep    40               NULL
+3291   customer_svc  Sleep    47               NULL
+4339   customer_svc  Sleep    27               NULL
+1857   catalog_svc   Sleep    20               NULL
+9556   catalog_svc   Sleep    32               NULL
+8599   catalog_svc   Sleep    48               NULL
+4120   catalog_svc   Sleep    34               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 27 / 500. Đĩa đã dùng 61%
+== 2026-12-22 09:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6800   order_svc     Sleep    19               NULL
+9833   order_svc     Sleep    34               NULL
+3605   order_svc     Sleep    26               NULL
+7352   order_svc     Sleep    11               NULL
+6477   order_svc     Sleep    0                NULL
+6742   order_svc     Sleep    53               NULL
+7864   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94840
+2841   payment_svc   Sleep    30               NULL
+5601   payment_svc   Sleep    16               NULL
+5845   payment_svc   Sleep    37               NULL
+2832   payment_svc   Sleep    4                NULL
+6641   payment_svc   Sleep    28               NULL
+2351   customer_svc  Sleep    43               NULL
+1455   customer_svc  Sleep    35               NULL
+1276   customer_svc  Sleep    4                NULL
+8929   catalog_svc   Sleep    18               NULL
+9085   catalog_svc   Sleep    20               NULL
+8959   catalog_svc   Sleep    30               NULL
+7795   catalog_svc   Sleep    33               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 28 / 500. Đĩa đã dùng 61%
+== 2026-12-22 09:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3638   order_svc     Sleep    55               NULL
+8576   order_svc     Sleep    19               NULL
+2712   order_svc     Sleep    31               NULL
+5792   order_svc     Sleep    1                NULL
+7824   order_svc     Sleep    40               NULL
+8736   order_svc     Sleep    8                NULL
+5350   order_svc     Sleep    21               NULL
+2029   order_svc     Sleep    47               NULL
+5117   order_svc     Sleep    37               NULL
+9209   order_svc     Sleep    7                NULL
+2331   order_svc     Sleep    8                NULL
+6624   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94536
+3260   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=345
+1793   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94844
+7133   payment_svc   Sleep    31               NULL
+6816   payment_svc   Sleep    29               NULL
+6848   payment_svc   Sleep    23               NULL
+2441   customer_svc  Sleep    24               NULL
+6690   customer_svc  Sleep    13               NULL
+9943   customer_svc  Sleep    16               NULL
+5703   customer_svc  Sleep    46               NULL
+4483   customer_svc  Sleep    44               NULL
+7715   customer_svc  Sleep    23               NULL
+6953   catalog_svc   Sleep    7                NULL
+7814   catalog_svc   Sleep    19               NULL
+7393   catalog_svc   Sleep    32               NULL
+5910   catalog_svc   Sleep    3                NULL
+3373   catalog_svc   Sleep    22               NULL
+6463   catalog_svc   Sleep    23               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 36 / 500. Đĩa đã dùng 61%
+== 2026-12-22 09:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9889   order_svc     Sleep    49               NULL
+7281   order_svc     Sleep    7                NULL
+2784   order_svc     Sleep    48               NULL
+5691   order_svc     Sleep    31               NULL
+5415   order_svc     Sleep    41               NULL
+9945   order_svc     Sleep    6                NULL
+3272   order_svc     Sleep    46               NULL
+4151   order_svc     Sleep    39               NULL
+4100   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=35
+1424   order_svc     Query    0     executing  INSERT INTO orders ...
+3794   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=138
+1570   payment_svc   Sleep    30               NULL
+6856   payment_svc   Sleep    41               NULL
+9816   payment_svc   Sleep    37               NULL
+7227   payment_svc   Sleep    43               NULL
+3313   payment_svc   Sleep    23               NULL
+3815   customer_svc  Sleep    41               NULL
+8793   customer_svc  Sleep    6                NULL
+3272   customer_svc  Sleep    23               NULL
+1622   customer_svc  Sleep    26               NULL
+3342   catalog_svc   Sleep    40               NULL
+4544   catalog_svc   Sleep    50               NULL
+2044   catalog_svc   Sleep    24               NULL
+1593   catalog_svc   Sleep    30               NULL
+5148   catalog_svc   Sleep    5                NULL
+8850   catalog_svc   Sleep    42               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 09:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4018   order_svc     Sleep    21               NULL
+2089   order_svc     Sleep    47               NULL
+9170   order_svc     Sleep    1                NULL
+3443   order_svc     Sleep    46               NULL
+4810   order_svc     Sleep    45               NULL
+6571   order_svc     Sleep    35               NULL
+4606   order_svc     Sleep    40               NULL
+4943   order_svc     Sleep    22               NULL
+5304   order_svc     Sleep    11               NULL
+9343   order_svc     Sleep    15               NULL
+8831   order_svc     Sleep    47               NULL
+1012   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=147
+6571   order_svc     Query    0     executing  INSERT INTO orders ...
+3055   payment_svc   Sleep    8                NULL
+2529   payment_svc   Sleep    32               NULL
+4064   payment_svc   Sleep    49               NULL
+6746   customer_svc  Sleep    5                NULL
+4120   customer_svc  Sleep    11               NULL
+9428   customer_svc  Sleep    18               NULL
+2648   customer_svc  Sleep    39               NULL
+3998   catalog_svc   Sleep    13               NULL
+7795   catalog_svc   Sleep    50               NULL
+9816   catalog_svc   Sleep    23               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 10:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7503   order_svc     Sleep    15               NULL
+4767   order_svc     Sleep    34               NULL
+4049   order_svc     Sleep    10               NULL
+1803   order_svc     Sleep    21               NULL
+5216   order_svc     Sleep    0                NULL
+9532   order_svc     Sleep    17               NULL
+4497   order_svc     Sleep    39               NULL
+3043   order_svc     Sleep    19               NULL
+3841   order_svc     Sleep    7                NULL
+6806   order_svc     Sleep    21               NULL
+8975   order_svc     Sleep    33               NULL
+2297   order_svc     Sleep    28               NULL
+8443   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=97
+3448   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95056
+2846   payment_svc   Sleep    20               NULL
+7527   payment_svc   Sleep    45               NULL
+2287   payment_svc   Sleep    2                NULL
+8468   customer_svc  Sleep    5                NULL
+7134   customer_svc  Sleep    17               NULL
+9411   customer_svc  Sleep    26               NULL
+9481   catalog_svc   Sleep    50               NULL
+3713   catalog_svc   Sleep    29               NULL
+7801   catalog_svc   Sleep    39               NULL
+7817   catalog_svc   Sleep    1                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 29 / 500. Đĩa đã dùng 61%
+== 2026-12-22 10:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3165   order_svc     Sleep    25               NULL
+7211   order_svc     Sleep    1                NULL
+8561   order_svc     Sleep    55               NULL
+8391   order_svc     Sleep    1                NULL
+7433   order_svc     Sleep    26               NULL
+1369   order_svc     Sleep    5                NULL
+7541   order_svc     Sleep    1                NULL
+2007   order_svc     Sleep    3                NULL
+7373   order_svc     Sleep    23               NULL
+6914   order_svc     Sleep    25               NULL
+1272   order_svc     Sleep    52               NULL
+5794   order_svc     Sleep    32               NULL
+5188   order_svc     Query    0     executing  INSERT INTO orders ...
+6435   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=358
+6244   order_svc     Query    0     executing  INSERT INTO orders ...
+8212   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95083
+2502   payment_svc   Sleep    29               NULL
+5541   payment_svc   Sleep    22               NULL
+6618   payment_svc   Sleep    17               NULL
+6105   payment_svc   Sleep    45               NULL
+4999   payment_svc   Sleep    7                NULL
+3413   customer_svc  Sleep    16               NULL
+5765   customer_svc  Sleep    49               NULL
+7041   customer_svc  Sleep    23               NULL
+4844   customer_svc  Sleep    7                NULL
+3102   customer_svc  Sleep    11               NULL
+3807   customer_svc  Sleep    34               NULL
+7519   catalog_svc   Sleep    12               NULL
+6727   catalog_svc   Sleep    22               NULL
+1834   catalog_svc   Sleep    47               NULL
+3454   catalog_svc   Sleep    15               NULL
+4852   catalog_svc   Sleep    26               NULL
+6038   catalog_svc   Sleep    41               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 41 / 500. Đĩa đã dùng 61%
+== 2026-12-22 10:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8403   order_svc     Sleep    38               NULL
+3169   order_svc     Sleep    39               NULL
+6855   order_svc     Sleep    8                NULL
+8085   order_svc     Sleep    13               NULL
+6702   order_svc     Sleep    25               NULL
+6353   order_svc     Sleep    23               NULL
+8333   order_svc     Sleep    10               NULL
+9405   order_svc     Sleep    38               NULL
+9652   order_svc     Sleep    20               NULL
+4763   order_svc     Query    0     executing  INSERT INTO orders ...
+9251   payment_svc   Sleep    17               NULL
+4599   payment_svc   Sleep    37               NULL
+6569   payment_svc   Sleep    23               NULL
+9656   customer_svc  Sleep    34               NULL
+5516   customer_svc  Sleep    12               NULL
+8997   customer_svc  Sleep    29               NULL
+8055   customer_svc  Sleep    17               NULL
+8010   customer_svc  Sleep    19               NULL
+8293   customer_svc  Sleep    37               NULL
+3477   catalog_svc   Sleep    36               NULL
+6480   catalog_svc   Sleep    33               NULL
+6240   catalog_svc   Sleep    34               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 28 / 500. Đĩa đã dùng 61%
+== 2026-12-22 10:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9896   order_svc     Sleep    3                NULL
+3944   order_svc     Sleep    29               NULL
+2862   order_svc     Sleep    12               NULL
+9849   order_svc     Sleep    40               NULL
+6761   order_svc     Sleep    31               NULL
+8301   order_svc     Sleep    45               NULL
+4814   order_svc     Sleep    3                NULL
+8841   order_svc     Sleep    55               NULL
+8332   order_svc     Sleep    0                NULL
+8701   order_svc     Sleep    26               NULL
+2054   order_svc     Sleep    49               NULL
+2327   order_svc     Query    0     executing  INSERT INTO orders ...
+4593   payment_svc   Sleep    46               NULL
+4664   payment_svc   Sleep    13               NULL
+2846   payment_svc   Sleep    28               NULL
+1248   payment_svc   Sleep    11               NULL
+7655   customer_svc  Sleep    0                NULL
+8605   customer_svc  Sleep    39               NULL
+5987   customer_svc  Sleep    25               NULL
+4396   customer_svc  Sleep    9                NULL
+1419   customer_svc  Sleep    16               NULL
+1899   customer_svc  Sleep    13               NULL
+7092   catalog_svc   Sleep    31               NULL
+2988   catalog_svc   Sleep    29               NULL
+7720   catalog_svc   Sleep    39               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 11:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+2815   order_svc     Sleep    45               NULL
+2737   order_svc     Sleep    26               NULL
+8949   order_svc     Sleep    6                NULL
+7609   order_svc     Sleep    46               NULL
+1000   order_svc     Sleep    55               NULL
+7601   order_svc     Sleep    24               NULL
+7088   order_svc     Sleep    50               NULL
+2977   order_svc     Sleep    11               NULL
+1031   order_svc     Sleep    24               NULL
+1724   order_svc     Sleep    6                NULL
+8391   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=201
+2026   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=103
+3280   order_svc     Query    0     executing  INSERT INTO orders ...
+2027   payment_svc   Sleep    22               NULL
+4123   payment_svc   Sleep    24               NULL
+8955   payment_svc   Sleep    39               NULL
+4792   customer_svc  Sleep    30               NULL
+2459   customer_svc  Sleep    47               NULL
+9191   customer_svc  Sleep    16               NULL
+9219   customer_svc  Sleep    6                NULL
+7693   customer_svc  Sleep    34               NULL
+9300   catalog_svc   Sleep    15               NULL
+6682   catalog_svc   Sleep    8                NULL
+3871   catalog_svc   Sleep    5                NULL
+4103   catalog_svc   Sleep    11               NULL
+3171   catalog_svc   Sleep    35               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 11:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+1268   order_svc     Sleep    55               NULL
+4727   order_svc     Sleep    47               NULL
+9851   order_svc     Sleep    46               NULL
+5740   order_svc     Sleep    1                NULL
+6447   order_svc     Sleep    42               NULL
+3779   order_svc     Sleep    55               NULL
+1346   order_svc     Sleep    44               NULL
+1364   order_svc     Sleep    39               NULL
+5003   order_svc     Sleep    5                NULL
+9545   order_svc     Sleep    2                NULL
+6477   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=135
+7013   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=367
+6094   order_svc     Query    0     executing  INSERT INTO orders ...
+3383   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=188
+8360   payment_svc   Sleep    44               NULL
+9614   payment_svc   Sleep    47               NULL
+1443   payment_svc   Sleep    39               NULL
+6837   payment_svc   Sleep    26               NULL
+8760   payment_svc   Sleep    50               NULL
+1279   customer_svc  Sleep    45               NULL
+7918   customer_svc  Sleep    43               NULL
+9648   customer_svc  Sleep    9                NULL
+5342   customer_svc  Sleep    5                NULL
+1681   customer_svc  Sleep    25               NULL
+5228   customer_svc  Sleep    42               NULL
+2004   catalog_svc   Sleep    19               NULL
+9117   catalog_svc   Sleep    0                NULL
+7998   catalog_svc   Sleep    1                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 11:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8324   order_svc     Sleep    14               NULL
+8331   order_svc     Sleep    43               NULL
+1606   order_svc     Sleep    40               NULL
+9332   order_svc     Sleep    55               NULL
+9915   order_svc     Sleep    10               NULL
+6534   order_svc     Sleep    40               NULL
+3169   order_svc     Sleep    8                NULL
+2493   order_svc     Query    0     executing  INSERT INTO orders ...
+2965   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=310
+5807   payment_svc   Sleep    23               NULL
+8247   payment_svc   Sleep    34               NULL
+6861   payment_svc   Sleep    33               NULL
+1684   customer_svc  Sleep    37               NULL
+7859   customer_svc  Sleep    27               NULL
+9407   customer_svc  Sleep    9                NULL
+1484   customer_svc  Sleep    43               NULL
+2759   catalog_svc   Sleep    27               NULL
+9341   catalog_svc   Sleep    46               NULL
+7883   catalog_svc   Sleep    24               NULL
+5721   catalog_svc   Sleep    50               NULL
+9090   catalog_svc   Sleep    3                NULL
+7291   catalog_svc   Sleep    22               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 11:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7961   order_svc     Sleep    28               NULL
+8543   order_svc     Sleep    1                NULL
+6178   order_svc     Sleep    29               NULL
+1954   order_svc     Sleep    37               NULL
+6272   order_svc     Sleep    41               NULL
+6448   order_svc     Sleep    4                NULL
+5126   order_svc     Sleep    49               NULL
+7843   order_svc     Sleep    1                NULL
+1342   order_svc     Sleep    30               NULL
+8543   order_svc     Sleep    17               NULL
+1640   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=129
+1511   payment_svc   Sleep    30               NULL
+4065   payment_svc   Sleep    37               NULL
+6809   payment_svc   Sleep    8                NULL
+1195   customer_svc  Sleep    31               NULL
+1294   customer_svc  Sleep    20               NULL
+2518   customer_svc  Sleep    2                NULL
+7002   customer_svc  Sleep    47               NULL
+3003   customer_svc  Sleep    8                NULL
+2233   catalog_svc   Sleep    17               NULL
+8241   catalog_svc   Sleep    28               NULL
+6750   catalog_svc   Sleep    47               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 12:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4880   order_svc     Sleep    38               NULL
+6729   order_svc     Sleep    32               NULL
+8649   order_svc     Sleep    43               NULL
+3363   order_svc     Sleep    23               NULL
+8780   order_svc     Sleep    22               NULL
+3234   order_svc     Sleep    29               NULL
+3444   order_svc     Sleep    36               NULL
+8867   order_svc     Sleep    54               NULL
+9924   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=276
+4331   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=199
+6030   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94594
+5757   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=267
+1662   payment_svc   Sleep    39               NULL
+1713   payment_svc   Sleep    32               NULL
+5437   payment_svc   Sleep    41               NULL
+8989   payment_svc   Sleep    32               NULL
+5112   customer_svc  Sleep    14               NULL
+1899   customer_svc  Sleep    18               NULL
+8405   customer_svc  Sleep    33               NULL
+8267   customer_svc  Sleep    3                NULL
+5254   customer_svc  Sleep    5                NULL
+6241   catalog_svc   Sleep    36               NULL
+8413   catalog_svc   Sleep    3                NULL
+7928   catalog_svc   Sleep    14               NULL
+6146   catalog_svc   Sleep    41               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 12:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6235   order_svc     Sleep    16               NULL
+3455   order_svc     Sleep    54               NULL
+9884   order_svc     Sleep    19               NULL
+8304   order_svc     Sleep    44               NULL
+9694   order_svc     Sleep    6                NULL
+5978   order_svc     Sleep    54               NULL
+5865   order_svc     Sleep    8                NULL
+1613   order_svc     Sleep    16               NULL
+2474   order_svc     Sleep    28               NULL
+5120   order_svc     Sleep    25               NULL
+4246   order_svc     Sleep    54               NULL
+1116   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93545
+9754   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94311
+7307   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95888
+5703   payment_svc   Sleep    33               NULL
+5493   payment_svc   Sleep    39               NULL
+7261   payment_svc   Sleep    17               NULL
+8103   customer_svc  Sleep    40               NULL
+5117   customer_svc  Sleep    29               NULL
+1546   customer_svc  Sleep    43               NULL
+6399   customer_svc  Sleep    47               NULL
+2890   customer_svc  Sleep    34               NULL
+7368   customer_svc  Sleep    28               NULL
+9935   catalog_svc   Sleep    21               NULL
+6565   catalog_svc   Sleep    19               NULL
+5309   catalog_svc   Sleep    15               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 12:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+1221   order_svc     Sleep    8                NULL
+5808   order_svc     Sleep    1                NULL
+5963   order_svc     Sleep    18               NULL
+2900   order_svc     Sleep    10               NULL
+2398   order_svc     Sleep    18               NULL
+6019   order_svc     Sleep    42               NULL
+7792   order_svc     Sleep    53               NULL
+5819   order_svc     Sleep    40               NULL
+7475   order_svc     Sleep    15               NULL
+5691   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=240
+8850   order_svc     Query    0     executing  INSERT INTO orders ...
+9249   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=132
+7783   payment_svc   Sleep    43               NULL
+6129   payment_svc   Sleep    50               NULL
+2117   payment_svc   Sleep    13               NULL
+6405   payment_svc   Sleep    16               NULL
+4980   payment_svc   Sleep    14               NULL
+9539   payment_svc   Sleep    50               NULL
+8147   customer_svc  Sleep    28               NULL
+3115   customer_svc  Sleep    5                NULL
+3930   customer_svc  Sleep    23               NULL
+1176   customer_svc  Sleep    8                NULL
+9197   customer_svc  Sleep    35               NULL
+9240   customer_svc  Sleep    38               NULL
+7467   catalog_svc   Sleep    25               NULL
+8315   catalog_svc   Sleep    35               NULL
+3311   catalog_svc   Sleep    16               NULL
+1600   catalog_svc   Sleep    19               NULL
+7504   catalog_svc   Sleep    35               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 12:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+9634   order_svc     Sleep    10               NULL
+8112   order_svc     Sleep    5                NULL
+6375   order_svc     Sleep    49               NULL
+8955   order_svc     Sleep    33               NULL
+3912   order_svc     Sleep    7                NULL
+7950   order_svc     Sleep    22               NULL
+9760   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93117
+4333   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95163
+3683   payment_svc   Sleep    47               NULL
+5393   payment_svc   Sleep    22               NULL
+1240   payment_svc   Sleep    40               NULL
+3669   customer_svc  Sleep    33               NULL
+5932   customer_svc  Sleep    50               NULL
+2288   customer_svc  Sleep    24               NULL
+5048   customer_svc  Sleep    15               NULL
+3772   catalog_svc   Sleep    25               NULL
+7672   catalog_svc   Sleep    12               NULL
+8791   catalog_svc   Sleep    10               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 24 / 500. Đĩa đã dùng 61%
+== 2026-12-22 13:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8934   order_svc     Sleep    38               NULL
+4573   order_svc     Sleep    54               NULL
+9346   order_svc     Sleep    19               NULL
+8860   order_svc     Sleep    48               NULL
+9128   order_svc     Sleep    46               NULL
+1763   order_svc     Sleep    31               NULL
+8756   order_svc     Sleep    24               NULL
+8307   order_svc     Sleep    11               NULL
+2761   order_svc     Sleep    34               NULL
+2956   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=122
+3523   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94756
+3484   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=85
+8897   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=251
+8744   payment_svc   Sleep    30               NULL
+9352   payment_svc   Sleep    26               NULL
+7604   payment_svc   Sleep    47               NULL
+9407   payment_svc   Sleep    36               NULL
+1888   payment_svc   Sleep    9                NULL
+9819   customer_svc  Sleep    31               NULL
+9233   customer_svc  Sleep    4                NULL
+6760   customer_svc  Sleep    47               NULL
+3409   customer_svc  Sleep    22               NULL
+3884   customer_svc  Sleep    41               NULL
+9145   catalog_svc   Sleep    42               NULL
+2616   catalog_svc   Sleep    41               NULL
+1607   catalog_svc   Sleep    10               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 13:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6531   order_svc     Sleep    27               NULL
+1658   order_svc     Sleep    8                NULL
+7003   order_svc     Sleep    14               NULL
+3490   order_svc     Sleep    22               NULL
+6059   order_svc     Sleep    28               NULL
+5892   order_svc     Sleep    35               NULL
+6741   order_svc     Sleep    20               NULL
+1799   order_svc     Sleep    51               NULL
+7403   order_svc     Sleep    15               NULL
+9790   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=92
+8043   order_svc     Query    0     executing  INSERT INTO orders ...
+8146   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=207
+8917   payment_svc   Sleep    25               NULL
+4432   payment_svc   Sleep    21               NULL
+9421   payment_svc   Sleep    13               NULL
+9603   payment_svc   Sleep    28               NULL
+6264   customer_svc  Sleep    40               NULL
+4439   customer_svc  Sleep    44               NULL
+6710   customer_svc  Sleep    3                NULL
+7295   customer_svc  Sleep    14               NULL
+2493   catalog_svc   Sleep    49               NULL
+8955   catalog_svc   Sleep    41               NULL
+6109   catalog_svc   Sleep    8                NULL
+7943   catalog_svc   Sleep    8                NULL
+3642   catalog_svc   Sleep    4                NULL
+9347   catalog_svc   Sleep    49               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 13:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4727   order_svc     Sleep    48               NULL
+2925   order_svc     Sleep    44               NULL
+5716   order_svc     Sleep    32               NULL
+7664   order_svc     Sleep    17               NULL
+4631   order_svc     Sleep    8                NULL
+5105   order_svc     Sleep    0                NULL
+6251   order_svc     Sleep    11               NULL
+2988   order_svc     Query    0     executing  INSERT INTO orders ...
+9205   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95961
+6925   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94253
+6821   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94726
+3077   payment_svc   Sleep    25               NULL
+5785   payment_svc   Sleep    28               NULL
+5077   payment_svc   Sleep    37               NULL
+3671   payment_svc   Sleep    36               NULL
+3786   customer_svc  Sleep    23               NULL
+8315   customer_svc  Sleep    23               NULL
+2045   customer_svc  Sleep    24               NULL
+4363   customer_svc  Sleep    30               NULL
+7296   customer_svc  Sleep    48               NULL
+4120   customer_svc  Sleep    38               NULL
+6613   catalog_svc   Sleep    37               NULL
+9260   catalog_svc   Sleep    39               NULL
+7543   catalog_svc   Sleep    17               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 13:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4626   order_svc     Sleep    38               NULL
+9242   order_svc     Sleep    28               NULL
+3474   order_svc     Sleep    4                NULL
+6106   order_svc     Sleep    19               NULL
+7612   order_svc     Sleep    40               NULL
+4223   order_svc     Sleep    50               NULL
+7923   order_svc     Sleep    21               NULL
+2481   order_svc     Sleep    45               NULL
+5037   order_svc     Sleep    51               NULL
+4603   order_svc     Sleep    44               NULL
+9677   order_svc     Sleep    45               NULL
+1603   order_svc     Query    0     executing  INSERT INTO orders ...
+7802   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=86
+2939   payment_svc   Sleep    22               NULL
+4661   payment_svc   Sleep    18               NULL
+9329   payment_svc   Sleep    17               NULL
+9840   customer_svc  Sleep    44               NULL
+8412   customer_svc  Sleep    35               NULL
+5177   customer_svc  Sleep    8                NULL
+6884   customer_svc  Sleep    4                NULL
+2205   customer_svc  Sleep    40               NULL
+3887   catalog_svc   Sleep    18               NULL
+1900   catalog_svc   Sleep    29               NULL
+9950   catalog_svc   Sleep    16               NULL
+2323   catalog_svc   Sleep    17               NULL
+9203   catalog_svc   Sleep    37               NULL
+7038   catalog_svc   Sleep    28               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 36 / 500. Đĩa đã dùng 61%
+== 2026-12-22 14:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6813   order_svc     Sleep    52               NULL
+5853   order_svc     Sleep    16               NULL
+8916   order_svc     Sleep    38               NULL
+8625   order_svc     Sleep    30               NULL
+6857   order_svc     Sleep    11               NULL
+7022   order_svc     Sleep    19               NULL
+3973   order_svc     Sleep    20               NULL
+4268   order_svc     Sleep    1                NULL
+1828   order_svc     Sleep    39               NULL
+2604   order_svc     Sleep    10               NULL
+8176   order_svc     Sleep    18               NULL
+8718   order_svc     Sleep    22               NULL
+7782   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=234
+7760   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=397
+9404   order_svc     Query    0     executing  INSERT INTO orders ...
+6315   payment_svc   Sleep    15               NULL
+9852   payment_svc   Sleep    14               NULL
+2113   payment_svc   Sleep    1                NULL
+6658   payment_svc   Sleep    12               NULL
+8506   customer_svc  Sleep    30               NULL
+2555   customer_svc  Sleep    15               NULL
+8513   customer_svc  Sleep    18               NULL
+5701   catalog_svc   Sleep    40               NULL
+3772   catalog_svc   Sleep    12               NULL
+5864   catalog_svc   Sleep    30               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 14:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6257   order_svc     Sleep    7                NULL
+9414   order_svc     Sleep    20               NULL
+7785   order_svc     Sleep    39               NULL
+1647   order_svc     Sleep    30               NULL
+8613   order_svc     Sleep    49               NULL
+1019   order_svc     Sleep    30               NULL
+3171   order_svc     Sleep    22               NULL
+4683   order_svc     Sleep    49               NULL
+6899   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=267
+7295   order_svc     Query    0     executing  INSERT INTO orders ...
+5265   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94562
+4931   payment_svc   Sleep    20               NULL
+3855   payment_svc   Sleep    14               NULL
+6497   payment_svc   Sleep    26               NULL
+5537   customer_svc  Sleep    34               NULL
+2811   customer_svc  Sleep    19               NULL
+5884   customer_svc  Sleep    41               NULL
+3650   customer_svc  Sleep    9                NULL
+5308   customer_svc  Sleep    6                NULL
+1667   customer_svc  Sleep    14               NULL
+9356   catalog_svc   Sleep    23               NULL
+6443   catalog_svc   Sleep    20               NULL
+9979   catalog_svc   Sleep    34               NULL
+6125   catalog_svc   Sleep    11               NULL
+9061   catalog_svc   Sleep    2                NULL
+7808   catalog_svc   Sleep    46               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 14:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7878   order_svc     Sleep    10               NULL
+4296   order_svc     Sleep    51               NULL
+8533   order_svc     Sleep    36               NULL
+6279   order_svc     Sleep    55               NULL
+2392   order_svc     Sleep    10               NULL
+7189   order_svc     Sleep    51               NULL
+1326   order_svc     Sleep    39               NULL
+7073   order_svc     Sleep    31               NULL
+4264   order_svc     Sleep    51               NULL
+8848   order_svc     Query    0     executing  INSERT INTO orders ...
+6419   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94925
+5382   payment_svc   Sleep    49               NULL
+1620   payment_svc   Sleep    31               NULL
+6536   payment_svc   Sleep    1                NULL
+5319   customer_svc  Sleep    13               NULL
+5035   customer_svc  Sleep    24               NULL
+3900   customer_svc  Sleep    11               NULL
+9634   customer_svc  Sleep    13               NULL
+6909   catalog_svc   Sleep    35               NULL
+4676   catalog_svc   Sleep    46               NULL
+6848   catalog_svc   Sleep    26               NULL
+2413   catalog_svc   Sleep    39               NULL
+7522   catalog_svc   Sleep    41               NULL
+9469   catalog_svc   Sleep    28               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 14:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4988   order_svc     Sleep    46               NULL
+3954   order_svc     Sleep    53               NULL
+7235   order_svc     Sleep    7                NULL
+5353   order_svc     Sleep    8                NULL
+4112   order_svc     Sleep    35               NULL
+7665   order_svc     Sleep    3                NULL
+2678   order_svc     Sleep    33               NULL
+1107   order_svc     Query    0     executing  INSERT INTO orders ...
+7760   payment_svc   Sleep    5                NULL
+2534   payment_svc   Sleep    43               NULL
+7677   payment_svc   Sleep    41               NULL
+4493   payment_svc   Sleep    9                NULL
+4535   payment_svc   Sleep    34               NULL
+2096   customer_svc  Sleep    27               NULL
+3345   customer_svc  Sleep    17               NULL
+1354   customer_svc  Sleep    3                NULL
+8496   customer_svc  Sleep    29               NULL
+7504   customer_svc  Sleep    10               NULL
+4314   customer_svc  Sleep    25               NULL
+2528   catalog_svc   Sleep    12               NULL
+7770   catalog_svc   Sleep    34               NULL
+8211   catalog_svc   Sleep    23               NULL
+5357   catalog_svc   Sleep    30               NULL
+2614   catalog_svc   Sleep    34               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 15:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6213   order_svc     Sleep    36               NULL
+7350   order_svc     Sleep    36               NULL
+8398   order_svc     Sleep    29               NULL
+3947   order_svc     Sleep    28               NULL
+4867   order_svc     Sleep    36               NULL
+8448   order_svc     Sleep    27               NULL
+7128   order_svc     Sleep    54               NULL
+2835   order_svc     Sleep    8                NULL
+9496   order_svc     Sleep    36               NULL
+2450   order_svc     Sleep    9                NULL
+9159   order_svc     Sleep    53               NULL
+7679   order_svc     Sleep    52               NULL
+1310   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=363
+1902   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93164
+6128   order_svc     Query    0     executing  INSERT INTO orders ...
+7374   payment_svc   Sleep    17               NULL
+7012   payment_svc   Sleep    45               NULL
+4450   payment_svc   Sleep    45               NULL
+7577   customer_svc  Sleep    6                NULL
+4735   customer_svc  Sleep    43               NULL
+3531   customer_svc  Sleep    13               NULL
+1183   customer_svc  Sleep    38               NULL
+3795   customer_svc  Sleep    13               NULL
+8684   customer_svc  Sleep    13               NULL
+9196   catalog_svc   Sleep    19               NULL
+3304   catalog_svc   Sleep    48               NULL
+9850   catalog_svc   Sleep    8                NULL
+9236   catalog_svc   Sleep    40               NULL
+5916   catalog_svc   Sleep    47               NULL
+9523   catalog_svc   Sleep    47               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 15:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6317   order_svc     Sleep    5                NULL
+7846   order_svc     Sleep    4                NULL
+1326   order_svc     Sleep    18               NULL
+4645   order_svc     Sleep    16               NULL
+3545   order_svc     Sleep    16               NULL
+7455   order_svc     Sleep    20               NULL
+7313   order_svc     Sleep    34               NULL
+9406   order_svc     Sleep    37               NULL
+3217   order_svc     Sleep    26               NULL
+7758   order_svc     Sleep    18               NULL
+5936   order_svc     Sleep    27               NULL
+7924   order_svc     Sleep    27               NULL
+1155   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95596
+9581   order_svc     Query    0     executing  INSERT INTO orders ...
+6682   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95080
+4814   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95825
+1564   payment_svc   Sleep    32               NULL
+4308   payment_svc   Sleep    39               NULL
+4020   payment_svc   Sleep    36               NULL
+8061   customer_svc  Sleep    17               NULL
+8026   customer_svc  Sleep    32               NULL
+6071   customer_svc  Sleep    22               NULL
+5038   catalog_svc   Sleep    41               NULL
+5444   catalog_svc   Sleep    6                NULL
+1946   catalog_svc   Sleep    25               NULL
+7419   catalog_svc   Sleep    46               NULL
+3437   catalog_svc   Sleep    3                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 15:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7423   order_svc     Sleep    21               NULL
+1540   order_svc     Sleep    33               NULL
+4191   order_svc     Sleep    28               NULL
+1994   order_svc     Sleep    42               NULL
+3565   order_svc     Sleep    2                NULL
+5755   order_svc     Sleep    29               NULL
+2483   order_svc     Sleep    42               NULL
+3780   order_svc     Sleep    35               NULL
+3363   order_svc     Sleep    39               NULL
+5008   order_svc     Sleep    9                NULL
+1051   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95284
+7922   order_svc     Query    0     executing  INSERT INTO orders ...
+3679   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=94
+3650   order_svc     Query    0     executing  INSERT INTO orders ...
+6116   payment_svc   Sleep    31               NULL
+9103   payment_svc   Sleep    14               NULL
+6941   payment_svc   Sleep    25               NULL
+4252   customer_svc  Sleep    18               NULL
+1956   customer_svc  Sleep    19               NULL
+7271   customer_svc  Sleep    39               NULL
+1098   catalog_svc   Sleep    25               NULL
+2348   catalog_svc   Sleep    46               NULL
+5816   catalog_svc   Sleep    50               NULL
+2142   catalog_svc   Sleep    46               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 29 / 500. Đĩa đã dùng 61%
+== 2026-12-22 15:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8189   order_svc     Sleep    4                NULL
+8195   order_svc     Sleep    18               NULL
+3679   order_svc     Sleep    26               NULL
+2346   order_svc     Sleep    54               NULL
+7415   order_svc     Sleep    23               NULL
+6729   order_svc     Sleep    7                NULL
+7038   order_svc     Sleep    28               NULL
+6431   order_svc     Sleep    14               NULL
+4407   order_svc     Sleep    10               NULL
+1727   order_svc     Sleep    22               NULL
+8497   order_svc     Sleep    43               NULL
+3495   order_svc     Query    0     executing  INSERT INTO orders ...
+1376   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94047
+4534   payment_svc   Sleep    6                NULL
+2404   payment_svc   Sleep    44               NULL
+4224   payment_svc   Sleep    11               NULL
+3578   payment_svc   Sleep    14               NULL
+6178   customer_svc  Sleep    31               NULL
+9718   customer_svc  Sleep    48               NULL
+7106   customer_svc  Sleep    50               NULL
+2455   customer_svc  Sleep    26               NULL
+6881   catalog_svc   Sleep    10               NULL
+7739   catalog_svc   Sleep    29               NULL
+4298   catalog_svc   Sleep    42               NULL
+7736   catalog_svc   Sleep    38               NULL
+2977   catalog_svc   Sleep    43               NULL
+6945   catalog_svc   Sleep    16               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 16:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3779   order_svc     Sleep    47               NULL
+8490   order_svc     Sleep    6                NULL
+4888   order_svc     Sleep    39               NULL
+1232   order_svc     Sleep    29               NULL
+1350   order_svc     Sleep    20               NULL
+2126   order_svc     Sleep    32               NULL
+9368   order_svc     Sleep    13               NULL
+6198   order_svc     Sleep    7                NULL
+7070   order_svc     Query    0     executing  INSERT INTO orders ...
+3747   payment_svc   Sleep    16               NULL
+9916   payment_svc   Sleep    35               NULL
+8932   payment_svc   Sleep    37               NULL
+1671   payment_svc   Sleep    32               NULL
+7049   customer_svc  Sleep    45               NULL
+1831   customer_svc  Sleep    50               NULL
+3398   customer_svc  Sleep    22               NULL
+3792   customer_svc  Sleep    4                NULL
+9896   catalog_svc   Sleep    25               NULL
+1517   catalog_svc   Sleep    47               NULL
+7358   catalog_svc   Sleep    4                NULL
+3299   catalog_svc   Sleep    36               NULL
+1053   catalog_svc   Sleep    12               NULL
+9007   catalog_svc   Sleep    0                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 16:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+2922   order_svc     Sleep    21               NULL
+6749   order_svc     Sleep    27               NULL
+4697   order_svc     Sleep    20               NULL
+2280   order_svc     Sleep    1                NULL
+7340   order_svc     Sleep    29               NULL
+6500   order_svc     Sleep    44               NULL
+8512   order_svc     Sleep    13               NULL
+5643   order_svc     Sleep    38               NULL
+3972   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93025
+6453   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93917
+1907   order_svc     Query    0     executing  INSERT INTO orders ...
+9965   payment_svc   Sleep    28               NULL
+1557   payment_svc   Sleep    15               NULL
+5894   payment_svc   Sleep    8                NULL
+3931   customer_svc  Sleep    13               NULL
+4922   customer_svc  Sleep    48               NULL
+9104   customer_svc  Sleep    41               NULL
+3604   customer_svc  Sleep    23               NULL
+3426   catalog_svc   Sleep    24               NULL
+8563   catalog_svc   Sleep    7                NULL
+1900   catalog_svc   Sleep    13               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 27 / 500. Đĩa đã dùng 61%
+== 2026-12-22 16:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8743   order_svc     Sleep    21               NULL
+7604   order_svc     Sleep    45               NULL
+7196   order_svc     Sleep    13               NULL
+4296   order_svc     Sleep    50               NULL
+5896   order_svc     Sleep    6                NULL
+1615   order_svc     Sleep    45               NULL
+7763   order_svc     Query    0     executing  INSERT INTO orders ...
+3725   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=253
+8269   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95188
+7605   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93438
+1436   payment_svc   Sleep    5                NULL
+2625   payment_svc   Sleep    49               NULL
+3402   payment_svc   Sleep    27               NULL
+1363   payment_svc   Sleep    23               NULL
+3010   payment_svc   Sleep    25               NULL
+4530   customer_svc  Sleep    24               NULL
+5467   customer_svc  Sleep    28               NULL
+3238   customer_svc  Sleep    23               NULL
+4288   customer_svc  Sleep    10               NULL
+1013   customer_svc  Sleep    17               NULL
+5920   customer_svc  Sleep    4                NULL
+1326   catalog_svc   Sleep    8                NULL
+8844   catalog_svc   Sleep    11               NULL
+3241   catalog_svc   Sleep    7                NULL
+5704   catalog_svc   Sleep    47               NULL
+1801   catalog_svc   Sleep    24               NULL
+7511   catalog_svc   Sleep    43               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 16:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8815   order_svc     Sleep    32               NULL
+9783   order_svc     Sleep    29               NULL
+8032   order_svc     Sleep    35               NULL
+3039   order_svc     Sleep    49               NULL
+1900   order_svc     Sleep    16               NULL
+6344   order_svc     Sleep    44               NULL
+6326   order_svc     Sleep    11               NULL
+9089   order_svc     Sleep    44               NULL
+9392   order_svc     Sleep    43               NULL
+5144   order_svc     Query    0     executing  INSERT INTO orders ...
+5101   order_svc     Query    0     executing  INSERT INTO orders ...
+2746   payment_svc   Sleep    29               NULL
+6360   payment_svc   Sleep    40               NULL
+9164   payment_svc   Sleep    42               NULL
+8491   payment_svc   Sleep    3                NULL
+4695   customer_svc  Sleep    18               NULL
+8388   customer_svc  Sleep    1                NULL
+8455   customer_svc  Sleep    23               NULL
+5878   catalog_svc   Sleep    18               NULL
+6059   catalog_svc   Sleep    13               NULL
+3258   catalog_svc   Sleep    13               NULL
+7032   catalog_svc   Sleep    24               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 27 / 500. Đĩa đã dùng 61%
+== 2026-12-22 17:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8030   order_svc     Sleep    36               NULL
+6572   order_svc     Sleep    53               NULL
+6600   order_svc     Sleep    18               NULL
+3660   order_svc     Sleep    12               NULL
+7839   order_svc     Sleep    21               NULL
+7273   order_svc     Sleep    45               NULL
+4144   order_svc     Sleep    54               NULL
+5791   order_svc     Sleep    5                NULL
+8030   order_svc     Sleep    29               NULL
+9151   order_svc     Sleep    36               NULL
+9365   order_svc     Sleep    29               NULL
+7670   order_svc     Sleep    11               NULL
+8051   order_svc     Query    0     executing  INSERT INTO orders ...
+6753   order_svc     Query    0     executing  INSERT INTO orders ...
+8671   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=65
+3282   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95385
+4586   payment_svc   Sleep    36               NULL
+8405   payment_svc   Sleep    38               NULL
+4125   payment_svc   Sleep    15               NULL
+2080   payment_svc   Sleep    31               NULL
+2458   payment_svc   Sleep    14               NULL
+2227   payment_svc   Sleep    48               NULL
+2301   customer_svc  Sleep    2                NULL
+8428   customer_svc  Sleep    21               NULL
+7027   customer_svc  Sleep    40               NULL
+1468   catalog_svc   Sleep    6                NULL
+8102   catalog_svc   Sleep    27               NULL
+2833   catalog_svc   Sleep    11               NULL
+7702   catalog_svc   Sleep    44               NULL
+8715   catalog_svc   Sleep    18               NULL
+4024   catalog_svc   Sleep    2                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 40 / 500. Đĩa đã dùng 61%
+== 2026-12-22 17:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7373   order_svc     Sleep    53               NULL
+7371   order_svc     Sleep    24               NULL
+2008   order_svc     Sleep    26               NULL
+3869   order_svc     Sleep    0                NULL
+1727   order_svc     Sleep    4                NULL
+8853   order_svc     Sleep    41               NULL
+4321   order_svc     Sleep    47               NULL
+9700   order_svc     Sleep    40               NULL
+3870   order_svc     Sleep    39               NULL
+7655   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93139
+9969   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=2
+7709   order_svc     Query    0     executing  INSERT INTO orders ...
+3209   order_svc     Query    0     executing  INSERT INTO orders ...
+3678   payment_svc   Sleep    25               NULL
+2047   payment_svc   Sleep    50               NULL
+9907   payment_svc   Sleep    8                NULL
+4620   payment_svc   Sleep    31               NULL
+4736   customer_svc  Sleep    4                NULL
+4815   customer_svc  Sleep    42               NULL
+5444   customer_svc  Sleep    39               NULL
+6933   customer_svc  Sleep    26               NULL
+3194   catalog_svc   Sleep    31               NULL
+6238   catalog_svc   Sleep    3                NULL
+1720   catalog_svc   Sleep    16               NULL
+3026   catalog_svc   Sleep    10               NULL
+4147   catalog_svc   Sleep    18               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 17:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5687   order_svc     Sleep    45               NULL
+2893   order_svc     Sleep    12               NULL
+8835   order_svc     Sleep    19               NULL
+2198   order_svc     Sleep    0                NULL
+6042   order_svc     Sleep    19               NULL
+7446   order_svc     Sleep    25               NULL
+4873   order_svc     Sleep    41               NULL
+8816   order_svc     Query    0     executing  INSERT INTO orders ...
+4925   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93691
+2683   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=303
+6434   payment_svc   Sleep    23               NULL
+1842   payment_svc   Sleep    39               NULL
+5978   payment_svc   Sleep    24               NULL
+7788   payment_svc   Sleep    44               NULL
+1288   payment_svc   Sleep    1                NULL
+8672   payment_svc   Sleep    19               NULL
+3827   customer_svc  Sleep    31               NULL
+9845   customer_svc  Sleep    43               NULL
+9841   customer_svc  Sleep    46               NULL
+5762   customer_svc  Sleep    7                NULL
+2715   customer_svc  Sleep    39               NULL
+4214   catalog_svc   Sleep    47               NULL
+8939   catalog_svc   Sleep    23               NULL
+2509   catalog_svc   Sleep    12               NULL
+6531   catalog_svc   Sleep    19               NULL
+9254   catalog_svc   Sleep    20               NULL
+8237   catalog_svc   Sleep    30               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 17:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4096   order_svc     Sleep    36               NULL
+3871   order_svc     Sleep    11               NULL
+3990   order_svc     Sleep    51               NULL
+2002   order_svc     Sleep    9                NULL
+7813   order_svc     Sleep    12               NULL
+6854   order_svc     Sleep    20               NULL
+4708   order_svc     Sleep    43               NULL
+8119   order_svc     Sleep    30               NULL
+7306   order_svc     Sleep    25               NULL
+1153   order_svc     Sleep    5                NULL
+1017   order_svc     Sleep    27               NULL
+7191   order_svc     Query    0     executing  INSERT INTO orders ...
+5215   payment_svc   Sleep    8                NULL
+2126   payment_svc   Sleep    47               NULL
+8512   payment_svc   Sleep    49               NULL
+2043   payment_svc   Sleep    1                NULL
+9209   payment_svc   Sleep    37               NULL
+3239   customer_svc  Sleep    12               NULL
+6218   customer_svc  Sleep    37               NULL
+6031   customer_svc  Sleep    49               NULL
+9287   customer_svc  Sleep    25               NULL
+1175   catalog_svc   Sleep    31               NULL
+3741   catalog_svc   Sleep    48               NULL
+4483   catalog_svc   Sleep    8                NULL
+3872   catalog_svc   Sleep    36               NULL
+1511   catalog_svc   Sleep    19               NULL
+6118   catalog_svc   Sleep    25               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 18:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8636   order_svc     Sleep    11               NULL
+7377   order_svc     Sleep    20               NULL
+8494   order_svc     Sleep    29               NULL
+5948   order_svc     Sleep    14               NULL
+8349   order_svc     Sleep    27               NULL
+9251   order_svc     Sleep    10               NULL
+4950   order_svc     Sleep    47               NULL
+2768   order_svc     Sleep    4                NULL
+2010   order_svc     Sleep    35               NULL
+8482   order_svc     Sleep    3                NULL
+3118   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=68
+1893   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=18
+1456   payment_svc   Sleep    4                NULL
+5535   payment_svc   Sleep    15               NULL
+3481   payment_svc   Sleep    22               NULL
+7206   customer_svc  Sleep    11               NULL
+9323   customer_svc  Sleep    43               NULL
+1783   customer_svc  Sleep    30               NULL
+8326   customer_svc  Sleep    44               NULL
+8262   catalog_svc   Sleep    15               NULL
+9665   catalog_svc   Sleep    39               NULL
+8006   catalog_svc   Sleep    35               NULL
+9169   catalog_svc   Sleep    29               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 18:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6896   order_svc     Sleep    4                NULL
+6980   order_svc     Sleep    31               NULL
+6833   order_svc     Sleep    43               NULL
+8726   order_svc     Sleep    21               NULL
+8444   order_svc     Sleep    5                NULL
+3450   order_svc     Sleep    26               NULL
+8459   order_svc     Sleep    34               NULL
+4019   order_svc     Sleep    7                NULL
+3300   order_svc     Sleep    22               NULL
+9592   order_svc     Sleep    39               NULL
+7786   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=170
+2501   order_svc     Query    0     executing  INSERT INTO orders ...
+7284   order_svc     Query    0     executing  INSERT INTO orders ...
+1102   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95505
+1132   payment_svc   Sleep    39               NULL
+9355   payment_svc   Sleep    34               NULL
+5891   payment_svc   Sleep    35               NULL
+1351   payment_svc   Sleep    7                NULL
+3131   payment_svc   Sleep    4                NULL
+5940   payment_svc   Sleep    9                NULL
+6300   customer_svc  Sleep    22               NULL
+2599   customer_svc  Sleep    8                NULL
+8036   customer_svc  Sleep    9                NULL
+6824   customer_svc  Sleep    49               NULL
+9019   customer_svc  Sleep    27               NULL
+1590   customer_svc  Sleep    25               NULL
+1292   catalog_svc   Sleep    25               NULL
+7920   catalog_svc   Sleep    18               NULL
+4445   catalog_svc   Sleep    23               NULL
+5714   catalog_svc   Sleep    31               NULL
+6496   catalog_svc   Sleep    33               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 18:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+6860   order_svc     Sleep    53               NULL
+2822   order_svc     Sleep    14               NULL
+6196   order_svc     Sleep    43               NULL
+4057   order_svc     Sleep    4                NULL
+4963   order_svc     Sleep    30               NULL
+2682   order_svc     Sleep    14               NULL
+4623   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94897
+5165   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=151
+9057   order_svc     Query    0     executing  INSERT INTO orders ...
+6071   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94626
+2567   payment_svc   Sleep    50               NULL
+2818   payment_svc   Sleep    29               NULL
+8995   payment_svc   Sleep    34               NULL
+8370   customer_svc  Sleep    11               NULL
+2290   customer_svc  Sleep    15               NULL
+7319   customer_svc  Sleep    50               NULL
+8834   customer_svc  Sleep    5                NULL
+2761   customer_svc  Sleep    45               NULL
+8472   catalog_svc   Sleep    28               NULL
+9909   catalog_svc   Sleep    1                NULL
+8651   catalog_svc   Sleep    11               NULL
+3281   catalog_svc   Sleep    15               NULL
+5077   catalog_svc   Sleep    39               NULL
+2060   catalog_svc   Sleep    4                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 18:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3451   order_svc     Sleep    36               NULL
+3733   order_svc     Sleep    30               NULL
+8159   order_svc     Sleep    22               NULL
+3866   order_svc     Sleep    35               NULL
+4983   order_svc     Sleep    8                NULL
+6545   order_svc     Sleep    4                NULL
+6798   order_svc     Sleep    35               NULL
+2555   order_svc     Sleep    0                NULL
+2661   order_svc     Sleep    36               NULL
+8909   order_svc     Sleep    5                NULL
+4700   order_svc     Sleep    19               NULL
+9669   order_svc     Sleep    11               NULL
+2278   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95748
+3104   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=262
+3244   order_svc     Query    0     executing  INSERT INTO orders ...
+4407   order_svc     Query    0     executing  INSERT INTO orders ...
+3473   payment_svc   Sleep    44               NULL
+1894   payment_svc   Sleep    30               NULL
+4368   payment_svc   Sleep    0                NULL
+9375   payment_svc   Sleep    41               NULL
+2223   payment_svc   Sleep    35               NULL
+2035   customer_svc  Sleep    24               NULL
+3664   customer_svc  Sleep    39               NULL
+5657   customer_svc  Sleep    43               NULL
+6633   customer_svc  Sleep    14               NULL
+1192   catalog_svc   Sleep    38               NULL
+1183   catalog_svc   Sleep    9                NULL
+6583   catalog_svc   Sleep    25               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 36 / 500. Đĩa đã dùng 61%
+== 2026-12-22 19:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7587   order_svc     Sleep    30               NULL
+3508   order_svc     Sleep    26               NULL
+5465   order_svc     Sleep    14               NULL
+7531   order_svc     Sleep    42               NULL
+2998   order_svc     Sleep    51               NULL
+7168   order_svc     Sleep    3                NULL
+1242   order_svc     Sleep    19               NULL
+6776   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=280
+6313   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=26
+2962   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93215
+9772   payment_svc   Sleep    46               NULL
+9750   payment_svc   Sleep    14               NULL
+5087   payment_svc   Sleep    31               NULL
+9774   customer_svc  Sleep    2                NULL
+6042   customer_svc  Sleep    50               NULL
+8041   customer_svc  Sleep    25               NULL
+3979   customer_svc  Sleep    23               NULL
+5366   catalog_svc   Sleep    25               NULL
+2683   catalog_svc   Sleep    13               NULL
+1814   catalog_svc   Sleep    17               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 27 / 500. Đĩa đã dùng 61%
+== 2026-12-22 19:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5228   order_svc     Sleep    12               NULL
+7150   order_svc     Sleep    37               NULL
+5605   order_svc     Sleep    45               NULL
+1046   order_svc     Sleep    21               NULL
+4970   order_svc     Sleep    3                NULL
+2359   order_svc     Sleep    33               NULL
+5850   order_svc     Sleep    40               NULL
+6795   order_svc     Sleep    3                NULL
+6264   order_svc     Sleep    25               NULL
+1223   order_svc     Sleep    9                NULL
+8775   order_svc     Sleep    7                NULL
+3984   order_svc     Sleep    1                NULL
+9087   order_svc     Query    0     executing  INSERT INTO orders ...
+3261   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=28
+9161   order_svc     Query    0     executing  INSERT INTO orders ...
+5241   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95835
+9212   payment_svc   Sleep    30               NULL
+4804   payment_svc   Sleep    22               NULL
+5387   payment_svc   Sleep    29               NULL
+1413   payment_svc   Sleep    39               NULL
+4840   customer_svc  Sleep    18               NULL
+2931   customer_svc  Sleep    4                NULL
+1163   customer_svc  Sleep    11               NULL
+7658   customer_svc  Sleep    30               NULL
+9059   catalog_svc   Sleep    3                NULL
+3720   catalog_svc   Sleep    6                NULL
+6888   catalog_svc   Sleep    35               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 19:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+8059   order_svc     Sleep    33               NULL
+6448   order_svc     Sleep    26               NULL
+1636   order_svc     Sleep    42               NULL
+9513   order_svc     Sleep    35               NULL
+8964   order_svc     Sleep    39               NULL
+9014   order_svc     Sleep    42               NULL
+5436   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=184
+5766   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=274
+6338   payment_svc   Sleep    3                NULL
+6971   payment_svc   Sleep    34               NULL
+8050   payment_svc   Sleep    33               NULL
+6476   customer_svc  Sleep    10               NULL
+5088   customer_svc  Sleep    17               NULL
+4813   customer_svc  Sleep    0                NULL
+2642   customer_svc  Sleep    42               NULL
+4154   customer_svc  Sleep    34               NULL
+1397   customer_svc  Sleep    0                NULL
+9889   catalog_svc   Sleep    27               NULL
+6799   catalog_svc   Sleep    39               NULL
+5245   catalog_svc   Sleep    35               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 29 / 500. Đĩa đã dùng 61%
+== 2026-12-22 19:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5194   order_svc     Sleep    16               NULL
+5220   order_svc     Sleep    29               NULL
+5004   order_svc     Sleep    30               NULL
+7664   order_svc     Sleep    30               NULL
+4070   order_svc     Sleep    52               NULL
+3539   order_svc     Sleep    19               NULL
+5794   order_svc     Sleep    5                NULL
+4840   order_svc     Sleep    52               NULL
+2188   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93979
+6399   payment_svc   Sleep    20               NULL
+3906   payment_svc   Sleep    47               NULL
+6771   payment_svc   Sleep    9                NULL
+2215   payment_svc   Sleep    49               NULL
+1648   payment_svc   Sleep    17               NULL
+3047   payment_svc   Sleep    21               NULL
+9972   customer_svc  Sleep    50               NULL
+4719   customer_svc  Sleep    13               NULL
+2605   customer_svc  Sleep    9                NULL
+7463   customer_svc  Sleep    28               NULL
+1339   customer_svc  Sleep    10               NULL
+4611   catalog_svc   Sleep    32               NULL
+8440   catalog_svc   Sleep    49               NULL
+4686   catalog_svc   Sleep    10               NULL
+9189   catalog_svc   Sleep    43               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 32 / 500. Đĩa đã dùng 61%
+== 2026-12-22 20:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7168   order_svc     Sleep    46               NULL
+6206   order_svc     Sleep    47               NULL
+7208   order_svc     Sleep    12               NULL
+9084   order_svc     Sleep    3                NULL
+5882   order_svc     Sleep    15               NULL
+2414   order_svc     Sleep    45               NULL
+5677   order_svc     Sleep    2                NULL
+5959   order_svc     Sleep    13               NULL
+9923   order_svc     Sleep    35               NULL
+3670   order_svc     Sleep    43               NULL
+3858   order_svc     Sleep    47               NULL
+6252   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=279
+1757   payment_svc   Sleep    15               NULL
+3562   payment_svc   Sleep    43               NULL
+5804   payment_svc   Sleep    46               NULL
+2255   payment_svc   Sleep    49               NULL
+6800   payment_svc   Sleep    39               NULL
+9960   customer_svc  Sleep    19               NULL
+8006   customer_svc  Sleep    42               NULL
+1148   customer_svc  Sleep    35               NULL
+8912   customer_svc  Sleep    3                NULL
+6694   catalog_svc   Sleep    6                NULL
+8352   catalog_svc   Sleep    39               NULL
+5386   catalog_svc   Sleep    35               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 20:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4216   order_svc     Sleep    11               NULL
+7767   order_svc     Sleep    33               NULL
+2290   order_svc     Sleep    41               NULL
+3023   order_svc     Sleep    16               NULL
+8813   order_svc     Sleep    24               NULL
+4725   order_svc     Sleep    54               NULL
+2675   order_svc     Sleep    53               NULL
+1727   order_svc     Sleep    18               NULL
+4249   order_svc     Sleep    22               NULL
+9528   order_svc     Query    0     executing  INSERT INTO orders ...
+9326   payment_svc   Sleep    29               NULL
+8809   payment_svc   Sleep    48               NULL
+9442   payment_svc   Sleep    37               NULL
+7017   customer_svc  Sleep    20               NULL
+4590   customer_svc  Sleep    25               NULL
+7674   customer_svc  Sleep    25               NULL
+6300   customer_svc  Sleep    4                NULL
+6607   catalog_svc   Sleep    45               NULL
+8802   catalog_svc   Sleep    12               NULL
+6891   catalog_svc   Sleep    39               NULL
+1429   catalog_svc   Sleep    45               NULL
+4473   catalog_svc   Sleep    45               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 28 / 500. Đĩa đã dùng 61%
+== 2026-12-22 20:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3579   order_svc     Sleep    4                NULL
+8619   order_svc     Sleep    27               NULL
+9392   order_svc     Sleep    51               NULL
+6898   order_svc     Sleep    22               NULL
+6201   order_svc     Sleep    25               NULL
+8979   order_svc     Sleep    33               NULL
+4884   order_svc     Sleep    38               NULL
+1838   order_svc     Sleep    26               NULL
+4185   order_svc     Sleep    8                NULL
+8077   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=181
+1501   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=391
+8063   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=196
+7541   payment_svc   Sleep    1                NULL
+3179   payment_svc   Sleep    49               NULL
+1318   payment_svc   Sleep    20               NULL
+7127   payment_svc   Sleep    36               NULL
+2807   customer_svc  Sleep    9                NULL
+4027   customer_svc  Sleep    21               NULL
+5923   customer_svc  Sleep    3                NULL
+2425   customer_svc  Sleep    43               NULL
+8647   catalog_svc   Sleep    8                NULL
+9822   catalog_svc   Sleep    47               NULL
+2735   catalog_svc   Sleep    28               NULL
+5255   catalog_svc   Sleep    36               NULL
+5321   catalog_svc   Sleep    42               NULL
+2694   catalog_svc   Sleep    16               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 20:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+2136   order_svc     Sleep    9                NULL
+3658   order_svc     Sleep    42               NULL
+1534   order_svc     Sleep    15               NULL
+9978   order_svc     Sleep    28               NULL
+1485   order_svc     Sleep    8                NULL
+6348   order_svc     Sleep    44               NULL
+1917   order_svc     Sleep    17               NULL
+7217   order_svc     Sleep    12               NULL
+9775   order_svc     Sleep    29               NULL
+5418   order_svc     Query    0     executing  INSERT INTO orders ...
+1248   payment_svc   Sleep    27               NULL
+2414   payment_svc   Sleep    34               NULL
+4953   payment_svc   Sleep    27               NULL
+3422   customer_svc  Sleep    8                NULL
+9730   customer_svc  Sleep    8                NULL
+7757   customer_svc  Sleep    38               NULL
+1240   customer_svc  Sleep    34               NULL
+1125   customer_svc  Sleep    45               NULL
+3514   customer_svc  Sleep    40               NULL
+6359   catalog_svc   Sleep    17               NULL
+1825   catalog_svc   Sleep    10               NULL
+4287   catalog_svc   Sleep    11               NULL
+4178   catalog_svc   Sleep    31               NULL
+7583   catalog_svc   Sleep    30               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 21:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5034   order_svc     Sleep    10               NULL
+2322   order_svc     Sleep    9                NULL
+3671   order_svc     Sleep    36               NULL
+1367   order_svc     Sleep    32               NULL
+3838   order_svc     Sleep    46               NULL
+3196   order_svc     Sleep    8                NULL
+3949   order_svc     Sleep    29               NULL
+8621   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=225
+6467   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95914
+1523   payment_svc   Sleep    23               NULL
+3476   payment_svc   Sleep    1                NULL
+2763   payment_svc   Sleep    4                NULL
+9298   payment_svc   Sleep    27               NULL
+9466   payment_svc   Sleep    40               NULL
+5279   payment_svc   Sleep    49               NULL
+8690   customer_svc  Sleep    44               NULL
+2849   customer_svc  Sleep    44               NULL
+3775   customer_svc  Sleep    20               NULL
+7884   customer_svc  Sleep    5                NULL
+1535   catalog_svc   Sleep    24               NULL
+8528   catalog_svc   Sleep    15               NULL
+7720   catalog_svc   Sleep    5                NULL
+1428   catalog_svc   Sleep    29               NULL
+3437   catalog_svc   Sleep    17               NULL
+4948   catalog_svc   Sleep    10               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 21:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5653   order_svc     Sleep    43               NULL
+3578   order_svc     Sleep    38               NULL
+9955   order_svc     Sleep    54               NULL
+6123   order_svc     Sleep    47               NULL
+9597   order_svc     Sleep    40               NULL
+6756   order_svc     Sleep    1                NULL
+6621   order_svc     Sleep    33               NULL
+5701   order_svc     Sleep    52               NULL
+6071   order_svc     Sleep    29               NULL
+8829   order_svc     Sleep    31               NULL
+7392   order_svc     Sleep    34               NULL
+2068   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95566
+5734   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=13
+4231   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=202
+4402   payment_svc   Sleep    43               NULL
+1427   payment_svc   Sleep    16               NULL
+1552   payment_svc   Sleep    43               NULL
+3305   customer_svc  Sleep    33               NULL
+8294   customer_svc  Sleep    5                NULL
+5882   customer_svc  Sleep    48               NULL
+4164   customer_svc  Sleep    39               NULL
+1259   catalog_svc   Sleep    2                NULL
+4932   catalog_svc   Sleep    46               NULL
+3716   catalog_svc   Sleep    29               NULL
+7918   catalog_svc   Sleep    27               NULL
+2171   catalog_svc   Sleep    9                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 21:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+5831   order_svc     Sleep    16               NULL
+4971   order_svc     Sleep    5                NULL
+7126   order_svc     Sleep    33               NULL
+1371   order_svc     Sleep    34               NULL
+9983   order_svc     Sleep    18               NULL
+9255   order_svc     Sleep    48               NULL
+5987   order_svc     Sleep    3                NULL
+7936   order_svc     Sleep    22               NULL
+8414   order_svc     Sleep    43               NULL
+8599   order_svc     Sleep    19               NULL
+3057   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=284
+5097   order_svc     Query    0     executing  INSERT INTO orders ...
+8827   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=59
+3740   payment_svc   Sleep    30               NULL
+6992   payment_svc   Sleep    40               NULL
+2861   payment_svc   Sleep    11               NULL
+4257   payment_svc   Sleep    10               NULL
+6086   payment_svc   Sleep    9                NULL
+4153   payment_svc   Sleep    17               NULL
+4747   customer_svc  Sleep    48               NULL
+9076   customer_svc  Sleep    2                NULL
+8289   customer_svc  Sleep    9                NULL
+5798   customer_svc  Sleep    5                NULL
+1356   customer_svc  Sleep    10               NULL
+3715   catalog_svc   Sleep    2                NULL
+9765   catalog_svc   Sleep    10               NULL
+1718   catalog_svc   Sleep    27               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 35 / 500. Đĩa đã dùng 61%
+== 2026-12-22 21:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+7818   order_svc     Sleep    53               NULL
+9407   order_svc     Sleep    33               NULL
+8104   order_svc     Sleep    18               NULL
+4871   order_svc     Sleep    15               NULL
+4188   order_svc     Sleep    4                NULL
+4871   order_svc     Sleep    28               NULL
+6092   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93876
+8677   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95143
+1401   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=93039
+8515   payment_svc   Sleep    15               NULL
+4419   payment_svc   Sleep    21               NULL
+1562   payment_svc   Sleep    34               NULL
+3599   payment_svc   Sleep    39               NULL
+3827   customer_svc  Sleep    24               NULL
+5263   customer_svc  Sleep    4                NULL
+4581   customer_svc  Sleep    37               NULL
+1924   customer_svc  Sleep    24               NULL
+3413   catalog_svc   Sleep    14               NULL
+4336   catalog_svc   Sleep    21               NULL
+3682   catalog_svc   Sleep    23               NULL
+4087   catalog_svc   Sleep    40               NULL
+9007   catalog_svc   Sleep    43               NULL
+4939   catalog_svc   Sleep    41               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 27 / 500. Đĩa đã dùng 61%
+== 2026-12-22 22:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+2604   order_svc     Sleep    50               NULL
+7061   order_svc     Sleep    48               NULL
+1242   order_svc     Sleep    14               NULL
+3039   order_svc     Sleep    21               NULL
+6589   order_svc     Sleep    36               NULL
+5981   order_svc     Sleep    43               NULL
+8590   order_svc     Sleep    24               NULL
+1737   order_svc     Sleep    31               NULL
+4762   order_svc     Sleep    33               NULL
+5846   order_svc     Sleep    5                NULL
+8505   order_svc     Sleep    14               NULL
+8083   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=248
+5537   payment_svc   Sleep    30               NULL
+8121   payment_svc   Sleep    22               NULL
+3463   payment_svc   Sleep    46               NULL
+8812   payment_svc   Sleep    36               NULL
+7452   customer_svc  Sleep    26               NULL
+1509   customer_svc  Sleep    7                NULL
+1635   customer_svc  Sleep    0                NULL
+9912   catalog_svc   Sleep    13               NULL
+9682   catalog_svc   Sleep    21               NULL
+8797   catalog_svc   Sleep    28               NULL
+7467   catalog_svc   Sleep    33               NULL
+7289   catalog_svc   Sleep    2                NULL
+1820   catalog_svc   Sleep    0                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 30 / 500. Đĩa đã dùng 61%
+== 2026-12-22 22:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+2861   order_svc     Sleep    29               NULL
+2610   order_svc     Sleep    7                NULL
+6920   order_svc     Sleep    34               NULL
+5248   order_svc     Sleep    39               NULL
+4073   order_svc     Sleep    6                NULL
+5984   order_svc     Sleep    40               NULL
+9210   order_svc     Sleep    50               NULL
+5725   order_svc     Sleep    37               NULL
+9942   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95836
+7869   payment_svc   Sleep    46               NULL
+7495   payment_svc   Sleep    29               NULL
+3746   payment_svc   Sleep    15               NULL
+1626   payment_svc   Sleep    0                NULL
+1991   customer_svc  Sleep    19               NULL
+2362   customer_svc  Sleep    37               NULL
+3953   customer_svc  Sleep    46               NULL
+8742   customer_svc  Sleep    3                NULL
+4883   catalog_svc   Sleep    38               NULL
+4701   catalog_svc   Sleep    20               NULL
+2837   catalog_svc   Sleep    5                NULL
+2569   catalog_svc   Sleep    32               NULL
+2432   catalog_svc   Sleep    17               NULL
+4788   catalog_svc   Sleep    37               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 31 / 500. Đĩa đã dùng 61%
+== 2026-12-22 22:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4734   order_svc     Sleep    21               NULL
+4255   order_svc     Sleep    1                NULL
+8269   order_svc     Sleep    35               NULL
+2840   order_svc     Sleep    48               NULL
+4983   order_svc     Sleep    31               NULL
+1235   order_svc     Sleep    2                NULL
+1278   order_svc     Sleep    11               NULL
+6926   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=95755
+1522   order_svc     Query    0     executing  INSERT INTO orders ...
+7414   payment_svc   Sleep    20               NULL
+7412   payment_svc   Sleep    33               NULL
+1951   payment_svc   Sleep    24               NULL
+1458   payment_svc   Sleep    36               NULL
+4896   customer_svc  Sleep    34               NULL
+3033   customer_svc  Sleep    14               NULL
+1927   customer_svc  Sleep    39               NULL
+8735   customer_svc  Sleep    41               NULL
+8061   customer_svc  Sleep    9                NULL
+4476   customer_svc  Sleep    17               NULL
+2158   catalog_svc   Sleep    36               NULL
+2643   catalog_svc   Sleep    3                NULL
+2460   catalog_svc   Sleep    19               NULL
+4628   catalog_svc   Sleep    1                NULL
+7601   catalog_svc   Sleep    19               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 28 / 500. Đĩa đã dùng 61%
+== 2026-12-22 22:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+2122   order_svc     Sleep    31               NULL
+7839   order_svc     Sleep    27               NULL
+8110   order_svc     Sleep    55               NULL
+7373   order_svc     Sleep    11               NULL
+7988   order_svc     Sleep    28               NULL
+8874   order_svc     Sleep    8                NULL
+5129   order_svc     Sleep    16               NULL
+9482   order_svc     Sleep    15               NULL
+5828   order_svc     Sleep    31               NULL
+3681   order_svc     Sleep    28               NULL
+2254   order_svc     Sleep    47               NULL
+8318   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=248
+3889   order_svc     Query    0     executing  INSERT INTO orders ...
+5564   payment_svc   Sleep    9                NULL
+7210   payment_svc   Sleep    34               NULL
+7085   payment_svc   Sleep    41               NULL
+3994   payment_svc   Sleep    46               NULL
+4294   payment_svc   Sleep    22               NULL
+3875   payment_svc   Sleep    21               NULL
+3482   customer_svc  Sleep    1                NULL
+5286   customer_svc  Sleep    28               NULL
+9626   customer_svc  Sleep    15               NULL
+4829   catalog_svc   Sleep    34               NULL
+5857   catalog_svc   Sleep    42               NULL
+4428   catalog_svc   Sleep    20               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 23:00:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3504   order_svc     Sleep    38               NULL
+5481   order_svc     Sleep    55               NULL
+8036   order_svc     Sleep    2                NULL
+7341   order_svc     Sleep    37               NULL
+7163   order_svc     Sleep    45               NULL
+4674   order_svc     Sleep    4                NULL
+8824   order_svc     Sleep    32               NULL
+9164   order_svc     Sleep    11               NULL
+3891   order_svc     Sleep    42               NULL
+3537   order_svc     Sleep    40               NULL
+2915   order_svc     Sleep    0                NULL
+9794   order_svc     Sleep    41               NULL
+6550   order_svc     Query    0     executing  INSERT INTO orders ...
+1604   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=392
+1458   order_svc     Query    0     executing  INSERT INTO orders ...
+8182   payment_svc   Sleep    13               NULL
+1086   payment_svc   Sleep    26               NULL
+7054   payment_svc   Sleep    26               NULL
+3203   payment_svc   Sleep    32               NULL
+1377   payment_svc   Sleep    47               NULL
+2926   payment_svc   Sleep    9                NULL
+6305   customer_svc  Sleep    26               NULL
+1013   customer_svc  Sleep    49               NULL
+7954   customer_svc  Sleep    0                NULL
+6469   customer_svc  Sleep    37               NULL
+9290   catalog_svc   Sleep    40               NULL
+9202   catalog_svc   Sleep    28               NULL
+2735   catalog_svc   Sleep    32               NULL
+6041   catalog_svc   Sleep    5                NULL
+5075   catalog_svc   Sleep    44               NULL
+4377   catalog_svc   Sleep    45               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 36 / 500. Đĩa đã dùng 61%
+== 2026-12-22 23:15:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+3635   order_svc     Sleep    30               NULL
+7289   order_svc     Sleep    19               NULL
+9433   order_svc     Sleep    35               NULL
+4900   order_svc     Sleep    38               NULL
+7746   order_svc     Sleep    53               NULL
+6525   order_svc     Sleep    23               NULL
+7227   order_svc     Sleep    0                NULL
+3171   order_svc     Sleep    35               NULL
+8410   order_svc     Sleep    22               NULL
+9140   order_svc     Sleep    13               NULL
+4919   order_svc     Query    0     executing  INSERT INTO orders ...
+3116   payment_svc   Sleep    42               NULL
+4395   payment_svc   Sleep    16               NULL
+8339   payment_svc   Sleep    34               NULL
+9042   payment_svc   Sleep    45               NULL
+9293   payment_svc   Sleep    49               NULL
+3934   customer_svc  Sleep    19               NULL
+9450   customer_svc  Sleep    30               NULL
+9305   customer_svc  Sleep    26               NULL
+5284   customer_svc  Sleep    3                NULL
+8412   customer_svc  Sleep    15               NULL
+2660   customer_svc  Sleep    47               NULL
+7511   catalog_svc   Sleep    1                NULL
+7646   catalog_svc   Sleep    14               NULL
+7694   catalog_svc   Sleep    20               NULL
+8563   catalog_svc   Sleep    23               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 33 / 500. Đĩa đã dùng 61%
+== 2026-12-22 23:30:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4261   order_svc     Sleep    54               NULL
+7743   order_svc     Sleep    38               NULL
+3098   order_svc     Sleep    5                NULL
+2498   order_svc     Sleep    35               NULL
+2692   order_svc     Sleep    33               NULL
+1365   order_svc     Sleep    9                NULL
+2672   order_svc     Sleep    51               NULL
+8629   order_svc     Sleep    53               NULL
+3799   order_svc     Query    0     executing  INSERT INTO orders ...
+9326   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=155
+1821   payment_svc   Sleep    21               NULL
+3949   payment_svc   Sleep    6                NULL
+2640   payment_svc   Sleep    37               NULL
+8483   payment_svc   Sleep    16               NULL
+9173   payment_svc   Sleep    34               NULL
+4545   customer_svc  Sleep    48               NULL
+2542   customer_svc  Sleep    49               NULL
+9117   customer_svc  Sleep    25               NULL
+9139   customer_svc  Sleep    48               NULL
+2222   customer_svc  Sleep    16               NULL
+7168   customer_svc  Sleep    7                NULL
+4907   catalog_svc   Sleep    11               NULL
+5788   catalog_svc   Sleep    5                NULL
+2006   catalog_svc   Sleep    39               NULL
+2634   catalog_svc   Sleep    21               NULL
+8168   catalog_svc   Sleep    17               NULL
+7515   catalog_svc   Sleep    50               NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 34 / 500. Đĩa đã dùng 61%
+== 2026-12-22 23:45:00 PROCESSLIST
+Id     User          Command  Time  State      Info
+4845   order_svc     Sleep    0                NULL
+2051   order_svc     Sleep    24               NULL
+5101   order_svc     Sleep    28               NULL
+2658   order_svc     Sleep    4                NULL
+8364   order_svc     Sleep    25               NULL
+7851   order_svc     Sleep    51               NULL
+4315   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=122
+7727   order_svc     Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=101
+8443   order_svc     Query    0     executing  SELECT * FROM orders WHERE id=94407
+5338   order_svc     Query    0     executing  INSERT INTO orders ...
+6641   payment_svc   Sleep    40               NULL
+7782   payment_svc   Sleep    3                NULL
+8148   payment_svc   Sleep    50               NULL
+5029   payment_svc   Sleep    4                NULL
+8385   payment_svc   Sleep    50               NULL
+7533   customer_svc  Sleep    16               NULL
+7850   customer_svc  Sleep    44               NULL
+4429   customer_svc  Sleep    8                NULL
+4732   customer_svc  Sleep    7                NULL
+3254   customer_svc  Sleep    12               NULL
+3436   catalog_svc   Sleep    23               NULL
+5700   catalog_svc   Sleep    21               NULL
+3575   catalog_svc   Sleep    9                NULL
+-- INNODB: không có giao dịch quá 1 giây, không có lock đang chờ
+-- Threads_connected 27 / 500. Đĩa đã dùng 61%

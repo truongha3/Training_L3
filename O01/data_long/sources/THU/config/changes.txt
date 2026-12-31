@@ -1,0 +1,90 @@
+2026-10-03  customer-service   logging.level.http: INFO -> WARN
+2026-10-04  inventory-service  catalog.page-size: 20 -> 24
+2026-10-04  payment-service    cart.cleanup.cron: 0 */2 -> 0 */3
+2026-10-07  report-job         image.thumb.width: 240 -> 320
+2026-10-09  inventory-service  image.thumb.width: 240 -> 320
+2026-10-10  catalog-service    image.thumb.width: 240 -> 320
+2026-10-10  inventory-service  tomcat.threads.max: 180 -> 200
+2026-10-10  inventory-service  catalog.page-size: 20 -> 24
+2026-10-11  report-job         image.thumb.width: 240 -> 320
+2026-10-11  order-service      image.thumb.width: 240 -> 320
+2026-10-11  order-service      cart.cleanup.cron: 0 */2 -> 0 */3
+2026-10-12  report-job         image.thumb.width: 240 -> 320
+2026-10-13  order-service      tomcat.threads.max: 180 -> 200
+2026-10-14  order-service      logging.level.http: INFO -> WARN
+2026-10-14  catalog-service    image.thumb.width: 240 -> 320
+2026-10-15  payment-service    metrics.enabled: false -> true
+2026-10-15  order-service      session.ttl: 20m -> 30m
+2026-10-16  order-service      mail.retry.max: 2 -> 3
+2026-10-18  payment-service    metrics.enabled: false -> true
+2026-10-18  report-job         image.thumb.width: 240 -> 320
+2026-10-18  customer-service   cart.cleanup.cron: 0 */2 -> 0 */3
+2026-10-19  payment-service    catalog.page-size: 20 -> 24
+2026-10-20  payment-service    metrics.enabled: false -> true
+2026-10-24  report-job         image.thumb.width: 240 -> 320
+2026-10-24  customer-service   metrics.enabled: false -> true
+2026-10-25  customer-service   cart.cleanup.cron: 0 */2 -> 0 */3
+2026-10-27  payment-service    logging.level.http: INFO -> WARN
+2026-10-28  report-job         mail.retry.max: 2 -> 3
+2026-10-28  inventory-service  logging.level.http: INFO -> WARN
+2026-10-30  order-service      session.ttl: 20m -> 30m
+2026-10-30  catalog-service    session.ttl: 20m -> 30m
+2026-11-01  customer-service   logging.level.http: INFO -> WARN
+2026-11-02  order-service      mail.retry.max: 2 -> 3
+2026-11-03  report-job         session.ttl: 20m -> 30m
+2026-11-04  customer-service   tomcat.threads.max: 180 -> 200
+2026-11-05  report-job         image.thumb.width: 240 -> 320
+2026-11-05  inventory-service  session.ttl: 20m -> 30m
+2026-11-06  catalog-service    tomcat.threads.max: 180 -> 200
+2026-11-06  inventory-service  metrics.enabled: false -> true
+2026-11-07  order-service      cart.cleanup.cron: 0 */2 -> 0 */3
+2026-11-07  inventory-service  logging.level.http: INFO -> WARN
+2026-11-07  payment-service    catalog.page-size: 20 -> 24
+2026-11-07  payment-service    cart.cleanup.cron: 0 */2 -> 0 */3
+2026-11-08  inventory-service  tomcat.threads.max: 180 -> 200
+2026-11-10  catalog-service    tomcat.threads.max: 180 -> 200
+2026-11-12  order-service      logging.level.http: INFO -> WARN
+2026-11-12  payment-service    cart.cleanup.cron: 0 */2 -> 0 */3
+2026-11-14  inventory-service  metrics.enabled: false -> true
+2026-11-14  customer-service   image.thumb.width: 240 -> 320
+2026-11-16  report-job         mail.retry.max: 2 -> 3
+2026-11-16  order-service      session.ttl: 20m -> 30m
+2026-11-17  payment-service    image.thumb.width: 240 -> 320
+2026-11-17  payment-service    cart.cleanup.cron: 0 */2 -> 0 */3
+2026-11-19  customer-service   metrics.enabled: false -> true
+2026-11-21  order-service      metrics.enabled: false -> true
+2026-11-23  report-job         metrics.enabled: false -> true
+2026-11-24  catalog-service    metrics.enabled: false -> true
+2026-11-24  order-service      session.ttl: 20m -> 30m
+2026-11-26  inventory-service  logging.level.http: INFO -> WARN
+2026-11-28  order-service      image.thumb.width: 240 -> 320
+2026-11-29  customer-service   logging.level.http: INFO -> WARN
+2026-11-30  report-job         mail.retry.max: 2 -> 3
+2026-11-30  payment-service    catalog.page-size: 20 -> 24
+2026-12-01  payment-service    catalog.page-size: 20 -> 24
+2026-12-01  order-service      logging.level.http: INFO -> WARN
+2026-12-02  catalog-service    cart.cleanup.cron: 0 */2 -> 0 */3
+2026-12-02  payment-service    cart.cleanup.cron: 0 */2 -> 0 */3
+2026-12-02  customer-service   metrics.enabled: false -> true
+2026-12-04  catalog-service    mail.retry.max: 2 -> 3
+2026-12-05  customer-service   mail.retry.max: 2 -> 3
+2026-12-05  inventory-service  logging.level.http: INFO -> WARN
+2026-12-06  payment-service    session.ttl: 20m -> 30m
+2026-12-07  inventory-service  session.ttl: 20m -> 30m
+2026-12-07  report-job         session.ttl: 20m -> 30m
+2026-12-09  payment-service    image.thumb.width: 240 -> 320
+2026-12-09  payment-service    metrics.enabled: false -> true
+2026-12-10  catalog-service    logging.level.http: INFO -> WARN
+2026-12-11  catalog-service    mail.retry.max: 2 -> 3
+2026-12-11  report-job         mail.retry.max: 2 -> 3
+2026-12-11  inventory-service  cart.cleanup.cron: 0 */2 -> 0 */3
+2026-12-11  report-job         session.ttl: 20m -> 30m
+2026-12-12  report-job         cart.cleanup.cron: 0 */2 -> 0 */3
+2026-12-13  catalog-service    metrics.enabled: false -> true
+2026-12-13  catalog-service    session.ttl: 20m -> 30m
+2026-12-14  inventory-service  image.thumb.width: 240 -> 320
+2026-12-14  inventory-service  logging.level.http: INFO -> WARN
+2026-12-14  customer-service   image.thumb.width: 240 -> 320
+2026-12-15  payment-service    metrics.enabled: false -> true
+2026-12-15  payment-service    session.ttl: 20m -> 30m
+2026-12-16  payment-service    catalog.page-size: 20 -> 24

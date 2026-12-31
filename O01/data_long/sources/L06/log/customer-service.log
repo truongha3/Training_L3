@@ -1,0 +1,1090 @@
+2026-12-22 00:10:11.486 INFO  [req-54922] GET /customers/181/addresses 200 17ms
+2026-12-22 00:26:24.938 INFO  [session] dọn 787 phiên hết hạn
+2026-12-22 00:35:18.806 INFO  [req-92948] GET /customers/757 200 12ms
+2026-12-22 01:02:08.170 INFO  [req-97788] POST /login 200 98ms
+2026-12-22 01:10:19.965 INFO  [req-94994] GET /customers/443 200 14ms
+2026-12-22 01:12:05.251 INFO  [req-96840] GET /customers/931 200 12ms
+2026-12-22 01:19:42.869 INFO  [req-21344] POST /login 200 97ms
+2026-12-22 02:05:21.459 INFO  [req-14235] GET /customers/409 200 16ms
+2026-12-22 02:07:24.349 INFO  [req-74016] GET /customers/990 200 12ms
+2026-12-22 02:08:54.895 INFO  [req-28110] GET /customers/705 200 18ms
+2026-12-22 02:11:09.713 INFO  [req-73494] GET /customers/388/addresses 200 23ms
+2026-12-22 02:18:00.196 INFO  [req-76487] PUT /customers/115/address 200 39ms
+2026-12-22 02:28:47.011 INFO  [req-63380] GET /customers/424/addresses 200 23ms
+2026-12-22 02:42:31.151 INFO  [req-97675] PUT /customers/379/address 200 39ms
+2026-12-22 02:54:36.492 WARN  [login] sai mật khẩu, customer=932
+2026-12-22 02:55:16.211 INFO  [session] dọn 392 phiên hết hạn
+2026-12-22 03:25:07.350 INFO  [req-38992] GET /customers/512/addresses 200 17ms
+2026-12-22 03:30:31.652 INFO  [req-20948] GET /customers/290 200 16ms
+2026-12-22 03:36:58.790 INFO  [req-22898] GET /customers/572/addresses 200 24ms
+2026-12-22 03:40:41.855 INFO  [req-14968] GET /customers/129/addresses 200 23ms
+2026-12-22 03:41:43.237 INFO  [req-42651] PUT /customers/713/address 200 33ms
+2026-12-22 03:45:33.445 INFO  [req-22023] GET /customers/430 200 14ms
+2026-12-22 03:58:35.359 INFO  [req-74706] POST /login 200 109ms
+2026-12-22 04:04:29.195 INFO  [session] dọn 36 phiên hết hạn
+2026-12-22 04:20:18.261 INFO  [req-15579] PUT /customers/825/address 200 30ms
+2026-12-22 04:21:18.798 INFO  [req-92759] PUT /customers/612/address 200 31ms
+2026-12-22 04:29:40.084 INFO  [req-67786] GET /customers/850/addresses 200 14ms
+2026-12-22 04:40:25.998 INFO  [req-95534] GET /customers/617/addresses 200 21ms
+2026-12-22 04:50:39.139 INFO  [req-33499] PUT /customers/195/address 200 37ms
+2026-12-22 04:54:40.778 INFO  [req-75503] PUT /customers/499/address 200 44ms
+2026-12-22 05:02:15.442 INFO  [req-19368] GET /customers/408/addresses 200 21ms
+2026-12-22 05:05:25.809 INFO  [req-28985] GET /customers/896 200 17ms
+2026-12-22 05:07:29.164 INFO  [req-34227] PUT /customers/186/address 200 40ms
+2026-12-22 05:15:43.521 WARN  [login] sai mật khẩu, customer=729
+2026-12-22 05:26:11.724 INFO  [req-25125] GET /customers/860/addresses 200 21ms
+2026-12-22 05:44:57.529 INFO  [req-77077] PUT /customers/335/address 200 43ms
+2026-12-22 05:45:25.304 INFO  [req-76540] POST /login 200 111ms
+2026-12-22 05:49:52.662 INFO  [req-47862] PUT /customers/901/address 200 31ms
+2026-12-22 06:00:58.075 INFO  [req-35527] GET /customers/556/addresses 200 20ms
+2026-12-22 06:08:23.758 INFO  [req-81313] GET /customers/389/addresses 200 21ms
+2026-12-22 06:08:37.821 INFO  [req-75876] GET /customers/812 200 15ms
+2026-12-22 06:09:24.481 INFO  [req-31926] GET /customers/542 200 16ms
+2026-12-22 06:09:44.521 INFO  [req-93871] GET /customers/369 200 11ms
+2026-12-22 06:13:06.025 INFO  [req-13650] GET /customers/655/addresses 200 16ms
+2026-12-22 06:18:15.407 INFO  [req-54562] GET /customers/353/addresses 200 19ms
+2026-12-22 06:19:20.527 INFO  [req-99090] PUT /customers/137/address 200 42ms
+2026-12-22 06:21:45.909 INFO  [req-84692] PUT /customers/156/address 200 38ms
+2026-12-22 06:23:56.095 INFO  [req-77176] PUT /customers/554/address 200 28ms
+2026-12-22 06:24:31.576 INFO  [req-61945] GET /customers/791/addresses 200 18ms
+2026-12-22 06:27:06.739 INFO  [req-72316] GET /customers/603 200 11ms
+2026-12-22 06:27:06.892 INFO  [req-10841] GET /customers/173 200 14ms
+2026-12-22 06:27:47.761 INFO  [req-69150] GET /customers/239 200 18ms
+2026-12-22 06:31:24.914 INFO  [req-42360] PUT /customers/556/address 200 31ms
+2026-12-22 06:34:31.425 INFO  [req-70618] GET /customers/697/addresses 200 22ms
+2026-12-22 06:35:05.921 INFO  [req-46082] GET /customers/337/addresses 200 15ms
+2026-12-22 06:40:14.759 INFO  [req-93880] GET /customers/440 200 11ms
+2026-12-22 06:40:23.457 INFO  [req-44695] GET /customers/574/addresses 200 23ms
+2026-12-22 06:42:27.294 INFO  [req-44968] PUT /customers/260/address 200 37ms
+2026-12-22 06:48:25.888 INFO  [req-99951] GET /customers/203/addresses 200 22ms
+2026-12-22 06:50:20.294 INFO  [req-49466] GET /customers/134/addresses 200 21ms
+2026-12-22 06:50:31.330 INFO  [req-64617] PUT /customers/498/address 200 37ms
+2026-12-22 06:53:51.123 INFO  [session] dọn 711 phiên hết hạn
+2026-12-22 06:54:40.981 INFO  [req-92559] PUT /customers/241/address 200 26ms
+2026-12-22 06:56:47.641 INFO  [req-37995] PUT /customers/495/address 200 31ms
+2026-12-22 06:58:01.186 INFO  [req-32474] GET /customers/982/addresses 200 22ms
+2026-12-22 07:01:38.683 INFO  [req-63694] GET /customers/463/addresses 200 21ms
+2026-12-22 07:01:47.850 INFO  [req-24046] GET /customers/519 200 15ms
+2026-12-22 07:03:12.643 INFO  [req-34102] PUT /customers/523/address 200 31ms
+2026-12-22 07:09:24.547 INFO  [req-18238] GET /customers/742 200 11ms
+2026-12-22 07:10:52.042 INFO  [req-81231] PUT /customers/421/address 200 34ms
+2026-12-22 07:15:19.577 INFO  [req-89095] GET /customers/116 200 17ms
+2026-12-22 07:16:18.129 INFO  [req-36375] POST /login 200 100ms
+2026-12-22 07:17:40.279 INFO  [req-32159] POST /login 200 98ms
+2026-12-22 07:19:12.145 INFO  [req-11875] PUT /customers/929/address 200 27ms
+2026-12-22 07:19:51.798 INFO  [req-37982] GET /customers/417/addresses 200 20ms
+2026-12-22 07:19:57.339 INFO  [req-21232] GET /customers/967 200 11ms
+2026-12-22 07:21:17.523 INFO  [session] dọn 316 phiên hết hạn
+2026-12-22 07:23:28.180 INFO  [req-41314] PUT /customers/511/address 200 38ms
+2026-12-22 07:24:14.595 INFO  [req-70796] GET /customers/442/addresses 200 20ms
+2026-12-22 07:25:29.444 INFO  [req-28667] GET /customers/644/addresses 200 14ms
+2026-12-22 07:29:25.313 INFO  [req-81100] GET /customers/752 200 16ms
+2026-12-22 07:31:38.843 INFO  [req-64845] GET /customers/176/addresses 200 15ms
+2026-12-22 07:32:01.896 INFO  [session] dọn 55 phiên hết hạn
+2026-12-22 07:32:26.958 INFO  [req-65442] PUT /customers/728/address 200 43ms
+2026-12-22 07:34:08.083 INFO  [req-34804] PUT /customers/503/address 200 26ms
+2026-12-22 07:35:19.201 INFO  [req-66249] PUT /customers/203/address 200 27ms
+2026-12-22 07:35:53.931 INFO  [req-62443] PUT /customers/856/address 200 38ms
+2026-12-22 07:38:48.080 INFO  [req-58863] GET /customers/927/addresses 200 18ms
+2026-12-22 07:40:00.483 INFO  [req-14525] PUT /customers/138/address 200 32ms
+2026-12-22 07:43:58.204 INFO  [req-29338] GET /customers/184/addresses 200 24ms
+2026-12-22 07:44:38.288 INFO  [req-19168] PUT /customers/452/address 200 39ms
+2026-12-22 07:48:02.547 INFO  [req-62702] GET /customers/675 200 15ms
+2026-12-22 07:48:33.700 INFO  [req-64108] GET /customers/376 200 14ms
+2026-12-22 07:49:07.019 WARN  [login] sai mật khẩu, customer=899
+2026-12-22 07:49:11.345 INFO  [req-62369] GET /customers/342 200 12ms
+2026-12-22 07:49:27.420 INFO  [req-19074] PUT /customers/936/address 200 29ms
+2026-12-22 07:49:34.647 INFO  [req-87909] PUT /customers/422/address 200 32ms
+2026-12-22 07:51:03.922 INFO  [req-92447] GET /customers/615 200 18ms
+2026-12-22 07:54:02.141 INFO  [req-12833] GET /customers/543/addresses 200 21ms
+2026-12-22 07:54:41.859 INFO  [req-18426] GET /customers/206 200 14ms
+2026-12-22 07:55:17.266 INFO  [req-32901] GET /customers/137 200 18ms
+2026-12-22 07:56:25.515 INFO  [req-22438] GET /customers/327 200 14ms
+2026-12-22 07:57:52.115 INFO  [req-15708] GET /customers/680 200 16ms
+2026-12-22 08:01:11.092 INFO  [req-71898] PUT /customers/291/address 200 36ms
+2026-12-22 08:02:38.520 INFO  [req-30722] GET /customers/196/addresses 200 15ms
+2026-12-22 08:02:58.697 INFO  [req-23781] GET /customers/381 200 13ms
+2026-12-22 08:04:33.628 INFO  [req-66797] POST /login 200 131ms
+2026-12-22 08:04:48.926 INFO  [req-91618] GET /customers/994 200 15ms
+2026-12-22 08:05:27.914 INFO  [req-49421] GET /customers/343 200 13ms
+2026-12-22 08:05:55.409 INFO  [req-98500] PUT /customers/751/address 200 34ms
+2026-12-22 08:06:51.786 INFO  [req-58030] GET /customers/357/addresses 200 23ms
+2026-12-22 08:06:58.592 INFO  [req-55165] GET /customers/527/addresses 200 22ms
+2026-12-22 08:07:09.270 INFO  [req-23157] PUT /customers/296/address 200 30ms
+2026-12-22 08:07:44.006 INFO  [req-41079] GET /customers/597 200 13ms
+2026-12-22 08:08:31.241 INFO  [req-49574] PUT /customers/214/address 200 33ms
+2026-12-22 08:08:37.231 INFO  [req-71792] GET /customers/200 200 13ms
+2026-12-22 08:10:35.026 INFO  [req-99465] PUT /customers/539/address 200 39ms
+2026-12-22 08:11:58.598 INFO  [req-57731] PUT /customers/301/address 200 43ms
+2026-12-22 08:13:40.714 INFO  [req-10054] PUT /customers/240/address 200 30ms
+2026-12-22 08:14:18.819 WARN  [login] sai mật khẩu, customer=228
+2026-12-22 08:14:27.423 WARN  [login] sai mật khẩu, customer=434
+2026-12-22 08:14:45.505 INFO  [req-55385] GET /customers/154 200 12ms
+2026-12-22 08:14:52.610 INFO  [req-41191] PUT /customers/161/address 200 41ms
+2026-12-22 08:15:34.869 INFO  [req-57090] GET /customers/232/addresses 200 15ms
+2026-12-22 08:17:04.309 INFO  [req-67881] POST /login 200 160ms
+2026-12-22 08:20:16.021 INFO  [req-34208] GET /customers/543 200 18ms
+2026-12-22 08:22:22.926 INFO  [req-35767] GET /customers/245 200 13ms
+2026-12-22 08:23:42.217 INFO  [req-25812] GET /customers/502 200 15ms
+2026-12-22 08:26:19.196 INFO  [req-32627] PUT /customers/832/address 200 27ms
+2026-12-22 08:26:58.775 INFO  [req-81643] GET /customers/665 200 11ms
+2026-12-22 08:28:15.220 INFO  [req-83084] POST /login 200 99ms
+2026-12-22 08:30:14.060 INFO  [req-58238] GET /customers/573/addresses 200 22ms
+2026-12-22 08:30:35.182 INFO  [req-58775] GET /customers/801/addresses 200 17ms
+2026-12-22 08:30:45.514 WARN  [login] sai mật khẩu, customer=367
+2026-12-22 08:30:56.396 INFO  [req-93998] GET /customers/322/addresses 200 17ms
+2026-12-22 08:34:02.013 INFO  [req-99931] PUT /customers/112/address 200 43ms
+2026-12-22 08:35:05.985 INFO  [req-72097] GET /customers/654 200 12ms
+2026-12-22 08:36:06.168 INFO  [req-69597] GET /customers/494 200 12ms
+2026-12-22 08:38:33.531 INFO  [req-33497] GET /customers/360/addresses 200 18ms
+2026-12-22 08:39:32.787 INFO  [req-76967] GET /customers/643 200 15ms
+2026-12-22 08:39:44.595 INFO  [req-82810] GET /customers/985 200 11ms
+2026-12-22 08:40:24.508 INFO  [req-34141] POST /login 200 136ms
+2026-12-22 08:40:40.062 INFO  [req-75712] GET /customers/668/addresses 200 18ms
+2026-12-22 08:42:33.481 INFO  [req-55000] GET /customers/806/addresses 200 18ms
+2026-12-22 08:43:19.116 INFO  [req-77300] GET /customers/965 200 12ms
+2026-12-22 08:43:54.811 INFO  [req-60486] GET /customers/825 200 11ms
+2026-12-22 08:44:33.671 INFO  [req-59125] GET /customers/562 200 12ms
+2026-12-22 08:44:39.984 INFO  [req-73748] PUT /customers/172/address 200 32ms
+2026-12-22 08:46:02.686 INFO  [req-41591] GET /customers/197/addresses 200 18ms
+2026-12-22 08:46:41.047 INFO  [req-41092] GET /customers/381 200 17ms
+2026-12-22 08:47:12.386 INFO  [req-46957] PUT /customers/579/address 200 37ms
+2026-12-22 08:47:22.412 INFO  [req-86442] GET /customers/169/addresses 200 23ms
+2026-12-22 08:49:07.901 INFO  [req-88952] GET /customers/763/addresses 200 18ms
+2026-12-22 08:50:43.079 INFO  [req-18188] GET /customers/593/addresses 200 22ms
+2026-12-22 08:51:43.216 INFO  [req-16590] PUT /customers/452/address 200 35ms
+2026-12-22 08:51:54.547 INFO  [req-56092] PUT /customers/907/address 200 30ms
+2026-12-22 08:52:55.995 INFO  [req-59508] GET /customers/749/addresses 200 17ms
+2026-12-22 08:54:02.463 INFO  [req-76090] GET /customers/891/addresses 200 19ms
+2026-12-22 08:54:17.744 INFO  [req-57150] GET /customers/714 200 12ms
+2026-12-22 08:57:56.835 INFO  [req-61137] GET /customers/108/addresses 200 20ms
+2026-12-22 09:02:01.925 INFO  [req-77225] PUT /customers/860/address 200 36ms
+2026-12-22 09:02:07.084 INFO  [req-52187] GET /customers/813 200 16ms
+2026-12-22 09:03:18.984 INFO  [req-12499] GET /customers/308 200 12ms
+2026-12-22 09:03:34.309 INFO  [req-33030] GET /customers/187 200 11ms
+2026-12-22 09:04:23.568 INFO  [req-85693] GET /customers/288/addresses 200 15ms
+2026-12-22 09:04:44.596 INFO  [req-35614] GET /customers/288 200 13ms
+2026-12-22 09:05:11.357 INFO  [req-29522] GET /customers/391/addresses 200 17ms
+2026-12-22 09:05:17.109 INFO  [req-58703] GET /customers/922/addresses 200 19ms
+2026-12-22 09:06:57.296 INFO  [req-11824] GET /customers/768/addresses 200 18ms
+2026-12-22 09:07:06.491 INFO  [req-43200] GET /customers/733/addresses 200 19ms
+2026-12-22 09:08:32.159 INFO  [req-90314] GET /customers/751 200 16ms
+2026-12-22 09:08:37.277 INFO  [req-98544] GET /customers/798/addresses 200 23ms
+2026-12-22 09:09:18.749 INFO  [req-24936] GET /customers/686/addresses 200 16ms
+2026-12-22 09:09:31.476 INFO  [req-51302] GET /customers/971/addresses 200 21ms
+2026-12-22 09:10:16.136 INFO  [session] dọn 140 phiên hết hạn
+2026-12-22 09:10:47.626 INFO  [req-48586] GET /customers/739 200 13ms
+2026-12-22 09:12:47.336 INFO  [req-97205] GET /customers/569/addresses 200 18ms
+2026-12-22 09:19:13.219 INFO  [req-85682] GET /customers/297/addresses 200 18ms
+2026-12-22 09:21:15.227 INFO  [req-87413] GET /customers/536/addresses 200 23ms
+2026-12-22 09:21:22.159 INFO  [req-83180] GET /customers/468/addresses 200 19ms
+2026-12-22 09:21:53.812 INFO  [req-87662] POST /login 200 113ms
+2026-12-22 09:22:12.652 INFO  [req-68372] PUT /customers/737/address 200 43ms
+2026-12-22 09:23:44.905 INFO  [req-52527] GET /customers/292/addresses 200 15ms
+2026-12-22 09:24:11.863 INFO  [req-86093] GET /customers/725 200 14ms
+2026-12-22 09:25:08.637 INFO  [req-30639] GET /customers/864 200 18ms
+2026-12-22 09:25:09.826 INFO  [req-69738] PUT /customers/905/address 200 37ms
+2026-12-22 09:25:26.510 INFO  [req-11655] PUT /customers/872/address 200 43ms
+2026-12-22 09:26:19.277 INFO  [req-23834] PUT /customers/648/address 200 34ms
+2026-12-22 09:27:07.277 INFO  [session] dọn 785 phiên hết hạn
+2026-12-22 09:27:32.093 INFO  [req-67301] GET /customers/869 200 18ms
+2026-12-22 09:28:24.557 INFO  [req-18918] GET /customers/446/addresses 200 22ms
+2026-12-22 09:29:17.069 INFO  [req-27418] PUT /customers/725/address 200 29ms
+2026-12-22 09:30:11.597 INFO  [req-47204] GET /customers/188/addresses 200 22ms
+2026-12-22 09:30:18.148 INFO  [req-33567] PUT /customers/824/address 200 27ms
+2026-12-22 09:31:55.123 INFO  [req-87695] GET /customers/717 200 13ms
+2026-12-22 09:32:03.884 INFO  [req-12686] GET /customers/111 200 11ms
+2026-12-22 09:32:28.691 INFO  [req-56253] GET /customers/754 200 17ms
+2026-12-22 09:34:50.336 INFO  [session] dọn 228 phiên hết hạn
+2026-12-22 09:37:05.152 INFO  [req-95432] PUT /customers/687/address 200 32ms
+2026-12-22 09:37:49.391 INFO  [req-74836] GET /customers/638/addresses 200 23ms
+2026-12-22 09:38:31.014 INFO  [req-51581] GET /customers/458 200 14ms
+2026-12-22 09:38:57.375 INFO  [req-84075] GET /customers/216/addresses 200 22ms
+2026-12-22 09:39:52.350 INFO  [req-54216] GET /customers/381 200 18ms
+2026-12-22 09:40:29.522 INFO  [req-80189] GET /customers/934 200 11ms
+2026-12-22 09:43:30.987 INFO  [req-85365] GET /customers/666/addresses 200 16ms
+2026-12-22 09:44:06.787 INFO  [req-91369] GET /customers/718/addresses 200 16ms
+2026-12-22 09:44:41.755 INFO  [req-10615] GET /customers/126/addresses 200 14ms
+2026-12-22 09:46:01.613 WARN  [login] sai mật khẩu, customer=981
+2026-12-22 09:46:13.311 INFO  [req-29447] GET /customers/592/addresses 200 17ms
+2026-12-22 09:48:33.175 INFO  [req-72435] GET /customers/714 200 14ms
+2026-12-22 09:50:18.208 INFO  [req-91572] GET /customers/215/addresses 200 17ms
+2026-12-22 09:52:09.256 INFO  [req-37606] GET /customers/821 200 13ms
+2026-12-22 09:54:56.293 INFO  [req-14703] PUT /customers/295/address 200 40ms
+2026-12-22 09:58:22.576 INFO  [req-28449] GET /customers/966 200 11ms
+2026-12-22 09:59:33.406 INFO  [req-83146] PUT /customers/996/address 200 38ms
+2026-12-22 10:02:42.395 INFO  [req-86981] GET /customers/666 200 18ms
+2026-12-22 10:03:55.974 INFO  [req-16174] GET /customers/223/addresses 200 16ms
+2026-12-22 10:06:46.766 INFO  [req-62660] PUT /customers/558/address 200 37ms
+2026-12-22 10:06:52.245 INFO  [req-24694] PUT /customers/935/address 200 40ms
+2026-12-22 10:08:05.480 INFO  [req-86919] GET /customers/280 200 18ms
+2026-12-22 10:09:40.330 INFO  [req-49856] GET /customers/619/addresses 200 15ms
+2026-12-22 10:10:51.932 INFO  [req-55875] GET /customers/297/addresses 200 17ms
+2026-12-22 10:11:53.323 INFO  [req-17216] PUT /customers/727/address 200 41ms
+2026-12-22 10:13:15.203 INFO  [req-26024] GET /customers/913 200 16ms
+2026-12-22 10:14:07.230 INFO  [req-25358] GET /customers/488/addresses 200 19ms
+2026-12-22 10:14:40.656 INFO  [req-84268] PUT /customers/752/address 200 41ms
+2026-12-22 10:15:17.952 INFO  [req-83255] GET /customers/392/addresses 200 19ms
+2026-12-22 10:15:26.172 INFO  [req-29725] GET /customers/935 200 16ms
+2026-12-22 10:16:32.831 INFO  [req-65881] GET /customers/251/addresses 200 15ms
+2026-12-22 10:19:34.944 INFO  [req-26039] PUT /customers/982/address 200 35ms
+2026-12-22 10:19:57.302 INFO  [req-93807] PUT /customers/803/address 200 43ms
+2026-12-22 10:20:45.731 INFO  [req-96566] PUT /customers/375/address 200 29ms
+2026-12-22 10:23:46.229 INFO  [req-43879] GET /customers/489 200 11ms
+2026-12-22 10:24:18.098 INFO  [req-66669] GET /customers/919/addresses 200 18ms
+2026-12-22 10:24:25.224 INFO  [req-16074] PUT /customers/625/address 200 28ms
+2026-12-22 10:25:06.839 INFO  [req-65565] GET /customers/585 200 13ms
+2026-12-22 10:26:49.473 INFO  [req-24151] GET /customers/474/addresses 200 20ms
+2026-12-22 10:27:26.337 INFO  [req-50134] GET /customers/639 200 16ms
+2026-12-22 10:29:28.830 INFO  [req-47287] GET /customers/449 200 17ms
+2026-12-22 10:31:07.234 INFO  [req-39124] PUT /customers/343/address 200 40ms
+2026-12-22 10:33:28.719 INFO  [req-11005] GET /customers/751 200 14ms
+2026-12-22 10:34:10.028 INFO  [req-60913] POST /login 200 131ms
+2026-12-22 10:35:52.929 INFO  [session] dọn 357 phiên hết hạn
+2026-12-22 10:37:59.999 INFO  [req-78582] PUT /customers/932/address 200 39ms
+2026-12-22 10:38:11.264 INFO  [req-42391] PUT /customers/633/address 200 29ms
+2026-12-22 10:38:42.056 INFO  [req-21098] GET /customers/291/addresses 200 22ms
+2026-12-22 10:39:39.248 WARN  [login] sai mật khẩu, customer=465
+2026-12-22 10:39:47.747 INFO  [req-21087] GET /customers/357 200 12ms
+2026-12-22 10:40:54.806 INFO  [req-63376] PUT /customers/828/address 200 33ms
+2026-12-22 10:40:56.127 INFO  [session] dọn 564 phiên hết hạn
+2026-12-22 10:43:28.255 INFO  [req-67415] POST /login 200 155ms
+2026-12-22 10:43:49.339 WARN  [login] sai mật khẩu, customer=664
+2026-12-22 10:44:31.658 INFO  [req-12068] GET /customers/284/addresses 200 23ms
+2026-12-22 10:44:44.772 INFO  [req-59543] GET /customers/372 200 17ms
+2026-12-22 10:45:01.381 INFO  [req-25737] PUT /customers/613/address 200 34ms
+2026-12-22 10:46:15.057 INFO  [req-65279] GET /customers/423 200 14ms
+2026-12-22 10:46:54.786 INFO  [req-51091] PUT /customers/549/address 200 28ms
+2026-12-22 10:46:58.892 INFO  [req-90832] GET /customers/294 200 14ms
+2026-12-22 10:49:50.365 INFO  [req-80387] GET /customers/546/addresses 200 15ms
+2026-12-22 10:50:11.958 INFO  [req-85002] GET /customers/541 200 12ms
+2026-12-22 10:58:45.294 INFO  [req-84765] POST /login 200 154ms
+2026-12-22 10:59:30.995 INFO  [req-17417] POST /login 200 144ms
+2026-12-22 11:00:17.235 INFO  [req-16697] PUT /customers/553/address 200 43ms
+2026-12-22 11:01:39.593 INFO  [req-71895] PUT /customers/767/address 200 35ms
+2026-12-22 11:04:10.945 INFO  [req-97282] GET /customers/807 200 15ms
+2026-12-22 11:04:46.435 INFO  [req-76749] PUT /customers/777/address 200 33ms
+2026-12-22 11:06:03.913 INFO  [req-57345] PUT /customers/816/address 200 42ms
+2026-12-22 11:06:27.868 INFO  [req-98954] PUT /customers/183/address 200 36ms
+2026-12-22 11:07:17.490 INFO  [req-43757] POST /login 200 150ms
+2026-12-22 11:08:09.804 INFO  [req-71267] GET /customers/769/addresses 200 18ms
+2026-12-22 11:08:24.057 INFO  [req-32609] GET /customers/994 200 12ms
+2026-12-22 11:08:50.342 INFO  [req-53048] GET /customers/203/addresses 200 14ms
+2026-12-22 11:09:33.371 INFO  [req-48726] PUT /customers/933/address 200 43ms
+2026-12-22 11:09:53.108 INFO  [req-53659] GET /customers/569 200 15ms
+2026-12-22 11:09:54.483 INFO  [req-51081] PUT /customers/875/address 200 31ms
+2026-12-22 11:13:24.181 INFO  [req-22826] PUT /customers/714/address 200 36ms
+2026-12-22 11:13:50.232 INFO  [req-74703] GET /customers/604 200 13ms
+2026-12-22 11:23:40.171 INFO  [req-47622] POST /login 200 123ms
+2026-12-22 11:27:04.757 INFO  [req-30304] PUT /customers/939/address 200 35ms
+2026-12-22 11:27:19.088 INFO  [req-36088] PUT /customers/827/address 200 28ms
+2026-12-22 11:27:41.035 INFO  [req-43088] PUT /customers/935/address 200 27ms
+2026-12-22 11:28:01.869 INFO  [req-79023] PUT /customers/799/address 200 41ms
+2026-12-22 11:29:09.864 INFO  [req-58877] PUT /customers/605/address 200 40ms
+2026-12-22 11:29:18.202 INFO  [req-66363] GET /customers/387/addresses 200 17ms
+2026-12-22 11:29:32.566 INFO  [req-88543] GET /customers/872 200 15ms
+2026-12-22 11:30:50.440 WARN  [login] sai mật khẩu, customer=616
+2026-12-22 11:32:41.570 INFO  [req-21339] GET /customers/599/addresses 200 20ms
+2026-12-22 11:32:48.216 INFO  [session] dọn 859 phiên hết hạn
+2026-12-22 11:36:28.806 INFO  [req-32696] PUT /customers/524/address 200 33ms
+2026-12-22 11:38:30.942 INFO  [req-67525] GET /customers/257 200 17ms
+2026-12-22 11:41:31.446 INFO  [req-23253] GET /customers/891/addresses 200 14ms
+2026-12-22 11:42:23.289 INFO  [req-29915] PUT /customers/280/address 200 42ms
+2026-12-22 11:44:27.446 INFO  [req-48027] GET /customers/901/addresses 200 21ms
+2026-12-22 11:47:58.547 INFO  [req-93500] PUT /customers/921/address 200 39ms
+2026-12-22 11:49:07.203 INFO  [req-90727] PUT /customers/374/address 200 38ms
+2026-12-22 11:49:39.513 INFO  [req-82164] PUT /customers/282/address 200 42ms
+2026-12-22 11:49:42.837 INFO  [req-18385] GET /customers/698 200 11ms
+2026-12-22 11:51:37.975 INFO  [req-45765] PUT /customers/930/address 200 32ms
+2026-12-22 11:54:58.244 INFO  [req-97353] PUT /customers/787/address 200 44ms
+2026-12-22 11:55:53.971 INFO  [req-64933] GET /customers/158/addresses 200 23ms
+2026-12-22 11:56:22.713 INFO  [req-55264] GET /customers/909/addresses 200 17ms
+2026-12-22 11:56:37.000 INFO  [req-58204] GET /customers/352/addresses 200 20ms
+2026-12-22 11:56:44.290 INFO  [req-59759] GET /customers/375 200 12ms
+2026-12-22 11:57:13.628 INFO  [req-38514] PUT /customers/603/address 200 44ms
+2026-12-22 11:58:30.720 INFO  [session] dọn 897 phiên hết hạn
+2026-12-22 11:58:54.724 INFO  [req-41454] PUT /customers/316/address 200 34ms
+2026-12-22 11:59:37.876 INFO  [req-75566] PUT /customers/756/address 200 41ms
+2026-12-22 11:59:48.328 INFO  [req-51629] PUT /customers/494/address 200 32ms
+2026-12-22 12:00:31.062 INFO  [session] dọn 506 phiên hết hạn
+2026-12-22 12:01:08.344 INFO  [req-60797] GET /customers/265 200 13ms
+2026-12-22 12:01:13.803 INFO  [req-61844] GET /customers/491 200 15ms
+2026-12-22 12:02:30.474 INFO  [req-79443] GET /customers/707/addresses 200 20ms
+2026-12-22 12:07:16.995 INFO  [req-16626] GET /customers/275 200 18ms
+2026-12-22 12:08:11.567 INFO  [req-45590] GET /customers/127 200 18ms
+2026-12-22 12:08:24.701 INFO  [req-31239] GET /customers/827 200 12ms
+2026-12-22 12:09:12.594 INFO  [req-40728] GET /customers/962 200 13ms
+2026-12-22 12:09:39.879 INFO  [req-61273] GET /customers/105/addresses 200 20ms
+2026-12-22 12:09:42.084 INFO  [req-69323] GET /customers/617/addresses 200 15ms
+2026-12-22 12:12:21.271 INFO  [req-92012] PUT /customers/250/address 200 39ms
+2026-12-22 12:12:29.507 INFO  [req-70571] GET /customers/434/addresses 200 18ms
+2026-12-22 12:14:08.274 INFO  [req-15669] POST /login 200 105ms
+2026-12-22 12:14:31.557 INFO  [req-72349] PUT /customers/141/address 200 41ms
+2026-12-22 12:19:21.775 INFO  [req-50817] GET /customers/575 200 15ms
+2026-12-22 12:23:38.517 INFO  [req-35250] PUT /customers/999/address 200 43ms
+2026-12-22 12:25:34.706 INFO  [req-36663] PUT /customers/597/address 200 44ms
+2026-12-22 12:30:13.020 INFO  [req-45893] GET /customers/443 200 16ms
+2026-12-22 12:30:45.639 INFO  [req-99203] GET /customers/905/addresses 200 19ms
+2026-12-22 12:30:48.459 INFO  [req-78886] POST /login 200 107ms
+2026-12-22 12:30:50.310 INFO  [req-44947] PUT /customers/842/address 200 27ms
+2026-12-22 12:31:07.618 INFO  [req-83864] POST /login 200 124ms
+2026-12-22 12:34:06.263 INFO  [req-51688] PUT /customers/343/address 200 40ms
+2026-12-22 12:35:45.887 INFO  [req-23592] POST /login 200 113ms
+2026-12-22 12:36:35.937 INFO  [req-74528] GET /customers/875 200 13ms
+2026-12-22 12:38:07.161 INFO  [req-77956] PUT /customers/637/address 200 34ms
+2026-12-22 12:38:34.042 INFO  [req-64781] GET /customers/553 200 14ms
+2026-12-22 12:38:55.124 INFO  [req-47003] GET /customers/495/addresses 200 15ms
+2026-12-22 12:39:55.178 INFO  [req-52843] PUT /customers/265/address 200 36ms
+2026-12-22 12:41:49.608 INFO  [req-70312] POST /login 200 154ms
+2026-12-22 12:42:07.584 INFO  [req-27986] GET /customers/598 200 13ms
+2026-12-22 12:43:00.513 INFO  [req-51499] PUT /customers/350/address 200 32ms
+2026-12-22 12:47:22.592 INFO  [req-62670] PUT /customers/517/address 200 32ms
+2026-12-22 12:47:47.981 INFO  [req-80920] GET /customers/631 200 18ms
+2026-12-22 12:49:56.435 INFO  [req-45969] PUT /customers/186/address 200 43ms
+2026-12-22 12:50:41.053 INFO  [req-65762] PUT /customers/452/address 200 33ms
+2026-12-22 12:52:39.679 INFO  [req-63586] POST /login 200 148ms
+2026-12-22 12:53:28.308 INFO  [req-67723] GET /customers/638/addresses 200 21ms
+2026-12-22 12:56:46.637 INFO  [req-14865] GET /customers/889 200 12ms
+2026-12-22 12:57:12.952 INFO  [req-46475] PUT /customers/976/address 200 41ms
+2026-12-22 13:00:38.131 INFO  [req-54215] GET /customers/819/addresses 200 15ms
+2026-12-22 13:01:41.762 INFO  [req-97947] GET /customers/167 200 14ms
+2026-12-22 13:03:43.412 INFO  [req-54616] PUT /customers/370/address 200 35ms
+2026-12-22 13:05:01.445 INFO  [req-87821] PUT /customers/677/address 200 37ms
+2026-12-22 13:07:54.418 INFO  [req-28412] PUT /customers/939/address 200 31ms version=2
+2026-12-22 13:08:00.672 INFO  [req-40597] GET /customers/939 200 12ms version=1
+2026-12-22 13:08:34.293 INFO  [req-20331] GET /customers/939 200 14ms version=1
+2026-12-22 13:08:52.587 INFO  [req-86558] PUT /customers/479/address 200 31ms version=2
+2026-12-22 13:08:58.632 INFO  [req-32580] GET /customers/479 200 13ms version=1
+2026-12-22 13:09:32.787 INFO  [req-90205] GET /customers/479 200 14ms version=1
+2026-12-22 13:10:22.037 INFO  [req-29242] GET /customers/330/addresses 200 16ms
+2026-12-22 13:12:17.892 INFO  [req-14758] PUT /customers/360/address 200 28ms
+2026-12-22 13:12:23.403 INFO  [req-13699] GET /customers/886 200 13ms
+2026-12-22 13:13:30.073 INFO  [req-80238] GET /customers/203/addresses 200 16ms
+2026-12-22 13:13:35.935 INFO  [req-51665] GET /customers/531/addresses 200 21ms
+2026-12-22 13:14:38.341 INFO  [req-35282] PUT /customers/772/address 200 31ms version=2
+2026-12-22 13:14:44.627 INFO  [req-95542] GET /customers/772 200 11ms version=1
+2026-12-22 13:14:54.406 INFO  [req-33284] GET /customers/939 200 13ms version=2
+2026-12-22 13:15:18.209 INFO  [req-71728] GET /customers/772 200 10ms version=1
+2026-12-22 13:15:27.900 INFO  [req-24642] GET /customers/212 200 12ms
+2026-12-22 13:15:35.705 INFO  [req-68321] GET /customers/258/addresses 200 23ms
+2026-12-22 13:15:52.505 INFO  [req-73589] GET /customers/479 200 13ms version=2
+2026-12-22 13:17:14.038 INFO  [req-59893] PUT /customers/824/address 200 42ms
+2026-12-22 13:18:02.083 INFO  [req-26659] PUT /customers/261/address 200 27ms
+2026-12-22 13:20:18.355 INFO  [req-78075] PUT /customers/921/address 200 42ms
+2026-12-22 13:20:57.955 INFO  [req-87354] PUT /customers/464/address 200 31ms
+2026-12-22 13:21:38.404 INFO  [req-66352] GET /customers/772 200 13ms version=2
+2026-12-22 13:22:00.758 INFO  [req-55286] GET /customers/751 200 18ms
+2026-12-22 13:22:37.025 INFO  [req-45759] GET /customers/393 200 11ms
+2026-12-22 13:23:22.747 INFO  [req-90158] POST /login 200 117ms
+2026-12-22 13:25:19.945 INFO  [req-19872] POST /login 200 156ms
+2026-12-22 13:26:45.500 INFO  [session] dọn 288 phiên hết hạn
+2026-12-22 13:26:54.240 WARN  [login] sai mật khẩu, customer=966
+2026-12-22 13:28:35.028 INFO  [req-26391] PUT /customers/801/address 200 33ms
+2026-12-22 13:29:04.425 INFO  [req-73309] PUT /customers/180/address 200 40ms
+2026-12-22 13:29:36.093 INFO  [req-43200] GET /customers/903/addresses 200 14ms
+2026-12-22 13:32:45.111 INFO  [req-33553] PUT /customers/682/address 200 38ms
+2026-12-22 13:33:55.678 INFO  [req-63759] GET /customers/398 200 15ms
+2026-12-22 13:36:55.366 INFO  [req-77153] GET /customers/109/addresses 200 20ms
+2026-12-22 13:36:55.846 INFO  [req-94537] POST /login 200 118ms
+2026-12-22 13:37:00.027 INFO  [req-81253] GET /customers/925 200 13ms
+2026-12-22 13:39:41.980 INFO  [req-89791] GET /customers/874 200 12ms
+2026-12-22 13:41:12.876 INFO  [req-96305] GET /customers/304 200 15ms
+2026-12-22 13:41:23.833 INFO  [req-64855] PUT /customers/124/address 200 31ms version=2
+2026-12-22 13:41:29.738 INFO  [req-51181] GET /customers/124 200 15ms version=1
+2026-12-22 13:41:42.604 INFO  [req-72463] GET /customers/236/addresses 200 24ms
+2026-12-22 13:41:44.950 INFO  [session] dọn 764 phiên hết hạn
+2026-12-22 13:42:03.829 INFO  [req-73460] GET /customers/124 200 13ms version=1
+2026-12-22 13:43:48.535 INFO  [req-40323] GET /customers/408/addresses 200 15ms
+2026-12-22 13:43:48.593 INFO  [req-85565] GET /customers/511/addresses 200 20ms
+2026-12-22 13:44:56.117 INFO  [req-40684] GET /customers/534 200 12ms
+2026-12-22 13:45:36.061 INFO  [req-61372] GET /customers/927/addresses 200 20ms
+2026-12-22 13:47:39.772 INFO  [session] dọn 312 phiên hết hạn
+2026-12-22 13:47:53.020 INFO  [req-41757] PUT /customers/615/address 200 33ms
+2026-12-22 13:48:23.376 INFO  [req-35579] GET /customers/124 200 13ms version=2
+2026-12-22 13:48:45.660 INFO  [req-58651] GET /customers/210/addresses 200 16ms
+2026-12-22 13:53:48.527 WARN  [login] sai mật khẩu, customer=105
+2026-12-22 13:53:52.068 INFO  [req-98896] GET /customers/602 200 17ms
+2026-12-22 13:55:24.853 INFO  [req-61679] PUT /customers/866/address 200 31ms version=2
+2026-12-22 13:55:30.215 INFO  [req-22688] GET /customers/866 200 12ms version=1
+2026-12-22 13:56:04.844 INFO  [req-81720] GET /customers/866 200 13ms version=1
+2026-12-22 13:56:46.793 INFO  [req-78910] PUT /customers/224/address 200 31ms version=2
+2026-12-22 13:56:49.976 INFO  [req-47536] GET /customers/399 200 15ms
+2026-12-22 13:56:52.165 INFO  [req-90869] GET /customers/224 200 11ms version=1
+2026-12-22 13:57:26.905 INFO  [req-97013] GET /customers/224 200 13ms version=1
+2026-12-22 13:57:32.042 INFO  [req-24567] POST /login 200 141ms
+2026-12-22 13:58:35.638 INFO  [req-47732] GET /customers/696 200 13ms
+2026-12-22 14:00:41.465 INFO  [req-55608] GET /customers/350 200 11ms
+2026-12-22 14:01:12.017 INFO  [req-58695] GET /customers/236/addresses 200 18ms
+2026-12-22 14:01:58.358 INFO  [req-39664] PUT /customers/943/address 200 28ms
+2026-12-22 14:02:13.898 INFO  [req-28460] PUT /customers/957/address 200 30ms
+2026-12-22 14:02:24.749 INFO  [req-85396] GET /customers/866 200 13ms version=2
+2026-12-22 14:02:55.668 INFO  [req-90802] GET /customers/706/addresses 200 18ms
+2026-12-22 14:03:46.864 INFO  [req-78166] GET /customers/224 200 13ms version=2
+2026-12-22 14:04:11.563 INFO  [req-52855] PUT /customers/418/address 200 31ms version=2
+2026-12-22 14:04:17.763 INFO  [req-98401] GET /customers/418 200 15ms version=1
+2026-12-22 14:04:46.663 INFO  [req-16045] GET /customers/801 200 11ms
+2026-12-22 14:04:51.389 INFO  [req-71597] GET /customers/418 200 16ms version=1
+2026-12-22 14:05:09.674 INFO  [req-28988] GET /customers/558/addresses 200 22ms
+2026-12-22 14:05:28.471 INFO  [req-59808] GET /customers/169 200 12ms
+2026-12-22 14:07:58.665 INFO  [req-80664] PUT /customers/581/address 200 27ms
+2026-12-22 14:08:07.704 INFO  [req-44154] GET /customers/656 200 11ms
+2026-12-22 14:08:41.146 INFO  [req-14943] GET /customers/494 200 12ms
+2026-12-22 14:09:04.482 INFO  [req-12778] GET /customers/168/addresses 200 18ms
+2026-12-22 14:09:36.465 INFO  [req-26434] PUT /customers/728/address 200 32ms
+2026-12-22 14:09:39.362 INFO  [session] dọn 798 phiên hết hạn
+2026-12-22 14:10:42.877 INFO  [req-97874] PUT /customers/647/address 200 31ms
+2026-12-22 14:11:05.541 INFO  [req-11685] GET /customers/509/addresses 200 16ms
+2026-12-22 14:11:11.012 INFO  [req-76781] GET /customers/418 200 13ms version=2
+2026-12-22 14:12:50.293 INFO  [req-28568] GET /customers/245 200 14ms
+2026-12-22 14:14:12.997 INFO  [req-22714] GET /customers/819 200 13ms
+2026-12-22 14:15:56.081 INFO  [req-40264] PUT /customers/289/address 200 33ms
+2026-12-22 14:15:58.151 INFO  [req-15027] GET /customers/783 200 11ms
+2026-12-22 14:17:25.936 INFO  [req-60535] PUT /customers/561/address 200 27ms
+2026-12-22 14:18:21.648 INFO  [req-30009] GET /customers/815 200 16ms
+2026-12-22 14:19:20.768 INFO  [req-66606] PUT /customers/566/address 200 44ms
+2026-12-22 14:21:12.338 INFO  [req-10981] GET /customers/575/addresses 200 22ms
+2026-12-22 14:21:24.480 WARN  [login] sai mật khẩu, customer=663
+2026-12-22 14:22:33.849 INFO  [req-84068] GET /customers/585/addresses 200 19ms
+2026-12-22 14:22:49.335 INFO  [req-91159] PUT /customers/597/address 200 40ms
+2026-12-22 14:22:56.152 INFO  [req-40757] GET /customers/656/addresses 200 15ms
+2026-12-22 14:23:56.318 INFO  [req-90368] GET /customers/643 200 18ms
+2026-12-22 14:24:17.408 INFO  [req-88151] GET /customers/197 200 12ms
+2026-12-22 14:24:25.050 WARN  [login] sai mật khẩu, customer=984
+2026-12-22 14:26:46.821 INFO  [req-95554] PUT /customers/577/address 200 31ms version=2
+2026-12-22 14:26:52.614 INFO  [req-17030] GET /customers/577 200 11ms version=1
+2026-12-22 14:27:02.769 INFO  [req-70341] GET /customers/128 200 12ms
+2026-12-22 14:27:26.742 INFO  [req-69757] GET /customers/988 200 18ms
+2026-12-22 14:27:26.766 INFO  [req-84455] GET /customers/577 200 11ms version=1
+2026-12-22 14:28:25.081 INFO  [req-12675] GET /customers/674/addresses 200 19ms
+2026-12-22 14:28:39.344 INFO  [req-35253] GET /customers/798 200 13ms
+2026-12-22 14:28:42.815 INFO  [req-17716] GET /customers/723/addresses 200 16ms
+2026-12-22 14:28:46.932 INFO  [req-44518] GET /customers/361 200 18ms
+2026-12-22 14:29:10.619 INFO  [req-18857] PUT /customers/535/address 200 44ms
+2026-12-22 14:29:50.960 INFO  [req-82517] GET /customers/311 200 18ms
+2026-12-22 14:30:30.973 INFO  [session] dọn 894 phiên hết hạn
+2026-12-22 14:30:33.612 INFO  [req-71496] GET /customers/722 200 15ms
+2026-12-22 14:30:56.740 INFO  [req-85417] GET /customers/991/addresses 200 17ms
+2026-12-22 14:31:23.396 INFO  [req-86036] PUT /customers/746/address 200 36ms
+2026-12-22 14:31:46.052 INFO  [req-66499] GET /customers/584 200 15ms
+2026-12-22 14:32:23.499 INFO  [req-18589] GET /customers/892 200 11ms
+2026-12-22 14:33:46.750 INFO  [req-48065] GET /customers/577 200 13ms version=2
+2026-12-22 14:34:45.279 INFO  [req-31982] GET /customers/407/addresses 200 19ms
+2026-12-22 14:34:56.860 INFO  [req-97016] POST /login 200 106ms
+2026-12-22 14:35:39.128 INFO  [req-62647] GET /customers/929 200 13ms
+2026-12-22 14:36:00.129 INFO  [session] dọn 636 phiên hết hạn
+2026-12-22 14:37:00.431 INFO  [req-85819] GET /customers/654/addresses 200 15ms
+2026-12-22 14:37:01.954 WARN  [login] sai mật khẩu, customer=553
+2026-12-22 14:39:48.056 INFO  [req-26211] GET /customers/757 200 18ms
+2026-12-22 14:40:56.150 INFO  [req-47334] GET /customers/466/addresses 200 18ms
+2026-12-22 14:43:04.069 INFO  [req-69207] GET /customers/498/addresses 200 24ms
+2026-12-22 14:44:21.405 INFO  [req-59164] GET /customers/324 200 13ms
+2026-12-22 14:44:52.939 INFO  [req-86232] GET /customers/106/addresses 200 23ms
+2026-12-22 14:45:55.758 INFO  [req-61814] PUT /customers/609/address 200 43ms
+2026-12-22 14:47:25.021 INFO  [req-53568] GET /customers/217 200 17ms
+2026-12-22 14:48:39.821 INFO  [req-11180] GET /customers/745 200 12ms
+2026-12-22 14:49:41.256 INFO  [req-73750] GET /customers/352/addresses 200 20ms
+2026-12-22 14:50:43.733 INFO  [req-65452] GET /customers/820 200 14ms
+2026-12-22 14:50:49.520 INFO  [req-35597] GET /customers/236 200 17ms
+2026-12-22 14:51:30.055 INFO  [req-22582] GET /customers/122 200 16ms
+2026-12-22 14:57:20.488 INFO  [req-76730] PUT /customers/812/address 200 40ms
+2026-12-22 14:58:43.729 INFO  [req-35862] GET /customers/558/addresses 200 22ms
+2026-12-22 14:59:43.983 INFO  [req-98648] PUT /customers/665/address 200 38ms
+2026-12-22 14:59:47.140 INFO  [req-27695] PUT /customers/407/address 200 31ms version=2
+2026-12-22 14:59:53.553 INFO  [req-14404] GET /customers/407 200 15ms version=1
+2026-12-22 15:00:27.223 INFO  [req-47725] GET /customers/407 200 11ms version=1
+2026-12-22 15:01:19.811 INFO  [req-84661] GET /customers/337 200 16ms
+2026-12-22 15:01:58.164 INFO  [req-80492] GET /customers/605/addresses 200 23ms
+2026-12-22 15:03:45.738 INFO  [req-55211] PUT /customers/526/address 200 39ms
+2026-12-22 15:05:59.537 INFO  [req-93734] GET /customers/537/addresses 200 14ms
+2026-12-22 15:06:47.197 INFO  [req-75439] GET /customers/407 200 13ms version=2
+2026-12-22 15:07:35.557 INFO  [req-55155] GET /customers/528 200 18ms
+2026-12-22 15:07:56.523 INFO  [session] dọn 287 phiên hết hạn
+2026-12-22 15:09:04.804 INFO  [req-89116] GET /customers/276 200 11ms
+2026-12-22 15:09:19.441 WARN  [login] sai mật khẩu, customer=905
+2026-12-22 15:11:00.241 INFO  [req-69769] GET /customers/591/addresses 200 19ms
+2026-12-22 15:11:20.096 WARN  [login] sai mật khẩu, customer=710
+2026-12-22 15:11:21.181 INFO  [req-51554] POST /login 200 109ms
+2026-12-22 15:11:48.203 INFO  [req-39548] GET /customers/613/addresses 200 18ms
+2026-12-22 15:14:56.835 INFO  [req-38771] PUT /customers/541/address 200 33ms
+2026-12-22 15:15:02.469 INFO  [req-76042] PUT /customers/874/address 200 35ms
+2026-12-22 15:16:45.061 INFO  [req-53410] POST /login 200 161ms
+2026-12-22 15:17:45.356 INFO  [req-36963] POST /login 200 138ms
+2026-12-22 15:18:34.922 INFO  [req-46342] PUT /customers/884/address 200 37ms
+2026-12-22 15:19:45.553 INFO  [req-28748] GET /customers/884 200 12ms
+2026-12-22 15:19:51.714 INFO  [req-69813] GET /customers/181 200 17ms
+2026-12-22 15:19:52.550 INFO  [req-77251] PUT /customers/472/address 200 43ms
+2026-12-22 15:21:45.023 INFO  [req-12012] GET /customers/590/addresses 200 14ms
+2026-12-22 15:21:50.500 INFO  [req-15913] GET /customers/196 200 12ms
+2026-12-22 15:21:55.556 INFO  [req-78466] PUT /customers/584/address 200 38ms
+2026-12-22 15:21:59.602 INFO  [req-65889] GET /customers/951 200 18ms
+2026-12-22 15:22:10.552 INFO  [req-31218] GET /customers/228 200 15ms
+2026-12-22 15:22:50.856 INFO  [req-36139] GET /customers/970 200 14ms
+2026-12-22 15:25:13.349 INFO  [req-37169] GET /customers/887/addresses 200 20ms
+2026-12-22 15:25:55.156 INFO  [req-61905] POST /login 200 157ms
+2026-12-22 15:26:26.871 INFO  [req-38009] GET /customers/670/addresses 200 20ms
+2026-12-22 15:27:21.145 INFO  [req-95689] GET /customers/664/addresses 200 17ms
+2026-12-22 15:27:26.390 INFO  [req-17587] GET /customers/370 200 15ms
+2026-12-22 15:28:07.721 INFO  [req-91426] GET /customers/116/addresses 200 21ms
+2026-12-22 15:28:31.085 INFO  [req-82212] GET /customers/151/addresses 200 18ms
+2026-12-22 15:29:03.695 INFO  [req-32884] GET /customers/605 200 15ms
+2026-12-22 15:29:09.970 INFO  [req-51448] GET /customers/437/addresses 200 23ms
+2026-12-22 15:30:38.465 INFO  [req-44199] PUT /customers/272/address 200 34ms
+2026-12-22 15:31:07.349 INFO  [req-97085] PUT /customers/805/address 200 30ms
+2026-12-22 15:31:32.631 INFO  [req-30983] PUT /customers/512/address 200 32ms
+2026-12-22 15:31:48.922 INFO  [req-78396] GET /customers/881 200 18ms
+2026-12-22 15:32:19.428 INFO  [req-77770] PUT /customers/111/address 200 39ms
+2026-12-22 15:35:28.265 INFO  [session] dọn 109 phiên hết hạn
+2026-12-22 15:36:08.218 INFO  [req-63361] PUT /customers/918/address 200 35ms
+2026-12-22 15:37:47.882 INFO  [req-83492] POST /login 200 139ms
+2026-12-22 15:39:24.452 INFO  [req-92068] PUT /customers/513/address 200 44ms
+2026-12-22 15:42:59.944 INFO  [req-52387] PUT /customers/871/address 200 29ms
+2026-12-22 15:43:47.340 INFO  [req-34144] PUT /customers/360/address 200 32ms
+2026-12-22 15:45:55.471 WARN  [login] sai mật khẩu, customer=229
+2026-12-22 15:46:11.339 INFO  [req-15906] PUT /customers/170/address 200 34ms
+2026-12-22 15:46:20.139 INFO  [req-83351] GET /customers/779/addresses 200 20ms
+2026-12-22 15:47:14.856 INFO  [req-63520] GET /customers/265/addresses 200 21ms
+2026-12-22 15:47:26.509 INFO  [req-42450] GET /customers/209 200 16ms
+2026-12-22 15:47:55.391 INFO  [req-49814] GET /customers/216 200 13ms
+2026-12-22 15:50:32.569 INFO  [req-32339] GET /customers/981 200 15ms
+2026-12-22 15:50:45.379 INFO  [req-98639] GET /customers/845/addresses 200 20ms
+2026-12-22 15:51:10.462 INFO  [req-26666] PUT /customers/584/address 200 39ms
+2026-12-22 15:51:51.874 INFO  [req-66445] GET /customers/421 200 13ms
+2026-12-22 15:52:07.222 INFO  [req-17290] PUT /customers/974/address 200 29ms
+2026-12-22 15:52:08.704 INFO  [req-23878] GET /customers/687 200 16ms
+2026-12-22 15:52:09.880 INFO  [req-84211] GET /customers/431 200 12ms
+2026-12-22 15:53:10.993 INFO  [req-82327] PUT /customers/629/address 200 38ms
+2026-12-22 15:54:28.628 INFO  [req-80791] PUT /customers/432/address 200 30ms
+2026-12-22 15:56:04.067 INFO  [req-12368] GET /customers/838 200 13ms
+2026-12-22 15:56:35.652 INFO  [req-51608] GET /customers/590/addresses 200 22ms
+2026-12-22 15:56:40.370 INFO  [req-83276] GET /customers/147 200 17ms
+2026-12-22 15:57:03.598 INFO  [req-52571] PUT /customers/797/address 200 41ms
+2026-12-22 15:59:03.781 INFO  [req-15297] PUT /customers/444/address 200 40ms
+2026-12-22 16:00:15.912 INFO  [req-11362] POST /login 200 97ms
+2026-12-22 16:03:44.235 INFO  [req-23936] GET /customers/733 200 14ms
+2026-12-22 16:07:34.903 INFO  [req-16526] PUT /customers/881/address 200 36ms
+2026-12-22 16:08:33.574 INFO  [req-26523] GET /customers/763 200 17ms
+2026-12-22 16:08:42.221 INFO  [req-64080] GET /customers/591/addresses 200 14ms
+2026-12-22 16:10:25.962 INFO  [req-99274] PUT /customers/830/address 200 27ms
+2026-12-22 16:11:28.605 INFO  [req-68536] GET /customers/745 200 18ms
+2026-12-22 16:11:57.293 INFO  [req-71616] GET /customers/494 200 11ms
+2026-12-22 16:12:21.238 INFO  [req-85812] GET /customers/664/addresses 200 19ms
+2026-12-22 16:12:38.580 INFO  [req-93570] GET /customers/684 200 14ms
+2026-12-22 16:14:38.378 INFO  [req-68123] PUT /customers/606/address 200 30ms
+2026-12-22 16:15:39.147 INFO  [req-46680] GET /customers/618 200 16ms
+2026-12-22 16:16:02.900 INFO  [req-90677] PUT /customers/775/address 200 43ms
+2026-12-22 16:17:04.936 INFO  [req-89178] PUT /customers/848/address 200 31ms
+2026-12-22 16:18:59.077 INFO  [req-25932] GET /customers/998/addresses 200 14ms
+2026-12-22 16:20:57.179 INFO  [req-75271] GET /customers/647 200 15ms
+2026-12-22 16:21:11.536 INFO  [req-88957] PUT /customers/598/address 200 31ms version=2
+2026-12-22 16:21:17.029 INFO  [req-78582] GET /customers/598 200 13ms version=1
+2026-12-22 16:21:51.957 INFO  [req-50217] GET /customers/598 200 15ms version=1
+2026-12-22 16:22:03.023 INFO  [req-26723] POST /login 200 155ms
+2026-12-22 16:24:46.949 INFO  [req-27362] GET /customers/838 200 15ms
+2026-12-22 16:27:23.765 INFO  [req-17018] GET /customers/672 200 14ms
+2026-12-22 16:27:36.617 INFO  [req-77765] GET /customers/103 200 15ms
+2026-12-22 16:28:11.788 INFO  [req-68494] GET /customers/598 200 13ms version=2
+2026-12-22 16:30:53.569 INFO  [req-33422] GET /customers/657 200 14ms
+2026-12-22 16:31:00.890 INFO  [req-59132] GET /customers/212/addresses 200 17ms
+2026-12-22 16:32:20.287 INFO  [req-99460] PUT /customers/710/address 200 30ms
+2026-12-22 16:32:28.073 INFO  [req-91736] PUT /customers/520/address 200 39ms
+2026-12-22 16:33:04.534 INFO  [req-72037] GET /customers/754 200 16ms
+2026-12-22 16:33:12.789 INFO  [req-66750] GET /customers/306/addresses 200 14ms
+2026-12-22 16:33:19.701 INFO  [req-78897] GET /customers/294/addresses 200 16ms
+2026-12-22 16:34:20.487 INFO  [req-33928] GET /customers/604 200 15ms
+2026-12-22 16:34:53.681 INFO  [req-25948] GET /customers/718/addresses 200 15ms
+2026-12-22 16:36:45.055 INFO  [req-30845] POST /login 200 136ms
+2026-12-22 16:36:48.652 INFO  [req-20592] PUT /customers/542/address 200 30ms
+2026-12-22 16:37:03.651 INFO  [req-92688] GET /customers/521 200 17ms
+2026-12-22 16:37:37.207 INFO  [req-76805] PUT /customers/412/address 200 43ms
+2026-12-22 16:37:40.344 INFO  [req-13823] PUT /customers/704/address 200 37ms
+2026-12-22 16:39:18.563 INFO  [req-43090] PUT /customers/764/address 200 31ms version=2
+2026-12-22 16:39:24.242 INFO  [req-86951] GET /customers/764 200 15ms version=1
+2026-12-22 16:39:45.109 INFO  [req-73230] PUT /customers/269/address 200 31ms version=2
+2026-12-22 16:39:51.756 INFO  [req-61140] GET /customers/269 200 16ms version=1
+2026-12-22 16:39:58.440 INFO  [req-33174] GET /customers/764 200 10ms version=1
+2026-12-22 16:40:00.188 INFO  [req-46247] PUT /customers/351/address 200 31ms version=2
+2026-12-22 16:40:06.674 INFO  [req-82112] GET /customers/351 200 13ms version=1
+2026-12-22 16:40:25.893 INFO  [req-17704] GET /customers/269 200 13ms version=1
+2026-12-22 16:40:32.341 INFO  [req-43957] GET /customers/774 200 13ms
+2026-12-22 16:40:40.611 INFO  [req-67311] GET /customers/351 200 11ms version=1
+2026-12-22 16:40:45.767 INFO  [req-42541] GET /customers/533/addresses 200 18ms
+2026-12-22 16:41:57.566 INFO  [req-15870] GET /customers/245/addresses 200 18ms
+2026-12-22 16:42:23.868 INFO  [req-44705] POST /login 200 110ms
+2026-12-22 16:42:36.996 INFO  [req-14496] GET /customers/875 200 13ms
+2026-12-22 16:44:32.806 INFO  [req-78562] GET /customers/240 200 13ms
+2026-12-22 16:45:37.250 INFO  [req-80577] GET /customers/255/addresses 200 23ms
+2026-12-22 16:46:11.406 INFO  [req-68925] GET /customers/847 200 13ms
+2026-12-22 16:46:14.186 INFO  [req-81684] GET /customers/842 200 11ms
+2026-12-22 16:46:18.049 INFO  [req-60672] GET /customers/764 200 13ms version=2
+2026-12-22 16:46:45.733 INFO  [req-72729] GET /customers/269 200 13ms version=2
+2026-12-22 16:46:47.240 INFO  [req-73869] GET /customers/543 200 16ms
+2026-12-22 16:47:00.445 INFO  [req-90834] GET /customers/351 200 13ms version=2
+2026-12-22 16:47:51.929 INFO  [req-57840] GET /customers/303/addresses 200 15ms
+2026-12-22 16:48:16.786 INFO  [req-24343] GET /customers/976 200 16ms
+2026-12-22 16:48:20.529 INFO  [req-40292] GET /customers/620/addresses 200 15ms
+2026-12-22 16:48:50.487 INFO  [req-36813] PUT /customers/780/address 200 38ms
+2026-12-22 16:50:27.159 INFO  [req-83263] PUT /customers/949/address 200 27ms
+2026-12-22 16:51:39.084 INFO  [req-69862] POST /login 200 108ms
+2026-12-22 16:52:10.263 INFO  [req-63419] GET /customers/586/addresses 200 14ms
+2026-12-22 16:52:17.778 INFO  [req-71345] GET /customers/942 200 17ms
+2026-12-22 16:52:19.496 INFO  [req-67068] GET /customers/826 200 15ms
+2026-12-22 16:54:00.900 INFO  [req-94755] GET /customers/657 200 12ms
+2026-12-22 16:57:10.781 INFO  [req-23887] GET /customers/735/addresses 200 19ms
+2026-12-22 16:57:13.365 INFO  [session] dọn 493 phiên hết hạn
+2026-12-22 16:57:28.580 INFO  [req-87903] GET /customers/281 200 12ms
+2026-12-22 16:59:50.561 INFO  [req-48376] PUT /customers/643/address 200 42ms
+2026-12-22 17:00:31.938 INFO  [req-72077] PUT /customers/322/address 200 31ms version=2
+2026-12-22 17:00:37.450 INFO  [req-21231] GET /customers/322 200 9ms version=1
+2026-12-22 17:01:11.376 INFO  [req-15250] GET /customers/322 200 14ms version=1
+2026-12-22 17:05:13.115 INFO  [req-55816] GET /customers/744 200 12ms
+2026-12-22 17:05:42.305 INFO  [req-26334] PUT /customers/292/address 200 31ms version=2
+2026-12-22 17:05:48.948 INFO  [req-43829] GET /customers/292 200 15ms version=1
+2026-12-22 17:06:18.444 INFO  [req-17339] GET /customers/185 200 17ms
+2026-12-22 17:06:22.785 INFO  [req-81805] GET /customers/292 200 14ms version=1
+2026-12-22 17:07:31.583 INFO  [req-53599] GET /customers/322 200 13ms version=2
+2026-12-22 17:07:47.721 INFO  [req-61318] PUT /customers/978/address 200 31ms version=2
+2026-12-22 17:07:53.910 INFO  [req-86757] GET /customers/978 200 10ms version=1
+2026-12-22 17:08:00.611 WARN  [login] sai mật khẩu, customer=278
+2026-12-22 17:08:12.309 INFO  [req-41285] GET /customers/455 200 11ms
+2026-12-22 17:08:27.040 INFO  [req-96111] GET /customers/978 200 11ms version=1
+2026-12-22 17:08:52.806 INFO  [req-36356] GET /customers/760 200 16ms
+2026-12-22 17:08:55.589 INFO  [req-75842] PUT /customers/830/address 200 27ms
+2026-12-22 17:08:57.796 INFO  [req-15421] GET /customers/704/addresses 200 16ms
+2026-12-22 17:09:05.923 INFO  [req-17633] PUT /customers/520/address 200 40ms
+2026-12-22 17:09:07.516 INFO  [req-54257] PUT /customers/543/address 200 38ms
+2026-12-22 17:09:52.492 INFO  [req-83095] GET /customers/730 200 18ms
+2026-12-22 17:12:09.974 INFO  [req-59584] GET /customers/594 200 17ms
+2026-12-22 17:12:25.207 INFO  [req-10148] PUT /customers/305/address 200 35ms
+2026-12-22 17:12:30.772 INFO  [req-83567] GET /customers/969/addresses 200 19ms
+2026-12-22 17:12:37.262 INFO  [req-68545] GET /customers/608/addresses 200 18ms
+2026-12-22 17:12:42.111 INFO  [req-17685] GET /customers/292 200 13ms version=2
+2026-12-22 17:13:51.377 INFO  [req-41514] GET /customers/881/addresses 200 18ms
+2026-12-22 17:14:47.201 INFO  [req-32046] GET /customers/978 200 13ms version=2
+2026-12-22 17:14:55.706 INFO  [req-83978] GET /customers/801 200 14ms
+2026-12-22 17:15:51.732 INFO  [req-41261] GET /customers/138 200 15ms
+2026-12-22 17:16:14.571 INFO  [req-41357] GET /customers/114 200 13ms
+2026-12-22 17:16:21.577 INFO  [req-45458] GET /customers/637/addresses 200 17ms
+2026-12-22 17:17:20.237 INFO  [req-32714] PUT /customers/938/address 200 29ms
+2026-12-22 17:19:01.170 INFO  [req-41468] GET /customers/664/addresses 200 19ms
+2026-12-22 17:19:55.759 INFO  [req-38448] GET /customers/899 200 12ms
+2026-12-22 17:20:26.941 INFO  [req-58806] GET /customers/478 200 17ms
+2026-12-22 17:20:58.293 INFO  [req-92450] PUT /customers/371/address 200 28ms
+2026-12-22 17:21:05.804 INFO  [req-87624] GET /customers/946/addresses 200 20ms
+2026-12-22 17:21:45.289 INFO  [session] dọn 786 phiên hết hạn
+2026-12-22 17:22:07.840 INFO  [req-27379] PUT /customers/576/address 200 37ms
+2026-12-22 17:22:58.260 INFO  [req-66030] PUT /customers/902/address 200 38ms
+2026-12-22 17:24:09.422 INFO  [req-51196] GET /customers/411/addresses 200 17ms
+2026-12-22 17:24:55.538 INFO  [req-78113] GET /customers/845/addresses 200 23ms
+2026-12-22 17:25:06.781 INFO  [req-86587] GET /customers/124/addresses 200 18ms
+2026-12-22 17:27:12.976 INFO  [req-48169] GET /customers/181/addresses 200 15ms
+2026-12-22 17:27:56.735 INFO  [req-13411] PUT /customers/389/address 200 35ms
+2026-12-22 17:28:10.677 INFO  [req-79669] GET /customers/244 200 16ms
+2026-12-22 17:28:31.380 INFO  [req-87917] GET /customers/890/addresses 200 16ms
+2026-12-22 17:29:49.474 INFO  [req-30304] PUT /customers/777/address 200 27ms
+2026-12-22 17:29:53.260 INFO  [req-12684] GET /customers/510 200 14ms
+2026-12-22 17:30:24.111 INFO  [req-39676] GET /customers/766 200 15ms
+2026-12-22 17:32:14.398 INFO  [req-67771] PUT /customers/727/address 200 31ms version=2
+2026-12-22 17:32:16.474 INFO  [req-10273] GET /customers/935/addresses 200 22ms
+2026-12-22 17:32:20.414 INFO  [req-80771] GET /customers/727 200 11ms version=1
+2026-12-22 17:32:54.316 INFO  [req-60383] GET /customers/727 200 15ms version=1
+2026-12-22 17:34:25.204 INFO  [req-80124] PUT /customers/861/address 200 28ms
+2026-12-22 17:36:00.020 INFO  [req-30418] PUT /customers/427/address 200 27ms
+2026-12-22 17:36:54.034 INFO  [req-74534] GET /customers/206 200 14ms
+2026-12-22 17:38:02.108 INFO  [req-78147] GET /customers/894/addresses 200 17ms
+2026-12-22 17:38:29.125 INFO  [req-59231] GET /customers/609 200 15ms
+2026-12-22 17:38:54.684 INFO  [req-66958] GET /customers/281/addresses 200 21ms
+2026-12-22 17:39:14.522 INFO  [req-47028] GET /customers/727 200 13ms version=2
+2026-12-22 17:39:23.110 INFO  [req-94042] GET /customers/974/addresses 200 23ms
+2026-12-22 17:39:44.482 INFO  [req-44895] PUT /customers/505/address 200 32ms
+2026-12-22 17:40:50.039 INFO  [req-29382] GET /customers/739/addresses 200 15ms
+2026-12-22 17:41:02.957 INFO  [req-93070] GET /customers/469 200 17ms
+2026-12-22 17:42:11.584 INFO  [req-58383] GET /customers/759 200 14ms
+2026-12-22 17:42:12.453 INFO  [req-64495] GET /customers/662/addresses 200 22ms
+2026-12-22 17:42:27.472 INFO  [req-60095] GET /customers/749 200 13ms
+2026-12-22 17:44:47.980 INFO  [req-90496] GET /customers/573 200 18ms
+2026-12-22 17:44:48.297 INFO  [req-41781] GET /customers/833/addresses 200 23ms
+2026-12-22 17:46:17.869 INFO  [req-56527] PUT /customers/112/address 200 33ms
+2026-12-22 17:46:24.326 INFO  [req-73513] GET /customers/304/addresses 200 20ms
+2026-12-22 17:47:33.134 INFO  [req-93518] GET /customers/378/addresses 200 23ms
+2026-12-22 17:48:53.803 INFO  [req-18309] PUT /customers/234/address 200 38ms
+2026-12-22 17:49:03.310 INFO  [req-32455] GET /customers/976 200 13ms
+2026-12-22 17:52:35.547 INFO  [req-94486] GET /customers/869 200 13ms
+2026-12-22 17:53:35.605 INFO  [req-17949] GET /customers/483/addresses 200 22ms
+2026-12-22 17:53:35.796 INFO  [req-59697] GET /customers/603 200 17ms
+2026-12-22 17:53:49.782 INFO  [req-51688] GET /customers/523 200 18ms
+2026-12-22 17:54:45.021 INFO  [req-17443] GET /customers/952 200 15ms
+2026-12-22 17:55:02.237 INFO  [req-11918] PUT /customers/168/address 200 43ms
+2026-12-22 17:55:10.534 INFO  [req-35910] GET /customers/168 200 17ms
+2026-12-22 17:56:28.360 INFO  [req-58278] GET /customers/226/addresses 200 19ms
+2026-12-22 17:57:09.303 INFO  [req-98711] PUT /customers/638/address 200 31ms version=2
+2026-12-22 17:57:15.778 INFO  [req-55284] GET /customers/638 200 13ms version=1
+2026-12-22 17:57:21.504 INFO  [req-30778] GET /customers/496/addresses 200 19ms
+2026-12-22 17:57:23.239 INFO  [req-85562] PUT /customers/874/address 200 36ms
+2026-12-22 17:57:49.207 INFO  [req-30177] GET /customers/638 200 13ms version=1
+2026-12-22 17:59:37.929 INFO  [req-25742] PUT /customers/856/address 200 33ms
+2026-12-22 18:00:03.764 INFO  [req-11356] PUT /customers/143/address 200 31ms version=2
+2026-12-22 18:00:09.472 INFO  [req-47055] GET /customers/143 200 11ms version=1
+2026-12-22 18:00:09.766 INFO  [req-24876] GET /customers/918/addresses 200 16ms
+2026-12-22 18:00:23.571 INFO  [req-74313] PUT /customers/358/address 200 31ms version=2
+2026-12-22 18:00:29.565 INFO  [req-98010] GET /customers/358 200 13ms version=1
+2026-12-22 18:00:43.781 INFO  [req-56530] GET /customers/143 200 11ms version=1
+2026-12-22 18:01:03.573 INFO  [req-67618] GET /customers/358 200 15ms version=1
+2026-12-22 18:04:09.539 INFO  [req-68164] GET /customers/638 200 13ms version=2
+2026-12-22 18:04:31.309 INFO  [req-41650] POST /login 200 150ms
+2026-12-22 18:05:12.509 INFO  [req-82910] GET /customers/750 200 17ms
+2026-12-22 18:05:26.474 INFO  [req-76368] PUT /customers/167/address 200 36ms
+2026-12-22 18:06:14.226 INFO  [req-49184] POST /login 200 106ms
+2026-12-22 18:06:39.333 INFO  [req-73699] GET /customers/703/addresses 200 15ms
+2026-12-22 18:06:43.215 INFO  [req-84838] GET /customers/887 200 13ms
+2026-12-22 18:07:03.598 INFO  [req-48913] GET /customers/143 200 13ms version=2
+2026-12-22 18:07:23.343 INFO  [req-19141] GET /customers/358 200 13ms version=2
+2026-12-22 18:07:36.502 INFO  [req-14716] PUT /customers/328/address 200 37ms
+2026-12-22 18:08:11.159 INFO  [req-25604] GET /customers/929/addresses 200 18ms
+2026-12-22 18:08:23.982 INFO  [req-67353] GET /customers/716/addresses 200 20ms
+2026-12-22 18:08:50.328 INFO  [req-25353] PUT /customers/691/address 200 42ms
+2026-12-22 18:09:00.965 INFO  [req-47983] POST /login 200 127ms
+2026-12-22 18:09:04.190 INFO  [session] dọn 153 phiên hết hạn
+2026-12-22 18:09:18.635 INFO  [req-43427] PUT /customers/884/address 200 31ms version=2
+2026-12-22 18:09:24.928 INFO  [req-62814] GET /customers/884 200 11ms version=1
+2026-12-22 18:09:58.153 INFO  [req-35468] GET /customers/884 200 10ms version=1
+2026-12-22 18:10:20.165 INFO  [req-23510] GET /customers/377/addresses 200 17ms
+2026-12-22 18:10:33.154 INFO  [req-17781] PUT /customers/319/address 200 31ms version=2
+2026-12-22 18:10:39.753 INFO  [req-78292] GET /customers/319 200 10ms version=1
+2026-12-22 18:11:13.679 INFO  [req-76750] GET /customers/319 200 14ms version=1
+2026-12-22 18:11:28.831 INFO  [req-76693] PUT /customers/140/address 200 30ms
+2026-12-22 18:12:15.919 INFO  [req-26944] GET /customers/173/addresses 200 19ms
+2026-12-22 18:12:19.301 INFO  [req-96131] GET /customers/441/addresses 200 17ms
+2026-12-22 18:12:53.361 INFO  [req-59653] PUT /customers/724/address 200 31ms version=2
+2026-12-22 18:12:59.724 INFO  [req-21044] GET /customers/724 200 16ms version=1
+2026-12-22 18:13:33.475 INFO  [req-59034] GET /customers/724 200 16ms version=1
+2026-12-22 18:14:05.398 INFO  [req-13651] GET /customers/773 200 11ms
+2026-12-22 18:16:18.881 INFO  [req-66520] GET /customers/884 200 13ms version=2
+2026-12-22 18:16:32.662 INFO  [req-15971] PUT /customers/861/address 200 32ms
+2026-12-22 18:16:35.227 INFO  [req-92497] GET /customers/419 200 15ms
+2026-12-22 18:17:24.282 INFO  [req-51779] GET /customers/283 200 15ms
+2026-12-22 18:17:33.242 INFO  [req-35739] GET /customers/319 200 13ms version=2
+2026-12-22 18:18:30.379 INFO  [req-38840] GET /customers/579 200 12ms
+2026-12-22 18:18:45.672 INFO  [req-49169] GET /customers/438 200 12ms
+2026-12-22 18:18:51.701 INFO  [req-35537] PUT /customers/949/address 200 37ms
+2026-12-22 18:19:53.211 INFO  [req-77495] GET /customers/724 200 13ms version=2
+2026-12-22 18:20:33.243 INFO  [req-46735] GET /customers/852 200 14ms
+2026-12-22 18:22:24.211 INFO  [session] dọn 881 phiên hết hạn
+2026-12-22 18:23:00.801 INFO  [req-89737] PUT /customers/153/address 200 33ms
+2026-12-22 18:23:33.909 INFO  [req-89888] GET /customers/261 200 16ms
+2026-12-22 18:23:50.401 INFO  [req-67421] GET /customers/377/addresses 200 17ms
+2026-12-22 18:23:54.464 INFO  [req-67890] PUT /customers/704/address 200 29ms
+2026-12-22 18:25:08.678 INFO  [req-93125] GET /customers/891/addresses 200 17ms
+2026-12-22 18:25:52.629 INFO  [req-94367] GET /customers/768 200 18ms
+2026-12-22 18:26:20.883 INFO  [req-34452] GET /customers/347 200 15ms
+2026-12-22 18:27:07.034 INFO  [req-94599] GET /customers/762/addresses 200 17ms
+2026-12-22 18:27:07.157 INFO  [req-39826] PUT /customers/217/address 200 42ms
+2026-12-22 18:27:11.607 INFO  [req-58278] GET /customers/822 200 14ms
+2026-12-22 18:27:16.751 INFO  [req-93553] GET /customers/390 200 14ms
+2026-12-22 18:27:21.462 INFO  [req-67270] GET /customers/776 200 13ms
+2026-12-22 18:27:46.922 INFO  [req-38922] GET /customers/682 200 13ms
+2026-12-22 18:29:51.181 INFO  [req-75211] GET /customers/900/addresses 200 23ms
+2026-12-22 18:30:21.161 INFO  [req-33311] PUT /customers/810/address 200 30ms
+2026-12-22 18:30:32.733 INFO  [req-37168] GET /customers/283 200 11ms
+2026-12-22 18:31:02.801 INFO  [req-56893] GET /customers/284 200 11ms
+2026-12-22 18:31:18.502 INFO  [req-12560] GET /customers/876 200 12ms
+2026-12-22 18:32:45.817 INFO  [req-10986] GET /customers/332 200 14ms
+2026-12-22 18:33:14.223 INFO  [req-39449] GET /customers/147/addresses 200 19ms
+2026-12-22 18:33:44.471 INFO  [req-50801] PUT /customers/984/address 200 33ms
+2026-12-22 18:34:03.699 INFO  [req-90340] GET /customers/229 200 11ms
+2026-12-22 18:34:07.044 INFO  [session] dọn 822 phiên hết hạn
+2026-12-22 18:34:47.428 INFO  [req-85515] GET /customers/151/addresses 200 15ms
+2026-12-22 18:35:15.607 INFO  [req-12994] PUT /customers/172/address 200 43ms
+2026-12-22 18:35:20.445 INFO  [req-18739] GET /customers/992/addresses 200 18ms
+2026-12-22 18:35:54.391 INFO  [req-51040] PUT /customers/188/address 200 32ms
+2026-12-22 18:36:27.834 INFO  [req-89074] PUT /customers/285/address 200 27ms
+2026-12-22 18:38:18.569 INFO  [session] dọn 23 phiên hết hạn
+2026-12-22 18:41:10.851 INFO  [req-54724] GET /customers/909/addresses 200 17ms
+2026-12-22 18:43:06.484 INFO  [req-95575] GET /customers/126 200 12ms
+2026-12-22 18:43:14.471 INFO  [req-80819] PUT /customers/759/address 200 31ms version=2
+2026-12-22 18:43:20.429 INFO  [req-35015] GET /customers/759 200 11ms version=1
+2026-12-22 18:43:47.743 INFO  [req-68545] PUT /customers/583/address 200 31ms version=2
+2026-12-22 18:43:53.702 INFO  [req-14365] GET /customers/583 200 10ms version=1
+2026-12-22 18:43:54.193 INFO  [req-99087] GET /customers/759 200 11ms version=1
+2026-12-22 18:43:55.106 INFO  [req-25278] PUT /customers/626/address 200 32ms
+2026-12-22 18:44:27.404 INFO  [req-21337] GET /customers/583 200 15ms version=1
+2026-12-22 18:44:40.165 INFO  [req-56169] GET /customers/552/addresses 200 22ms
+2026-12-22 18:46:46.119 INFO  [req-29205] PUT /customers/699/address 200 31ms version=2
+2026-12-22 18:46:52.805 INFO  [req-71076] GET /customers/699 200 12ms version=1
+2026-12-22 18:47:26.023 INFO  [req-41941] GET /customers/699 200 15ms version=1
+2026-12-22 18:48:15.416 INFO  [req-16502] GET /customers/642 200 18ms
+2026-12-22 18:49:11.821 INFO  [req-59579] GET /customers/717 200 16ms
+2026-12-22 18:49:16.170 INFO  [req-69737] PUT /customers/491/address 200 33ms
+2026-12-22 18:49:33.485 INFO  [req-30575] GET /customers/631 200 13ms
+2026-12-22 18:50:14.720 INFO  [req-19082] GET /customers/759 200 13ms version=2
+2026-12-22 18:50:47.318 INFO  [req-13973] GET /customers/583 200 13ms version=2
+2026-12-22 18:51:37.819 INFO  [req-86454] GET /customers/677/addresses 200 17ms
+2026-12-22 18:52:59.750 INFO  [req-37620] PUT /customers/538/address 200 29ms
+2026-12-22 18:53:20.901 INFO  [req-86506] GET /customers/928 200 16ms
+2026-12-22 18:53:34.768 INFO  [req-88199] GET /customers/222/addresses 200 15ms
+2026-12-22 18:53:46.196 INFO  [req-85502] GET /customers/699 200 13ms version=2
+2026-12-22 18:53:54.479 INFO  [req-69472] PUT /customers/203/address 200 34ms
+2026-12-22 18:55:37.755 INFO  [req-95526] GET /customers/699 200 14ms
+2026-12-22 18:55:40.811 INFO  [req-87966] PUT /customers/973/address 200 31ms version=2
+2026-12-22 18:55:46.038 INFO  [req-59445] GET /customers/973 200 11ms version=1
+2026-12-22 18:56:20.328 INFO  [req-40419] GET /customers/973 200 9ms version=1
+2026-12-22 18:57:13.971 INFO  [req-81184] PUT /customers/951/address 200 32ms
+2026-12-22 18:58:15.469 INFO  [req-67474] GET /customers/557/addresses 200 22ms
+2026-12-22 18:58:15.746 INFO  [req-32301] GET /customers/858 200 15ms
+2026-12-22 18:58:54.387 INFO  [req-75504] GET /customers/457/addresses 200 19ms
+2026-12-22 18:58:56.485 WARN  [login] sai mật khẩu, customer=789
+2026-12-22 19:00:01.089 INFO  [req-91896] PUT /customers/415/address 200 29ms
+2026-12-22 19:00:15.443 INFO  [req-94979] PUT /customers/245/address 200 34ms
+2026-12-22 19:01:37.752 INFO  [session] dọn 518 phiên hết hạn
+2026-12-22 19:01:39.645 INFO  [req-36010] GET /customers/106 200 14ms
+2026-12-22 19:01:50.523 INFO  [req-86564] PUT /customers/375/address 200 36ms
+2026-12-22 19:01:53.867 INFO  [req-62439] GET /customers/209 200 18ms
+2026-12-22 19:02:14.880 INFO  [req-96705] PUT /customers/548/address 200 29ms
+2026-12-22 19:02:40.508 INFO  [req-64132] GET /customers/973 200 13ms version=2
+2026-12-22 19:02:44.141 INFO  [req-15194] PUT /customers/926/address 200 43ms
+2026-12-22 19:02:46.884 WARN  [login] sai mật khẩu, customer=526
+2026-12-22 19:03:05.404 INFO  [req-52981] GET /customers/967 200 12ms
+2026-12-22 19:03:32.697 INFO  [req-51035] GET /customers/783/addresses 200 18ms
+2026-12-22 19:03:58.918 INFO  [req-92582] GET /customers/168/addresses 200 23ms
+2026-12-22 19:04:16.376 INFO  [req-23152] PUT /customers/302/address 200 31ms version=2
+2026-12-22 19:04:22.702 INFO  [req-23726] GET /customers/302 200 13ms version=1
+2026-12-22 19:04:50.928 INFO  [req-25672] GET /customers/239 200 17ms
+2026-12-22 19:04:56.792 INFO  [req-86132] GET /customers/302 200 12ms version=1
+2026-12-22 19:06:23.731 INFO  [req-99321] PUT /customers/791/address 200 27ms
+2026-12-22 19:06:34.882 INFO  [req-15774] GET /customers/371 200 11ms
+2026-12-22 19:08:44.941 INFO  [req-20138] GET /customers/844/addresses 200 15ms
+2026-12-22 19:09:06.696 INFO  [req-63219] POST /login 200 109ms
+2026-12-22 19:11:16.320 INFO  [req-80650] GET /customers/302 200 13ms version=2
+2026-12-22 19:11:16.564 INFO  [req-67269] GET /customers/604 200 11ms
+2026-12-22 19:11:27.429 INFO  [req-61373] GET /customers/430 200 15ms
+2026-12-22 19:12:33.765 INFO  [session] dọn 402 phiên hết hạn
+2026-12-22 19:13:34.082 INFO  [req-75782] GET /customers/325 200 16ms
+2026-12-22 19:13:59.440 INFO  [req-87745] PUT /customers/980/address 200 35ms
+2026-12-22 19:15:15.009 INFO  [req-63245] GET /customers/520 200 15ms
+2026-12-22 19:15:57.870 INFO  [req-45703] GET /customers/448 200 13ms
+2026-12-22 19:16:11.119 INFO  [req-38319] PUT /customers/908/address 200 31ms version=2
+2026-12-22 19:16:17.810 INFO  [req-52727] GET /customers/908 200 11ms version=1
+2026-12-22 19:16:51.693 INFO  [req-52013] GET /customers/908 200 15ms version=1
+2026-12-22 19:17:49.575 INFO  [req-81936] PUT /customers/847/address 200 27ms
+2026-12-22 19:18:04.629 WARN  [login] sai mật khẩu, customer=115
+2026-12-22 19:18:46.618 INFO  [req-37964] GET /customers/563 200 18ms
+2026-12-22 19:18:58.720 INFO  [req-40554] GET /customers/298/addresses 200 15ms
+2026-12-22 19:20:02.044 INFO  [req-23479] POST /login 200 148ms
+2026-12-22 19:20:08.087 INFO  [req-97903] PUT /customers/338/address 200 37ms
+2026-12-22 19:21:39.224 INFO  [req-26359] GET /customers/990 200 11ms
+2026-12-22 19:21:54.799 INFO  [req-48978] GET /customers/504 200 15ms
+2026-12-22 19:23:03.577 INFO  [req-18723] PUT /customers/325/address 200 36ms
+2026-12-22 19:23:11.029 INFO  [req-41612] GET /customers/908 200 13ms version=2
+2026-12-22 19:23:23.089 INFO  [req-99029] GET /customers/695 200 14ms
+2026-12-22 19:24:06.381 INFO  [req-50317] GET /customers/534 200 17ms
+2026-12-22 19:25:07.748 INFO  [req-64288] GET /customers/871/addresses 200 23ms
+2026-12-22 19:25:12.943 INFO  [req-62816] PUT /customers/802/address 200 40ms
+2026-12-22 19:26:01.328 INFO  [req-13505] PUT /customers/795/address 200 38ms
+2026-12-22 19:27:20.225 INFO  [req-47111] GET /customers/260/addresses 200 20ms
+2026-12-22 19:27:21.412 INFO  [req-23077] GET /customers/769 200 14ms
+2026-12-22 19:27:25.494 INFO  [session] dọn 735 phiên hết hạn
+2026-12-22 19:28:15.456 INFO  [req-22619] GET /customers/239/addresses 200 17ms
+2026-12-22 19:28:34.534 INFO  [req-57589] PUT /customers/141/address 200 35ms
+2026-12-22 19:29:25.500 INFO  [req-11726] PUT /customers/419/address 200 32ms
+2026-12-22 19:30:33.082 INFO  [session] dọn 514 phiên hết hạn
+2026-12-22 19:30:43.291 INFO  [req-89770] PUT /customers/908/address 200 31ms version=2
+2026-12-22 19:30:49.539 INFO  [req-86814] GET /customers/908 200 15ms version=1
+2026-12-22 19:31:23.369 INFO  [req-87228] GET /customers/908 200 11ms version=1
+2026-12-22 19:31:37.860 INFO  [req-25547] PUT /customers/894/address 200 42ms
+2026-12-22 19:32:46.016 INFO  [req-28016] PUT /customers/692/address 200 35ms
+2026-12-22 19:33:19.021 INFO  [req-68465] GET /customers/744 200 15ms
+2026-12-22 19:34:48.460 INFO  [req-12318] GET /customers/751 200 18ms
+2026-12-22 19:35:05.619 INFO  [req-96666] PUT /customers/157/address 200 41ms
+2026-12-22 19:35:13.457 INFO  [req-96182] PUT /customers/270/address 200 27ms
+2026-12-22 19:36:01.020 INFO  [req-90770] GET /customers/952 200 13ms
+2026-12-22 19:37:28.881 INFO  [req-36368] GET /customers/941 200 14ms
+2026-12-22 19:37:29.438 INFO  [req-91391] PUT /customers/531/address 200 42ms
+2026-12-22 19:37:43.157 INFO  [req-20231] GET /customers/908 200 13ms version=2
+2026-12-22 19:40:02.378 INFO  [req-55309] POST /login 200 111ms
+2026-12-22 19:40:32.056 INFO  [req-39905] GET /customers/278/addresses 200 23ms
+2026-12-22 19:40:45.878 INFO  [req-35135] GET /customers/991 200 16ms
+2026-12-22 19:40:51.895 INFO  [req-93543] GET /customers/263 200 12ms
+2026-12-22 19:41:28.012 INFO  [req-37268] GET /customers/464 200 16ms
+2026-12-22 19:41:32.459 INFO  [req-74925] GET /customers/223 200 12ms
+2026-12-22 19:42:01.689 INFO  [req-40962] GET /customers/120 200 17ms
+2026-12-22 19:42:10.976 INFO  [req-51000] PUT /customers/902/address 200 32ms
+2026-12-22 19:43:34.020 INFO  [req-54801] GET /customers/781/addresses 200 19ms
+2026-12-22 19:44:21.248 INFO  [req-35096] GET /customers/698 200 11ms
+2026-12-22 19:46:57.020 INFO  [req-70616] PUT /customers/841/address 200 31ms
+2026-12-22 19:48:26.295 INFO  [req-59824] GET /customers/514/addresses 200 21ms
+2026-12-22 19:49:50.797 INFO  [session] dọn 872 phiên hết hạn
+2026-12-22 19:53:51.832 INFO  [session] dọn 883 phiên hết hạn
+2026-12-22 19:54:05.523 INFO  [req-38477] GET /customers/320/addresses 200 20ms
+2026-12-22 19:54:10.956 INFO  [req-68520] PUT /customers/413/address 200 39ms
+2026-12-22 19:55:22.584 INFO  [req-63739] GET /customers/858 200 13ms
+2026-12-22 19:55:25.564 INFO  [session] dọn 492 phiên hết hạn
+2026-12-22 19:55:55.968 INFO  [req-83197] GET /customers/102 200 17ms
+2026-12-22 19:56:30.707 INFO  [req-33206] GET /customers/177/addresses 200 20ms
+2026-12-22 19:56:36.497 INFO  [req-20663] GET /customers/354 200 13ms
+2026-12-22 19:57:52.624 INFO  [req-60020] POST /login 200 105ms
+2026-12-22 19:58:08.081 INFO  [req-46562] GET /customers/287/addresses 200 19ms
+2026-12-22 19:58:58.466 INFO  [req-28718] GET /customers/390/addresses 200 18ms
+2026-12-22 19:59:08.781 INFO  [req-73310] GET /customers/199 200 18ms
+2026-12-22 20:01:13.675 INFO  [req-77824] GET /customers/718/addresses 200 22ms
+2026-12-22 20:02:56.183 INFO  [req-45465] GET /customers/827 200 17ms
+2026-12-22 20:03:07.330 INFO  [req-63512] GET /customers/286 200 17ms
+2026-12-22 20:04:41.359 INFO  [req-14048] GET /customers/625/addresses 200 18ms
+2026-12-22 20:04:57.240 INFO  [req-82333] GET /customers/632 200 15ms
+2026-12-22 20:07:14.536 INFO  [req-18295] GET /customers/374/addresses 200 16ms
+2026-12-22 20:08:42.437 INFO  [req-41269] GET /customers/983/addresses 200 23ms
+2026-12-22 20:09:18.655 INFO  [req-93918] PUT /customers/148/address 200 29ms
+2026-12-22 20:09:40.988 INFO  [req-17363] GET /customers/329 200 17ms
+2026-12-22 20:10:10.083 INFO  [req-75383] GET /customers/886/addresses 200 22ms
+2026-12-22 20:10:15.225 INFO  [req-25837] GET /customers/693 200 17ms
+2026-12-22 20:11:23.878 INFO  [req-21548] GET /customers/469 200 12ms
+2026-12-22 20:11:59.627 INFO  [req-90983] PUT /customers/517/address 200 34ms
+2026-12-22 20:12:34.849 INFO  [req-15776] GET /customers/348 200 18ms
+2026-12-22 20:13:22.071 INFO  [session] dọn 32 phiên hết hạn
+2026-12-22 20:13:31.175 INFO  [req-83754] GET /customers/697/addresses 200 19ms
+2026-12-22 20:14:29.402 INFO  [req-28477] GET /customers/162 200 12ms
+2026-12-22 20:14:57.489 INFO  [req-40461] GET /customers/219 200 17ms
+2026-12-22 20:15:11.207 INFO  [req-50634] PUT /customers/925/address 200 31ms
+2026-12-22 20:15:32.826 INFO  [req-61553] PUT /customers/494/address 200 30ms
+2026-12-22 20:15:37.599 INFO  [req-58110] PUT /customers/776/address 200 36ms
+2026-12-22 20:17:01.604 INFO  [req-56570] PUT /customers/694/address 200 28ms
+2026-12-22 20:17:09.632 INFO  [req-63893] GET /customers/885 200 14ms
+2026-12-22 20:18:00.440 INFO  [req-78089] GET /customers/326 200 16ms
+2026-12-22 20:19:54.364 INFO  [req-82946] GET /customers/694 200 13ms
+2026-12-22 20:20:59.086 INFO  [session] dọn 301 phiên hết hạn
+2026-12-22 20:21:23.545 INFO  [req-46505] PUT /customers/735/address 200 43ms
+2026-12-22 20:21:55.904 INFO  [req-98446] PUT /customers/997/address 200 39ms
+2026-12-22 20:22:47.940 INFO  [req-68884] GET /customers/828/addresses 200 15ms
+2026-12-22 20:22:51.765 INFO  [req-30238] PUT /customers/809/address 200 36ms
+2026-12-22 20:24:13.454 INFO  [req-23136] GET /customers/676/addresses 200 17ms
+2026-12-22 20:24:27.917 INFO  [req-90987] PUT /customers/637/address 200 40ms
+2026-12-22 20:25:39.660 INFO  [req-28503] GET /customers/718 200 16ms
+2026-12-22 20:26:45.718 INFO  [req-48493] PUT /customers/608/address 200 34ms
+2026-12-22 20:26:55.786 WARN  [login] sai mật khẩu, customer=574
+2026-12-22 20:28:01.137 WARN  [login] sai mật khẩu, customer=771
+2026-12-22 20:28:29.506 INFO  [req-99915] GET /customers/424 200 17ms
+2026-12-22 20:29:34.940 INFO  [req-27894] GET /customers/417/addresses 200 19ms
+2026-12-22 20:29:41.616 INFO  [req-97894] GET /customers/700/addresses 200 15ms
+2026-12-22 20:30:00.884 INFO  [session] dọn 340 phiên hết hạn
+2026-12-22 20:30:03.252 INFO  [req-64501] PUT /customers/111/address 200 28ms
+2026-12-22 20:30:21.705 INFO  [req-99869] PUT /customers/543/address 200 34ms
+2026-12-22 20:32:40.421 INFO  [req-29455] PUT /customers/745/address 200 34ms
+2026-12-22 20:33:33.921 INFO  [req-88463] PUT /customers/845/address 200 44ms
+2026-12-22 20:35:43.271 INFO  [session] dọn 624 phiên hết hạn
+2026-12-22 20:36:01.888 INFO  [req-92188] POST /login 200 146ms
+2026-12-22 20:36:02.346 INFO  [req-26085] PUT /customers/231/address 200 35ms
+2026-12-22 20:36:02.726 INFO  [req-19188] GET /customers/480 200 18ms
+2026-12-22 20:37:26.978 INFO  [req-54009] PUT /customers/659/address 200 32ms
+2026-12-22 20:37:32.704 INFO  [req-28213] GET /customers/623/addresses 200 17ms
+2026-12-22 20:37:44.439 INFO  [req-70966] PUT /customers/445/address 200 39ms
+2026-12-22 20:38:30.658 INFO  [req-21505] PUT /customers/812/address 200 36ms
+2026-12-22 20:40:21.178 INFO  [req-62177] PUT /customers/804/address 200 28ms
+2026-12-22 20:41:34.746 WARN  [login] sai mật khẩu, customer=560
+2026-12-22 20:42:01.156 INFO  [req-49494] GET /customers/537/addresses 200 14ms
+2026-12-22 20:42:46.056 INFO  [req-31869] GET /customers/970/addresses 200 22ms
+2026-12-22 20:43:43.962 INFO  [req-28036] PUT /customers/951/address 200 26ms
+2026-12-22 20:44:32.809 INFO  [req-35755] PUT /customers/570/address 200 29ms
+2026-12-22 20:45:01.910 INFO  [req-38367] GET /customers/122/addresses 200 17ms
+2026-12-22 20:46:40.654 INFO  [session] dọn 142 phiên hết hạn
+2026-12-22 20:46:41.543 INFO  [req-19356] GET /customers/188/addresses 200 23ms
+2026-12-22 20:47:36.117 INFO  [req-39929] GET /customers/915 200 13ms
+2026-12-22 20:48:12.329 INFO  [req-94872] PUT /customers/727/address 200 29ms
+2026-12-22 20:48:39.774 INFO  [req-51676] GET /customers/623/addresses 200 15ms
+2026-12-22 20:48:44.562 INFO  [req-83449] POST /login 200 100ms
+2026-12-22 20:49:31.387 INFO  [req-39046] PUT /customers/467/address 200 43ms
+2026-12-22 20:49:46.606 INFO  [req-27056] POST /login 200 100ms
+2026-12-22 20:49:55.171 INFO  [req-12682] GET /customers/190 200 18ms
+2026-12-22 20:50:15.019 INFO  [req-57106] POST /login 200 146ms
+2026-12-22 20:50:18.623 INFO  [req-63809] GET /customers/425 200 12ms
+2026-12-22 20:50:31.717 INFO  [req-95344] GET /customers/577 200 11ms
+2026-12-22 20:53:16.048 INFO  [req-45778] GET /customers/137 200 16ms
+2026-12-22 20:54:14.759 INFO  [req-78959] GET /customers/827/addresses 200 21ms
+2026-12-22 20:57:43.878 INFO  [req-25649] PUT /customers/582/address 200 34ms
+2026-12-22 20:58:10.120 INFO  [req-53126] GET /customers/506/addresses 200 18ms
+2026-12-22 20:59:14.179 INFO  [req-48401] GET /customers/978 200 16ms
+2026-12-22 21:00:47.105 INFO  [session] dọn 125 phiên hết hạn
+2026-12-22 21:00:50.973 INFO  [req-33279] PUT /customers/262/address 200 30ms
+2026-12-22 21:01:02.347 INFO  [req-64940] GET /customers/580 200 16ms
+2026-12-22 21:01:24.414 INFO  [req-78229] PUT /customers/174/address 200 28ms
+2026-12-22 21:02:29.771 INFO  [req-38767] GET /customers/529/addresses 200 17ms
+2026-12-22 21:05:39.377 INFO  [req-69117] GET /customers/390/addresses 200 21ms
+2026-12-22 21:06:20.822 INFO  [req-97534] GET /customers/254/addresses 200 21ms
+2026-12-22 21:06:33.191 INFO  [req-33762] GET /customers/553/addresses 200 18ms
+2026-12-22 21:08:24.860 INFO  [req-86943] GET /customers/177/addresses 200 23ms
+2026-12-22 21:09:17.405 INFO  [req-87067] GET /customers/538 200 13ms
+2026-12-22 21:09:51.320 INFO  [req-27825] PUT /customers/686/address 200 36ms
+2026-12-22 21:12:21.844 INFO  [req-62248] PUT /customers/568/address 200 42ms
+2026-12-22 21:12:33.439 INFO  [req-85710] GET /customers/954 200 18ms
+2026-12-22 21:15:07.354 INFO  [req-99114] GET /customers/603 200 15ms
+2026-12-22 21:16:17.577 INFO  [req-93341] GET /customers/732 200 11ms
+2026-12-22 21:16:41.056 INFO  [req-41713] GET /customers/872/addresses 200 16ms
+2026-12-22 21:16:59.723 INFO  [req-39424] PUT /customers/328/address 200 29ms
+2026-12-22 21:19:36.049 INFO  [req-51495] GET /customers/861/addresses 200 19ms
+2026-12-22 21:19:46.247 INFO  [req-26211] GET /customers/746 200 16ms
+2026-12-22 21:21:47.281 INFO  [req-89423] POST /login 200 122ms
+2026-12-22 21:22:53.993 INFO  [req-56743] PUT /customers/955/address 200 41ms
+2026-12-22 21:23:06.842 INFO  [req-11126] PUT /customers/986/address 200 35ms
+2026-12-22 21:23:12.828 INFO  [req-27226] GET /customers/376/addresses 200 18ms
+2026-12-22 21:23:53.745 INFO  [req-54923] PUT /customers/511/address 200 42ms
+2026-12-22 21:24:12.092 INFO  [req-71706] PUT /customers/878/address 200 27ms
+2026-12-22 21:26:40.276 INFO  [req-51556] GET /customers/520/addresses 200 19ms
+2026-12-22 21:28:39.901 INFO  [req-51340] GET /customers/890 200 13ms
+2026-12-22 21:32:02.429 INFO  [req-11657] PUT /customers/954/address 200 43ms
+2026-12-22 21:32:52.412 INFO  [req-87128] PUT /customers/685/address 200 33ms
+2026-12-22 21:35:03.248 INFO  [req-90655] GET /customers/812 200 16ms
+2026-12-22 21:35:22.082 INFO  [req-81202] GET /customers/632 200 16ms
+2026-12-22 21:35:23.406 INFO  [req-20953] GET /customers/709 200 12ms
+2026-12-22 21:36:18.685 INFO  [req-54987] GET /customers/330/addresses 200 20ms
+2026-12-22 21:36:47.718 INFO  [req-48875] GET /customers/130/addresses 200 18ms
+2026-12-22 21:37:14.579 INFO  [req-66665] PUT /customers/858/address 200 34ms
+2026-12-22 21:38:07.967 INFO  [req-82902] GET /customers/652/addresses 200 17ms
+2026-12-22 21:38:42.094 WARN  [login] sai mật khẩu, customer=859
+2026-12-22 21:40:07.691 INFO  [req-20867] GET /customers/149/addresses 200 19ms
+2026-12-22 21:40:31.272 INFO  [req-48393] GET /customers/173 200 13ms
+2026-12-22 21:40:59.829 INFO  [req-51393] PUT /customers/858/address 200 31ms
+2026-12-22 21:43:10.130 INFO  [req-60649] PUT /customers/456/address 200 41ms
+2026-12-22 21:43:59.896 INFO  [req-29728] PUT /customers/564/address 200 29ms
+2026-12-22 21:44:24.848 INFO  [req-37042] GET /customers/509/addresses 200 21ms
+2026-12-22 21:47:08.860 WARN  [login] sai mật khẩu, customer=629
+2026-12-22 21:47:54.677 INFO  [req-88929] GET /customers/413/addresses 200 23ms
+2026-12-22 21:48:57.594 INFO  [req-50741] GET /customers/928/addresses 200 17ms
+2026-12-22 21:49:55.501 INFO  [req-14578] GET /customers/290 200 18ms
+2026-12-22 21:50:26.607 INFO  [req-12240] GET /customers/573/addresses 200 22ms
+2026-12-22 21:52:22.581 INFO  [req-11699] GET /customers/470/addresses 200 14ms
+2026-12-22 21:54:46.121 INFO  [req-85238] GET /customers/667/addresses 200 19ms
+2026-12-22 21:56:46.339 INFO  [req-92027] GET /customers/168 200 18ms
+2026-12-22 21:58:17.209 INFO  [req-75654] PUT /customers/355/address 200 38ms
+2026-12-22 21:59:32.609 INFO  [req-70857] GET /customers/754 200 18ms
+2026-12-22 22:00:48.807 INFO  [req-60650] GET /customers/951 200 18ms
+2026-12-22 22:04:21.682 INFO  [req-27615] GET /customers/721 200 11ms
+2026-12-22 22:06:43.064 INFO  [req-49223] GET /customers/110/addresses 200 14ms
+2026-12-22 22:07:49.903 INFO  [req-43416] PUT /customers/149/address 200 43ms
+2026-12-22 22:09:04.543 INFO  [req-96723] GET /customers/458 200 15ms
+2026-12-22 22:09:05.156 INFO  [req-41831] PUT /customers/863/address 200 34ms
+2026-12-22 22:10:37.669 INFO  [req-15732] GET /customers/576/addresses 200 19ms
+2026-12-22 22:13:16.580 INFO  [req-38679] GET /customers/691 200 18ms
+2026-12-22 22:13:53.798 INFO  [req-92160] GET /customers/267/addresses 200 15ms
+2026-12-22 22:17:25.354 INFO  [req-84707] GET /customers/647 200 11ms
+2026-12-22 22:22:30.075 INFO  [req-70812] POST /login 200 139ms
+2026-12-22 22:22:41.938 INFO  [req-73861] GET /customers/251 200 16ms
+2026-12-22 22:23:59.517 INFO  [req-29068] PUT /customers/678/address 200 34ms
+2026-12-22 22:24:22.315 INFO  [req-92292] GET /customers/906 200 12ms
+2026-12-22 22:28:01.443 INFO  [req-88322] PUT /customers/240/address 200 30ms
+2026-12-22 22:28:54.307 INFO  [req-16938] GET /customers/888 200 14ms
+2026-12-22 22:31:12.552 INFO  [session] dọn 168 phiên hết hạn
+2026-12-22 22:40:59.193 INFO  [req-39891] GET /customers/308 200 15ms
+2026-12-22 22:43:47.701 INFO  [req-18676] PUT /customers/965/address 200 30ms
+2026-12-22 22:52:02.190 INFO  [req-93027] GET /customers/433/addresses 200 15ms
+2026-12-22 22:53:30.110 INFO  [req-97416] PUT /customers/579/address 200 26ms
+2026-12-22 22:53:35.569 INFO  [req-31840] GET /customers/972 200 11ms
+2026-12-22 22:53:42.055 INFO  [req-12937] GET /customers/669/addresses 200 21ms
+2026-12-22 22:58:28.135 INFO  [req-54788] POST /login 200 97ms
+2026-12-22 23:02:58.375 INFO  [session] dọn 236 phiên hết hạn
+2026-12-22 23:07:41.191 INFO  [req-26302] PUT /customers/793/address 200 35ms
+2026-12-22 23:08:33.570 INFO  [req-70613] GET /customers/143 200 15ms
+2026-12-22 23:08:47.143 INFO  [req-23409] GET /customers/839 200 13ms
+2026-12-22 23:14:31.022 INFO  [req-27647] GET /customers/536/addresses 200 21ms
+2026-12-22 23:25:22.568 INFO  [req-97325] PUT /customers/886/address 200 28ms
+2026-12-22 23:43:15.969 INFO  [req-18988] GET /customers/584 200 15ms
+2026-12-22 23:46:57.117 INFO  [req-59154] PUT /customers/895/address 200 34ms
+2026-12-22 23:53:11.098 INFO  [req-38200] GET /customers/673/addresses 200 18ms
+2026-12-22 23:56:10.129 INFO  [req-32320] GET /customers/575/addresses 200 23ms
+2026-12-22 23:56:11.449 INFO  [req-71340] GET /customers/563/addresses 200 15ms

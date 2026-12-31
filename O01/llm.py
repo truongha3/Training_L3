@@ -6,6 +6,7 @@ import signal
 import time
 
 MODEL = os.environ.get("LAB_MODEL", "sonnet")
+MAX_TURNS = 15  # baseline_long.py nâng lên cho cả hai bên vì dữ liệu dài
 
 
 def _error(status, message, t0, **extra):
@@ -16,7 +17,7 @@ def _error(status, message, t0, **extra):
 async def ask(prompt, system, schema, cwd, tools="", timeout=60):
     """tools="" là không có tool nào. Tool đọc file chỉ đọc được trong cwd vì phiên chạy ở chế độ dontAsk."""
     cmd = ["claude", "-p", prompt, "--model", MODEL, "--system-prompt", system, "--json-schema", json.dumps(schema),
-           "--output-format", "stream-json", "--verbose", "--max-turns", "15", "--tools", tools,
+           "--output-format", "stream-json", "--verbose", "--max-turns", str(MAX_TURNS), "--tools", tools,
            "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
            "--permission-mode", "dontAsk"]
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}

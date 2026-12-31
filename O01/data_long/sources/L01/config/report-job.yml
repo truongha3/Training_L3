@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    write.url: jdbc:mysql://db-main:3306/laptopshop
+    read.url: jdbc:mysql://db-replica:3306/laptopshop
+    hikari.maximum-pool-size: 20
+    hikari.connection-timeout: 5000
+    hikari.leak-detection-threshold: 0
+routing:
+  read-only-transactions: read
+report:
+  cron: "0 0 1 * * *"
+  zone: Asia/Ho_Chi_Minh
+  statuses: [PAID, SHIPPED, DONE]

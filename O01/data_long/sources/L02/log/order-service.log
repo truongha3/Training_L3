@@ -1,0 +1,1051 @@
+2026-12-22 00:11:05.794 INFO  [req-25273] GET /orders/94491 200 25ms
+2026-12-22 00:11:59.150 WARN  [cart-cleaner] bỏ qua giỏ 797: đã đặt hàng
+2026-12-22 00:12:00.774 INFO  [req-99222] GET /customers/443/orders 200 33ms
+2026-12-22 00:15:01.104 INFO  [req-23932] POST /orders 201 85ms
+2026-12-22 00:32:11.340 INFO  [req-14507] GET /orders/94311 200 37ms
+2026-12-22 00:33:10.323 INFO  [mail] gửi thư xác nhận đơn 94322 thành công ở lần 2
+2026-12-22 00:37:14.951 INFO  [req-89547] GET /orders/95713 200 25ms
+2026-12-22 00:38:48.704 INFO  [req-30045] POST /orders 201 79ms
+2026-12-22 00:42:51.353 INFO  [req-85674] POST /orders/95181/cancel 200 69ms
+2026-12-22 00:55:03.024 INFO  [req-57365] GET /orders/95180 200 35ms
+2026-12-22 01:01:42.475 INFO  [req-70375] GET /customers/909/orders 200 38ms
+2026-12-22 01:02:51.810 INFO  [req-12066] POST /orders 201 105ms
+2026-12-22 01:06:54.837 INFO  [req-45320] POST /orders 201 107ms
+2026-12-22 01:08:43.099 INFO  [req-46044] GET /orders/95314 200 28ms
+2026-12-22 01:21:47.776 INFO  [req-12044] GET /invoices/93270/export 200 256ms
+2026-12-22 01:31:43.892 INFO  [req-11582] POST /orders/93048/cancel 200 63ms
+2026-12-22 01:34:58.633 INFO  [req-16172] GET /customers/526/orders 200 50ms
+2026-12-22 01:40:03.759 INFO  [req-84338] GET /orders/94845 200 29ms
+2026-12-22 01:41:42.920 INFO  [req-23286] GET /orders/93056 200 35ms
+2026-12-22 01:55:27.368 INFO  [req-31192] POST /orders/95703/cancel 200 53ms
+2026-12-22 03:02:43.549 INFO  [req-87955] GET /orders/94464 200 24ms
+2026-12-22 03:05:24.592 INFO  [req-23698] POST /orders 201 127ms
+2026-12-22 03:12:19.895 INFO  [req-40392] POST /orders 201 122ms
+2026-12-22 03:18:25.013 INFO  [req-24681] POST /orders 201 104ms
+2026-12-22 03:19:28.710 INFO  [req-95286] GET /customers/625/orders 200 44ms
+2026-12-22 03:20:27.042 INFO  [req-70331] GET /customers/677/orders 200 35ms
+2026-12-22 03:22:43.570 INFO  [req-87490] GET /customers/764/orders 200 34ms
+2026-12-22 03:31:51.205 INFO  [req-90485] GET /customers/594/orders 200 41ms
+2026-12-22 03:37:46.060 WARN  [cart-cleaner] bỏ qua giỏ 724: đã đặt hàng
+2026-12-22 03:38:24.739 INFO  [req-90943] POST /orders 201 108ms
+2026-12-22 03:52:38.302 INFO  [req-66730] POST /orders 201 98ms
+2026-12-22 03:57:12.189 INFO  [req-83838] GET /customers/271/orders 200 51ms
+2026-12-22 03:58:53.724 INFO  [req-89033] GET /customers/643/orders 200 47ms
+2026-12-22 04:11:49.710 INFO  [req-32587] POST /orders 201 124ms
+2026-12-22 04:13:25.223 INFO  [req-70011] GET /customers/523/orders 200 48ms
+2026-12-22 04:15:26.080 INFO  [req-44851] GET /customers/935/orders 200 48ms
+2026-12-22 04:18:41.802 INFO  [req-81177] POST /orders 201 95ms
+2026-12-22 04:26:17.208 INFO  [req-19399] GET /orders/94458 200 33ms
+2026-12-22 04:28:38.673 INFO  [req-44616] POST /orders 201 78ms
+2026-12-22 04:28:53.549 INFO  [req-99154] GET /customers/394/orders 200 46ms
+2026-12-22 04:40:50.938 INFO  [req-15044] GET /customers/266/orders 200 40ms
+2026-12-22 04:46:49.342 INFO  [req-34353] POST /orders 201 126ms
+2026-12-22 04:48:43.613 INFO  [req-33498] POST /orders 201 94ms
+2026-12-22 05:03:13.745 INFO  [req-58974] GET /orders/95528 200 33ms
+2026-12-22 05:05:01.638 INFO  [req-61659] GET /customers/785/orders 200 48ms
+2026-12-22 05:12:21.019 INFO  [req-45387] POST /orders 201 92ms
+2026-12-22 05:12:48.152 INFO  [req-94479] GET /customers/824/orders 200 54ms
+2026-12-22 05:13:29.657 INFO  [req-39710] POST /orders 201 76ms
+2026-12-22 05:13:33.664 INFO  [req-99224] GET /orders/94866 200 27ms
+2026-12-22 05:17:03.980 INFO  [req-20069] POST /orders 201 117ms
+2026-12-22 05:22:04.781 INFO  [req-82846] POST /orders 201 103ms
+2026-12-22 05:50:10.408 INFO  [req-40688] GET /customers/545/orders 200 35ms
+2026-12-22 05:59:58.450 INFO  [req-25365] GET /customers/716/orders 200 50ms
+2026-12-22 06:06:04.620 INFO  [req-31665] POST /orders 201 96ms
+2026-12-22 06:06:40.128 INFO  [req-69036] POST /orders 201 95ms
+2026-12-22 06:08:18.925 INFO  [req-37825] GET /orders/95606 200 30ms
+2026-12-22 06:08:24.464 INFO  [req-21712] GET /orders/94364 200 36ms
+2026-12-22 06:11:51.215 INFO  [req-17207] POST /orders 201 78ms
+2026-12-22 06:16:13.461 INFO  [req-52583] POST /orders/95912/cancel 200 56ms
+2026-12-22 06:19:55.477 INFO  [req-43613] GET /customers/895/orders 200 55ms
+2026-12-22 06:22:45.362 INFO  [req-98734] POST /orders 201 115ms
+2026-12-22 06:25:03.083 INFO  [req-42878] POST /orders/95765/cancel 200 62ms
+2026-12-22 06:27:38.392 INFO  [req-88619] GET /customers/808/orders 200 51ms
+2026-12-22 06:27:51.649 INFO  [req-28844] GET /customers/850/orders 200 48ms
+2026-12-22 06:29:04.383 INFO  [req-52643] GET /orders/95880 200 25ms
+2026-12-22 06:30:07.190 INFO  [req-75006] POST /orders 201 89ms
+2026-12-22 06:34:43.443 INFO  [req-79721] POST /orders 201 109ms
+2026-12-22 06:34:55.811 INFO  [req-16544] POST /orders 201 125ms
+2026-12-22 06:39:25.079 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94841
+2026-12-22 06:43:49.193 INFO  [req-44177] POST /orders 201 94ms
+2026-12-22 06:45:19.403 INFO  [req-39317] POST /orders 201 111ms
+2026-12-22 06:50:00.058 INFO  [req-37289] GET /orders/93743 200 33ms
+2026-12-22 06:54:32.817 INFO  [req-57830] GET /orders/93640 200 37ms
+2026-12-22 07:01:47.861 INFO  [req-13610] POST /orders 201 128ms
+2026-12-22 07:07:41.308 INFO  [req-24238] GET /orders/95602 200 36ms
+2026-12-22 07:11:51.204 INFO  [req-36672] POST /orders 201 91ms
+2026-12-22 07:27:51.138 ERROR [mail] gửi thư xác nhận đơn 93458 thất bại, thử lại lần 1
+2026-12-22 07:28:45.315 INFO  [req-80664] GET /customers/791/orders 200 40ms
+2026-12-22 07:29:08.325 INFO  [req-92770] GET /orders/93108 200 24ms
+2026-12-22 07:29:12.024 INFO  [req-96906] POST /orders 201 103ms
+2026-12-22 07:31:19.276 INFO  [req-85737] GET /customers/747/orders 200 36ms
+2026-12-22 07:32:11.782 INFO  [req-54077] GET /customers/558/orders 200 49ms
+2026-12-22 07:32:56.742 INFO  [req-72530] GET /orders/95942 200 31ms
+2026-12-22 07:33:53.831 INFO  [req-33429] POST /orders 201 111ms
+2026-12-22 07:34:55.852 INFO  [req-49465] POST /orders 201 94ms
+2026-12-22 07:36:26.312 INFO  [req-39397] POST /orders/95352/cancel 200 66ms
+2026-12-22 07:36:32.261 INFO  [req-89055] POST /orders/94206/cancel 200 65ms
+2026-12-22 07:37:38.089 INFO  [req-55607] GET /orders/93398 200 23ms
+2026-12-22 07:38:01.691 INFO  [req-57244] POST /orders/95691/cancel 200 64ms
+2026-12-22 07:38:42.635 INFO  [req-41844] GET /customers/778/orders 200 50ms
+2026-12-22 07:40:50.291 INFO  [req-49269] POST /orders 201 110ms
+2026-12-22 07:40:57.744 INFO  [req-29489] GET /orders/95658 200 32ms
+2026-12-22 07:41:41.799 INFO  [req-93761] POST /orders 201 83ms
+2026-12-22 07:46:25.093 INFO  [req-74503] GET /orders/95083 200 28ms
+2026-12-22 07:51:31.844 INFO  [req-78518] GET /orders/94606 200 33ms
+2026-12-22 07:51:44.624 INFO  [req-18009] GET /orders/94720 200 23ms
+2026-12-22 07:55:21.503 INFO  [req-77318] POST /orders/94829/cancel 200 68ms
+2026-12-22 07:56:30.366 INFO  [req-89255] GET /customers/239/orders 200 50ms
+2026-12-22 08:00:10.006 INFO  [req-70937] POST /orders 201 122ms
+2026-12-22 08:00:17.910 INFO  [req-87517] GET /orders/93255 200 22ms
+2026-12-22 08:00:54.852 INFO  [req-17274] POST /orders 201 120ms
+2026-12-22 08:01:52.589 INFO  [req-95556] GET /orders/95171 200 24ms
+2026-12-22 08:02:14.718 INFO  [req-35165] GET /customers/432/orders 200 36ms
+2026-12-22 08:03:08.365 INFO  [req-73233] GET /orders/94278 200 31ms
+2026-12-22 08:03:38.208 INFO  [req-31171] GET /customers/818/orders 200 42ms
+2026-12-22 08:03:55.609 INFO  [req-41989] POST /orders/93696/cancel 200 51ms
+2026-12-22 08:03:57.312 INFO  [req-90838] POST /orders/93733/cancel 200 57ms
+2026-12-22 08:06:17.070 INFO  [req-88036] GET /invoices/93898/export 200 375ms
+2026-12-22 08:07:35.625 INFO  [req-29295] GET /orders/95932 200 31ms
+2026-12-22 08:08:24.226 WARN  [cart-cleaner] bỏ qua giỏ 841: đã đặt hàng
+2026-12-22 08:13:28.644 INFO  [mail] gửi thư xác nhận đơn 94692 thành công ở lần 2
+2026-12-22 08:13:50.150 INFO  [req-77038] GET /orders/93965 200 37ms
+2026-12-22 08:19:11.753 INFO  [req-22056] POST /orders 201 90ms
+2026-12-22 08:19:35.590 INFO  [req-87435] GET /orders/93994 200 23ms
+2026-12-22 08:23:05.036 INFO  [req-90749] POST /orders 201 128ms
+2026-12-22 08:23:23.118 INFO  [req-72376] POST /orders 201 97ms
+2026-12-22 08:23:35.478 INFO  [req-74982] GET /orders/93348 200 26ms
+2026-12-22 08:28:38.744 INFO  [req-87303] POST /orders 201 93ms
+2026-12-22 08:28:58.710 INFO  [req-48953] POST /orders 201 118ms
+2026-12-22 08:30:11.543 INFO  [req-10505] GET /customers/234/orders 200 55ms
+2026-12-22 08:30:43.887 INFO  [req-43685] POST /orders 201 117ms
+2026-12-22 08:30:55.231 INFO  [req-43416] GET /customers/925/orders 200 50ms
+2026-12-22 08:32:19.334 INFO  [req-64958] GET /customers/182/orders 200 38ms
+2026-12-22 08:33:34.418 ERROR [mail] gửi thư xác nhận đơn 93059 thất bại, thử lại lần 1
+2026-12-22 08:33:54.832 INFO  [req-93739] GET /orders/94987 200 31ms
+2026-12-22 08:34:59.696 INFO  [req-87641] GET /customers/975/orders 200 55ms
+2026-12-22 08:35:11.285 INFO  [req-77294] POST /orders/95367/cancel 200 50ms
+2026-12-22 08:35:27.317 INFO  [req-15972] POST /orders 201 107ms
+2026-12-22 08:37:14.581 INFO  [req-95591] GET /customers/880/orders 200 37ms
+2026-12-22 08:38:28.705 INFO  [req-21152] POST /orders 201 77ms
+2026-12-22 08:39:01.830 ERROR [mail] gửi thư xác nhận đơn 93528 thất bại, thử lại lần 1
+2026-12-22 08:39:05.609 INFO  [req-18654] GET /invoices/95478/export 200 401ms
+2026-12-22 08:43:39.485 INFO  [mail] gửi thư xác nhận đơn 94490 thành công ở lần 2
+2026-12-22 08:44:10.936 INFO  [req-85135] GET /customers/215/orders 200 55ms
+2026-12-22 08:49:08.516 ERROR [mail] gửi thư xác nhận đơn 94554 thất bại, thử lại lần 1
+2026-12-22 08:49:24.692 INFO  [req-33436] GET /customers/816/orders 200 36ms
+2026-12-22 08:50:18.599 INFO  [req-43372] GET /customers/300/orders 200 39ms
+2026-12-22 08:51:06.081 INFO  [req-49572] POST /orders/94720/cancel 200 50ms
+2026-12-22 08:51:11.572 INFO  [req-69588] POST /orders 201 77ms
+2026-12-22 08:52:43.703 INFO  [req-59723] GET /orders/94811 200 26ms
+2026-12-22 08:52:56.479 INFO  [req-81562] POST /orders 201 101ms
+2026-12-22 08:53:15.970 INFO  [req-73553] POST /orders 201 122ms
+2026-12-22 08:54:22.746 INFO  [req-67806] POST /orders 201 97ms
+2026-12-22 08:56:19.534 INFO  [req-11901] POST /orders 201 90ms
+2026-12-22 08:57:46.479 INFO  [req-63285] GET /orders/93771 200 27ms
+2026-12-22 08:57:52.567 INFO  [req-76545] GET /orders/94605 200 23ms
+2026-12-22 08:58:02.601 INFO  [req-43561] GET /orders/93664 200 36ms
+2026-12-22 08:59:39.027 INFO  [req-84091] POST /orders 201 106ms
+2026-12-22 09:00:34.468 INFO  [req-79492] GET /customers/584/orders 200 36ms
+2026-12-22 09:00:36.352 INFO  [req-40688] POST /orders 201 83ms
+2026-12-22 09:01:34.004 INFO  [req-29774] POST /orders 201 103ms
+2026-12-22 09:02:10.663 INFO  [req-76261] POST /orders 201 87ms
+2026-12-22 09:03:12.810 INFO  [req-58113] POST /orders/94528/cancel 200 48ms
+2026-12-22 09:03:36.441 INFO  [req-15277] GET /orders/93489 200 25ms
+2026-12-22 09:04:17.230 INFO  [req-25298] GET /customers/953/orders 200 34ms
+2026-12-22 09:04:21.559 INFO  [req-93260] POST /orders 201 96ms
+2026-12-22 09:08:40.486 INFO  [req-94130] POST /orders 201 117ms
+2026-12-22 09:08:55.832 INFO  [req-68725] GET /orders/93721 200 28ms
+2026-12-22 09:10:40.942 INFO  [req-22096] GET /orders/94746 200 28ms
+2026-12-22 09:10:48.418 ERROR [mail] gửi thư xác nhận đơn 94470 thất bại, thử lại lần 1
+2026-12-22 09:11:13.648 INFO  [req-33813] POST /orders 201 99ms
+2026-12-22 09:11:14.553 ERROR [mail] gửi thư xác nhận đơn 95643 thất bại, thử lại lần 1
+2026-12-22 09:11:20.043 INFO  [req-14556] GET /orders/94583 200 30ms
+2026-12-22 09:11:49.303 INFO  [req-57721] POST /orders/93132/cancel 200 58ms
+2026-12-22 09:12:19.598 INFO  [req-79056] GET /customers/881/orders 200 50ms
+2026-12-22 09:12:27.983 INFO  [req-94232] POST /orders 201 98ms
+2026-12-22 09:12:30.990 INFO  [req-39114] GET /orders/93902 200 33ms
+2026-12-22 09:12:31.760 INFO  [req-22405] POST /orders 201 77ms
+2026-12-22 09:12:53.280 INFO  [req-26521] GET /orders/94494 200 22ms
+2026-12-22 09:13:22.887 INFO  [req-85746] GET /invoices/95658/export 200 388ms
+2026-12-22 09:13:30.174 INFO  [req-64423] POST /orders 201 115ms
+2026-12-22 09:13:36.367 INFO  [req-48211] GET /customers/619/orders 200 46ms
+2026-12-22 09:14:26.969 INFO  [req-70258] GET /invoices/95360/export 200 390ms
+2026-12-22 09:14:43.365 INFO  [req-46891] POST /orders 201 126ms
+2026-12-22 09:16:17.076 INFO  [req-59093] POST /orders 201 120ms
+2026-12-22 09:17:31.393 INFO  [req-55576] GET /orders/93649 200 22ms
+2026-12-22 09:20:20.016 INFO  [req-21944] GET /orders/95729 200 23ms
+2026-12-22 09:21:17.281 INFO  [req-17687] GET /customers/578/orders 200 51ms
+2026-12-22 09:21:19.768 INFO  [req-90991] GET /orders/93116 200 32ms
+2026-12-22 09:23:11.717 INFO  [req-75673] POST /orders 201 97ms
+2026-12-22 09:24:53.407 INFO  [req-67565] GET /invoices/93259/export 200 258ms
+2026-12-22 09:25:49.711 INFO  [req-88696] GET /customers/737/orders 200 47ms
+2026-12-22 09:27:09.372 INFO  [req-68490] GET /orders/94816 200 33ms
+2026-12-22 09:27:32.764 INFO  [req-34181] GET /invoices/94574/export 200 336ms
+2026-12-22 09:29:45.589 INFO  [req-24131] GET /orders/94094 200 31ms
+2026-12-22 09:30:32.933 INFO  [req-87767] GET /customers/843/orders 200 53ms
+2026-12-22 09:32:09.907 INFO  [req-19903] POST /orders/94792/cancel 200 79ms
+2026-12-22 09:33:12.818 INFO  [req-29599] GET /orders/94274 200 23ms
+2026-12-22 09:34:36.812 INFO  [req-57881] GET /invoices/93432/export 200 375ms
+2026-12-22 09:35:14.454 INFO  [req-83772] POST /orders 201 122ms
+2026-12-22 09:35:14.832 INFO  [req-56994] POST /orders 201 115ms
+2026-12-22 09:36:15.593 INFO  [req-95550] GET /orders/94935 200 36ms
+2026-12-22 09:36:28.957 INFO  [req-35730] GET /customers/574/orders 200 50ms
+2026-12-22 09:40:21.938 INFO  [req-36515] POST /orders 201 101ms
+2026-12-22 09:40:39.322 INFO  [req-85862] GET /customers/928/orders 200 34ms
+2026-12-22 09:41:55.676 INFO  [req-76157] GET /orders/93795 200 31ms
+2026-12-22 09:42:46.091 INFO  [req-60905] GET /orders/94770 200 23ms
+2026-12-22 09:42:56.623 INFO  [req-75183] GET /orders/95977 200 23ms
+2026-12-22 09:44:00.191 INFO  [req-85675] GET /customers/336/orders 200 44ms
+2026-12-22 09:44:13.944 INFO  [req-99532] GET /orders/93605 200 23ms
+2026-12-22 09:45:05.398 INFO  [req-78155] POST /orders 201 111ms
+2026-12-22 09:45:34.757 INFO  [req-34938] GET /orders/93953 200 29ms
+2026-12-22 09:46:09.339 INFO  [req-87480] GET /orders/93714 200 31ms
+2026-12-22 09:46:17.178 INFO  [req-49930] POST /orders/95903/cancel 200 78ms
+2026-12-22 09:50:49.021 INFO  [req-14333] GET /orders/95983 200 26ms
+2026-12-22 09:52:58.875 INFO  [req-20682] POST /orders 201 91ms
+2026-12-22 09:54:58.912 INFO  [req-33996] POST /orders/94074/cancel 200 60ms
+2026-12-22 09:56:11.109 INFO  [req-87589] POST /orders/94786/cancel 200 76ms
+2026-12-22 09:56:25.257 INFO  [req-46477] GET /invoices/94447/export 200 264ms
+2026-12-22 09:58:06.702 INFO  [req-31125] GET /orders/94661 200 29ms
+2026-12-22 09:59:26.331 INFO  [req-47986] POST /orders 201 94ms
+2026-12-22 10:04:12.641 INFO  [req-66075] GET /invoices/93083/export 200 268ms
+2026-12-22 10:04:25.721 INFO  [req-55290] GET /customers/425/orders 200 45ms
+2026-12-22 10:06:15.577 INFO  [mail] gửi thư xác nhận đơn 93451 thành công ở lần 2
+2026-12-22 10:06:37.507 INFO  [req-11154] POST /orders/93767/cancel 200 75ms
+2026-12-22 10:06:55.483 INFO  [req-29632] GET /orders/95512 200 24ms
+2026-12-22 10:06:56.094 INFO  [req-26483] POST /orders 201 96ms
+2026-12-22 10:08:16.135 INFO  [req-68281] GET /customers/882/orders 200 53ms
+2026-12-22 10:08:40.985 INFO  [req-56708] POST /orders 201 111ms
+2026-12-22 10:08:59.538 INFO  [req-54366] GET /invoices/93653/export 200 346ms
+2026-12-22 10:09:01.423 INFO  [req-79633] GET /orders/93603 200 28ms
+2026-12-22 10:09:24.050 INFO  [req-72760] GET /customers/475/orders 200 38ms
+2026-12-22 10:12:10.867 INFO  [req-42755] GET /orders/93587 200 30ms
+2026-12-22 10:13:07.524 INFO  [req-78374] GET /orders/95968 200 25ms
+2026-12-22 10:14:32.028 INFO  [req-94197] GET /customers/963/orders 200 42ms
+2026-12-22 10:16:12.943 INFO  [req-18878] POST /orders 201 115ms
+2026-12-22 10:16:20.155 INFO  [req-90298] GET /orders/94566 200 32ms
+2026-12-22 10:16:21.332 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94961
+2026-12-22 10:17:25.494 INFO  [req-98642] GET /orders/93987 200 31ms
+2026-12-22 10:17:26.872 INFO  [req-15093] POST /orders 201 88ms
+2026-12-22 10:17:30.435 INFO  [req-72541] POST /orders 201 87ms
+2026-12-22 10:17:58.007 INFO  [req-43694] GET /orders/94882 200 31ms
+2026-12-22 10:18:09.405 INFO  [req-59373] GET /orders/93491 200 25ms
+2026-12-22 10:18:29.223 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94885
+2026-12-22 10:18:44.809 INFO  [req-44521] GET /orders/95210 200 24ms
+2026-12-22 10:18:47.525 INFO  [req-94448] POST /orders 201 91ms
+2026-12-22 10:19:46.983 INFO  [req-74455] GET /orders/95645 200 28ms
+2026-12-22 10:20:47.915 INFO  [req-53300] GET /invoices/95012/export 200 345ms
+2026-12-22 10:20:56.115 INFO  [req-26627] GET /orders/95155 200 23ms
+2026-12-22 10:21:10.210 INFO  [mail] gửi thư xác nhận đơn 94359 thành công ở lần 2
+2026-12-22 10:22:46.927 INFO  [req-46149] GET /invoices/95984/export 200 350ms
+2026-12-22 10:22:57.296 INFO  [req-64733] POST /orders 201 95ms
+2026-12-22 10:23:06.322 INFO  [req-99587] POST /orders 201 77ms
+2026-12-22 10:26:32.742 INFO  [req-15132] POST /orders 201 120ms
+2026-12-22 10:26:46.075 INFO  [req-95508] GET /customers/416/orders 200 40ms
+2026-12-22 10:27:51.084 INFO  [req-78715] POST /orders 201 89ms
+2026-12-22 10:28:23.375 INFO  [req-98088] POST /orders 201 99ms
+2026-12-22 10:28:33.712 INFO  [req-87477] POST /orders 201 108ms
+2026-12-22 10:31:14.933 INFO  [req-74422] POST /orders 201 81ms
+2026-12-22 10:31:40.410 INFO  [req-74710] POST /orders 201 127ms
+2026-12-22 10:31:57.277 INFO  [req-15496] POST /orders 201 76ms
+2026-12-22 10:32:26.958 INFO  [req-36087] GET /invoices/95033/export 200 315ms
+2026-12-22 10:33:01.798 INFO  [req-68274] GET /customers/880/orders 200 54ms
+2026-12-22 10:33:28.054 INFO  [req-84338] POST /orders 201 102ms
+2026-12-22 10:33:32.856 INFO  [req-31153] POST /orders 201 91ms
+2026-12-22 10:35:22.206 INFO  [req-64235] POST /orders 201 112ms
+2026-12-22 10:35:53.148 INFO  [req-69640] POST /orders 201 87ms
+2026-12-22 10:36:25.950 INFO  [req-76022] POST /orders 201 124ms
+2026-12-22 10:38:49.940 INFO  [req-29191] GET /customers/856/orders 200 47ms
+2026-12-22 10:38:56.071 INFO  [req-23341] POST /orders 201 122ms
+2026-12-22 10:39:36.434 INFO  [req-48810] GET /customers/896/orders 200 34ms
+2026-12-22 10:40:19.232 INFO  [req-21156] POST /orders/93619/cancel 200 76ms
+2026-12-22 10:40:22.999 INFO  [req-68598] POST /orders 201 82ms
+2026-12-22 10:42:26.398 INFO  [mail] gửi thư xác nhận đơn 93993 thành công ở lần 2
+2026-12-22 10:42:56.234 INFO  [req-56291] GET /customers/108/orders 200 40ms
+2026-12-22 10:45:19.453 INFO  [req-20900] POST /orders/93533/cancel 200 64ms
+2026-12-22 10:45:44.689 INFO  [req-11468] GET /invoices/95465/export 200 365ms
+2026-12-22 10:46:13.765 INFO  [req-38890] GET /customers/115/orders 200 40ms
+2026-12-22 10:48:15.965 INFO  [req-92445] GET /customers/957/orders 200 37ms
+2026-12-22 10:52:14.783 INFO  [req-13627] POST /orders 201 86ms
+2026-12-22 10:53:00.002 INFO  [req-53809] GET /customers/917/orders 200 35ms
+2026-12-22 10:53:49.257 INFO  [req-64083] POST /orders 201 89ms
+2026-12-22 10:54:40.003 INFO  [req-66312] POST /orders 201 78ms
+2026-12-22 10:54:48.720 INFO  [req-79031] GET /orders/93656 200 23ms
+2026-12-22 10:54:50.708 INFO  [req-85751] POST /orders 201 98ms
+2026-12-22 10:56:07.248 ERROR [mail] gửi thư xác nhận đơn 94096 thất bại, thử lại lần 1
+2026-12-22 10:56:31.549 INFO  [req-89528] GET /customers/796/orders 200 33ms
+2026-12-22 10:56:51.462 INFO  [req-11648] POST /orders/94536/cancel 200 70ms
+2026-12-22 10:57:40.967 INFO  [req-26971] GET /orders/94934 200 35ms
+2026-12-22 10:59:59.568 INFO  [req-94584] GET /invoices/95185/export 200 328ms
+2026-12-22 11:00:56.904 INFO  [req-47059] GET /customers/616/orders 200 41ms
+2026-12-22 11:00:59.608 INFO  [mail] gửi thư xác nhận đơn 93847 thành công ở lần 2
+2026-12-22 11:03:35.928 INFO  [req-73409] GET /orders/93513 200 35ms
+2026-12-22 11:04:28.142 INFO  [req-62346] GET /customers/356/orders 200 34ms
+2026-12-22 11:06:04.866 INFO  [req-14484] GET /customers/987/orders 200 50ms
+2026-12-22 11:08:25.487 INFO  [req-75160] POST /orders 201 94ms
+2026-12-22 11:10:50.907 INFO  [req-82475] GET /customers/817/orders 200 45ms
+2026-12-22 11:10:55.661 INFO  [req-88960] POST /orders 201 116ms
+2026-12-22 11:11:51.027 INFO  [req-33851] POST /orders 201 96ms
+2026-12-22 11:12:01.320 INFO  [req-90408] GET /invoices/94497/export 200 320ms
+2026-12-22 11:12:39.574 INFO  [req-35801] GET /orders/94514 200 26ms
+2026-12-22 11:14:03.300 INFO  [req-53705] GET /invoices/94442/export 200 295ms
+2026-12-22 11:14:58.190 INFO  [req-28044] GET /customers/318/orders 200 39ms
+2026-12-22 11:16:00.783 INFO  [req-74793] GET /orders/95270 200 25ms
+2026-12-22 11:17:30.343 INFO  [req-54854] POST /orders 201 107ms
+2026-12-22 11:18:00.490 INFO  [req-83861] GET /orders/94154 200 29ms
+2026-12-22 11:19:14.165 INFO  [req-92619] POST /orders 201 104ms
+2026-12-22 11:19:16.541 INFO  [req-54263] POST /orders 201 77ms
+2026-12-22 11:19:16.714 INFO  [mail] gửi thư xác nhận đơn 95023 thành công ở lần 2
+2026-12-22 11:21:37.342 INFO  [req-94632] GET /customers/706/orders 200 45ms
+2026-12-22 11:21:52.735 INFO  [req-96268] GET /orders/95722 200 37ms
+2026-12-22 11:22:42.538 INFO  [req-55798] GET /customers/520/orders 200 46ms
+2026-12-22 11:22:53.501 INFO  [req-92071] GET /customers/931/orders 200 38ms
+2026-12-22 11:23:19.719 INFO  [req-77338] GET /orders/93592 200 27ms
+2026-12-22 11:26:31.984 INFO  [req-30876] GET /invoices/95364/export 200 348ms
+2026-12-22 11:30:05.480 INFO  [req-27306] GET /orders/95085 200 27ms
+2026-12-22 11:31:03.217 INFO  [req-53859] GET /orders/95967 200 28ms
+2026-12-22 11:32:06.722 INFO  [req-70827] GET /customers/887/orders 200 34ms
+2026-12-22 11:33:54.205 INFO  [req-38121] GET /orders/95003 200 26ms
+2026-12-22 11:34:29.979 INFO  [req-17680] GET /customers/595/orders 200 33ms
+2026-12-22 11:36:40.136 INFO  [req-89661] GET /orders/95374 200 35ms
+2026-12-22 11:38:26.695 INFO  [req-86104] POST /orders/94596/cancel 200 70ms
+2026-12-22 11:40:58.945 INFO  [req-51618] GET /orders/94501 200 29ms
+2026-12-22 11:46:27.601 INFO  [req-61483] GET /orders/93017 200 32ms
+2026-12-22 11:47:00.117 INFO  [req-19339] GET /customers/182/orders 200 34ms
+2026-12-22 11:49:10.553 INFO  [req-79478] POST /orders 201 83ms
+2026-12-22 11:51:47.154 INFO  [req-77216] POST /orders/93305/cancel 200 51ms
+2026-12-22 11:52:43.433 ERROR [mail] gửi thư xác nhận đơn 93659 thất bại, thử lại lần 1
+2026-12-22 11:52:49.867 INFO  [req-10979] GET /orders/93151 200 36ms
+2026-12-22 11:53:38.062 INFO  [req-44220] POST /orders 201 82ms
+2026-12-22 11:55:33.717 INFO  [req-56664] GET /orders/93418 200 28ms
+2026-12-22 12:00:02.269 INFO  [req-43113] POST /orders 201 126ms
+2026-12-22 12:00:02.901 INFO  [req-39829] GET /invoices/94144/export 200 412ms
+2026-12-22 12:00:21.785 INFO  [req-34940] GET /orders/93503 200 30ms
+2026-12-22 12:04:49.007 INFO  [req-99698] GET /orders/95601 200 28ms
+2026-12-22 12:09:16.252 INFO  [req-50973] GET /orders/94484 200 35ms
+2026-12-22 12:11:09.514 INFO  [req-15230] POST /orders 201 79ms
+2026-12-22 12:12:11.155 INFO  [req-56537] POST /orders 201 80ms
+2026-12-22 12:18:21.170 INFO  [req-46608] POST /orders/93187/cancel 200 62ms
+2026-12-22 12:21:11.963 INFO  [mail] gửi thư xác nhận đơn 94786 thành công ở lần 2
+2026-12-22 12:22:01.768 INFO  [req-79790] POST /orders 201 112ms
+2026-12-22 12:22:04.909 INFO  [req-88682] POST /orders 201 122ms
+2026-12-22 12:22:36.581 INFO  [req-68609] GET /orders/93974 200 37ms
+2026-12-22 12:23:57.661 INFO  [req-14214] GET /orders/94434 200 25ms
+2026-12-22 12:25:13.665 INFO  [req-37935] GET /orders/93616 200 29ms
+2026-12-22 12:25:19.705 INFO  [req-12627] GET /orders/94278 200 30ms
+2026-12-22 12:25:43.486 ERROR [mail] gửi thư xác nhận đơn 95203 thất bại, thử lại lần 1
+2026-12-22 12:26:32.078 INFO  [req-22527] GET /customers/936/orders 200 50ms
+2026-12-22 12:27:53.774 INFO  [req-89825] GET /orders/94189 200 24ms
+2026-12-22 12:29:29.972 INFO  [req-91014] POST /orders/94265/cancel 200 75ms
+2026-12-22 12:32:49.317 INFO  [req-36551] GET /customers/874/orders 200 42ms
+2026-12-22 12:33:04.499 INFO  [req-50920] GET /orders/94292 200 23ms
+2026-12-22 12:33:21.430 INFO  [req-47216] POST /orders/93054/cancel 200 80ms
+2026-12-22 12:33:31.891 INFO  [req-24698] GET /orders/95891 200 27ms
+2026-12-22 12:35:08.609 INFO  [req-93935] GET /customers/863/orders 200 39ms
+2026-12-22 12:35:23.344 INFO  [req-37112] POST /orders 201 118ms
+2026-12-22 12:36:54.682 INFO  [req-71943] GET /customers/434/orders 200 49ms
+2026-12-22 12:37:14.641 INFO  [req-36023] GET /invoices/95215/export 200 352ms
+2026-12-22 12:37:45.638 INFO  [req-81016] GET /orders/95550 200 28ms
+2026-12-22 12:40:21.511 INFO  [req-90148] POST /orders 201 103ms
+2026-12-22 12:41:13.760 INFO  [req-64761] GET /customers/664/orders 200 53ms
+2026-12-22 12:41:19.253 INFO  [req-65824] GET /orders/93486 200 37ms
+2026-12-22 12:41:24.764 ERROR [mail] gửi thư xác nhận đơn 94455 thất bại, thử lại lần 1
+2026-12-22 12:42:29.601 INFO  [req-66387] POST /orders 201 100ms
+2026-12-22 12:42:43.626 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/95715
+2026-12-22 12:46:00.149 INFO  [req-56877] POST /orders 201 118ms
+2026-12-22 12:46:54.304 INFO  [req-24960] GET /customers/413/orders 200 36ms
+2026-12-22 12:47:07.271 INFO  [mail] gửi thư xác nhận đơn 95896 thành công ở lần 2
+2026-12-22 12:48:51.689 INFO  [req-91251] GET /orders/93396 200 27ms
+2026-12-22 12:50:47.226 INFO  [req-40661] POST /orders 201 76ms
+2026-12-22 12:53:04.558 INFO  [req-71584] GET /orders/94830 200 22ms
+2026-12-22 12:53:11.763 INFO  [req-52551] GET /customers/747/orders 200 45ms
+2026-12-22 12:56:00.075 INFO  [req-49433] GET /customers/963/orders 200 35ms
+2026-12-22 12:58:52.900 INFO  [req-65771] POST /orders 201 117ms
+2026-12-22 12:59:43.858 INFO  [req-93725] POST /orders 201 107ms
+2026-12-22 13:00:18.541 INFO  [req-15844] GET /customers/449/orders 200 35ms
+2026-12-22 13:01:02.628 INFO  [req-62508] POST /orders 201 113ms
+2026-12-22 13:02:59.522 INFO  [req-29096] GET /orders/94498 200 31ms
+2026-12-22 13:03:14.701 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94604
+2026-12-22 13:07:35.932 INFO  [req-96314] GET /invoices/94299/export 200 394ms
+2026-12-22 13:09:03.568 INFO  [req-43304] GET /orders/95612 200 36ms
+2026-12-22 13:11:02.865 INFO  [req-23348] POST /orders 201 86ms
+2026-12-22 13:15:05.000 INFO  [req-10755] POST /orders 201 89ms
+2026-12-22 13:18:20.878 INFO  [req-88934] GET /customers/286/orders 200 46ms
+2026-12-22 13:18:40.546 INFO  [req-24582] GET /customers/391/orders 200 51ms
+2026-12-22 13:19:00.696 INFO  [req-88310] GET /customers/861/orders 200 46ms
+2026-12-22 13:20:31.585 INFO  [req-47368] GET /customers/994/orders 200 52ms
+2026-12-22 13:22:35.177 INFO  [req-10330] POST /orders 201 77ms
+2026-12-22 13:22:51.719 INFO  [mail] gửi thư xác nhận đơn 95385 thành công ở lần 2
+2026-12-22 13:25:06.222 INFO  [req-97470] POST /orders 201 119ms
+2026-12-22 13:25:07.879 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/95571
+2026-12-22 13:27:59.662 INFO  [req-97701] GET /customers/817/orders 200 38ms
+2026-12-22 13:28:18.936 INFO  [req-71852] POST /orders 201 121ms
+2026-12-22 13:29:33.622 INFO  [req-76791] POST /orders 201 103ms
+2026-12-22 13:33:30.624 INFO  [req-88421] POST /orders 201 82ms
+2026-12-22 13:34:42.665 INFO  [req-14141] POST /orders/94196/cancel 200 59ms
+2026-12-22 13:38:50.143 INFO  [req-64115] POST /orders 201 88ms
+2026-12-22 13:38:57.384 INFO  [req-97459] GET /customers/710/orders 200 39ms
+2026-12-22 13:41:15.619 INFO  [req-32499] POST /orders 201 93ms
+2026-12-22 13:41:32.177 INFO  [req-79984] GET /orders/93021 200 36ms
+2026-12-22 13:41:34.856 INFO  [req-56306] POST /orders 201 109ms
+2026-12-22 13:42:35.546 INFO  [req-12533] GET /customers/851/orders 200 39ms
+2026-12-22 13:43:37.616 INFO  [req-86134] GET /customers/213/orders 200 48ms
+2026-12-22 13:43:40.020 INFO  [req-11615] POST /orders/93781/cancel 200 71ms
+2026-12-22 13:47:49.787 INFO  [req-93776] POST /orders/93404/cancel 200 71ms
+2026-12-22 13:48:34.567 INFO  [req-60607] POST /orders 201 106ms
+2026-12-22 13:50:27.081 INFO  [req-84167] GET /customers/659/orders 200 43ms
+2026-12-22 13:52:18.508 INFO  [req-60925] GET /orders/93174 200 30ms
+2026-12-22 13:53:19.914 INFO  [req-83832] GET /customers/522/orders 200 51ms
+2026-12-22 13:55:08.669 INFO  [req-61303] GET /customers/697/orders 200 40ms
+2026-12-22 13:55:27.994 INFO  [req-98932] POST /orders 201 105ms
+2026-12-22 13:56:05.213 INFO  [req-80506] GET /orders/93083 200 22ms
+2026-12-22 13:56:28.727 INFO  [req-17942] GET /orders/95379 200 33ms
+2026-12-22 13:56:51.837 INFO  [req-18313] GET /orders/94613 200 34ms
+2026-12-22 13:58:12.734 INFO  [req-51780] GET /orders/93816 200 23ms
+2026-12-22 14:01:10.841 INFO  [req-45706] POST /orders 201 76ms
+2026-12-22 14:02:03.676 INFO  [req-67057] GET /customers/900/orders 200 50ms
+2026-12-22 14:03:09.531 INFO  [req-91614] GET /customers/575/orders 200 36ms
+2026-12-22 14:04:00.919 INFO  [req-33533] GET /orders/95961 200 24ms
+2026-12-22 14:05:34.746 INFO  [req-63386] POST /orders 201 122ms
+2026-12-22 14:08:32.740 INFO  [req-45280] GET /orders/93543 200 25ms
+2026-12-22 14:09:19.996 INFO  [req-57234] GET /orders/95967 200 37ms
+2026-12-22 14:10:25.561 INFO  [req-52084] GET /orders/93544 200 30ms
+2026-12-22 14:10:48.381 INFO  [req-90750] GET /customers/594/orders 200 41ms
+2026-12-22 14:11:25.472 INFO  [req-11570] POST /orders 201 115ms
+2026-12-22 14:13:07.543 INFO  [req-78932] GET /customers/573/orders 200 52ms
+2026-12-22 14:13:07.980 INFO  [req-91274] GET /invoices/94352/export 200 297ms
+2026-12-22 14:14:44.286 INFO  [req-48879] GET /customers/809/orders 200 52ms
+2026-12-22 14:14:47.061 INFO  [req-35050] GET /customers/873/orders 200 42ms
+2026-12-22 14:18:20.871 INFO  [req-34444] GET /orders/93786 200 31ms
+2026-12-22 14:19:02.418 INFO  [req-17146] GET /orders/94927 200 27ms
+2026-12-22 14:19:02.606 INFO  [req-82911] POST /orders 201 85ms
+2026-12-22 14:21:44.854 INFO  [req-36151] POST /orders/94101/cancel 200 70ms
+2026-12-22 14:21:58.214 INFO  [req-46959] GET /orders/93408 200 28ms
+2026-12-22 14:22:21.458 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94479
+2026-12-22 14:23:48.961 INFO  [req-94759] POST /orders 201 78ms
+2026-12-22 14:24:16.203 INFO  [req-53521] GET /invoices/94586/export 200 248ms
+2026-12-22 14:25:03.119 INFO  [req-73027] POST /orders 201 77ms
+2026-12-22 14:25:09.636 INFO  [req-91884] GET /orders/95381 200 33ms
+2026-12-22 14:25:51.267 INFO  [req-85485] POST /orders 201 103ms
+2026-12-22 14:26:49.430 INFO  [req-65721] POST /orders 201 84ms
+2026-12-22 14:28:36.066 INFO  [req-61624] GET /orders/95986 200 27ms
+2026-12-22 14:28:38.263 INFO  [req-84960] GET /orders/94242 200 32ms
+2026-12-22 14:28:50.416 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/95279
+2026-12-22 14:32:26.696 INFO  [req-44178] POST /orders 201 115ms
+2026-12-22 14:35:22.989 INFO  [req-13111] GET /customers/661/orders 200 54ms
+2026-12-22 14:37:33.313 INFO  [req-24265] GET /customers/334/orders 200 50ms
+2026-12-22 14:37:48.271 INFO  [req-11496] POST /orders 201 123ms
+2026-12-22 14:38:25.444 INFO  [req-79481] GET /customers/108/orders 200 36ms
+2026-12-22 14:38:58.212 INFO  [req-63766] GET /invoices/94765/export 200 418ms
+2026-12-22 14:41:37.305 INFO  [req-61757] GET /orders/94564 200 36ms
+2026-12-22 14:41:39.355 INFO  [req-91228] POST /orders 201 80ms
+2026-12-22 14:44:12.531 INFO  [req-12798] POST /orders 201 97ms
+2026-12-22 14:44:20.846 INFO  [req-85734] GET /orders/94781 200 28ms
+2026-12-22 14:44:31.468 INFO  [req-32103] POST /orders 201 93ms
+2026-12-22 14:45:05.997 INFO  [req-23880] GET /orders/93127 200 32ms
+2026-12-22 14:45:57.016 INFO  [req-73364] POST /orders 201 77ms
+2026-12-22 14:47:12.834 INFO  [req-56595] POST /orders 201 84ms
+2026-12-22 14:47:26.294 INFO  [req-11766] GET /orders/94685 200 37ms
+2026-12-22 14:53:28.057 INFO  [req-40653] GET /orders/94548 200 36ms
+2026-12-22 14:55:25.004 INFO  [req-91138] POST /orders 201 106ms
+2026-12-22 14:57:38.490 INFO  [req-79688] GET /customers/857/orders 200 51ms
+2026-12-22 14:57:48.006 INFO  [req-79896] GET /orders/93476 200 25ms
+2026-12-22 14:59:42.961 ERROR [mail] gửi thư xác nhận đơn 93164 thất bại, thử lại lần 1
+2026-12-22 15:00:45.255 INFO  [req-97610] GET /customers/597/orders 200 41ms
+2026-12-22 15:01:13.669 INFO  [req-59897] GET /customers/946/orders 200 44ms
+2026-12-22 15:01:38.194 INFO  [req-32408] GET /orders/94126 200 23ms
+2026-12-22 15:02:12.744 INFO  [req-35127] POST /orders/94157/cancel 200 73ms
+2026-12-22 15:02:44.253 INFO  [req-23874] GET /orders/95387 200 29ms
+2026-12-22 15:02:45.717 INFO  [req-25486] GET /orders/94176 200 34ms
+2026-12-22 15:05:18.688 ERROR [req-17618] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:05:34.522 ERROR [req-38043] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:05:35.031 INFO  [req-53275] GET /orders/94353 200 26ms
+2026-12-22 15:05:41.698 ERROR [req-84355] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:05:49.592 ERROR [req-51287] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:05:56.630 INFO  [req-40968] GET /orders/93151 200 31ms
+2026-12-22 15:06:12.758 INFO  [req-32111] GET /customers/264/orders 200 47ms
+2026-12-22 15:08:18.514 INFO  [req-50950] GET /customers/620/orders 200 54ms
+2026-12-22 15:09:35.711 INFO  [req-46916] POST /orders 201 85ms
+2026-12-22 15:10:31.526 INFO  [req-93018] POST /orders 201 84ms
+2026-12-22 15:11:16.028 INFO  [req-73450] GET /customers/837/orders 200 41ms
+2026-12-22 15:12:03.802 INFO  [req-99250] GET /customers/578/orders 200 46ms
+2026-12-22 15:12:28.677 INFO  [req-93894] GET /customers/903/orders 200 44ms
+2026-12-22 15:13:07.058 INFO  [req-54208] POST /orders 201 93ms
+2026-12-22 15:13:07.966 INFO  [req-13969] GET /customers/189/orders 200 54ms
+2026-12-22 15:13:18.468 INFO  [req-76471] POST /orders 201 109ms
+2026-12-22 15:15:19.624 INFO  [req-69732] POST /orders 201 91ms
+2026-12-22 15:15:46.680 INFO  [req-18544] GET /orders/93089 200 30ms
+2026-12-22 15:16:49.290 WARN  [cart-cleaner] bỏ qua giỏ 606: đã đặt hàng
+2026-12-22 15:18:22.001 INFO  [req-64490] POST /orders 201 97ms
+2026-12-22 15:18:34.099 INFO  [mail] gửi thư xác nhận đơn 95494 thành công ở lần 2
+2026-12-22 15:19:35.663 INFO  [mail] gửi thư xác nhận đơn 95611 thành công ở lần 2
+2026-12-22 15:20:02.055 ERROR [req-66696] POST /orders 500 5003ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:20:28.971 ERROR [req-43303] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:20:40.036 ERROR [req-30632] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:20:41.020 ERROR [req-12008] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:20:41.109 INFO  [req-27886] POST /orders 201 76ms
+2026-12-22 15:21:35.728 INFO  [req-51099] POST /orders 201 96ms
+2026-12-22 15:22:03.303 INFO  [req-21817] GET /orders/94379 200 27ms
+2026-12-22 15:23:01.349 INFO  [req-64559] GET /customers/593/orders 200 35ms
+2026-12-22 15:23:12.934 INFO  [req-68938] POST /orders 201 79ms
+2026-12-22 15:23:56.731 INFO  [req-28177] POST /orders 201 100ms
+2026-12-22 15:25:06.948 INFO  [req-64850] POST /orders 201 79ms
+2026-12-22 15:25:29.449 INFO  [req-45495] POST /orders 201 118ms
+2026-12-22 15:25:33.384 INFO  [req-74323] GET /customers/202/orders 200 42ms
+2026-12-22 15:27:27.665 INFO  [req-46576] POST /orders 201 109ms
+2026-12-22 15:27:48.233 INFO  [req-79461] POST /orders 201 77ms
+2026-12-22 15:28:33.490 INFO  [req-66754] POST /orders 201 109ms
+2026-12-22 15:29:46.195 INFO  [req-98580] GET /customers/461/orders 200 51ms
+2026-12-22 15:30:50.263 INFO  [req-28712] POST /orders/95486/cancel 200 53ms
+2026-12-22 15:31:41.365 INFO  [req-70175] GET /customers/596/orders 200 36ms
+2026-12-22 15:32:17.027 INFO  [req-47416] GET /customers/944/orders 200 41ms
+2026-12-22 15:32:23.981 INFO  [req-87494] POST /orders 201 86ms
+2026-12-22 15:33:33.803 INFO  [req-40210] GET /orders/94546 200 26ms
+2026-12-22 15:35:05.995 ERROR [req-40580] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:35:14.709 INFO  [req-67544] GET /customers/633/orders 200 39ms
+2026-12-22 15:35:15.820 ERROR [req-16501] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:35:37.044 ERROR [req-74928] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:36:18.719 INFO  [req-63984] POST /orders/95670/cancel 200 70ms
+2026-12-22 15:36:28.216 INFO  [req-36690] GET /orders/93110 200 24ms
+2026-12-22 15:37:54.224 INFO  [req-23960] POST /orders 201 123ms
+2026-12-22 15:38:16.110 INFO  [req-40566] POST /orders 201 85ms
+2026-12-22 15:39:04.531 INFO  [req-37102] POST /orders 201 128ms
+2026-12-22 15:39:08.848 INFO  [req-94666] GET /orders/95452 200 23ms
+2026-12-22 15:39:18.815 INFO  [req-12704] GET /customers/855/orders 200 50ms
+2026-12-22 15:39:49.750 INFO  [req-55003] GET /orders/95404 200 35ms
+2026-12-22 15:39:59.035 INFO  [req-46060] GET /orders/93494 200 23ms
+2026-12-22 15:41:24.014 INFO  [req-71339] GET /invoices/94342/export 200 294ms
+2026-12-22 15:42:20.511 INFO  [req-24533] GET /orders/95160 200 29ms
+2026-12-22 15:43:47.993 INFO  [req-73303] GET /orders/95423 200 31ms
+2026-12-22 15:45:11.346 INFO  [req-78186] POST /orders 201 115ms
+2026-12-22 15:46:42.024 INFO  [req-45460] GET /orders/93606 200 25ms
+2026-12-22 15:48:18.441 INFO  [req-62328] POST /orders/95973/cancel 200 57ms
+2026-12-22 15:49:13.289 INFO  [req-48689] GET /invoices/95462/export 200 256ms
+2026-12-22 15:49:15.399 INFO  [req-47188] GET /customers/405/orders 200 51ms
+2026-12-22 15:49:40.766 INFO  [req-11386] GET /invoices/94141/export 200 265ms
+2026-12-22 15:50:01.394 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94938
+2026-12-22 15:50:04.064 ERROR [req-66495] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:50:29.210 ERROR [req-77474] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 15:51:30.754 INFO  [req-71235] POST /orders 201 116ms
+2026-12-22 15:51:35.570 INFO  [req-59694] GET /customers/969/orders 200 52ms
+2026-12-22 15:52:21.668 INFO  [req-46349] GET /customers/837/orders 200 40ms
+2026-12-22 15:52:58.115 INFO  [req-89583] POST /orders 201 77ms
+2026-12-22 15:53:39.587 INFO  [req-93687] POST /orders 201 125ms
+2026-12-22 15:53:51.079 INFO  [req-63898] POST /orders 201 89ms
+2026-12-22 15:55:31.987 INFO  [req-55477] POST /orders 201 110ms
+2026-12-22 15:55:39.341 INFO  [req-94327] POST /orders 201 105ms
+2026-12-22 15:55:44.004 INFO  [req-70610] GET /orders/93295 200 34ms
+2026-12-22 15:58:11.087 INFO  [req-11706] GET /customers/481/orders 200 43ms
+2026-12-22 15:58:12.549 INFO  [req-85808] GET /customers/180/orders 200 49ms
+2026-12-22 15:58:24.358 INFO  [req-50037] POST /orders 201 103ms
+2026-12-22 15:59:09.169 INFO  [req-76360] POST /orders 201 85ms
+2026-12-22 15:59:17.530 INFO  [req-23592] POST /orders 201 107ms
+2026-12-22 16:00:18.535 INFO  [req-49124] POST /orders 201 97ms
+2026-12-22 16:01:56.493 INFO  [req-50088] GET /invoices/93756/export 200 393ms
+2026-12-22 16:02:48.754 INFO  [req-94748] POST /orders 201 98ms
+2026-12-22 16:04:12.068 INFO  [req-81655] POST /orders 201 113ms
+2026-12-22 16:05:02.497 ERROR [req-21348] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:05:24.449 ERROR [req-72371] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:05:30.979 ERROR [req-66836] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:05:31.501 ERROR [req-23014] POST /orders 500 5003ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:05:37.611 ERROR [req-60307] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:05:39.991 INFO  [req-99927] GET /invoices/94829/export 200 396ms
+2026-12-22 16:06:45.108 INFO  [req-21432] POST /orders/93345/cancel 200 69ms
+2026-12-22 16:07:46.663 INFO  [req-83466] GET /orders/95947 200 27ms
+2026-12-22 16:07:55.514 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94781
+2026-12-22 16:08:02.716 INFO  [req-50588] GET /customers/605/orders 200 35ms
+2026-12-22 16:08:33.752 INFO  [req-68291] POST /orders/94752/cancel 200 68ms
+2026-12-22 16:08:57.360 INFO  [req-42519] POST /orders 201 102ms
+2026-12-22 16:13:12.755 INFO  [req-99745] POST /orders 201 77ms
+2026-12-22 16:13:59.814 INFO  [req-39778] GET /orders/94937 200 29ms
+2026-12-22 16:14:11.310 INFO  [req-50836] GET /customers/156/orders 200 45ms
+2026-12-22 16:14:17.994 INFO  [req-74050] POST /orders 201 122ms
+2026-12-22 16:14:24.961 INFO  [req-55684] POST /orders 201 95ms
+2026-12-22 16:17:53.730 INFO  [req-24344] POST /orders 201 123ms
+2026-12-22 16:18:48.076 INFO  [req-22788] GET /customers/699/orders 200 35ms
+2026-12-22 16:19:08.886 INFO  [req-31081] POST /orders 201 79ms
+2026-12-22 16:20:02.990 ERROR [req-17948] POST /orders 500 5009ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:20:04.925 ERROR [req-32819] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:20:08.305 ERROR [req-13912] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:20:09.704 ERROR [req-14126] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:20:14.138 ERROR [req-14396] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:20:17.485 INFO  [req-20241] GET /orders/95843 200 29ms
+2026-12-22 16:21:37.201 INFO  [req-22022] GET /orders/94840 200 22ms
+2026-12-22 16:21:57.876 INFO  [req-96625] GET /orders/94375 200 35ms
+2026-12-22 16:23:13.050 INFO  [req-58316] GET /customers/543/orders 200 52ms
+2026-12-22 16:23:26.803 INFO  [req-90814] GET /customers/880/orders 200 42ms
+2026-12-22 16:24:40.329 INFO  [req-61545] GET /customers/646/orders 200 52ms
+2026-12-22 16:24:51.128 INFO  [req-66601] GET /customers/618/orders 200 49ms
+2026-12-22 16:24:59.629 INFO  [req-14280] POST /orders 201 83ms
+2026-12-22 16:25:14.285 INFO  [req-23038] POST /orders 201 95ms
+2026-12-22 16:26:52.755 INFO  [req-71646] POST /orders 201 79ms
+2026-12-22 16:27:08.094 INFO  [req-62201] GET /orders/94776 200 36ms
+2026-12-22 16:28:55.854 INFO  [req-89105] GET /customers/603/orders 200 49ms
+2026-12-22 16:30:12.835 INFO  [req-89418] GET /customers/936/orders 200 41ms
+2026-12-22 16:30:30.709 INFO  [req-30115] GET /customers/332/orders 200 53ms
+2026-12-22 16:31:28.311 INFO  [req-82253] POST /orders 201 108ms
+2026-12-22 16:31:50.058 INFO  [req-31462] POST /orders 201 84ms
+2026-12-22 16:31:58.113 INFO  [req-85460] POST /orders 201 86ms
+2026-12-22 16:33:09.441 WARN  [cart-cleaner] bỏ qua giỏ 860: đã đặt hàng
+2026-12-22 16:33:20.680 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93924
+2026-12-22 16:34:02.901 INFO  [req-18483] POST /orders 201 99ms
+2026-12-22 16:34:25.861 INFO  [req-37916] POST /orders 201 103ms
+2026-12-22 16:34:35.302 INFO  [req-86605] GET /orders/95093 200 36ms
+2026-12-22 16:35:09.576 ERROR [req-96675] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:35:24.623 ERROR [req-54875] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:35:35.978 ERROR [req-35540] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:37:30.027 INFO  [req-15858] POST /orders 201 126ms
+2026-12-22 16:38:01.298 INFO  [req-54296] GET /customers/722/orders 200 51ms
+2026-12-22 16:39:06.639 INFO  [req-79852] GET /orders/95830 200 27ms
+2026-12-22 16:39:52.400 INFO  [req-85399] GET /orders/93923 200 34ms
+2026-12-22 16:40:00.365 INFO  [req-77377] GET /orders/95055 200 25ms
+2026-12-22 16:40:27.367 INFO  [req-43907] GET /customers/746/orders 200 55ms
+2026-12-22 16:40:31.982 INFO  [req-59426] GET /orders/93448 200 24ms
+2026-12-22 16:42:13.693 INFO  [req-47140] POST /orders 201 83ms
+2026-12-22 16:42:58.561 INFO  [req-51631] GET /orders/95639 200 24ms
+2026-12-22 16:43:01.055 WARN  [cart-cleaner] bỏ qua giỏ 856: đã đặt hàng
+2026-12-22 16:43:15.417 ERROR [mail] gửi thư xác nhận đơn 93426 thất bại, thử lại lần 1
+2026-12-22 16:43:16.937 INFO  [req-23933] GET /orders/95343 200 26ms
+2026-12-22 16:44:08.083 INFO  [req-36201] GET /customers/575/orders 200 33ms
+2026-12-22 16:44:53.189 ERROR [mail] gửi thư xác nhận đơn 94715 thất bại, thử lại lần 1
+2026-12-22 16:45:22.388 INFO  [req-50402] POST /orders 201 123ms
+2026-12-22 16:45:58.002 INFO  [req-31774] GET /customers/587/orders 200 44ms
+2026-12-22 16:47:08.918 INFO  [req-11690] GET /invoices/93721/export 200 355ms
+2026-12-22 16:47:40.265 INFO  [req-45246] GET /customers/175/orders 200 44ms
+2026-12-22 16:48:39.768 INFO  [req-39870] POST /orders/93585/cancel 200 56ms
+2026-12-22 16:49:16.596 INFO  [req-70270] GET /orders/95451 200 34ms
+2026-12-22 16:49:24.576 INFO  [req-18137] GET /orders/95996 200 24ms
+2026-12-22 16:50:14.557 ERROR [req-71867] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:50:33.178 ERROR [req-27843] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:50:35.643 ERROR [req-76167] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:50:41.409 ERROR [req-61084] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 16:51:52.960 INFO  [req-33746] POST /orders 201 104ms
+2026-12-22 16:52:53.017 INFO  [req-42685] GET /orders/93853 200 32ms
+2026-12-22 16:53:17.894 INFO  [req-98906] GET /customers/480/orders 200 49ms
+2026-12-22 16:54:34.258 INFO  [req-79359] GET /orders/95559 200 24ms
+2026-12-22 16:54:34.383 INFO  [req-46406] POST /orders 201 103ms
+2026-12-22 16:54:36.681 INFO  [req-80818] GET /orders/95554 200 28ms
+2026-12-22 16:55:43.914 INFO  [req-69332] GET /customers/824/orders 200 36ms
+2026-12-22 16:56:53.223 INFO  [req-42213] POST /orders 201 109ms
+2026-12-22 16:56:58.401 INFO  [req-40239] POST /orders 201 83ms
+2026-12-22 16:58:31.819 INFO  [req-10495] POST /orders 201 90ms
+2026-12-22 16:58:49.033 INFO  [req-46151] GET /orders/94219 200 30ms
+2026-12-22 16:59:24.035 INFO  [req-99406] GET /orders/94021 200 35ms
+2026-12-22 17:00:29.186 INFO  [req-37932] GET /orders/94593 200 37ms
+2026-12-22 17:00:47.494 INFO  [req-65712] POST /orders 201 127ms
+2026-12-22 17:03:04.823 INFO  [req-72631] GET /orders/95112 200 30ms
+2026-12-22 17:04:08.933 INFO  [req-66599] GET /invoices/93721/export 200 381ms
+2026-12-22 17:04:11.899 INFO  [req-66214] GET /customers/103/orders 200 48ms
+2026-12-22 17:04:53.529 INFO  [req-59032] GET /customers/993/orders 200 37ms
+2026-12-22 17:05:08.137 INFO  [req-21472] GET /orders/95371 200 36ms
+2026-12-22 17:05:17.976 INFO  [req-66496] GET /orders/94723 200 32ms
+2026-12-22 17:05:27.370 ERROR [req-97186] POST /orders 500 5003ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:05:32.991 INFO  [req-37210] POST /orders 201 115ms
+2026-12-22 17:05:44.247 ERROR [req-76963] POST /orders 500 5008ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:06:17.914 INFO  [req-95559] GET /invoices/93357/export 200 282ms
+2026-12-22 17:06:40.080 INFO  [req-60111] GET /customers/678/orders 200 47ms
+2026-12-22 17:07:05.319 INFO  [req-89073] GET /orders/94375 200 23ms
+2026-12-22 17:08:02.043 INFO  [req-10314] POST /orders 201 89ms
+2026-12-22 17:08:08.178 INFO  [req-10197] GET /customers/872/orders 200 47ms
+2026-12-22 17:08:53.299 INFO  [req-57894] GET /invoices/93665/export 200 395ms
+2026-12-22 17:10:23.489 INFO  [req-94567] GET /customers/326/orders 200 36ms
+2026-12-22 17:10:32.892 INFO  [mail] gửi thư xác nhận đơn 93739 thành công ở lần 2
+2026-12-22 17:10:41.622 INFO  [req-43727] GET /orders/95507 200 31ms
+2026-12-22 17:10:50.433 INFO  [req-81852] GET /invoices/93900/export 200 256ms
+2026-12-22 17:14:03.450 INFO  [req-37032] GET /orders/95223 200 26ms
+2026-12-22 17:15:16.787 INFO  [req-96540] POST /orders 201 114ms
+2026-12-22 17:18:29.907 INFO  [req-52602] GET /customers/542/orders 200 47ms
+2026-12-22 17:18:37.926 INFO  [req-79874] POST /orders/95140/cancel 200 74ms
+2026-12-22 17:18:40.445 INFO  [req-12517] GET /orders/94189 200 33ms
+2026-12-22 17:20:03.789 ERROR [req-14072] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:20:09.388 ERROR [req-13401] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:20:16.040 ERROR [req-33029] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:20:21.717 ERROR [req-75777] POST /orders 500 5003ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:20:30.120 INFO  [req-15387] POST /orders 201 98ms
+2026-12-22 17:20:49.967 ERROR [req-43545] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:22:08.209 INFO  [req-29568] POST /orders 201 117ms
+2026-12-22 17:22:58.619 INFO  [req-58291] GET /customers/195/orders 200 42ms
+2026-12-22 17:23:37.206 INFO  [req-64959] POST /orders 201 124ms
+2026-12-22 17:25:56.962 INFO  [mail] gửi thư xác nhận đơn 94110 thành công ở lần 2
+2026-12-22 17:26:31.764 INFO  [req-23565] GET /customers/405/orders 200 45ms
+2026-12-22 17:28:12.485 INFO  [req-50546] POST /orders 201 92ms
+2026-12-22 17:28:18.914 INFO  [req-16334] GET /customers/318/orders 200 37ms
+2026-12-22 17:28:30.621 INFO  [req-69754] GET /invoices/93977/export 200 312ms
+2026-12-22 17:28:36.761 INFO  [req-72017] GET /customers/154/orders 200 34ms
+2026-12-22 17:29:09.302 INFO  [req-94953] GET /customers/357/orders 200 36ms
+2026-12-22 17:30:24.748 INFO  [req-96449] GET /customers/542/orders 200 45ms
+2026-12-22 17:30:48.549 INFO  [req-31751] POST /orders 201 95ms
+2026-12-22 17:32:00.559 INFO  [req-31117] GET /orders/94388 200 28ms
+2026-12-22 17:33:06.658 INFO  [req-33898] GET /orders/95753 200 32ms
+2026-12-22 17:35:05.466 ERROR [req-91535] POST /orders 500 5008ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:35:17.343 ERROR [req-65961] POST /orders 500 5004ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:35:19.347 ERROR [req-40359] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:35:37.740 INFO  [req-16427] POST /orders 201 77ms
+2026-12-22 17:37:14.828 INFO  [req-72980] GET /invoices/95178/export 200 379ms
+2026-12-22 17:40:51.888 INFO  [req-38167] POST /orders 201 90ms
+2026-12-22 17:41:03.492 INFO  [req-52890] GET /customers/475/orders 200 34ms
+2026-12-22 17:41:33.614 INFO  [req-44049] POST /orders 201 111ms
+2026-12-22 17:42:09.985 INFO  [req-32271] GET /customers/884/orders 200 41ms
+2026-12-22 17:42:10.640 INFO  [req-65683] GET /customers/894/orders 200 53ms
+2026-12-22 17:42:58.493 INFO  [req-56039] GET /orders/95180 200 24ms
+2026-12-22 17:43:11.403 INFO  [req-28823] GET /orders/93150 200 31ms
+2026-12-22 17:43:56.482 INFO  [req-58518] POST /orders 201 77ms
+2026-12-22 17:44:18.878 INFO  [req-86765] POST /orders 201 81ms
+2026-12-22 17:44:33.381 INFO  [req-42113] POST /orders 201 111ms
+2026-12-22 17:44:59.642 INFO  [req-15473] POST /orders 201 120ms
+2026-12-22 17:45:40.334 INFO  [req-95579] GET /orders/94771 200 28ms
+2026-12-22 17:47:44.838 WARN  [cart-cleaner] bỏ qua giỏ 422: đã đặt hàng
+2026-12-22 17:48:30.745 INFO  [req-43640] GET /customers/567/orders 200 43ms
+2026-12-22 17:50:03.720 ERROR [req-93078] POST /orders 500 5008ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:50:18.236 ERROR [req-17251] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:50:36.051 INFO  [req-21056] GET /customers/292/orders 200 50ms
+2026-12-22 17:50:40.302 ERROR [req-29743] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 17:51:10.119 INFO  [req-35637] GET /orders/95216 200 26ms
+2026-12-22 17:52:01.057 WARN  [cart-cleaner] bỏ qua giỏ 391: đã đặt hàng
+2026-12-22 17:52:02.680 INFO  [req-84047] POST /orders 201 82ms
+2026-12-22 17:55:17.803 INFO  [req-70034] GET /orders/94034 200 27ms
+2026-12-22 17:57:09.924 INFO  [req-27813] POST /orders 201 105ms
+2026-12-22 17:57:13.086 INFO  [req-37954] GET /orders/94772 200 32ms
+2026-12-22 17:57:40.148 INFO  [req-39253] POST /orders 201 90ms
+2026-12-22 17:57:53.381 INFO  [req-64759] POST /orders 201 99ms
+2026-12-22 17:58:12.497 INFO  [req-28075] GET /customers/769/orders 200 40ms
+2026-12-22 17:58:58.152 INFO  [req-83529] GET /invoices/94065/export 200 337ms
+2026-12-22 17:59:25.207 INFO  [req-92717] GET /orders/95169 200 35ms
+2026-12-22 18:00:03.971 INFO  [req-70194] GET /customers/590/orders 200 47ms
+2026-12-22 18:00:24.653 INFO  [req-98431] GET /orders/93308 200 27ms
+2026-12-22 18:02:26.125 INFO  [req-83916] GET /orders/93109 200 31ms
+2026-12-22 18:02:31.519 INFO  [req-72135] GET /customers/176/orders 200 42ms
+2026-12-22 18:02:50.576 INFO  [req-65686] POST /orders 201 89ms
+2026-12-22 18:03:05.102 INFO  [req-65369] POST /orders/94004/cancel 200 55ms
+2026-12-22 18:03:12.222 ERROR [mail] gửi thư xác nhận đơn 93994 thất bại, thử lại lần 1
+2026-12-22 18:04:44.176 ERROR [mail] gửi thư xác nhận đơn 94768 thất bại, thử lại lần 1
+2026-12-22 18:04:45.462 INFO  [req-17005] GET /customers/318/orders 200 53ms
+2026-12-22 18:05:02.347 ERROR [req-64545] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:05:13.621 INFO  [req-15611] GET /customers/573/orders 200 43ms
+2026-12-22 18:05:25.080 INFO  [req-69393] POST /orders 201 121ms
+2026-12-22 18:05:27.477 INFO  [req-23756] GET /orders/94686 200 25ms
+2026-12-22 18:05:31.766 ERROR [req-31156] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:05:43.118 ERROR [req-27364] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:05:50.572 ERROR [req-91941] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:06:02.133 INFO  [req-84487] GET /customers/599/orders 200 52ms
+2026-12-22 18:07:31.096 INFO  [req-49310] GET /customers/718/orders 200 46ms
+2026-12-22 18:07:48.737 INFO  [req-94903] GET /orders/93596 200 27ms
+2026-12-22 18:10:24.522 INFO  [req-27376] GET /orders/93194 200 24ms
+2026-12-22 18:11:26.274 INFO  [req-65980] GET /customers/442/orders 200 34ms
+2026-12-22 18:11:32.744 INFO  [req-11063] POST /orders 201 98ms
+2026-12-22 18:11:54.923 INFO  [req-39865] POST /orders 201 82ms
+2026-12-22 18:12:06.521 INFO  [req-28052] POST /orders 201 114ms
+2026-12-22 18:12:26.554 INFO  [req-55401] GET /orders/95701 200 22ms
+2026-12-22 18:13:02.696 INFO  [req-79127] GET /orders/93433 200 33ms
+2026-12-22 18:14:22.713 INFO  [req-67740] POST /orders 201 96ms
+2026-12-22 18:14:39.591 INFO  [req-85535] POST /orders 201 93ms
+2026-12-22 18:15:08.769 INFO  [req-49442] GET /customers/390/orders 200 47ms
+2026-12-22 18:16:02.519 INFO  [req-19059] GET /orders/93282 200 34ms
+2026-12-22 18:17:29.754 INFO  [req-70992] GET /invoices/95769/export 200 306ms
+2026-12-22 18:17:59.510 INFO  [req-95067] GET /customers/761/orders 200 50ms
+2026-12-22 18:18:17.869 INFO  [req-88027] POST /orders 201 83ms
+2026-12-22 18:19:24.261 INFO  [req-79546] GET /orders/95543 200 29ms
+2026-12-22 18:20:00.215 ERROR [req-99267] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:20:22.045 INFO  [req-28451] GET /invoices/93940/export 200 301ms
+2026-12-22 18:20:31.384 ERROR [req-56792] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:20:34.242 ERROR [req-65646] POST /orders 500 5004ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:21:08.523 INFO  [req-75189] GET /customers/930/orders 200 44ms
+2026-12-22 18:21:57.611 INFO  [req-11232] GET /orders/93609 200 36ms
+2026-12-22 18:22:11.065 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94694
+2026-12-22 18:24:00.389 INFO  [req-85672] POST /orders/94097/cancel 200 58ms
+2026-12-22 18:24:15.722 INFO  [req-88136] GET /orders/94957 200 29ms
+2026-12-22 18:26:57.729 INFO  [req-85147] POST /orders 201 108ms
+2026-12-22 18:27:01.752 INFO  [req-22331] POST /orders 201 96ms
+2026-12-22 18:27:25.858 ERROR [mail] gửi thư xác nhận đơn 95578 thất bại, thử lại lần 1
+2026-12-22 18:29:14.798 INFO  [req-23807] POST /orders 201 97ms
+2026-12-22 18:33:30.597 INFO  [req-74079] POST /orders/93233/cancel 200 72ms
+2026-12-22 18:34:35.702 INFO  [req-39531] POST /orders 201 85ms
+2026-12-22 18:35:37.141 ERROR [req-31093] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:35:48.527 ERROR [req-52400] POST /orders 500 5009ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:36:11.039 INFO  [req-65173] GET /customers/349/orders 200 40ms
+2026-12-22 18:36:56.523 INFO  [req-51947] GET /customers/535/orders 200 37ms
+2026-12-22 18:37:52.625 INFO  [req-85300] GET /orders/95015 200 23ms
+2026-12-22 18:39:47.936 INFO  [req-79325] GET /orders/94760 200 34ms
+2026-12-22 18:40:44.352 INFO  [req-56104] GET /customers/269/orders 200 52ms
+2026-12-22 18:40:59.768 INFO  [req-16758] GET /invoices/94513/export 200 321ms
+2026-12-22 18:42:49.469 INFO  [req-60367] POST /orders 201 89ms
+2026-12-22 18:43:57.314 INFO  [req-78208] POST /orders 201 82ms
+2026-12-22 18:44:20.374 INFO  [req-60871] POST /orders 201 76ms
+2026-12-22 18:45:54.933 INFO  [req-57816] POST /orders 201 114ms
+2026-12-22 18:47:55.111 INFO  [req-68809] POST /orders 201 120ms
+2026-12-22 18:48:47.978 INFO  [req-23455] POST /orders 201 88ms
+2026-12-22 18:49:56.491 INFO  [req-54898] POST /orders 201 107ms
+2026-12-22 18:49:57.736 INFO  [req-24741] GET /orders/93403 200 32ms
+2026-12-22 18:50:06.030 ERROR [req-69847] POST /orders 500 5009ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:50:06.498 ERROR [req-97432] POST /orders 500 5004ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:50:11.444 ERROR [req-50194] POST /orders 500 5004ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:50:12.231 INFO  [req-21038] POST /orders 201 115ms
+2026-12-22 18:50:32.759 INFO  [req-56306] GET /customers/366/orders 200 41ms
+2026-12-22 18:50:49.147 INFO  [req-67261] POST /orders 201 86ms
+2026-12-22 18:50:50.450 ERROR [req-98516] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 18:51:16.406 INFO  [req-15023] GET /orders/94066 200 24ms
+2026-12-22 18:51:25.711 INFO  [req-60098] GET /customers/526/orders 200 48ms
+2026-12-22 18:52:59.841 INFO  [req-12680] GET /customers/218/orders 200 52ms
+2026-12-22 18:53:06.187 INFO  [req-61490] POST /orders 201 90ms
+2026-12-22 18:55:32.942 INFO  [req-26602] GET /invoices/93415/export 200 351ms
+2026-12-22 18:56:22.847 INFO  [req-18541] GET /invoices/94060/export 200 308ms
+2026-12-22 18:57:27.395 INFO  [mail] gửi thư xác nhận đơn 95895 thành công ở lần 2
+2026-12-22 18:59:01.262 INFO  [req-83991] GET /orders/94939 200 29ms
+2026-12-22 18:59:52.605 INFO  [req-37698] GET /orders/94503 200 24ms
+2026-12-22 19:00:36.346 INFO  [req-64994] POST /orders/94764/cancel 200 51ms
+2026-12-22 19:01:12.348 INFO  [req-17506] POST /orders 201 79ms
+2026-12-22 19:01:29.561 INFO  [req-90133] POST /orders 201 82ms
+2026-12-22 19:01:40.770 INFO  [req-73678] POST /orders/95843/cancel 200 70ms
+2026-12-22 19:01:47.991 INFO  [req-94138] GET /orders/93482 200 30ms
+2026-12-22 19:01:51.690 INFO  [req-87419] GET /customers/290/orders 200 35ms
+2026-12-22 19:02:09.635 INFO  [req-92073] GET /customers/613/orders 200 53ms
+2026-12-22 19:02:10.732 INFO  [req-19806] POST /orders/95213/cancel 200 52ms
+2026-12-22 19:02:54.785 INFO  [req-46900] POST /orders 201 109ms
+2026-12-22 19:03:06.015 INFO  [req-90626] GET /orders/94495 200 36ms
+2026-12-22 19:03:06.436 INFO  [req-35526] GET /invoices/94665/export 200 343ms
+2026-12-22 19:04:01.816 INFO  [req-75251] GET /customers/832/orders 200 47ms
+2026-12-22 19:04:05.085 INFO  [req-39745] GET /customers/877/orders 200 53ms
+2026-12-22 19:04:28.280 INFO  [mail] gửi thư xác nhận đơn 95152 thành công ở lần 2
+2026-12-22 19:05:08.204 ERROR [req-18401] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:05:47.954 ERROR [req-58871] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:06:21.333 INFO  [req-13599] POST /orders 201 116ms
+2026-12-22 19:06:54.978 INFO  [req-24288] GET /orders/94077 200 27ms
+2026-12-22 19:07:04.531 INFO  [req-64274] GET /orders/94883 200 23ms
+2026-12-22 19:07:14.502 INFO  [req-26274] GET /orders/93701 200 25ms
+2026-12-22 19:08:14.114 INFO  [req-27844] GET /orders/95542 200 26ms
+2026-12-22 19:08:47.512 INFO  [req-41340] GET /invoices/94133/export 200 292ms
+2026-12-22 19:09:17.347 INFO  [req-99199] GET /orders/93863 200 36ms
+2026-12-22 19:11:46.256 INFO  [req-26836] GET /orders/93328 200 33ms
+2026-12-22 19:12:29.620 INFO  [req-74229] POST /orders 201 96ms
+2026-12-22 19:12:53.407 INFO  [req-18517] GET /customers/544/orders 200 51ms
+2026-12-22 19:16:31.630 INFO  [req-48938] POST /orders 201 98ms
+2026-12-22 19:17:31.249 INFO  [req-28769] GET /invoices/95583/export 200 267ms
+2026-12-22 19:17:42.480 ERROR [mail] gửi thư xác nhận đơn 95727 thất bại, thử lại lần 1
+2026-12-22 19:18:32.709 INFO  [req-38082] GET /customers/711/orders 200 36ms
+2026-12-22 19:18:57.239 INFO  [req-36072] GET /orders/93948 200 35ms
+2026-12-22 19:20:28.970 ERROR [req-94309] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:20:33.334 ERROR [req-80350] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:20:38.112 ERROR [req-61300] POST /orders 500 5004ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:20:44.109 INFO  [req-25532] POST /orders 201 121ms
+2026-12-22 19:20:58.042 INFO  [req-70560] GET /orders/95088 200 28ms
+2026-12-22 19:22:58.655 INFO  [req-41387] GET /orders/93369 200 35ms
+2026-12-22 19:23:05.081 INFO  [req-90757] POST /orders 201 95ms
+2026-12-22 19:23:27.029 INFO  [req-83691] GET /customers/851/orders 200 51ms
+2026-12-22 19:23:53.114 INFO  [req-27969] GET /customers/933/orders 200 51ms
+2026-12-22 19:24:21.786 INFO  [mail] gửi thư xác nhận đơn 94535 thành công ở lần 2
+2026-12-22 19:25:13.793 INFO  [req-33062] POST /orders 201 101ms
+2026-12-22 19:26:43.244 INFO  [req-54706] GET /invoices/95829/export 200 324ms
+2026-12-22 19:27:55.751 ERROR [mail] gửi thư xác nhận đơn 94999 thất bại, thử lại lần 1
+2026-12-22 19:28:02.713 INFO  [req-73177] POST /orders 201 110ms
+2026-12-22 19:28:09.662 INFO  [req-87593] GET /customers/504/orders 200 42ms
+2026-12-22 19:28:44.667 INFO  [req-62718] GET /customers/472/orders 200 50ms
+2026-12-22 19:29:48.136 INFO  [req-95246] GET /customers/993/orders 200 40ms
+2026-12-22 19:31:31.003 INFO  [req-76050] GET /orders/95856 200 37ms
+2026-12-22 19:32:55.380 ERROR [mail] gửi thư xác nhận đơn 95545 thất bại, thử lại lần 1
+2026-12-22 19:33:05.578 INFO  [req-39877] GET /customers/492/orders 200 39ms
+2026-12-22 19:33:12.962 INFO  [req-46760] POST /orders 201 78ms
+2026-12-22 19:33:55.180 INFO  [req-74857] POST /orders/94321/cancel 200 61ms
+2026-12-22 19:34:52.534 INFO  [req-92264] GET /orders/95400 200 32ms
+2026-12-22 19:35:02.584 ERROR [req-95221] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:35:48.883 ERROR [req-45913] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:35:49.992 INFO  [req-41860] GET /orders/95273 200 36ms
+2026-12-22 19:37:06.623 INFO  [req-52203] POST /orders 201 113ms
+2026-12-22 19:38:10.421 INFO  [req-23987] POST /orders 201 101ms
+2026-12-22 19:38:31.596 INFO  [req-82710] GET /orders/95395 200 29ms
+2026-12-22 19:38:50.823 INFO  [req-98700] POST /orders 201 119ms
+2026-12-22 19:39:05.094 INFO  [req-25448] GET /customers/951/orders 200 36ms
+2026-12-22 19:39:25.256 INFO  [req-93623] GET /orders/94067 200 27ms
+2026-12-22 19:39:51.004 INFO  [req-29916] GET /orders/94688 200 32ms
+2026-12-22 19:40:16.709 INFO  [req-65283] POST /orders 201 79ms
+2026-12-22 19:41:16.274 INFO  [req-56415] POST /orders/94861/cancel 200 77ms
+2026-12-22 19:41:32.904 INFO  [req-14714] POST /orders 201 112ms
+2026-12-22 19:42:10.305 INFO  [req-37907] GET /orders/94501 200 26ms
+2026-12-22 19:42:50.073 INFO  [req-11325] GET /orders/94762 200 27ms
+2026-12-22 19:42:58.856 INFO  [req-74724] GET /orders/94862 200 28ms
+2026-12-22 19:43:23.246 INFO  [req-71118] GET /invoices/93707/export 200 306ms
+2026-12-22 19:45:51.706 INFO  [req-59699] GET /customers/336/orders 200 35ms
+2026-12-22 19:46:00.676 INFO  [req-20663] POST /orders/94408/cancel 200 72ms
+2026-12-22 19:49:17.306 INFO  [req-45594] GET /customers/703/orders 200 38ms
+2026-12-22 19:50:13.427 ERROR [req-36153] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:50:31.968 ERROR [req-67475] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:50:35.544 ERROR [req-63214] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:50:36.273 ERROR [req-82743] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:50:39.817 ERROR [req-73795] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 19:50:48.484 INFO  [req-84076] GET /customers/547/orders 200 37ms
+2026-12-22 19:52:51.987 INFO  [req-12422] GET /orders/94599 200 30ms
+2026-12-22 19:54:09.904 INFO  [req-22032] GET /orders/94951 200 31ms
+2026-12-22 19:54:35.441 WARN  [cart-cleaner] bỏ qua giỏ 126: đã đặt hàng
+2026-12-22 19:54:58.786 INFO  [req-46016] GET /orders/95230 200 28ms
+2026-12-22 19:55:26.564 INFO  [req-15818] GET /orders/94530 200 22ms
+2026-12-22 19:56:58.871 INFO  [req-61329] GET /orders/93168 200 36ms
+2026-12-22 19:58:51.580 INFO  [req-97042] POST /orders 201 117ms
+2026-12-22 19:59:12.774 INFO  [req-88650] POST /orders 201 105ms
+2026-12-22 19:59:29.544 ERROR [mail] gửi thư xác nhận đơn 95400 thất bại, thử lại lần 1
+2026-12-22 19:59:43.581 INFO  [req-18306] GET /invoices/93985/export 200 280ms
+2026-12-22 20:00:06.181 INFO  [req-88347] POST /orders/93112/cancel 200 75ms
+2026-12-22 20:00:42.028 INFO  [req-81473] POST /orders/94657/cancel 200 76ms
+2026-12-22 20:01:00.945 INFO  [req-93663] GET /orders/94558 200 35ms
+2026-12-22 20:01:14.801 WARN  [cart-cleaner] bỏ qua giỏ 817: đã đặt hàng
+2026-12-22 20:01:53.667 INFO  [req-80232] GET /invoices/93103/export 200 339ms
+2026-12-22 20:02:19.199 INFO  [req-70912] GET /orders/95412 200 22ms
+2026-12-22 20:03:16.498 INFO  [req-29133] POST /orders 201 97ms
+2026-12-22 20:03:26.550 INFO  [req-25525] GET /customers/974/orders 200 54ms
+2026-12-22 20:04:27.372 INFO  [req-96414] GET /orders/93216 200 24ms
+2026-12-22 20:05:14.539 ERROR [req-21612] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:05:35.616 ERROR [req-61711] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:06:43.849 INFO  [req-61970] GET /orders/94647 200 28ms
+2026-12-22 20:08:04.501 INFO  [req-68396] GET /customers/808/orders 200 49ms
+2026-12-22 20:08:58.379 INFO  [req-76358] GET /orders/94224 200 27ms
+2026-12-22 20:13:26.840 INFO  [req-63616] GET /orders/93903 200 27ms
+2026-12-22 20:17:43.861 INFO  [req-88403] GET /orders/93173 200 27ms
+2026-12-22 20:20:05.238 ERROR [req-77551] POST /orders 500 5009ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:20:07.735 ERROR [req-43381] POST /orders 500 5005ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:20:23.927 ERROR [req-95266] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:20:34.608 ERROR [req-84306] POST /orders 500 5000ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:23:35.954 INFO  [req-25535] GET /customers/791/orders 200 34ms
+2026-12-22 20:24:42.855 WARN  [cart-cleaner] bỏ qua giỏ 206: đã đặt hàng
+2026-12-22 20:24:55.803 INFO  [req-11445] POST /orders 201 102ms
+2026-12-22 20:25:07.716 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93111
+2026-12-22 20:25:20.071 INFO  [req-28294] GET /orders/95884 200 22ms
+2026-12-22 20:25:20.405 INFO  [req-15379] POST /orders 201 92ms
+2026-12-22 20:25:41.680 INFO  [req-83169] POST /orders 201 112ms
+2026-12-22 20:26:17.413 INFO  [req-38331] GET /customers/848/orders 200 40ms
+2026-12-22 20:26:53.834 INFO  [req-26993] GET /orders/95160 200 27ms
+2026-12-22 20:26:55.139 INFO  [req-70262] GET /customers/632/orders 200 50ms
+2026-12-22 20:28:10.896 INFO  [req-40651] GET /orders/93209 200 36ms
+2026-12-22 20:29:12.592 INFO  [req-50458] GET /orders/95456 200 27ms
+2026-12-22 20:29:32.731 INFO  [req-26298] GET /customers/721/orders 200 33ms
+2026-12-22 20:30:09.954 INFO  [req-27780] GET /customers/493/orders 200 38ms
+2026-12-22 20:31:24.250 INFO  [req-69101] GET /orders/94431 200 30ms
+2026-12-22 20:31:33.136 INFO  [req-41720] POST /orders 201 111ms
+2026-12-22 20:31:53.429 INFO  [req-85217] POST /orders 201 118ms
+2026-12-22 20:35:01.867 ERROR [req-32775] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:35:02.736 ERROR [req-23338] POST /orders 500 5003ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:35:29.870 INFO  [req-45148] POST /orders/93761/cancel 200 60ms
+2026-12-22 20:35:32.022 ERROR [req-13332] POST /orders 500 5007ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:35:34.004 ERROR [req-66668] POST /orders 500 5002ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:35:54.383 INFO  [req-81025] POST /orders 201 89ms
+2026-12-22 20:36:27.389 INFO  [req-98297] POST /orders 201 90ms
+2026-12-22 20:39:22.247 INFO  [req-68902] GET /customers/834/orders 200 44ms
+2026-12-22 20:39:39.576 INFO  [req-10818] POST /orders 201 119ms
+2026-12-22 20:39:51.051 INFO  [req-39260] POST /orders 201 89ms
+2026-12-22 20:40:04.114 INFO  [req-91426] GET /customers/325/orders 200 34ms
+2026-12-22 20:41:08.223 INFO  [req-88872] POST /orders 201 83ms
+2026-12-22 20:42:34.700 INFO  [req-59437] POST /orders 201 120ms
+2026-12-22 20:42:34.857 INFO  [req-76682] GET /orders/93999 200 23ms
+2026-12-22 20:42:44.784 INFO  [req-60214] POST /orders 201 110ms
+2026-12-22 20:43:28.916 INFO  [req-53002] POST /orders 201 104ms
+2026-12-22 20:44:29.228 INFO  [req-43375] POST /orders 201 94ms
+2026-12-22 20:44:47.212 INFO  [req-13030] GET /orders/94492 200 24ms
+2026-12-22 20:45:05.594 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93455
+2026-12-22 20:45:31.668 INFO  [req-52818] GET /customers/255/orders 200 45ms
+2026-12-22 20:46:30.405 INFO  [req-68999] POST /orders 201 116ms
+2026-12-22 20:46:55.538 WARN  [cart-cleaner] bỏ qua giỏ 33: đã đặt hàng
+2026-12-22 20:47:13.847 INFO  [req-91014] GET /orders/93332 200 27ms
+2026-12-22 20:47:33.183 INFO  [req-12155] GET /customers/435/orders 200 34ms
+2026-12-22 20:50:05.401 INFO  [req-24993] GET /customers/511/orders 200 53ms
+2026-12-22 20:50:40.367 ERROR [req-68457] POST /orders 500 5006ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:50:42.858 ERROR [req-84856] POST /orders 500 5001ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:50:49.369 ERROR [req-76910] POST /orders 500 5009ms java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms
+2026-12-22 20:50:53.927 INFO  [req-47204] POST /orders 201 80ms
+2026-12-22 20:51:26.156 INFO  [req-11573] POST /orders 201 96ms
+2026-12-22 20:54:14.043 INFO  [req-44591] GET /orders/95597 200 31ms
+2026-12-22 20:54:27.485 INFO  [req-68810] GET /orders/94217 200 28ms
+2026-12-22 20:55:25.296 INFO  [req-23863] GET /orders/95721 200 26ms
+2026-12-22 20:55:52.369 INFO  [req-23289] POST /orders 201 80ms
+2026-12-22 20:56:12.662 INFO  [req-81491] GET /orders/95669 200 35ms
+2026-12-22 20:57:59.186 INFO  [req-34190] GET /orders/95901 200 34ms
+2026-12-22 20:58:01.646 INFO  [req-85580] GET /customers/756/orders 200 51ms
+2026-12-22 20:58:07.865 INFO  [req-61417] POST /orders 201 108ms
+2026-12-22 20:58:46.854 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93545
+2026-12-22 21:03:57.955 INFO  [req-97285] GET /customers/718/orders 200 54ms
+2026-12-22 21:04:47.237 INFO  [req-24665] GET /orders/93159 200 35ms
+2026-12-22 21:06:02.633 INFO  [req-30688] GET /customers/250/orders 200 39ms
+2026-12-22 21:06:46.695 INFO  [req-91945] POST /orders 201 103ms
+2026-12-22 21:07:04.352 INFO  [req-66390] GET /orders/95814 200 33ms
+2026-12-22 21:07:10.110 INFO  [req-24202] POST /orders 201 98ms
+2026-12-22 21:08:20.002 INFO  [req-17600] GET /customers/835/orders 200 40ms
+2026-12-22 21:09:57.765 INFO  [req-57585] GET /orders/95280 200 33ms
+2026-12-22 21:10:39.519 INFO  [req-35571] GET /customers/697/orders 200 47ms
+2026-12-22 21:12:26.592 INFO  [req-86247] POST /orders 201 99ms
+2026-12-22 21:12:52.791 INFO  [req-19968] POST /orders 201 77ms
+2026-12-22 21:14:12.207 INFO  [req-67453] GET /orders/95643 200 24ms
+2026-12-22 21:15:57.849 INFO  [req-49105] POST /orders 201 117ms
+2026-12-22 21:16:08.001 INFO  [req-87814] POST /orders 201 94ms
+2026-12-22 21:16:14.486 INFO  [req-15631] GET /customers/651/orders 200 37ms
+2026-12-22 21:18:26.416 INFO  [req-80064] GET /customers/225/orders 200 34ms
+2026-12-22 21:18:34.115 INFO  [req-94438] GET /customers/457/orders 200 43ms
+2026-12-22 21:22:31.609 INFO  [req-92477] GET /customers/425/orders 200 37ms
+2026-12-22 21:29:16.201 INFO  [req-39091] GET /orders/94004 200 28ms
+2026-12-22 21:29:21.777 INFO  [req-51138] GET /orders/93357 200 31ms
+2026-12-22 21:29:40.912 INFO  [req-17310] POST /orders/95760/cancel 200 53ms
+2026-12-22 21:33:00.460 ERROR [mail] gửi thư xác nhận đơn 93539 thất bại, thử lại lần 1
+2026-12-22 21:34:19.495 INFO  [req-36826] GET /orders/95204 200 34ms
+2026-12-22 21:35:55.756 INFO  [req-94506] POST /orders 201 87ms
+2026-12-22 21:36:22.152 INFO  [req-32686] POST /orders/95324/cancel 200 58ms
+2026-12-22 21:37:21.503 INFO  [req-81457] GET /invoices/94794/export 200 306ms
+2026-12-22 21:38:06.930 INFO  [req-47655] GET /customers/506/orders 200 34ms
+2026-12-22 21:38:18.873 INFO  [req-92533] GET /orders/95790 200 26ms
+2026-12-22 21:38:51.679 INFO  [req-23797] POST /orders 201 100ms
+2026-12-22 21:38:53.159 INFO  [req-80287] GET /orders/95382 200 32ms
+2026-12-22 21:39:47.450 ERROR [mail] gửi thư xác nhận đơn 93458 thất bại, thử lại lần 1
+2026-12-22 21:40:27.083 INFO  [req-90155] GET /customers/333/orders 200 44ms
+2026-12-22 21:40:54.676 INFO  [req-61434] POST /orders 201 104ms
+2026-12-22 21:42:29.769 INFO  [req-49869] GET /invoices/94173/export 200 326ms
+2026-12-22 21:43:09.871 INFO  [req-90703] GET /customers/377/orders 200 40ms
+2026-12-22 21:44:34.973 INFO  [req-47450] GET /orders/93440 200 24ms
+2026-12-22 21:44:41.195 INFO  [req-41315] POST /orders 201 84ms
+2026-12-22 21:44:51.591 INFO  [req-46996] GET /orders/95513 200 35ms
+2026-12-22 21:45:28.988 INFO  [req-79212] POST /orders/94156/cancel 200 53ms
+2026-12-22 21:45:39.994 INFO  [req-71376] POST /orders/93462/cancel 200 78ms
+2026-12-22 21:46:35.395 INFO  [req-90637] GET /customers/954/orders 200 46ms
+2026-12-22 21:46:37.315 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93863
+2026-12-22 21:46:49.898 INFO  [req-26685] GET /orders/93473 200 36ms
+2026-12-22 21:47:56.119 INFO  [req-61195] GET /customers/492/orders 200 39ms
+2026-12-22 21:48:23.827 INFO  [req-18430] POST /orders 201 123ms
+2026-12-22 21:48:24.320 INFO  [req-43168] POST /orders 201 121ms
+2026-12-22 21:48:46.460 INFO  [req-86022] POST /orders 201 105ms
+2026-12-22 21:49:42.303 INFO  [req-27160] GET /customers/314/orders 200 41ms
+2026-12-22 21:54:59.089 INFO  [req-17781] POST /orders 201 78ms
+2026-12-22 21:55:58.037 INFO  [req-79920] GET /customers/624/orders 200 46ms
+2026-12-22 21:58:19.411 INFO  [req-87084] GET /orders/95701 200 33ms
+2026-12-22 21:58:54.421 INFO  [req-50421] GET /orders/95590 200 35ms
+2026-12-22 22:01:50.793 INFO  [req-78616] GET /orders/94061 200 34ms
+2026-12-22 22:02:09.341 INFO  [req-95310] GET /orders/94901 200 23ms
+2026-12-22 22:03:46.874 INFO  [req-93442] GET /orders/94424 200 35ms
+2026-12-22 22:08:22.033 INFO  [req-46225] GET /customers/370/orders 200 34ms
+2026-12-22 22:10:14.005 INFO  [req-29793] POST /orders 201 76ms
+2026-12-22 22:14:38.178 INFO  [req-16260] GET /orders/93387 200 35ms
+2026-12-22 22:16:57.644 INFO  [req-83009] GET /customers/697/orders 200 32ms
+2026-12-22 22:19:12.511 INFO  [req-23382] GET /customers/725/orders 200 49ms
+2026-12-22 22:22:32.034 INFO  [req-69937] POST /orders/94309/cancel 200 78ms
+2026-12-22 22:25:53.967 INFO  [req-11400] GET /orders/93820 200 28ms
+2026-12-22 22:26:16.944 INFO  [req-90978] POST /orders 201 86ms
+2026-12-22 22:26:34.161 INFO  [req-91645] POST /orders 201 101ms
+2026-12-22 22:26:52.520 INFO  [req-52684] GET /customers/319/orders 200 51ms
+2026-12-22 22:28:43.222 WARN  [cart-cleaner] bỏ qua giỏ 745: đã đặt hàng
+2026-12-22 22:31:55.043 INFO  [req-90347] GET /orders/93576 200 26ms
+2026-12-22 22:33:05.742 INFO  [req-62943] POST /orders 201 127ms
+2026-12-22 22:33:23.898 INFO  [req-14513] POST /orders 201 86ms
+2026-12-22 22:33:31.284 INFO  [req-55682] POST /orders 201 92ms
+2026-12-22 22:33:37.181 INFO  [req-57184] GET /orders/93219 200 28ms
+2026-12-22 22:34:05.505 INFO  [req-89738] GET /orders/94034 200 29ms
+2026-12-22 22:38:54.729 INFO  [req-78631] GET /orders/95185 200 37ms
+2026-12-22 22:42:09.120 ERROR [mail] gửi thư xác nhận đơn 95513 thất bại, thử lại lần 1
+2026-12-22 22:43:31.269 INFO  [req-44290] POST /orders 201 117ms
+2026-12-22 22:45:32.147 INFO  [req-72202] GET /orders/94280 200 26ms
+2026-12-22 22:47:34.922 INFO  [req-22812] GET /orders/94624 200 26ms
+2026-12-22 22:50:05.252 INFO  [req-53984] POST /orders/93411/cancel 200 60ms
+2026-12-22 22:57:11.389 INFO  [req-10885] POST /orders 201 106ms
+2026-12-22 23:07:09.026 INFO  [req-52224] GET /customers/494/orders 200 54ms
+2026-12-22 23:08:14.325 INFO  [req-68307] GET /orders/94806 200 27ms
+2026-12-22 23:08:38.491 INFO  [req-69258] POST /orders 201 119ms
+2026-12-22 23:12:10.918 INFO  [req-50075] GET /orders/95961 200 29ms
+2026-12-22 23:16:07.880 INFO  [req-95854] POST /orders 201 80ms
+2026-12-22 23:20:45.957 INFO  [req-94474] GET /orders/94578 200 30ms
+2026-12-22 23:22:15.019 INFO  [req-53676] POST /orders 201 111ms
+2026-12-22 23:24:24.818 INFO  [req-68430] GET /customers/986/orders 200 49ms
+2026-12-22 23:38:19.744 INFO  [req-99748] GET /customers/103/orders 200 53ms
+2026-12-22 23:54:00.284 INFO  [req-88748] POST /orders 201 97ms
+2026-12-22 23:57:18.060 INFO  [req-50811] GET /invoices/94838/export 200 327ms

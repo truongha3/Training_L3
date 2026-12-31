@@ -1,0 +1,121 @@
+-- slow query log, ngưỡng 1 giây
+2026-12-22 01:57:21  2.5s  rows_examined=276672  SELECT * FROM products WHERE name LIKE '%355%'
+2026-12-22 02:36:37  1.5s  rows_examined=431554  SELECT COUNT(*) FROM audit_log WHERE actor=634
+2026-12-22 03:34:02  1.2s  rows_examined=344715  SELECT COUNT(*) FROM audit_log WHERE actor=364
+2026-12-22 03:34:44  1.7s  rows_examined=437766  SELECT * FROM products WHERE name LIKE '%52%'
+2026-12-22 03:54:08  1.2s  rows_examined=773563  SELECT * FROM products WHERE name LIKE '%370%'
+2026-12-22 05:12:17  1.2s  rows_examined=679599  SELECT * FROM products WHERE name LIKE '%242%'
+2026-12-22 05:31:48  1.5s  rows_examined=406319  SELECT * FROM products WHERE name LIKE '%260%'
+2026-12-22 06:05:29  2.6s  rows_examined=330863  SELECT COUNT(*) FROM audit_log WHERE actor=833
+2026-12-22 06:09:46  1.3s  rows_examined=283832  SELECT COUNT(*) FROM audit_log WHERE actor=367
+2026-12-22 06:29:12  1.7s  rows_examined=741645  SELECT * FROM products WHERE name LIKE '%335%'
+2026-12-22 06:30:00  1.2s  rows_examined=529387  SELECT * FROM products WHERE name LIKE '%151%'
+2026-12-22 06:50:58  1.5s  rows_examined=582446  SELECT COUNT(*) FROM audit_log WHERE actor=753
+2026-12-22 06:52:50  1.9s  rows_examined=633423  SELECT COUNT(*) FROM audit_log WHERE actor=453
+2026-12-22 07:07:55  1.8s  rows_examined=305798  SELECT COUNT(*) FROM audit_log WHERE actor=306
+2026-12-22 07:52:33  1.7s  rows_examined=229087  SELECT * FROM products WHERE name LIKE '%259%'
+2026-12-22 07:56:14  2.2s  rows_examined=371128  SELECT COUNT(*) FROM audit_log WHERE actor=261
+2026-12-22 08:04:23  1.8s  rows_examined=863777  SELECT * FROM products WHERE name LIKE '%126%'
+2026-12-22 08:16:28  1.1s  rows_examined=266521  SELECT * FROM products WHERE name LIKE '%373%'
+2026-12-22 08:19:54  1.2s  rows_examined=308143  SELECT COUNT(*) FROM audit_log WHERE actor=815
+2026-12-22 08:28:20  2.1s  rows_examined=772745  SELECT * FROM products WHERE name LIKE '%310%'
+2026-12-22 08:33:16  2.4s  rows_examined=478792  SELECT COUNT(*) FROM audit_log WHERE actor=992
+2026-12-22 08:36:49  1.1s  rows_examined=366946  SELECT * FROM products WHERE name LIKE '%383%'
+2026-12-22 08:39:45  1.1s  rows_examined=645326  SELECT * FROM products WHERE name LIKE '%207%'
+2026-12-22 08:40:14  1.4s  rows_examined=436799  SELECT * FROM products WHERE name LIKE '%79%'
+2026-12-22 08:42:23  1.5s  rows_examined=876441  SELECT * FROM products WHERE name LIKE '%197%'
+2026-12-22 09:17:27  2.5s  rows_examined=560768  SELECT * FROM products WHERE name LIKE '%310%'
+2026-12-22 09:18:48  1.5s  rows_examined=530726  SELECT COUNT(*) FROM audit_log WHERE actor=254
+2026-12-22 09:27:40  1.4s  rows_examined=381886  SELECT * FROM products WHERE name LIKE '%211%'
+2026-12-22 09:43:50  1.8s  rows_examined=729026  SELECT COUNT(*) FROM audit_log WHERE actor=591
+2026-12-22 09:48:39  1.3s  rows_examined=237889  SELECT * FROM products WHERE name LIKE '%124%'
+2026-12-22 09:56:22  1.6s  rows_examined=385606  SELECT COUNT(*) FROM audit_log WHERE actor=245
+2026-12-22 10:12:26  1.1s  rows_examined=732630  SELECT * FROM products WHERE name LIKE '%50%'
+2026-12-22 10:25:50  1.8s  rows_examined=608579  SELECT * FROM products WHERE name LIKE '%113%'
+2026-12-22 10:32:36  2.1s  rows_examined=572814  SELECT COUNT(*) FROM audit_log WHERE actor=472
+2026-12-22 10:32:42  1.9s  rows_examined=755074  SELECT COUNT(*) FROM audit_log WHERE actor=517
+2026-12-22 10:37:32  1.7s  rows_examined=643175  SELECT COUNT(*) FROM audit_log WHERE actor=621
+2026-12-22 10:40:53  2.1s  rows_examined=560696  SELECT COUNT(*) FROM audit_log WHERE actor=858
+2026-12-22 11:03:11  2.1s  rows_examined=587831  SELECT COUNT(*) FROM audit_log WHERE actor=375
+2026-12-22 11:13:41  1.2s  rows_examined=394123  SELECT COUNT(*) FROM audit_log WHERE actor=250
+2026-12-22 11:26:40  2.5s  rows_examined=500066  SELECT * FROM products WHERE name LIKE '%81%'
+2026-12-22 11:30:35  2.0s  rows_examined=622549  SELECT COUNT(*) FROM audit_log WHERE actor=887
+2026-12-22 11:34:13  2.3s  rows_examined=814703  SELECT * FROM products WHERE name LIKE '%54%'
+2026-12-22 11:37:49  1.9s  rows_examined=765461  SELECT * FROM products WHERE name LIKE '%367%'
+2026-12-22 11:43:31  1.4s  rows_examined=891002  SELECT COUNT(*) FROM audit_log WHERE actor=372
+2026-12-22 11:59:47  1.1s  rows_examined=662676  SELECT * FROM products WHERE name LIKE '%63%'
+2026-12-22 12:23:49  1.8s  rows_examined=229499  SELECT COUNT(*) FROM audit_log WHERE actor=393
+2026-12-22 12:34:30  1.4s  rows_examined=895624  SELECT * FROM products WHERE name LIKE '%297%'
+2026-12-22 12:52:43  1.4s  rows_examined=569517  SELECT * FROM products WHERE name LIKE '%273%'
+2026-12-22 13:04:58  2.5s  rows_examined=257947  SELECT * FROM products WHERE name LIKE '%101%'
+2026-12-22 13:05:52  1.4s  rows_examined=679035  SELECT COUNT(*) FROM audit_log WHERE actor=486
+2026-12-22 13:13:10  2.1s  rows_examined=512266  SELECT * FROM products WHERE name LIKE '%227%'
+2026-12-22 13:19:44  1.6s  rows_examined=346142  SELECT * FROM products WHERE name LIKE '%228%'
+2026-12-22 13:21:38  2.3s  rows_examined=409517  SELECT * FROM products WHERE name LIKE '%131%'
+2026-12-22 13:46:32  2.3s  rows_examined=213063  SELECT * FROM products WHERE name LIKE '%309%'
+2026-12-22 13:55:52  2.3s  rows_examined=559699  SELECT * FROM products WHERE name LIKE '%236%'
+2026-12-22 13:57:04  1.3s  rows_examined=548404  SELECT COUNT(*) FROM audit_log WHERE actor=341
+2026-12-22 13:59:25  1.5s  rows_examined=669409  SELECT * FROM products WHERE name LIKE '%320%'
+2026-12-22 13:59:44  2.1s  rows_examined=236031  SELECT COUNT(*) FROM audit_log WHERE actor=133
+2026-12-22 14:11:22  2.0s  rows_examined=863921  SELECT * FROM products WHERE name LIKE '%209%'
+2026-12-22 14:17:27  1.4s  rows_examined=876378  SELECT * FROM products WHERE name LIKE '%21%'
+2026-12-22 14:18:08  1.3s  rows_examined=851177  SELECT * FROM products WHERE name LIKE '%6%'
+2026-12-22 14:41:03  1.9s  rows_examined=279998  SELECT COUNT(*) FROM audit_log WHERE actor=208
+2026-12-22 15:07:23  2.5s  rows_examined=699101  SELECT COUNT(*) FROM audit_log WHERE actor=503
+2026-12-22 15:26:49  1.5s  rows_examined=392708  SELECT * FROM products WHERE name LIKE '%298%'
+2026-12-22 15:42:51  1.8s  rows_examined=685922  SELECT COUNT(*) FROM audit_log WHERE actor=360
+2026-12-22 15:46:06  1.7s  rows_examined=738910  SELECT * FROM products WHERE name LIKE '%310%'
+2026-12-22 16:03:47  2.5s  rows_examined=570743  SELECT COUNT(*) FROM audit_log WHERE actor=166
+2026-12-22 16:12:45  2.2s  rows_examined=868134  SELECT COUNT(*) FROM audit_log WHERE actor=734
+2026-12-22 16:15:24  2.1s  rows_examined=817383  SELECT * FROM products WHERE name LIKE '%61%'
+2026-12-22 16:22:27  2.4s  rows_examined=754936  SELECT COUNT(*) FROM audit_log WHERE actor=708
+2026-12-22 16:23:12  1.6s  rows_examined=587552  SELECT * FROM products WHERE name LIKE '%245%'
+2026-12-22 16:32:02  1.3s  rows_examined=570866  SELECT * FROM products WHERE name LIKE '%181%'
+2026-12-22 16:48:02  1.2s  rows_examined=333528  SELECT * FROM products WHERE name LIKE '%356%'
+2026-12-22 17:06:01  1.5s  rows_examined=293877  SELECT COUNT(*) FROM audit_log WHERE actor=534
+2026-12-22 17:06:58  1.1s  rows_examined=327757  SELECT * FROM products WHERE name LIKE '%219%'
+2026-12-22 17:20:26  1.1s  rows_examined=696890  SELECT * FROM products WHERE name LIKE '%246%'
+2026-12-22 17:37:38  1.8s  rows_examined=748587  SELECT COUNT(*) FROM audit_log WHERE actor=434
+2026-12-22 17:49:30  1.4s  rows_examined=420750  SELECT * FROM products WHERE name LIKE '%261%'
+2026-12-22 17:52:35  1.8s  rows_examined=619964  SELECT COUNT(*) FROM audit_log WHERE actor=283
+2026-12-22 17:53:24  1.6s  rows_examined=387984  SELECT COUNT(*) FROM audit_log WHERE actor=953
+2026-12-22 18:01:53  1.8s  rows_examined=675479  SELECT COUNT(*) FROM audit_log WHERE actor=181
+2026-12-22 18:18:08  1.4s  rows_examined=709613  SELECT COUNT(*) FROM audit_log WHERE actor=133
+2026-12-22 18:20:44  2.6s  rows_examined=827655  SELECT * FROM products WHERE name LIKE '%250%'
+2026-12-22 18:26:15  1.7s  rows_examined=803112  SELECT COUNT(*) FROM audit_log WHERE actor=113
+2026-12-22 18:41:48  1.4s  rows_examined=558044  SELECT COUNT(*) FROM audit_log WHERE actor=681
+2026-12-22 18:43:59  1.6s  rows_examined=520133  SELECT COUNT(*) FROM audit_log WHERE actor=868
+2026-12-22 18:45:53  1.2s  rows_examined=594434  SELECT * FROM products WHERE name LIKE '%52%'
+2026-12-22 18:47:12  2.5s  rows_examined=549385  SELECT * FROM products WHERE name LIKE '%312%'
+2026-12-22 18:47:31  2.5s  rows_examined=725797  SELECT * FROM products WHERE name LIKE '%193%'
+2026-12-22 19:15:25  1.4s  rows_examined=365481  SELECT * FROM products WHERE name LIKE '%131%'
+2026-12-22 19:19:13  1.8s  rows_examined=668533  SELECT COUNT(*) FROM audit_log WHERE actor=895
+2026-12-22 19:27:01  1.9s  rows_examined=441586  SELECT COUNT(*) FROM audit_log WHERE actor=335
+2026-12-22 19:29:50  1.7s  rows_examined=781731  SELECT * FROM products WHERE name LIKE '%253%'
+2026-12-22 19:33:38  1.5s  rows_examined=765827  SELECT * FROM products WHERE name LIKE '%114%'
+2026-12-22 19:35:24  2.0s  rows_examined=676190  SELECT * FROM products WHERE name LIKE '%66%'
+2026-12-22 19:35:28  1.4s  rows_examined=305010  SELECT * FROM products WHERE name LIKE '%219%'
+2026-12-22 19:48:12  2.3s  rows_examined=692037  SELECT COUNT(*) FROM audit_log WHERE actor=976
+2026-12-22 19:52:44  2.0s  rows_examined=752475  SELECT COUNT(*) FROM audit_log WHERE actor=653
+2026-12-22 20:01:03  1.6s  rows_examined=682977  SELECT COUNT(*) FROM audit_log WHERE actor=486
+2026-12-22 20:05:41  1.6s  rows_examined=550129  SELECT COUNT(*) FROM audit_log WHERE actor=113
+2026-12-22 20:10:25  1.7s  rows_examined=297098  SELECT * FROM products WHERE name LIKE '%141%'
+2026-12-22 20:25:12  2.3s  rows_examined=868215  SELECT * FROM products WHERE name LIKE '%398%'
+2026-12-22 20:37:47  2.6s  rows_examined=564505  SELECT * FROM products WHERE name LIKE '%346%'
+2026-12-22 20:55:03  2.6s  rows_examined=534336  SELECT * FROM products WHERE name LIKE '%296%'
+2026-12-22 20:56:11  1.4s  rows_examined=626877  SELECT COUNT(*) FROM audit_log WHERE actor=987
+2026-12-22 21:07:57  2.4s  rows_examined=545843  SELECT COUNT(*) FROM audit_log WHERE actor=517
+2026-12-22 21:28:22  2.2s  rows_examined=466804  SELECT COUNT(*) FROM audit_log WHERE actor=469
+2026-12-22 21:28:23  2.5s  rows_examined=495931  SELECT * FROM products WHERE name LIKE '%396%'
+2026-12-22 21:32:10  1.6s  rows_examined=437406  SELECT * FROM products WHERE name LIKE '%207%'
+2026-12-22 21:32:24  2.5s  rows_examined=410570  SELECT COUNT(*) FROM audit_log WHERE actor=403
+2026-12-22 21:35:12  1.1s  rows_examined=340848  SELECT * FROM products WHERE name LIKE '%356%'
+2026-12-22 21:40:16  2.2s  rows_examined=220373  SELECT COUNT(*) FROM audit_log WHERE actor=460
+2026-12-22 21:44:11  1.4s  rows_examined=266329  SELECT * FROM products WHERE name LIKE '%141%'
+2026-12-22 21:48:06  1.6s  rows_examined=650113  SELECT * FROM products WHERE name LIKE '%171%'
+2026-12-22 21:56:39  2.5s  rows_examined=504483  SELECT COUNT(*) FROM audit_log WHERE actor=309
+2026-12-22 21:57:37  1.7s  rows_examined=510356  SELECT * FROM products WHERE name LIKE '%61%'
+2026-12-22 22:04:11  1.3s  rows_examined=568941  SELECT COUNT(*) FROM audit_log WHERE actor=584
+2026-12-22 22:19:38  1.1s  rows_examined=643177  SELECT * FROM products WHERE name LIKE '%328%'
+2026-12-22 22:46:41  1.1s  rows_examined=520344  SELECT COUNT(*) FROM audit_log WHERE actor=464
+2026-12-22 22:55:56  1.9s  rows_examined=690378  SELECT COUNT(*) FROM audit_log WHERE actor=665

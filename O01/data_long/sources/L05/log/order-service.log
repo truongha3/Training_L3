@@ -1,0 +1,1080 @@
+2026-12-22 00:22:53.487 INFO  [req-79668] GET /invoices/95173/export 200 248ms
+2026-12-22 00:32:35.354 INFO  [req-33095] POST /orders 201 100ms
+2026-12-22 00:53:16.416 INFO  [req-62302] GET /customers/345/orders 200 52ms
+2026-12-22 00:56:21.753 INFO  [req-33660] GET /orders/93952 200 30ms
+2026-12-22 01:00:58.474 INFO  [req-30593] GET /orders/93954 200 30ms
+2026-12-22 01:03:18.868 INFO  [req-13220] GET /orders/95066 200 35ms
+2026-12-22 01:28:32.284 INFO  [req-58769] GET /orders/95550 200 23ms
+2026-12-22 01:38:36.264 INFO  [req-74374] GET /orders/95555 200 29ms
+2026-12-22 01:45:35.298 INFO  [req-36568] GET /customers/910/orders 200 54ms
+2026-12-22 02:00:46.354 INFO  [req-42478] GET /orders/95540 200 31ms
+2026-12-22 02:12:56.601 INFO  [req-97004] GET /orders/93177 200 32ms
+2026-12-22 02:54:58.730 INFO  [req-50789] GET /customers/591/orders 200 41ms
+2026-12-22 02:57:18.794 INFO  [req-71034] GET /orders/95687 200 23ms
+2026-12-22 02:57:52.737 INFO  [req-81795] POST /orders 201 89ms
+2026-12-22 03:16:33.871 INFO  [req-12965] GET /orders/94362 200 32ms
+2026-12-22 03:30:50.201 INFO  [req-49006] GET /invoices/94917/export 200 277ms
+2026-12-22 03:33:38.316 INFO  [req-28092] POST /orders 201 123ms
+2026-12-22 03:52:46.086 INFO  [req-58066] GET /customers/740/orders 200 34ms
+2026-12-22 04:13:22.364 INFO  [req-96361] POST /orders 201 122ms
+2026-12-22 04:35:49.432 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94225
+2026-12-22 04:51:32.138 WARN  [cart-cleaner] bỏ qua giỏ 402: đã đặt hàng
+2026-12-22 04:55:33.023 INFO  [req-28876] GET /customers/207/orders 200 38ms
+2026-12-22 05:09:27.866 INFO  [req-39622] GET /orders/95218 200 35ms
+2026-12-22 05:18:59.362 INFO  [req-77780] GET /orders/95894 200 35ms
+2026-12-22 05:19:33.191 INFO  [req-53704] POST /orders/93048/cancel 200 67ms
+2026-12-22 05:19:54.236 INFO  [req-93876] GET /orders/93948 200 25ms
+2026-12-22 05:24:21.727 INFO  [req-56502] POST /orders/93751/cancel 200 79ms
+2026-12-22 05:25:21.084 INFO  [mail] gửi thư xác nhận đơn 93344 thành công ở lần 2
+2026-12-22 05:28:08.086 INFO  [req-12160] POST /orders/94677/cancel 200 71ms
+2026-12-22 05:28:45.444 ERROR [mail] gửi thư xác nhận đơn 93083 thất bại, thử lại lần 1
+2026-12-22 05:29:01.357 INFO  [mail] gửi thư xác nhận đơn 95790 thành công ở lần 2
+2026-12-22 05:36:44.418 INFO  [req-70076] GET /customers/957/orders 200 46ms
+2026-12-22 05:48:30.040 INFO  [req-47250] GET /orders/93468 200 35ms
+2026-12-22 05:51:20.358 INFO  [req-59716] POST /orders/94200/cancel 200 52ms
+2026-12-22 05:57:45.697 INFO  [req-68082] GET /orders/94454 200 28ms
+2026-12-22 06:02:21.606 INFO  [req-63299] POST /orders 201 82ms
+2026-12-22 06:06:11.693 INFO  [req-76419] GET /orders/95393 200 31ms
+2026-12-22 06:09:17.328 INFO  [req-71757] POST /orders/93212/cancel 200 72ms
+2026-12-22 06:11:22.436 INFO  [req-34175] GET /customers/465/orders 200 36ms
+2026-12-22 06:18:22.976 INFO  [req-31263] POST /orders 201 121ms
+2026-12-22 06:22:26.756 INFO  [req-62054] POST /orders 201 101ms
+2026-12-22 06:22:30.085 INFO  [req-25557] GET /customers/620/orders 200 49ms
+2026-12-22 06:29:35.702 INFO  [req-42654] POST /orders 201 110ms
+2026-12-22 06:30:27.693 INFO  [req-93171] POST /orders 201 104ms
+2026-12-22 06:32:40.539 INFO  [req-20804] GET /customers/792/orders 200 48ms
+2026-12-22 06:33:48.108 INFO  [req-78513] GET /orders/93810 200 23ms
+2026-12-22 06:34:55.966 INFO  [req-68333] POST /orders/95915/cancel 200 80ms
+2026-12-22 06:36:49.255 INFO  [req-26572] POST /orders/95757/cancel 200 72ms
+2026-12-22 06:39:34.001 INFO  [req-83460] GET /invoices/93437/export 200 282ms
+2026-12-22 06:40:46.072 INFO  [req-80415] GET /customers/613/orders 200 43ms
+2026-12-22 06:43:39.430 INFO  [req-84827] GET /customers/858/orders 200 37ms
+2026-12-22 06:43:50.183 INFO  [req-92930] POST /orders 201 125ms
+2026-12-22 06:45:04.234 INFO  [req-47520] GET /orders/94753 200 28ms
+2026-12-22 06:45:52.665 INFO  [req-46088] POST /orders 201 112ms
+2026-12-22 06:48:37.006 INFO  [req-24513] POST /orders 201 105ms
+2026-12-22 06:50:38.325 INFO  [req-43960] POST /orders 201 87ms
+2026-12-22 06:52:37.064 INFO  [req-21893] GET /orders/95736 200 35ms
+2026-12-22 06:54:35.255 INFO  [req-93076] GET /orders/95080 200 31ms
+2026-12-22 06:57:29.608 INFO  [req-52707] GET /invoices/95088/export 200 372ms
+2026-12-22 07:01:38.338 ERROR [mail] gửi thư xác nhận đơn 93536 thất bại, thử lại lần 1
+2026-12-22 07:01:57.429 INFO  [req-57693] GET /invoices/94320/export 200 333ms
+2026-12-22 07:03:08.069 INFO  [req-12787] POST /orders 201 95ms
+2026-12-22 07:06:34.794 INFO  [req-93510] POST /orders 201 124ms
+2026-12-22 07:07:17.138 INFO  [req-14867] GET /customers/177/orders 200 46ms
+2026-12-22 07:07:23.493 INFO  [req-19616] POST /orders 201 110ms
+2026-12-22 07:08:35.575 INFO  [req-50501] GET /invoices/93487/export 200 311ms
+2026-12-22 07:09:13.535 INFO  [req-73266] GET /orders/94342 200 33ms
+2026-12-22 07:11:21.171 INFO  [req-52045] GET /orders/95311 200 33ms
+2026-12-22 07:12:53.293 INFO  [req-28392] GET /customers/346/orders 200 39ms
+2026-12-22 07:13:12.795 INFO  [req-88072] POST /orders 201 88ms
+2026-12-22 07:13:19.578 INFO  [req-71448] POST /orders 201 76ms
+2026-12-22 07:16:28.746 INFO  [req-53928] GET /orders/93069 200 29ms
+2026-12-22 07:17:56.487 INFO  [req-89200] GET /customers/774/orders 200 51ms
+2026-12-22 07:18:24.189 INFO  [req-83860] GET /orders/95603 200 32ms
+2026-12-22 07:18:24.214 INFO  [req-17199] GET /customers/949/orders 200 53ms
+2026-12-22 07:19:47.380 INFO  [req-33305] GET /customers/666/orders 200 37ms
+2026-12-22 07:22:38.159 INFO  [req-98951] POST /orders 201 100ms
+2026-12-22 07:23:54.831 INFO  [req-45523] POST /orders 201 81ms
+2026-12-22 07:26:19.334 INFO  [req-42802] GET /customers/915/orders 200 35ms
+2026-12-22 07:26:49.722 INFO  [req-97520] POST /orders/93884/cancel 200 64ms
+2026-12-22 07:29:40.052 INFO  [req-54523] GET /customers/343/orders 200 53ms
+2026-12-22 07:32:52.097 INFO  [req-96719] GET /customers/285/orders 200 49ms
+2026-12-22 07:33:44.288 INFO  [req-47958] GET /orders/94859 200 35ms
+2026-12-22 07:34:01.764 INFO  [req-77117] GET /orders/93994 200 28ms
+2026-12-22 07:36:47.893 INFO  [req-46393] GET /customers/651/orders 200 48ms
+2026-12-22 07:37:03.037 INFO  [req-98715] POST /orders 201 122ms
+2026-12-22 07:38:45.819 INFO  [req-66059] GET /orders/95196 200 25ms
+2026-12-22 07:40:07.592 ERROR [mail] gửi thư xác nhận đơn 94393 thất bại, thử lại lần 1
+2026-12-22 07:40:36.779 INFO  [req-37974] GET /invoices/95514/export 200 252ms
+2026-12-22 07:40:51.463 INFO  [req-10533] GET /orders/93430 200 23ms
+2026-12-22 07:41:03.214 INFO  [req-41572] GET /customers/131/orders 200 54ms
+2026-12-22 07:41:09.741 INFO  [req-90045] POST /orders 201 93ms
+2026-12-22 07:41:21.790 INFO  [req-75007] GET /customers/807/orders 200 47ms
+2026-12-22 07:42:55.885 INFO  [req-98307] GET /orders/93834 200 33ms
+2026-12-22 07:43:28.135 INFO  [req-57411] GET /customers/819/orders 200 40ms
+2026-12-22 07:46:00.832 INFO  [req-15919] GET /orders/93687 200 37ms
+2026-12-22 07:46:09.748 INFO  [req-82724] POST /orders 201 98ms
+2026-12-22 07:48:07.974 INFO  [req-46071] POST /orders 201 92ms
+2026-12-22 07:55:52.702 INFO  [mail] gửi thư xác nhận đơn 94842 thành công ở lần 2
+2026-12-22 07:56:07.455 INFO  [req-54071] GET /orders/95913 200 26ms
+2026-12-22 07:57:17.846 INFO  [req-21331] GET /orders/94146 200 37ms
+2026-12-22 08:01:32.578 ERROR [mail] gửi thư xác nhận đơn 94874 thất bại, thử lại lần 1
+2026-12-22 08:01:47.127 INFO  [req-53187] POST /orders 201 97ms
+2026-12-22 08:01:59.246 INFO  [req-15562] POST /orders/93383/cancel 200 48ms
+2026-12-22 08:02:22.673 INFO  [req-91851] POST /orders 201 101ms
+2026-12-22 08:03:06.849 INFO  [req-89984] POST /orders 201 118ms
+2026-12-22 08:04:53.389 INFO  [req-80077] POST /orders 201 84ms
+2026-12-22 08:06:10.988 INFO  [req-98505] GET /customers/180/orders 200 36ms
+2026-12-22 08:06:24.085 INFO  [req-60492] GET /orders/95408 200 28ms
+2026-12-22 08:06:25.768 INFO  [req-41151] GET /orders/95356 200 23ms
+2026-12-22 08:06:38.933 INFO  [req-11952] POST /orders 201 85ms
+2026-12-22 08:13:54.341 INFO  [req-23227] POST /orders 201 122ms
+2026-12-22 08:14:00.970 INFO  [req-11624] GET /orders/94490 200 32ms
+2026-12-22 08:15:34.688 INFO  [req-15418] GET /orders/93317 200 26ms
+2026-12-22 08:16:12.310 INFO  [req-26776] GET /customers/133/orders 200 53ms
+2026-12-22 08:16:19.366 INFO  [req-37741] POST /orders 201 124ms
+2026-12-22 08:16:27.051 INFO  [req-98564] POST /orders/94872/cancel 200 67ms
+2026-12-22 08:16:48.475 INFO  [req-18674] POST /orders 201 79ms
+2026-12-22 08:17:29.703 INFO  [req-95872] GET /customers/811/orders 200 48ms
+2026-12-22 08:18:50.368 INFO  [req-33785] GET /customers/996/orders 200 37ms
+2026-12-22 08:19:17.771 INFO  [req-15348] POST /orders 201 117ms
+2026-12-22 08:19:49.097 INFO  [req-41519] GET /orders/93101 200 30ms
+2026-12-22 08:20:11.918 INFO  [req-80383] GET /orders/93459 200 29ms
+2026-12-22 08:21:51.050 INFO  [req-80577] POST /orders 201 126ms
+2026-12-22 08:24:06.593 INFO  [req-44776] GET /orders/93185 200 35ms
+2026-12-22 08:24:11.512 INFO  [req-21384] GET /customers/976/orders 200 41ms
+2026-12-22 08:24:55.940 INFO  [req-37262] GET /orders/94985 200 37ms
+2026-12-22 08:25:41.231 INFO  [req-69914] GET /orders/94858 200 32ms
+2026-12-22 08:26:45.917 INFO  [req-90214] POST /orders 201 98ms
+2026-12-22 08:27:57.701 INFO  [req-23495] GET /orders/94908 200 37ms
+2026-12-22 08:30:19.903 INFO  [req-11925] GET /invoices/93058/export 200 254ms
+2026-12-22 08:30:48.449 INFO  [req-87648] POST /orders 201 114ms
+2026-12-22 08:31:07.802 INFO  [req-99146] GET /orders/95845 200 24ms
+2026-12-22 08:32:26.069 INFO  [req-37878] POST /orders 201 126ms
+2026-12-22 08:32:33.194 INFO  [mail] gửi thư xác nhận đơn 94598 thành công ở lần 2
+2026-12-22 08:33:32.248 ERROR [mail] gửi thư xác nhận đơn 93968 thất bại, thử lại lần 1
+2026-12-22 08:34:26.985 INFO  [req-19780] POST /orders 201 80ms
+2026-12-22 08:37:52.191 INFO  [req-47506] POST /orders 201 81ms
+2026-12-22 08:38:05.037 INFO  [req-72959] POST /orders 201 111ms
+2026-12-22 08:38:56.863 INFO  [req-79862] GET /orders/94613 200 29ms
+2026-12-22 08:39:48.757 INFO  [req-10144] GET /orders/95975 200 24ms
+2026-12-22 08:40:19.350 INFO  [req-88624] GET /customers/315/orders 200 40ms
+2026-12-22 08:40:33.845 INFO  [req-70531] GET /orders/94948 200 29ms
+2026-12-22 08:41:10.616 INFO  [req-44563] GET /orders/94363 200 31ms
+2026-12-22 08:44:53.056 INFO  [req-40291] GET /customers/621/orders 200 46ms
+2026-12-22 08:45:25.664 INFO  [req-26759] POST /orders 201 123ms
+2026-12-22 08:46:59.286 INFO  [req-98295] GET /customers/907/orders 200 48ms
+2026-12-22 08:49:41.596 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93478
+2026-12-22 08:50:09.303 INFO  [req-43228] POST /orders 201 124ms
+2026-12-22 08:53:47.519 INFO  [req-18616] GET /invoices/93820/export 200 296ms
+2026-12-22 08:55:03.453 INFO  [req-34902] GET /invoices/93036/export 200 330ms
+2026-12-22 08:55:19.486 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94849
+2026-12-22 08:55:23.367 INFO  [req-77956] GET /orders/93535 200 24ms
+2026-12-22 08:55:45.849 INFO  [req-86317] GET /customers/189/orders 200 46ms
+2026-12-22 08:57:02.035 INFO  [req-29866] GET /customers/803/orders 200 36ms
+2026-12-22 09:00:58.346 INFO  [req-37453] POST /orders 201 121ms
+2026-12-22 09:01:03.908 INFO  [req-31126] POST /orders 201 86ms
+2026-12-22 09:01:12.235 INFO  [req-56214] GET /invoices/94846/export 200 355ms
+2026-12-22 09:01:48.052 INFO  [req-32564] POST /orders 201 87ms
+2026-12-22 09:02:46.656 INFO  [req-82076] POST /orders 201 115ms
+2026-12-22 09:03:00.901 INFO  [req-86958] GET /orders/94935 200 36ms
+2026-12-22 09:04:38.935 INFO  [req-96546] GET /orders/94074 200 29ms
+2026-12-22 09:04:40.096 INFO  [req-44553] GET /customers/974/orders 200 44ms
+2026-12-22 09:05:57.759 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93580
+2026-12-22 09:06:03.292 INFO  [req-46213] POST /orders 201 93ms
+2026-12-22 09:06:50.199 INFO  [req-92949] GET /orders/94648 200 29ms
+2026-12-22 09:07:02.598 INFO  [req-75602] GET /orders/94870 200 24ms
+2026-12-22 09:09:07.362 INFO  [req-92453] POST /orders 201 126ms
+2026-12-22 09:10:50.914 INFO  [req-65773] GET /orders/95296 200 29ms
+2026-12-22 09:12:16.589 INFO  [req-63405] GET /orders/95064 200 28ms
+2026-12-22 09:13:34.497 INFO  [req-96967] GET /orders/95979 200 32ms
+2026-12-22 09:14:29.495 INFO  [req-87695] GET /orders/94533 200 24ms
+2026-12-22 09:17:12.866 INFO  [req-65709] POST /orders 201 77ms
+2026-12-22 09:18:52.515 INFO  [req-62976] POST /orders 201 127ms
+2026-12-22 09:21:03.053 INFO  [req-77389] POST /orders/93513/cancel 200 51ms
+2026-12-22 09:21:18.058 INFO  [req-17272] POST /orders 201 105ms
+2026-12-22 09:21:57.193 INFO  [req-50673] GET /customers/908/orders 200 45ms
+2026-12-22 09:23:12.361 INFO  [req-70009] POST /orders 201 89ms
+2026-12-22 09:23:50.829 ERROR [mail] gửi thư xác nhận đơn 94558 thất bại, thử lại lần 1
+2026-12-22 09:24:43.446 INFO  [req-35993] GET /orders/94407 200 27ms
+2026-12-22 09:26:12.083 INFO  [req-36282] POST /orders 201 103ms
+2026-12-22 09:26:37.625 INFO  [req-76226] GET /customers/711/orders 200 44ms
+2026-12-22 09:27:16.911 INFO  [req-96142] POST /orders 201 104ms
+2026-12-22 09:28:43.187 INFO  [req-26285] GET /invoices/95017/export 200 362ms
+2026-12-22 09:28:51.591 INFO  [req-69891] GET /invoices/93668/export 200 317ms
+2026-12-22 09:30:51.903 INFO  [req-49356] GET /orders/93466 200 31ms
+2026-12-22 09:35:14.367 INFO  [req-42069] POST /orders 201 111ms
+2026-12-22 09:35:38.015 INFO  [req-20638] GET /orders/94692 200 23ms
+2026-12-22 09:35:55.149 INFO  [req-72549] GET /orders/95400 200 29ms
+2026-12-22 09:36:16.495 INFO  [req-78803] POST /orders 201 85ms
+2026-12-22 09:36:46.301 INFO  [req-32390] GET /invoices/94403/export 200 272ms
+2026-12-22 09:36:56.336 INFO  [req-48728] POST /orders 201 108ms
+2026-12-22 09:37:37.287 INFO  [req-51202] GET /customers/816/orders 200 44ms
+2026-12-22 09:38:17.890 INFO  [req-47337] POST /orders 201 116ms
+2026-12-22 09:39:25.944 INFO  [req-82180] POST /orders/93372/cancel 200 53ms
+2026-12-22 09:39:41.828 INFO  [req-25984] POST /orders/93700/cancel 200 52ms
+2026-12-22 09:39:53.313 INFO  [req-50505] POST /orders 201 111ms
+2026-12-22 09:40:45.505 INFO  [req-51709] GET /orders/94553 200 26ms
+2026-12-22 09:41:01.580 INFO  [req-36148] GET /customers/701/orders 200 36ms
+2026-12-22 09:41:48.573 INFO  [req-86194] POST /orders 201 99ms
+2026-12-22 09:42:33.221 INFO  [req-27036] POST /orders/93890/cancel 200 61ms
+2026-12-22 09:43:08.512 INFO  [req-38868] POST /orders 201 83ms
+2026-12-22 09:46:08.301 INFO  [req-12740] POST /orders 201 94ms
+2026-12-22 09:47:10.191 INFO  [req-31580] GET /customers/256/orders 200 36ms
+2026-12-22 09:47:35.187 INFO  [req-30256] GET /orders/93019 200 30ms
+2026-12-22 09:49:37.430 INFO  [req-78014] GET /customers/982/orders 200 52ms
+2026-12-22 09:52:21.140 INFO  [req-29600] GET /invoices/94490/export 200 275ms
+2026-12-22 09:52:38.112 INFO  [req-62441] GET /invoices/94345/export 200 308ms
+2026-12-22 09:54:21.470 INFO  [req-19702] GET /customers/435/orders 200 44ms
+2026-12-22 09:55:15.228 INFO  [req-60007] POST /orders 201 96ms
+2026-12-22 09:56:02.894 INFO  [req-61007] POST /orders/93234/cancel 200 53ms
+2026-12-22 09:57:17.625 INFO  [req-76309] GET /invoices/95567/export 200 320ms
+2026-12-22 09:59:03.660 INFO  [req-91141] POST /orders 201 97ms
+2026-12-22 09:59:32.643 INFO  [req-26036] GET /customers/500/orders 200 41ms
+2026-12-22 09:59:52.026 INFO  [req-94023] GET /customers/622/orders 200 47ms
+2026-12-22 10:02:05.353 INFO  [req-14634] GET /customers/711/orders 200 33ms
+2026-12-22 10:03:15.294 INFO  [req-65327] GET /orders/93789 200 37ms
+2026-12-22 10:04:17.213 INFO  [req-30902] POST /orders 201 90ms
+2026-12-22 10:05:27.055 INFO  [req-97102] GET /orders/94986 200 36ms
+2026-12-22 10:05:33.066 INFO  [req-35456] GET /customers/555/orders 200 55ms
+2026-12-22 10:05:40.418 INFO  [req-87486] GET /customers/163/orders 200 41ms
+2026-12-22 10:06:13.350 INFO  [req-90069] POST /orders 201 106ms
+2026-12-22 10:07:12.417 INFO  [req-60959] GET /orders/95260 200 31ms
+2026-12-22 10:08:47.416 INFO  [req-81433] POST /orders 201 83ms
+2026-12-22 10:10:42.086 INFO  [req-26162] GET /customers/884/orders 200 51ms
+2026-12-22 10:11:02.837 INFO  [req-97912] GET /customers/597/orders 200 38ms
+2026-12-22 10:13:03.062 INFO  [req-53900] POST /orders/94080/cancel 200 72ms
+2026-12-22 10:13:40.654 INFO  [req-54211] GET /orders/94585 200 34ms
+2026-12-22 10:16:46.622 INFO  [req-47330] GET /orders/94853 200 33ms
+2026-12-22 10:17:31.898 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93037
+2026-12-22 10:17:39.695 INFO  [req-99624] GET /orders/93987 200 31ms
+2026-12-22 10:19:39.605 INFO  [req-71814] GET /orders/93682 200 25ms
+2026-12-22 10:19:54.026 INFO  [req-24148] POST /orders 201 125ms
+2026-12-22 10:20:12.054 INFO  [req-70528] GET /orders/95193 200 25ms
+2026-12-22 10:20:53.556 INFO  [req-16435] GET /customers/705/orders 200 47ms
+2026-12-22 10:21:00.493 INFO  [req-89572] GET /orders/95775 200 33ms
+2026-12-22 10:21:42.480 INFO  [req-69754] GET /customers/532/orders 200 34ms
+2026-12-22 10:22:05.377 INFO  [req-14042] POST /orders/94799/cancel 200 63ms
+2026-12-22 10:23:12.408 INFO  [req-25483] POST /orders 201 76ms
+2026-12-22 10:25:20.203 INFO  [req-68909] POST /orders 201 96ms
+2026-12-22 10:26:06.699 INFO  [req-86391] GET /orders/94907 200 30ms
+2026-12-22 10:27:51.149 INFO  [req-79586] GET /orders/95371 200 35ms
+2026-12-22 10:28:21.246 INFO  [req-89921] GET /orders/94048 200 24ms
+2026-12-22 10:28:46.474 INFO  [req-99890] GET /customers/624/orders 200 53ms
+2026-12-22 10:29:09.958 WARN  [cart-cleaner] bỏ qua giỏ 691: đã đặt hàng
+2026-12-22 10:29:34.961 INFO  [req-61574] GET /customers/681/orders 200 46ms
+2026-12-22 10:30:21.723 INFO  [req-60094] GET /orders/94926 200 36ms
+2026-12-22 10:30:33.318 INFO  [req-18110] POST /orders 201 89ms
+2026-12-22 10:31:20.469 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94558
+2026-12-22 10:31:53.053 INFO  [req-98086] GET /customers/579/orders 200 46ms
+2026-12-22 10:32:18.507 INFO  [req-86210] GET /orders/94882 200 27ms
+2026-12-22 10:33:25.181 INFO  [req-86939] GET /orders/93252 200 26ms
+2026-12-22 10:33:25.499 INFO  [req-56312] POST /orders 201 111ms
+2026-12-22 10:34:56.074 INFO  [req-10715] GET /customers/774/orders 200 48ms
+2026-12-22 10:37:23.249 INFO  [req-27096] GET /customers/436/orders 200 33ms
+2026-12-22 10:37:45.616 INFO  [req-89868] GET /orders/95440 200 24ms
+2026-12-22 10:38:21.185 INFO  [req-74076] GET /orders/93199 200 27ms
+2026-12-22 10:38:55.954 INFO  [req-74762] GET /invoices/94369/export 200 328ms
+2026-12-22 10:39:33.986 INFO  [req-52079] POST /orders 201 108ms
+2026-12-22 10:40:44.441 INFO  [req-62210] GET /orders/95609 200 30ms
+2026-12-22 10:42:29.890 INFO  [req-14991] POST /orders 201 113ms
+2026-12-22 10:42:46.204 INFO  [req-47525] POST /orders 201 76ms
+2026-12-22 10:43:09.333 INFO  [req-10376] GET /orders/93979 200 22ms
+2026-12-22 10:43:37.836 INFO  [req-33605] GET /customers/155/orders 200 41ms
+2026-12-22 10:44:09.521 INFO  [req-79420] POST /orders 201 97ms
+2026-12-22 10:44:47.521 INFO  [req-31559] GET /invoices/94978/export 200 255ms
+2026-12-22 10:44:49.710 INFO  [req-68700] POST /orders 201 96ms
+2026-12-22 10:47:11.281 INFO  [req-38865] GET /customers/873/orders 200 34ms
+2026-12-22 10:47:13.351 INFO  [req-63030] GET /orders/95221 200 27ms
+2026-12-22 10:47:52.358 INFO  [req-93401] GET /customers/329/orders 200 36ms
+2026-12-22 10:48:44.105 INFO  [req-74058] GET /customers/488/orders 200 49ms
+2026-12-22 10:49:36.652 INFO  [req-26221] POST /orders 201 112ms
+2026-12-22 10:53:09.705 INFO  [req-14439] GET /customers/438/orders 200 51ms
+2026-12-22 10:54:28.717 INFO  [req-94105] GET /orders/95745 200 31ms
+2026-12-22 10:55:10.329 INFO  [req-24123] GET /orders/93447 200 37ms
+2026-12-22 10:55:38.222 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/95341
+2026-12-22 10:56:30.641 INFO  [req-23433] POST /orders 201 91ms
+2026-12-22 10:56:35.898 INFO  [req-19388] GET /orders/94015 200 32ms
+2026-12-22 10:59:24.156 INFO  [req-99987] POST /orders/94438/cancel 200 56ms
+2026-12-22 11:00:45.709 INFO  [req-14201] GET /orders/93719 200 25ms
+2026-12-22 11:01:20.130 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94290
+2026-12-22 11:02:37.792 INFO  [req-55130] POST /orders 201 115ms
+2026-12-22 11:04:03.988 INFO  [req-88548] GET /invoices/94523/export 200 278ms
+2026-12-22 11:04:17.313 INFO  [req-97859] GET /orders/95269 200 36ms
+2026-12-22 11:05:54.467 INFO  [req-67358] POST /orders 201 76ms
+2026-12-22 11:07:11.851 INFO  [req-54617] GET /orders/94110 200 24ms
+2026-12-22 11:07:12.040 INFO  [req-33441] GET /invoices/94457/export 200 352ms
+2026-12-22 11:07:31.875 INFO  [req-62273] GET /orders/95455 200 29ms
+2026-12-22 11:08:20.925 INFO  [req-21379] GET /orders/93407 200 25ms
+2026-12-22 11:09:33.622 INFO  [req-18320] GET /customers/646/orders 200 34ms
+2026-12-22 11:10:50.807 INFO  [req-11541] POST /orders/95808/cancel 200 65ms
+2026-12-22 11:11:20.797 INFO  [req-89188] GET /customers/927/orders 200 43ms
+2026-12-22 11:14:54.532 INFO  [req-75461] POST /orders 201 97ms
+2026-12-22 11:15:40.951 INFO  [req-89351] GET /orders/94482 200 30ms
+2026-12-22 11:15:55.473 INFO  [req-54065] POST /orders 201 123ms
+2026-12-22 11:15:58.546 INFO  [req-10101] GET /orders/94860 200 26ms
+2026-12-22 11:18:57.452 INFO  [req-66910] POST /orders/95857/cancel 200 75ms
+2026-12-22 11:19:58.679 INFO  [req-80474] POST /orders 201 119ms
+2026-12-22 11:20:02.882 INFO  [req-40085] GET /orders/95176 200 36ms
+2026-12-22 11:20:41.069 INFO  [req-44974] POST /orders 201 86ms
+2026-12-22 11:20:43.637 INFO  [req-85392] GET /orders/95377 200 31ms
+2026-12-22 11:20:45.823 INFO  [req-29407] POST /orders 201 87ms
+2026-12-22 11:23:22.610 WARN  [cart-cleaner] bỏ qua giỏ 66: đã đặt hàng
+2026-12-22 11:24:38.119 INFO  [req-12131] POST /orders 201 96ms
+2026-12-22 11:25:00.247 INFO  [req-84532] GET /orders/94902 200 29ms
+2026-12-22 11:25:57.194 INFO  [req-79491] GET /customers/687/orders 200 37ms
+2026-12-22 11:29:06.939 INFO  [req-34811] POST /orders 201 104ms
+2026-12-22 11:29:44.796 INFO  [req-63723] GET /customers/240/orders 200 52ms
+2026-12-22 11:31:28.595 INFO  [req-46070] GET /customers/264/orders 200 55ms
+2026-12-22 11:31:48.629 INFO  [req-48304] GET /orders/95559 200 37ms
+2026-12-22 11:33:10.310 INFO  [req-59640] GET /customers/986/orders 200 48ms
+2026-12-22 11:33:49.885 INFO  [req-30040] GET /customers/630/orders 200 34ms
+2026-12-22 11:33:52.166 INFO  [req-61883] GET /orders/93667 200 27ms
+2026-12-22 11:34:25.184 INFO  [req-70449] POST /orders/95774/cancel 200 76ms
+2026-12-22 11:35:18.614 INFO  [req-68331] POST /orders 201 125ms
+2026-12-22 11:35:25.616 INFO  [req-34921] GET /orders/94100 200 31ms
+2026-12-22 11:35:46.964 INFO  [req-44527] POST /orders 201 118ms
+2026-12-22 11:35:47.745 INFO  [req-52912] POST /orders/94854/cancel 200 58ms
+2026-12-22 11:36:52.149 INFO  [req-26185] POST /orders 201 76ms
+2026-12-22 11:37:37.289 INFO  [req-17228] POST /orders 201 112ms
+2026-12-22 11:38:24.087 INFO  [req-43165] POST /orders/93448/cancel 200 79ms
+2026-12-22 11:39:56.548 INFO  [req-97590] POST /orders 201 95ms
+2026-12-22 11:42:25.415 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/95897
+2026-12-22 11:44:41.304 INFO  [req-13614] POST /orders 201 123ms
+2026-12-22 11:45:12.041 INFO  [req-75745] GET /orders/94379 200 31ms
+2026-12-22 11:46:04.886 INFO  [req-39660] POST /orders 201 98ms
+2026-12-22 11:46:30.387 INFO  [req-91005] POST /orders 201 79ms
+2026-12-22 11:46:31.020 INFO  [req-20220] GET /invoices/93847/export 200 324ms
+2026-12-22 11:48:21.403 INFO  [req-89335] POST /orders 201 93ms
+2026-12-22 11:54:17.890 INFO  [req-82354] POST /orders 201 94ms
+2026-12-22 11:54:29.143 INFO  [req-19937] POST /orders 201 87ms
+2026-12-22 11:55:10.631 INFO  [req-28708] GET /orders/94039 200 22ms
+2026-12-22 11:55:18.444 INFO  [req-79484] POST /orders/95338/cancel 200 61ms
+2026-12-22 11:55:46.651 INFO  [req-71877] POST /orders 201 77ms
+2026-12-22 11:57:42.727 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94395
+2026-12-22 11:58:22.341 INFO  [req-91190] GET /customers/685/orders 200 49ms
+2026-12-22 12:01:08.852 INFO  [mail] gửi thư xác nhận đơn 94864 thành công ở lần 2
+2026-12-22 12:01:55.672 INFO  [req-45522] POST /orders 201 113ms
+2026-12-22 12:02:01.076 INFO  [req-51140] POST /orders/95895/cancel 200 54ms
+2026-12-22 12:02:11.642 INFO  [req-48564] GET /customers/554/orders 200 36ms
+2026-12-22 12:02:39.920 INFO  [req-57934] GET /customers/934/orders 200 43ms
+2026-12-22 12:03:24.110 INFO  [req-46816] GET /orders/95133 200 29ms
+2026-12-22 12:03:25.645 INFO  [req-65985] GET /orders/95054 200 30ms
+2026-12-22 12:10:57.322 INFO  [req-87914] GET /customers/489/orders 200 54ms
+2026-12-22 12:11:53.822 INFO  [req-22271] POST /orders/95890/cancel 200 74ms
+2026-12-22 12:11:56.832 INFO  [req-64824] GET /orders/94589 200 37ms
+2026-12-22 12:13:55.403 INFO  [req-74929] POST /orders 201 78ms
+2026-12-22 12:13:56.199 INFO  [req-19396] POST /orders 201 113ms
+2026-12-22 12:15:35.198 INFO  [req-99195] GET /customers/720/orders 200 42ms
+2026-12-22 12:18:47.933 INFO  [req-77664] GET /customers/838/orders 200 51ms
+2026-12-22 12:19:23.718 INFO  [req-42750] GET /invoices/94029/export 200 348ms
+2026-12-22 12:21:42.101 INFO  [req-80428] GET /orders/93826 200 22ms
+2026-12-22 12:25:01.137 INFO  [mail] gửi thư xác nhận đơn 95592 thành công ở lần 2
+2026-12-22 12:25:18.630 INFO  [req-90014] POST /orders 201 125ms
+2026-12-22 12:27:15.837 INFO  [req-94558] POST /orders 201 111ms
+2026-12-22 12:27:45.723 INFO  [req-27061] GET /orders/95017 200 30ms
+2026-12-22 12:35:53.796 INFO  [mail] gửi thư xác nhận đơn 94485 thành công ở lần 2
+2026-12-22 12:37:53.022 INFO  [req-16635] GET /customers/652/orders 200 38ms
+2026-12-22 12:40:13.297 INFO  [req-22942] POST /orders 201 110ms
+2026-12-22 12:41:45.778 INFO  [req-97414] POST /orders 201 96ms
+2026-12-22 12:43:32.616 INFO  [req-88065] GET /orders/95872 200 37ms
+2026-12-22 12:44:27.799 INFO  [req-63806] GET /customers/390/orders 200 46ms
+2026-12-22 12:46:54.567 INFO  [req-35014] GET /orders/95989 200 25ms
+2026-12-22 12:46:55.388 INFO  [req-46828] POST /orders 201 113ms
+2026-12-22 12:48:36.179 INFO  [req-27820] GET /orders/94941 200 36ms
+2026-12-22 12:49:53.042 INFO  [req-84300] POST /orders 201 112ms
+2026-12-22 12:50:35.558 INFO  [req-91381] GET /orders/95691 200 33ms
+2026-12-22 12:50:37.210 INFO  [req-70439] POST /orders 201 97ms
+2026-12-22 12:52:19.926 INFO  [req-10602] POST /orders 201 98ms
+2026-12-22 12:53:14.824 INFO  [req-30018] POST /orders 201 103ms
+2026-12-22 12:53:48.790 INFO  [mail] gửi thư xác nhận đơn 95856 thành công ở lần 2
+2026-12-22 12:54:08.340 INFO  [req-13640] POST /orders 201 86ms
+2026-12-22 12:54:56.785 INFO  [req-78462] GET /customers/643/orders 200 53ms
+2026-12-22 12:56:22.547 INFO  [req-38239] GET /invoices/94249/export 200 277ms
+2026-12-22 12:57:42.927 INFO  [req-50145] POST /orders 201 97ms
+2026-12-22 12:57:49.166 INFO  [req-95385] POST /orders/95029/cancel 200 61ms
+2026-12-22 12:58:49.992 INFO  [req-23792] GET /customers/436/orders 200 39ms
+2026-12-22 12:58:54.989 INFO  [req-63613] GET /customers/403/orders 200 33ms
+2026-12-22 12:59:20.600 INFO  [req-39284] POST /orders 201 100ms
+2026-12-22 13:01:17.021 INFO  [req-31491] POST /orders 201 109ms
+2026-12-22 13:01:51.137 INFO  [req-63433] GET /customers/589/orders 200 41ms
+2026-12-22 13:02:46.988 INFO  [req-22339] gọi payment-service cho đơn 96306
+2026-12-22 13:02:52.032 WARN  [req-22339] payment-service: Read timed out, giữ đơn 96306 ở PENDING_PAYMENT
+2026-12-22 13:03:20.103 INFO  [req-18679] GET /orders/94187 200 29ms
+2026-12-22 13:04:05.359 INFO  [req-37056] GET /orders/93092 200 24ms
+2026-12-22 13:04:22.475 INFO  [req-86097] POST /orders 201 109ms
+2026-12-22 13:05:33.123 INFO  [req-45831] GET /customers/232/orders 200 39ms
+2026-12-22 13:05:57.244 INFO  [req-58690] GET /orders/94936 200 24ms
+2026-12-22 13:07:02.707 INFO  [req-48670] POST /orders 201 85ms
+2026-12-22 13:07:20.355 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94585
+2026-12-22 13:07:37.608 INFO  [req-37468] GET /customers/139/orders 200 52ms
+2026-12-22 13:08:25.525 INFO  [req-80632] GET /orders/95344 200 37ms
+2026-12-22 13:09:14.656 INFO  [req-75817] gọi payment-service cho đơn 96424
+2026-12-22 13:09:20.108 WARN  [req-75817] payment-service: Read timed out, giữ đơn 96424 ở PENDING_PAYMENT
+2026-12-22 13:09:54.999 INFO  [req-99954] GET /customers/344/orders 200 47ms
+2026-12-22 13:10:45.836 INFO  [req-98346] POST /orders 201 86ms
+2026-12-22 13:11:38.851 INFO  [req-83662] GET /orders/95105 200 34ms
+2026-12-22 13:13:04.154 INFO  [req-28606] gọi payment-service cho đơn 97230
+2026-12-22 13:13:10.705 WARN  [req-28606] payment-service: Read timed out, giữ đơn 97230 ở PENDING_PAYMENT
+2026-12-22 13:13:35.947 INFO  [req-58230] GET /invoices/93895/export 200 321ms
+2026-12-22 13:16:17.996 INFO  [req-95884] GET /orders/94002 200 25ms
+2026-12-22 13:17:50.860 INFO  [req-47296] GET /orders/93768 200 33ms
+2026-12-22 13:19:33.361 INFO  [req-80431] GET /orders/95318 200 23ms
+2026-12-22 13:19:40.717 INFO  [req-26175] gọi payment-service cho đơn 96794
+2026-12-22 13:19:46.511 WARN  [req-26175] payment-service: Read timed out, giữ đơn 96794 ở PENDING_PAYMENT
+2026-12-22 13:20:24.877 INFO  [req-84323] GET /orders/95108 200 32ms
+2026-12-22 13:20:38.760 INFO  [req-99830] GET /orders/93225 200 27ms
+2026-12-22 13:21:22.270 INFO  [req-34753] GET /customers/477/orders 200 44ms
+2026-12-22 13:22:38.743 INFO  [req-28491] GET /customers/333/orders 200 33ms
+2026-12-22 13:22:39.875 INFO  [req-79669] GET /customers/538/orders 200 46ms
+2026-12-22 13:23:24.954 INFO  [req-11519] GET /customers/739/orders 200 36ms
+2026-12-22 13:24:06.462 INFO  [req-17956] POST /orders/94908/cancel 200 50ms
+2026-12-22 13:24:16.975 INFO  [req-70296] GET /customers/940/orders 200 34ms
+2026-12-22 13:25:45.194 INFO  [req-37865] GET /customers/918/orders 200 41ms
+2026-12-22 13:29:27.759 INFO  [req-25520] GET /invoices/95880/export 200 269ms
+2026-12-22 13:31:38.224 INFO  [req-86467] gọi payment-service cho đơn 98337
+2026-12-22 13:31:44.014 WARN  [req-86467] payment-service: Read timed out, giữ đơn 98337 ở PENDING_PAYMENT
+2026-12-22 13:32:18.313 INFO  [req-94959] GET /orders/93251 200 23ms
+2026-12-22 13:33:07.597 INFO  [req-48848] GET /invoices/93676/export 200 327ms
+2026-12-22 13:33:58.343 INFO  [req-72699] POST /orders 201 119ms
+2026-12-22 13:34:06.170 INFO  [req-64133] POST /orders/93102/cancel 200 50ms
+2026-12-22 13:37:56.282 INFO  [req-69313] GET /orders/94757 200 30ms
+2026-12-22 13:38:57.546 INFO  [mail] gửi thư xác nhận đơn 93022 thành công ở lần 2
+2026-12-22 13:39:54.933 INFO  [req-91700] POST /orders 201 77ms
+2026-12-22 13:41:14.537 INFO  [req-13178] GET /orders/93776 200 25ms
+2026-12-22 13:41:33.196 INFO  [req-62761] GET /customers/533/orders 200 46ms
+2026-12-22 13:44:07.946 INFO  [req-25624] POST /orders 201 124ms
+2026-12-22 13:45:12.051 INFO  [req-51250] GET /orders/93328 200 25ms
+2026-12-22 13:48:22.000 INFO  [req-74707] GET /orders/95367 200 25ms
+2026-12-22 13:49:32.012 INFO  [req-11012] GET /orders/93525 200 23ms
+2026-12-22 13:50:52.195 INFO  [req-39141] POST /orders 201 111ms
+2026-12-22 13:51:07.176 INFO  [req-34351] POST /orders 201 98ms
+2026-12-22 13:51:08.655 INFO  [req-57042] GET /customers/977/orders 200 52ms
+2026-12-22 13:51:52.720 INFO  [req-40828] GET /orders/93090 200 24ms
+2026-12-22 13:52:55.874 INFO  [req-69950] POST /orders 201 118ms
+2026-12-22 13:53:27.315 INFO  [req-68467] GET /orders/95843 200 28ms
+2026-12-22 13:53:46.940 INFO  [req-91532] GET /customers/641/orders 200 49ms
+2026-12-22 13:53:59.713 INFO  [req-87351] POST /orders 201 87ms
+2026-12-22 13:55:21.393 INFO  [req-27433] POST /orders 201 119ms
+2026-12-22 13:55:40.889 INFO  [mail] gửi thư xác nhận đơn 94555 thành công ở lần 2
+2026-12-22 13:57:31.019 INFO  [req-12335] POST /orders 201 90ms
+2026-12-22 13:58:19.548 INFO  [req-32118] POST /orders 201 90ms
+2026-12-22 13:59:12.047 INFO  [req-70948] POST /orders 201 92ms
+2026-12-22 13:59:42.325 INFO  [req-90210] POST /orders 201 101ms
+2026-12-22 14:00:05.144 INFO  [req-84276] GET /orders/93381 200 25ms
+2026-12-22 14:00:24.858 INFO  [req-65376] GET /customers/952/orders 200 33ms
+2026-12-22 14:00:38.375 INFO  [req-21209] GET /customers/442/orders 200 40ms
+2026-12-22 14:04:23.317 INFO  [req-92587] POST /orders/93117/cancel 200 48ms
+2026-12-22 14:05:53.586 INFO  [req-90345] GET /customers/651/orders 200 47ms
+2026-12-22 14:06:19.527 INFO  [req-52526] GET /customers/381/orders 200 47ms
+2026-12-22 14:07:16.864 INFO  [req-67133] POST /orders 201 122ms
+2026-12-22 14:07:29.713 INFO  [req-48149] GET /orders/94473 200 23ms
+2026-12-22 14:08:49.942 INFO  [req-81251] POST /orders 201 89ms
+2026-12-22 14:08:51.591 INFO  [req-90067] POST /orders 201 122ms
+2026-12-22 14:09:19.528 INFO  [req-36269] GET /customers/388/orders 200 34ms
+2026-12-22 14:09:23.039 INFO  [req-20041] POST /orders 201 96ms
+2026-12-22 14:09:29.111 WARN  [cart-cleaner] bỏ qua giỏ 538: đã đặt hàng
+2026-12-22 14:10:00.005 INFO  [req-70081] POST /orders 201 79ms
+2026-12-22 14:10:16.554 INFO  [req-27337] POST /orders/94128/cancel 200 63ms
+2026-12-22 14:11:50.859 INFO  [req-39020] GET /invoices/94309/export 200 266ms
+2026-12-22 14:12:31.015 INFO  [req-60058] GET /orders/95385 200 26ms
+2026-12-22 14:13:01.234 INFO  [req-71838] GET /orders/93372 200 28ms
+2026-12-22 14:13:14.905 INFO  [req-95392] GET /customers/901/orders 200 47ms
+2026-12-22 14:13:56.915 INFO  [req-78838] GET /customers/802/orders 200 51ms
+2026-12-22 14:14:23.948 INFO  [mail] gửi thư xác nhận đơn 94036 thành công ở lần 2
+2026-12-22 14:17:50.008 INFO  [req-79816] POST /orders 201 126ms
+2026-12-22 14:18:01.874 INFO  [req-55636] GET /orders/93734 200 23ms
+2026-12-22 14:18:24.212 INFO  [req-40206] GET /customers/473/orders 200 38ms
+2026-12-22 14:19:59.501 INFO  [req-66708] GET /customers/820/orders 200 47ms
+2026-12-22 14:21:35.170 INFO  [req-51046] GET /orders/93101 200 33ms
+2026-12-22 14:22:02.873 INFO  [req-65599] gọi payment-service cho đơn 97481
+2026-12-22 14:22:06.976 INFO  [req-78773] GET /orders/93866 200 35ms
+2026-12-22 14:22:08.744 WARN  [req-65599] payment-service: Read timed out, giữ đơn 97481 ở PENDING_PAYMENT
+2026-12-22 14:23:01.735 INFO  [req-15038] gọi payment-service cho đơn 96161
+2026-12-22 14:23:07.736 WARN  [req-15038] payment-service: Read timed out, giữ đơn 96161 ở PENDING_PAYMENT
+2026-12-22 14:24:20.196 INFO  [req-56284] GET /orders/94824 200 36ms
+2026-12-22 14:24:26.381 INFO  [req-67573] POST /orders 201 121ms
+2026-12-22 14:25:29.351 INFO  [req-43485] POST /orders 201 127ms
+2026-12-22 14:25:33.078 INFO  [req-41919] GET /customers/376/orders 200 44ms
+2026-12-22 14:25:35.183 INFO  [req-53956] GET /invoices/93135/export 200 336ms
+2026-12-22 14:27:35.574 INFO  [req-83330] GET /customers/109/orders 200 33ms
+2026-12-22 14:28:32.052 INFO  [req-35982] GET /customers/383/orders 200 36ms
+2026-12-22 14:29:03.890 INFO  [req-20367] GET /customers/278/orders 200 53ms
+2026-12-22 14:29:21.402 INFO  [req-91503] GET /orders/93531 200 33ms
+2026-12-22 14:30:31.630 INFO  [req-83790] gọi payment-service cho đơn 97860
+2026-12-22 14:30:37.796 WARN  [req-83790] payment-service: Read timed out, giữ đơn 97860 ở PENDING_PAYMENT
+2026-12-22 14:31:12.255 INFO  [req-85100] gọi payment-service cho đơn 96596
+2026-12-22 14:31:18.873 WARN  [req-85100] payment-service: Read timed out, giữ đơn 96596 ở PENDING_PAYMENT
+2026-12-22 14:32:54.266 INFO  [req-42313] GET /orders/94540 200 31ms
+2026-12-22 14:34:04.769 INFO  [req-78822] POST /orders/93467/cancel 200 62ms
+2026-12-22 14:35:27.893 INFO  [req-48916] gọi payment-service cho đơn 97444
+2026-12-22 14:35:33.663 WARN  [req-48916] payment-service: Read timed out, giữ đơn 97444 ở PENDING_PAYMENT
+2026-12-22 14:35:52.224 INFO  [req-56966] POST /orders 201 128ms
+2026-12-22 14:35:56.174 INFO  [req-76740] POST /orders 201 76ms
+2026-12-22 14:36:56.822 INFO  [req-91288] gọi payment-service cho đơn 97622
+2026-12-22 14:37:02.125 WARN  [req-91288] payment-service: Read timed out, giữ đơn 97622 ở PENDING_PAYMENT
+2026-12-22 14:37:03.570 INFO  [req-37074] POST /orders 201 86ms
+2026-12-22 14:38:04.516 INFO  [req-75555] GET /customers/262/orders 200 55ms
+2026-12-22 14:39:31.937 INFO  [req-69287] gọi payment-service cho đơn 98757
+2026-12-22 14:39:37.013 WARN  [req-69287] payment-service: Read timed out, giữ đơn 98757 ở PENDING_PAYMENT
+2026-12-22 14:39:45.073 INFO  [req-97604] gọi payment-service cho đơn 96753
+2026-12-22 14:39:51.279 WARN  [req-97604] payment-service: Read timed out, giữ đơn 96753 ở PENDING_PAYMENT
+2026-12-22 14:41:13.573 INFO  [req-95874] GET /orders/93993 200 22ms
+2026-12-22 14:41:27.498 INFO  [req-14790] GET /orders/93419 200 25ms
+2026-12-22 14:41:48.983 INFO  [req-31110] POST /orders 201 90ms
+2026-12-22 14:42:07.094 INFO  [req-97254] GET /customers/803/orders 200 42ms
+2026-12-22 14:44:39.180 INFO  [req-18444] POST /orders/93654/cancel 200 79ms
+2026-12-22 14:45:11.345 INFO  [req-27443] GET /invoices/95640/export 200 316ms
+2026-12-22 14:45:15.539 INFO  [req-32632] GET /customers/894/orders 200 49ms
+2026-12-22 14:47:29.054 INFO  [req-60899] GET /orders/95780 200 28ms
+2026-12-22 14:49:05.975 INFO  [req-53724] GET /customers/867/orders 200 46ms
+2026-12-22 14:51:25.949 INFO  [req-25728] GET /customers/159/orders 200 38ms
+2026-12-22 14:52:31.741 INFO  [req-84827] GET /orders/95672 200 28ms
+2026-12-22 14:52:46.345 INFO  [req-70537] POST /orders 201 121ms
+2026-12-22 14:54:41.203 INFO  [req-69481] POST /orders 201 127ms
+2026-12-22 14:55:26.732 INFO  [req-56732] POST /orders 201 99ms
+2026-12-22 14:59:46.819 INFO  [req-40977] POST /orders 201 108ms
+2026-12-22 14:59:54.478 INFO  [req-48968] POST /orders 201 88ms
+2026-12-22 15:00:00.012 INFO  [req-20323] GET /orders/93848 200 31ms
+2026-12-22 15:01:38.708 INFO  [req-33453] GET /customers/143/orders 200 53ms
+2026-12-22 15:01:59.453 INFO  [req-28516] POST /orders 201 122ms
+2026-12-22 15:01:59.942 INFO  [req-15365] GET /orders/95157 200 36ms
+2026-12-22 15:03:31.490 INFO  [req-53087] gọi payment-service cho đơn 96516
+2026-12-22 15:03:37.241 WARN  [req-53087] payment-service: Read timed out, giữ đơn 96516 ở PENDING_PAYMENT
+2026-12-22 15:04:16.830 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94136
+2026-12-22 15:04:41.524 INFO  [req-53948] POST /orders 201 110ms
+2026-12-22 15:05:19.650 INFO  [req-41579] POST /orders 201 101ms
+2026-12-22 15:05:39.827 INFO  [req-93131] POST /orders/93621/cancel 200 48ms
+2026-12-22 15:06:40.353 INFO  [req-26530] GET /orders/95852 200 36ms
+2026-12-22 15:06:58.736 INFO  [req-26265] POST /orders 201 103ms
+2026-12-22 15:09:34.207 INFO  [req-38707] GET /orders/95533 200 31ms
+2026-12-22 15:11:08.935 INFO  [req-96349] GET /orders/93497 200 25ms
+2026-12-22 15:12:59.379 INFO  [mail] gửi thư xác nhận đơn 95243 thành công ở lần 2
+2026-12-22 15:14:55.723 INFO  [req-54772] GET /customers/334/orders 200 47ms
+2026-12-22 15:14:59.417 INFO  [req-33363] POST /orders 201 79ms
+2026-12-22 15:15:41.063 INFO  [req-82659] GET /orders/94244 200 34ms
+2026-12-22 15:16:50.375 INFO  [req-27770] GET /customers/481/orders 200 47ms
+2026-12-22 15:18:08.907 INFO  [req-31033] GET /orders/94282 200 33ms
+2026-12-22 15:18:39.239 INFO  [req-80543] POST /orders/93826/cancel 200 70ms
+2026-12-22 15:18:50.971 INFO  [req-74808] GET /orders/93330 200 33ms
+2026-12-22 15:19:26.264 INFO  [mail] gửi thư xác nhận đơn 95568 thành công ở lần 2
+2026-12-22 15:19:27.223 INFO  [req-36992] POST /orders 201 77ms
+2026-12-22 15:21:25.404 INFO  [req-14654] POST /orders 201 103ms
+2026-12-22 15:22:38.601 INFO  [req-57947] POST /orders 201 103ms
+2026-12-22 15:23:56.024 INFO  [req-89087] POST /orders 201 78ms
+2026-12-22 15:25:04.999 INFO  [req-79750] GET /orders/95650 200 27ms
+2026-12-22 15:25:47.265 INFO  [req-38469] GET /customers/763/orders 200 38ms
+2026-12-22 15:26:22.430 INFO  [req-44515] GET /orders/94502 200 35ms
+2026-12-22 15:27:44.339 INFO  [req-51319] GET /customers/298/orders 200 46ms
+2026-12-22 15:29:15.377 INFO  [req-23226] GET /orders/94775 200 25ms
+2026-12-22 15:30:32.358 INFO  [req-98168] GET /invoices/94827/export 200 251ms
+2026-12-22 15:30:40.772 INFO  [req-85349] GET /customers/405/orders 200 38ms
+2026-12-22 15:32:57.713 INFO  [req-57621] POST /orders 201 95ms
+2026-12-22 15:33:59.997 INFO  [req-21790] GET /customers/203/orders 200 49ms
+2026-12-22 15:35:19.101 INFO  [req-31834] GET /orders/94494 200 36ms
+2026-12-22 15:35:50.596 INFO  [req-53577] GET /orders/94614 200 25ms
+2026-12-22 15:37:26.613 INFO  [req-35265] GET /invoices/95890/export 200 320ms
+2026-12-22 15:37:36.834 INFO  [req-21583] GET /customers/545/orders 200 48ms
+2026-12-22 15:38:17.845 INFO  [req-62163] gọi payment-service cho đơn 96232
+2026-12-22 15:38:23.806 WARN  [req-62163] payment-service: Read timed out, giữ đơn 96232 ở PENDING_PAYMENT
+2026-12-22 15:39:54.933 INFO  [req-54201] POST /orders 201 109ms
+2026-12-22 15:41:45.460 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/94219
+2026-12-22 15:44:10.949 INFO  [req-30232] POST /orders 201 96ms
+2026-12-22 15:44:15.321 WARN  [cart-cleaner] bỏ qua giỏ 36: đã đặt hàng
+2026-12-22 15:45:09.122 INFO  [req-41635] GET /orders/94086 200 32ms
+2026-12-22 15:45:55.809 INFO  [req-47861] GET /customers/803/orders 200 39ms
+2026-12-22 15:47:45.987 INFO  [req-25323] POST /orders 201 79ms
+2026-12-22 15:47:46.405 INFO  [req-50813] gọi payment-service cho đơn 96122
+2026-12-22 15:47:52.656 WARN  [req-50813] payment-service: Read timed out, giữ đơn 96122 ở PENDING_PAYMENT
+2026-12-22 15:50:02.138 INFO  [req-97931] POST /orders 201 117ms
+2026-12-22 15:52:47.390 INFO  [req-20824] GET /orders/95542 200 35ms
+2026-12-22 15:52:56.980 INFO  [mail] gửi thư xác nhận đơn 93169 thành công ở lần 2
+2026-12-22 15:53:26.877 INFO  [req-39001] POST /orders 201 76ms
+2026-12-22 15:54:19.645 INFO  [req-77599] POST /orders 201 127ms
+2026-12-22 15:55:20.118 INFO  [req-24714] GET /orders/93938 200 32ms
+2026-12-22 15:56:22.093 INFO  [req-84173] GET /customers/408/orders 200 36ms
+2026-12-22 15:56:22.759 INFO  [req-14838] GET /orders/94698 200 29ms
+2026-12-22 15:56:34.041 INFO  [req-37788] POST /orders 201 123ms
+2026-12-22 15:56:54.431 INFO  [req-25614] GET /customers/597/orders 200 44ms
+2026-12-22 15:57:15.976 INFO  [req-77713] GET /orders/93691 200 31ms
+2026-12-22 15:58:12.827 INFO  [req-30618] POST /orders 201 89ms
+2026-12-22 16:00:10.288 INFO  [req-81178] GET /customers/396/orders 200 41ms
+2026-12-22 16:02:11.132 INFO  [req-73053] GET /orders/94513 200 28ms
+2026-12-22 16:02:12.631 INFO  [req-51369] POST /orders/94796/cancel 200 67ms
+2026-12-22 16:02:24.152 INFO  [req-88469] GET /customers/108/orders 200 50ms
+2026-12-22 16:03:04.049 INFO  [req-50749] gọi payment-service cho đơn 98093
+2026-12-22 16:03:10.171 WARN  [req-50749] payment-service: Read timed out, giữ đơn 98093 ở PENDING_PAYMENT
+2026-12-22 16:03:25.181 INFO  [req-64659] POST /orders 201 97ms
+2026-12-22 16:03:40.962 INFO  [req-83909] GET /customers/794/orders 200 36ms
+2026-12-22 16:05:29.217 INFO  [req-58224] POST /orders 201 88ms
+2026-12-22 16:07:06.924 INFO  [req-85182] GET /orders/95023 200 22ms
+2026-12-22 16:09:08.492 INFO  [req-93952] GET /customers/984/orders 200 41ms
+2026-12-22 16:09:19.376 INFO  [req-15156] POST /orders 201 84ms
+2026-12-22 16:09:40.082 INFO  [req-93565] gọi payment-service cho đơn 97350
+2026-12-22 16:09:46.459 WARN  [req-93565] payment-service: Read timed out, giữ đơn 97350 ở PENDING_PAYMENT
+2026-12-22 16:09:58.206 INFO  [req-69713] GET /orders/95510 200 28ms
+2026-12-22 16:10:39.545 INFO  [req-33434] POST /orders 201 111ms
+2026-12-22 16:10:44.298 INFO  [req-78473] gọi payment-service cho đơn 96339
+2026-12-22 16:10:50.859 WARN  [req-78473] payment-service: Read timed out, giữ đơn 96339 ở PENDING_PAYMENT
+2026-12-22 16:11:30.416 INFO  [req-16926] GET /customers/435/orders 200 41ms
+2026-12-22 16:11:45.813 INFO  [req-13767] gọi payment-service cho đơn 97442
+2026-12-22 16:11:51.344 WARN  [req-13767] payment-service: Read timed out, giữ đơn 97442 ở PENDING_PAYMENT
+2026-12-22 16:11:54.847 INFO  [req-66437] GET /customers/716/orders 200 44ms
+2026-12-22 16:12:14.984 INFO  [req-98258] POST /orders/94919/cancel 200 65ms
+2026-12-22 16:13:21.295 INFO  [req-82181] gọi payment-service cho đơn 98384
+2026-12-22 16:13:27.336 WARN  [req-82181] payment-service: Read timed out, giữ đơn 98384 ở PENDING_PAYMENT
+2026-12-22 16:14:43.455 INFO  [req-10686] GET /orders/94209 200 36ms
+2026-12-22 16:16:09.775 INFO  [req-49153] POST /orders 201 110ms
+2026-12-22 16:16:18.957 INFO  [req-34522] POST /orders 201 95ms
+2026-12-22 16:16:46.507 INFO  [req-49640] gọi payment-service cho đơn 96161
+2026-12-22 16:16:52.516 WARN  [req-49640] payment-service: Read timed out, giữ đơn 96161 ở PENDING_PAYMENT
+2026-12-22 16:17:42.612 INFO  [req-35577] GET /orders/95273 200 29ms
+2026-12-22 16:20:15.210 INFO  [req-40643] POST /orders 201 93ms
+2026-12-22 16:21:14.765 INFO  [req-52970] GET /customers/871/orders 200 48ms
+2026-12-22 16:22:23.855 INFO  [req-62522] POST /orders 201 111ms
+2026-12-22 16:22:47.472 INFO  [req-16342] GET /orders/94050 200 22ms
+2026-12-22 16:23:13.185 INFO  [req-94453] gọi payment-service cho đơn 98275
+2026-12-22 16:23:19.131 WARN  [req-94453] payment-service: Read timed out, giữ đơn 98275 ở PENDING_PAYMENT
+2026-12-22 16:25:58.260 INFO  [req-42044] GET /orders/94748 200 36ms
+2026-12-22 16:28:34.966 INFO  [req-60582] POST /orders 201 82ms
+2026-12-22 16:28:51.566 INFO  [req-69935] GET /customers/151/orders 200 49ms
+2026-12-22 16:29:37.652 INFO  [req-44642] gọi payment-service cho đơn 96033
+2026-12-22 16:29:43.870 WARN  [req-44642] payment-service: Read timed out, giữ đơn 96033 ở PENDING_PAYMENT
+2026-12-22 16:31:12.068 INFO  [req-52651] gọi payment-service cho đơn 98428
+2026-12-22 16:31:18.229 WARN  [req-52651] payment-service: Read timed out, giữ đơn 98428 ở PENDING_PAYMENT
+2026-12-22 16:32:56.358 INFO  [req-93330] POST /orders 201 113ms
+2026-12-22 16:33:40.553 INFO  [req-77982] GET /orders/95367 200 28ms
+2026-12-22 16:34:31.395 INFO  [req-82558] POST /orders 201 81ms
+2026-12-22 16:34:55.870 INFO  [req-91093] POST /orders 201 90ms
+2026-12-22 16:36:07.767 INFO  [req-27071] GET /customers/184/orders 200 46ms
+2026-12-22 16:37:01.997 INFO  [req-70101] GET /customers/542/orders 200 34ms
+2026-12-22 16:37:42.558 INFO  [req-34859] GET /orders/94676 200 22ms
+2026-12-22 16:38:09.841 INFO  [req-82828] GET /orders/93985 200 29ms
+2026-12-22 16:38:10.031 INFO  [req-33947] GET /customers/406/orders 200 54ms
+2026-12-22 16:38:20.997 INFO  [req-66125] GET /orders/94115 200 27ms
+2026-12-22 16:39:56.077 INFO  [req-28574] GET /customers/898/orders 200 38ms
+2026-12-22 16:40:59.541 INFO  [req-89427] POST /orders/95120/cancel 200 49ms
+2026-12-22 16:41:19.924 INFO  [req-38372] POST /orders 201 113ms
+2026-12-22 16:41:25.049 INFO  [req-98193] GET /orders/94997 200 31ms
+2026-12-22 16:41:40.444 INFO  [req-27890] gọi payment-service cho đơn 97623
+2026-12-22 16:41:46.243 WARN  [req-27890] payment-service: Read timed out, giữ đơn 97623 ở PENDING_PAYMENT
+2026-12-22 16:41:52.351 INFO  [req-49635] POST /orders 201 108ms
+2026-12-22 16:42:37.783 INFO  [req-37524] POST /orders 201 92ms
+2026-12-22 16:43:28.349 INFO  [req-43077] GET /orders/94288 200 28ms
+2026-12-22 16:44:18.240 ERROR [mail] gửi thư xác nhận đơn 94842 thất bại, thử lại lần 1
+2026-12-22 16:44:23.026 INFO  [req-15427] GET /invoices/95231/export 200 362ms
+2026-12-22 16:44:26.680 INFO  [req-51817] GET /orders/93501 200 25ms
+2026-12-22 16:46:54.889 INFO  [req-15075] GET /customers/176/orders 200 47ms
+2026-12-22 16:47:46.888 INFO  [req-60827] POST /orders/95486/cancel 200 77ms
+2026-12-22 16:49:08.621 INFO  [req-99330] GET /customers/247/orders 200 48ms
+2026-12-22 16:50:08.256 INFO  [req-15054] POST /orders 201 115ms
+2026-12-22 16:51:19.518 INFO  [req-31409] POST /orders 201 115ms
+2026-12-22 16:51:36.595 INFO  [req-92620] GET /orders/93787 200 27ms
+2026-12-22 16:54:05.586 INFO  [req-83980] GET /customers/680/orders 200 37ms
+2026-12-22 16:55:43.777 INFO  [req-16460] GET /customers/570/orders 200 36ms
+2026-12-22 16:57:34.671 ERROR [mail] gửi thư xác nhận đơn 95099 thất bại, thử lại lần 1
+2026-12-22 16:58:29.199 INFO  [req-53821] POST /orders 201 96ms
+2026-12-22 16:59:44.734 INFO  [req-21578] POST /orders 201 91ms
+2026-12-22 16:59:49.531 ERROR [mail] gửi thư xác nhận đơn 95828 thất bại, thử lại lần 1
+2026-12-22 17:00:39.810 INFO  [req-39840] GET /orders/95831 200 29ms
+2026-12-22 17:00:42.931 ERROR [mail] gửi thư xác nhận đơn 95911 thất bại, thử lại lần 1
+2026-12-22 17:00:53.424 INFO  [req-23352] GET /customers/811/orders 200 53ms
+2026-12-22 17:00:57.364 INFO  [req-51927] POST /orders/94719/cancel 200 48ms
+2026-12-22 17:01:20.608 INFO  [req-31848] GET /orders/94473 200 27ms
+2026-12-22 17:01:27.071 ERROR [mail] gửi thư xác nhận đơn 93473 thất bại, thử lại lần 1
+2026-12-22 17:01:59.538 INFO  [req-58421] POST /orders 201 119ms
+2026-12-22 17:02:43.534 INFO  [req-54705] gọi payment-service cho đơn 98954
+2026-12-22 17:02:49.951 WARN  [req-54705] payment-service: Read timed out, giữ đơn 98954 ở PENDING_PAYMENT
+2026-12-22 17:03:13.407 INFO  [req-78738] gọi payment-service cho đơn 96917
+2026-12-22 17:03:19.818 WARN  [req-78738] payment-service: Read timed out, giữ đơn 96917 ở PENDING_PAYMENT
+2026-12-22 17:04:00.438 INFO  [req-39531] POST /orders/94683/cancel 200 56ms
+2026-12-22 17:04:01.514 INFO  [req-74796] POST /orders 201 99ms
+2026-12-22 17:04:46.837 INFO  [req-32037] gọi payment-service cho đơn 96899
+2026-12-22 17:04:48.480 INFO  [req-14353] gọi payment-service cho đơn 98157
+2026-12-22 17:04:52.507 WARN  [req-32037] payment-service: Read timed out, giữ đơn 96899 ở PENDING_PAYMENT
+2026-12-22 17:04:54.178 WARN  [req-14353] payment-service: Read timed out, giữ đơn 98157 ở PENDING_PAYMENT
+2026-12-22 17:05:26.649 INFO  [req-12548] GET /customers/506/orders 200 50ms
+2026-12-22 17:06:08.110 INFO  [req-94353] POST /orders 201 111ms
+2026-12-22 17:07:52.116 INFO  [req-51048] GET /orders/94369 200 28ms
+2026-12-22 17:07:57.482 INFO  [req-80520] GET /customers/386/orders 200 54ms
+2026-12-22 17:10:10.348 INFO  [req-56062] GET /orders/94523 200 31ms
+2026-12-22 17:10:19.245 INFO  [req-96048] GET /customers/320/orders 200 48ms
+2026-12-22 17:10:25.712 INFO  [req-13234] GET /customers/180/orders 200 43ms
+2026-12-22 17:11:39.869 INFO  [req-35163] gọi payment-service cho đơn 98829
+2026-12-22 17:11:45.748 WARN  [req-35163] payment-service: Read timed out, giữ đơn 98829 ở PENDING_PAYMENT
+2026-12-22 17:12:04.312 INFO  [req-46266] GET /customers/974/orders 200 33ms
+2026-12-22 17:14:21.773 INFO  [req-85697] gọi payment-service cho đơn 97262
+2026-12-22 17:14:27.285 WARN  [req-85697] payment-service: Read timed out, giữ đơn 97262 ở PENDING_PAYMENT
+2026-12-22 17:17:22.365 INFO  [req-10788] GET /customers/853/orders 200 33ms
+2026-12-22 17:19:17.898 INFO  [req-82941] POST /orders 201 104ms
+2026-12-22 17:19:51.000 INFO  [req-62173] POST /orders 201 95ms
+2026-12-22 17:21:18.373 INFO  [req-57836] POST /orders 201 83ms
+2026-12-22 17:21:19.608 INFO  [req-34419] gọi payment-service cho đơn 96790
+2026-12-22 17:21:25.866 WARN  [req-34419] payment-service: Read timed out, giữ đơn 96790 ở PENDING_PAYMENT
+2026-12-22 17:21:47.158 INFO  [req-86199] GET /orders/93170 200 31ms
+2026-12-22 17:22:30.985 INFO  [req-35922] GET /orders/94030 200 29ms
+2026-12-22 17:24:57.614 INFO  [req-53777] POST /orders 201 125ms
+2026-12-22 17:25:07.375 INFO  [req-98050] GET /orders/93648 200 31ms
+2026-12-22 17:26:15.814 INFO  [req-60893] POST /orders/95785/cancel 200 69ms
+2026-12-22 17:27:17.284 INFO  [req-91093] gọi payment-service cho đơn 97416
+2026-12-22 17:27:23.459 WARN  [req-91093] payment-service: Read timed out, giữ đơn 97416 ở PENDING_PAYMENT
+2026-12-22 17:28:43.251 INFO  [req-78850] POST /orders 201 91ms
+2026-12-22 17:29:13.789 INFO  [mail] gửi thư xác nhận đơn 95100 thành công ở lần 2
+2026-12-22 17:34:38.942 INFO  [req-86760] GET /customers/333/orders 200 34ms
+2026-12-22 17:35:08.684 INFO  [req-48742] POST /orders 201 102ms
+2026-12-22 17:36:00.210 INFO  [req-62946] GET /orders/95261 200 31ms
+2026-12-22 17:36:08.485 INFO  [req-33025] GET /orders/93992 200 23ms
+2026-12-22 17:36:34.988 INFO  [req-78041] POST /orders 201 76ms
+2026-12-22 17:37:16.139 INFO  [req-36795] GET /orders/94807 200 31ms
+2026-12-22 17:37:30.846 INFO  [req-63556] POST /orders 201 112ms
+2026-12-22 17:38:01.050 INFO  [req-96547] GET /orders/95402 200 32ms
+2026-12-22 17:38:44.378 INFO  [req-67387] gọi payment-service cho đơn 96858
+2026-12-22 17:38:50.272 WARN  [req-67387] payment-service: Read timed out, giữ đơn 96858 ở PENDING_PAYMENT
+2026-12-22 17:39:08.146 WARN  [cart-cleaner] bỏ qua giỏ 563: đã đặt hàng
+2026-12-22 17:39:42.611 INFO  [req-30985] POST /orders 201 109ms
+2026-12-22 17:39:42.767 INFO  [req-47614] GET /orders/94306 200 28ms
+2026-12-22 17:39:52.751 INFO  [req-72453] GET /customers/716/orders 200 39ms
+2026-12-22 17:39:58.452 INFO  [req-49245] GET /customers/936/orders 200 47ms
+2026-12-22 17:40:59.047 INFO  [req-91023] POST /orders 201 127ms
+2026-12-22 17:42:03.686 INFO  [req-88570] POST /orders 201 110ms
+2026-12-22 17:43:58.720 INFO  [req-92111] GET /orders/93571 200 26ms
+2026-12-22 17:45:19.217 INFO  [req-88842] GET /orders/95942 200 36ms
+2026-12-22 17:46:41.320 INFO  [req-77235] GET /orders/93700 200 32ms
+2026-12-22 17:47:18.183 INFO  [req-18726] GET /orders/93245 200 29ms
+2026-12-22 17:47:21.308 INFO  [req-46203] GET /orders/95112 200 28ms
+2026-12-22 17:51:18.481 INFO  [req-63238] POST /orders 201 86ms
+2026-12-22 17:51:58.025 INFO  [req-48579] GET /customers/857/orders 200 48ms
+2026-12-22 17:52:05.632 INFO  [req-91157] POST /orders 201 120ms
+2026-12-22 17:53:39.751 INFO  [req-32406] POST /orders 201 97ms
+2026-12-22 17:56:15.056 INFO  [req-94266] POST /orders 201 111ms
+2026-12-22 17:56:48.788 INFO  [req-20401] GET /orders/94635 200 32ms
+2026-12-22 17:57:45.391 INFO  [req-35322] POST /orders 201 124ms
+2026-12-22 17:58:34.639 INFO  [req-95997] GET /customers/762/orders 200 48ms
+2026-12-22 17:59:08.301 INFO  [req-26274] GET /orders/95756 200 37ms
+2026-12-22 17:59:28.560 INFO  [req-98842] gọi payment-service cho đơn 97510
+2026-12-22 17:59:34.079 WARN  [req-98842] payment-service: Read timed out, giữ đơn 97510 ở PENDING_PAYMENT
+2026-12-22 18:00:52.331 INFO  [mail] gửi thư xác nhận đơn 95564 thành công ở lần 2
+2026-12-22 18:02:24.459 INFO  [req-84615] gọi payment-service cho đơn 96668
+2026-12-22 18:02:30.626 WARN  [req-84615] payment-service: Read timed out, giữ đơn 96668 ở PENDING_PAYMENT
+2026-12-22 18:03:32.009 INFO  [req-39873] POST /orders 201 110ms
+2026-12-22 18:03:41.012 INFO  [req-43926] GET /orders/95468 200 37ms
+2026-12-22 18:04:18.258 INFO  [req-77321] GET /invoices/95785/export 200 276ms
+2026-12-22 18:04:52.425 INFO  [req-39861] POST /orders 201 106ms
+2026-12-22 18:06:56.656 INFO  [req-54820] POST /orders 201 93ms
+2026-12-22 18:07:03.487 INFO  [req-73520] GET /customers/504/orders 200 37ms
+2026-12-22 18:07:25.896 INFO  [req-51630] gọi payment-service cho đơn 98108
+2026-12-22 18:07:31.496 WARN  [req-51630] payment-service: Read timed out, giữ đơn 98108 ở PENDING_PAYMENT
+2026-12-22 18:08:04.115 INFO  [req-65153] POST /orders 201 77ms
+2026-12-22 18:08:08.117 INFO  [req-36692] GET /customers/690/orders 200 46ms
+2026-12-22 18:12:09.471 INFO  [mail] gửi thư xác nhận đơn 93241 thành công ở lần 2
+2026-12-22 18:12:40.194 INFO  [req-55947] GET /orders/95251 200 24ms
+2026-12-22 18:13:15.828 INFO  [req-60840] gọi payment-service cho đơn 98561
+2026-12-22 18:13:21.925 WARN  [req-60840] payment-service: Read timed out, giữ đơn 98561 ở PENDING_PAYMENT
+2026-12-22 18:13:53.042 INFO  [req-72484] POST /orders 201 92ms
+2026-12-22 18:14:29.427 INFO  [req-61701] GET /invoices/95473/export 200 294ms
+2026-12-22 18:14:53.601 INFO  [req-91757] GET /customers/956/orders 200 46ms
+2026-12-22 18:15:46.204 INFO  [req-61046] GET /customers/542/orders 200 41ms
+2026-12-22 18:17:06.697 INFO  [req-20543] gọi payment-service cho đơn 98992
+2026-12-22 18:17:12.678 WARN  [req-20543] payment-service: Read timed out, giữ đơn 98992 ở PENDING_PAYMENT
+2026-12-22 18:17:20.412 INFO  [req-87866] GET /orders/94099 200 27ms
+2026-12-22 18:18:03.509 INFO  [req-16386] GET /customers/590/orders 200 43ms
+2026-12-22 18:18:49.680 INFO  [req-28262] GET /orders/94507 200 34ms
+2026-12-22 18:19:30.417 INFO  [req-97892] GET /customers/971/orders 200 36ms
+2026-12-22 18:19:58.209 INFO  [req-56532] GET /orders/95884 200 24ms
+2026-12-22 18:20:55.885 INFO  [req-40276] POST /orders 201 100ms
+2026-12-22 18:21:16.025 INFO  [req-34124] gọi payment-service cho đơn 98932
+2026-12-22 18:21:22.915 WARN  [req-34124] payment-service: Read timed out, giữ đơn 98932 ở PENDING_PAYMENT
+2026-12-22 18:21:53.205 INFO  [req-36623] POST /orders 201 82ms
+2026-12-22 18:24:01.318 INFO  [req-72117] POST /orders 201 80ms
+2026-12-22 18:25:55.877 INFO  [req-37032] GET /orders/94168 200 32ms
+2026-12-22 18:26:13.555 INFO  [req-27510] GET /orders/95464 200 29ms
+2026-12-22 18:27:15.132 INFO  [req-67652] GET /customers/768/orders 200 54ms
+2026-12-22 18:27:17.123 INFO  [req-11783] GET /orders/93492 200 25ms
+2026-12-22 18:27:33.481 INFO  [req-91277] POST /orders 201 106ms
+2026-12-22 18:27:45.170 INFO  [req-30176] gọi payment-service cho đơn 96896
+2026-12-22 18:27:51.470 WARN  [req-30176] payment-service: Read timed out, giữ đơn 96896 ở PENDING_PAYMENT
+2026-12-22 18:28:35.285 INFO  [req-16269] GET /customers/911/orders 200 46ms
+2026-12-22 18:32:50.087 INFO  [req-28944] POST /orders 201 107ms
+2026-12-22 18:32:59.645 INFO  [req-89347] POST /orders 201 120ms
+2026-12-22 18:33:03.876 INFO  [req-48606] POST /orders 201 97ms
+2026-12-22 18:33:39.839 INFO  [req-69500] GET /customers/567/orders 200 49ms
+2026-12-22 18:34:13.287 INFO  [req-40196] gọi payment-service cho đơn 98290
+2026-12-22 18:34:19.170 WARN  [req-40196] payment-service: Read timed out, giữ đơn 98290 ở PENDING_PAYMENT
+2026-12-22 18:34:27.307 INFO  [req-95230] POST /orders 201 97ms
+2026-12-22 18:34:54.872 INFO  [req-55041] GET /orders/94740 200 27ms
+2026-12-22 18:35:17.989 INFO  [req-13976] GET /customers/271/orders 200 37ms
+2026-12-22 18:35:28.472 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/95247
+2026-12-22 18:35:40.479 INFO  [req-40090] GET /orders/93343 200 31ms
+2026-12-22 18:35:41.455 INFO  [req-80175] GET /orders/95421 200 33ms
+2026-12-22 18:37:19.504 INFO  [req-37045] POST /orders 201 106ms
+2026-12-22 18:38:42.728 INFO  [req-15690] GET /orders/94420 200 33ms
+2026-12-22 18:39:34.233 INFO  [req-22065] POST /orders 201 94ms
+2026-12-22 18:40:52.735 INFO  [req-50984] GET /customers/744/orders 200 41ms
+2026-12-22 18:40:58.976 INFO  [req-63325] GET /orders/93318 200 30ms
+2026-12-22 18:41:03.055 INFO  [req-91678] GET /orders/93900 200 36ms
+2026-12-22 18:41:23.614 INFO  [req-38658] GET /customers/104/orders 200 34ms
+2026-12-22 18:42:12.856 INFO  [req-40643] POST /orders 201 93ms
+2026-12-22 18:42:35.334 INFO  [req-12130] GET /customers/881/orders 200 43ms
+2026-12-22 18:42:40.388 INFO  [req-51866] GET /customers/669/orders 200 35ms
+2026-12-22 18:44:03.454 INFO  [mail] gửi thư xác nhận đơn 94830 thành công ở lần 2
+2026-12-22 18:44:34.136 INFO  [req-11189] POST /orders 201 79ms
+2026-12-22 18:44:35.813 INFO  [req-94280] GET /customers/666/orders 200 50ms
+2026-12-22 18:45:39.670 INFO  [req-36324] GET /orders/95341 200 35ms
+2026-12-22 18:48:34.203 ERROR [mail] gửi thư xác nhận đơn 94114 thất bại, thử lại lần 1
+2026-12-22 18:48:35.335 INFO  [req-92468] GET /customers/636/orders 200 43ms
+2026-12-22 18:49:04.391 INFO  [req-83648] POST /orders 201 108ms
+2026-12-22 18:49:50.057 INFO  [req-42825] POST /orders 201 118ms
+2026-12-22 18:50:02.353 INFO  [req-45053] GET /customers/939/orders 200 52ms
+2026-12-22 18:50:06.242 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93240
+2026-12-22 18:50:06.574 INFO  [req-46919] POST /orders 201 97ms
+2026-12-22 18:50:23.478 INFO  [req-77049] POST /orders 201 116ms
+2026-12-22 18:50:53.317 INFO  [req-26312] POST /orders 201 93ms
+2026-12-22 18:50:54.670 INFO  [req-53633] POST /orders 201 77ms
+2026-12-22 18:52:39.648 INFO  [req-35639] GET /orders/94842 200 32ms
+2026-12-22 18:53:57.832 INFO  [req-31800] gọi payment-service cho đơn 96646
+2026-12-22 18:54:03.152 WARN  [req-31800] payment-service: Read timed out, giữ đơn 96646 ở PENDING_PAYMENT
+2026-12-22 18:55:06.767 INFO  [req-86317] GET /orders/94569 200 34ms
+2026-12-22 18:56:30.703 INFO  [req-43498] GET /orders/94365 200 27ms
+2026-12-22 18:57:28.747 INFO  [req-56535] gọi payment-service cho đơn 98227
+2026-12-22 18:57:34.103 WARN  [req-56535] payment-service: Read timed out, giữ đơn 98227 ở PENDING_PAYMENT
+2026-12-22 18:57:41.280 INFO  [req-64531] gọi payment-service cho đơn 98939
+2026-12-22 18:57:47.615 WARN  [req-64531] payment-service: Read timed out, giữ đơn 98939 ở PENDING_PAYMENT
+2026-12-22 18:58:03.868 INFO  [req-75640] GET /orders/95311 200 23ms
+2026-12-22 18:58:46.625 INFO  [req-83407] GET /customers/433/orders 200 42ms
+2026-12-22 18:59:11.705 INFO  [req-49457] POST /orders 201 121ms
+2026-12-22 19:01:13.920 INFO  [req-43355] GET /orders/94185 200 36ms
+2026-12-22 19:02:16.819 INFO  [req-83477] GET /orders/95360 200 37ms
+2026-12-22 19:04:25.252 INFO  [req-90022] POST /orders 201 98ms
+2026-12-22 19:05:35.533 INFO  [req-52075] GET /customers/457/orders 200 55ms
+2026-12-22 19:06:28.268 INFO  [req-27556] POST /orders 201 98ms
+2026-12-22 19:06:48.221 INFO  [req-83518] GET /orders/95306 200 25ms
+2026-12-22 19:07:03.244 INFO  [req-10241] gọi payment-service cho đơn 97379
+2026-12-22 19:07:08.502 INFO  [req-30192] GET /customers/698/orders 200 36ms
+2026-12-22 19:07:09.803 WARN  [req-10241] payment-service: Read timed out, giữ đơn 97379 ở PENDING_PAYMENT
+2026-12-22 19:07:26.771 INFO  [req-21664] POST /orders/93829/cancel 200 57ms
+2026-12-22 19:07:51.105 INFO  [req-12011] GET /orders/94843 200 28ms
+2026-12-22 19:08:53.593 INFO  [req-87618] POST /orders/94225/cancel 200 51ms
+2026-12-22 19:08:53.867 INFO  [mail] gửi thư xác nhận đơn 95578 thành công ở lần 2
+2026-12-22 19:09:29.951 INFO  [req-60601] GET /orders/93940 200 25ms
+2026-12-22 19:09:47.743 ERROR [mail] gửi thư xác nhận đơn 95123 thất bại, thử lại lần 1
+2026-12-22 19:10:10.692 INFO  [req-86256] POST /orders 201 88ms
+2026-12-22 19:10:25.081 ERROR [mail] gửi thư xác nhận đơn 93989 thất bại, thử lại lần 1
+2026-12-22 19:11:09.066 INFO  [req-83254] GET /customers/395/orders 200 47ms
+2026-12-22 19:11:12.629 INFO  [req-89939] GET /customers/748/orders 200 44ms
+2026-12-22 19:11:18.005 INFO  [req-11128] GET /invoices/94071/export 200 344ms
+2026-12-22 19:12:27.033 INFO  [req-70490] POST /orders 201 108ms
+2026-12-22 19:13:19.607 INFO  [req-81671] POST /orders 201 120ms
+2026-12-22 19:14:31.939 INFO  [req-68042] POST /orders 201 128ms
+2026-12-22 19:15:19.082 INFO  [req-18608] GET /orders/94859 200 30ms
+2026-12-22 19:15:21.888 INFO  [req-30623] POST /orders 201 127ms
+2026-12-22 19:16:06.880 INFO  [req-47240] POST /orders 201 97ms
+2026-12-22 19:16:50.885 INFO  [req-33228] GET /customers/575/orders 200 52ms
+2026-12-22 19:17:16.200 INFO  [req-37410] POST /orders 201 91ms
+2026-12-22 19:18:20.796 INFO  [req-98772] GET /orders/93240 200 24ms
+2026-12-22 19:23:39.433 INFO  [req-42745] POST /orders 201 77ms
+2026-12-22 19:24:43.094 INFO  [req-27747] GET /customers/624/orders 200 34ms
+2026-12-22 19:25:25.158 INFO  [req-29883] GET /customers/711/orders 200 35ms
+2026-12-22 19:26:12.250 INFO  [req-23788] POST /orders/94009/cancel 200 64ms
+2026-12-22 19:27:17.232 INFO  [req-46771] POST /orders 201 117ms
+2026-12-22 19:27:21.260 INFO  [req-57497] gọi payment-service cho đơn 98396
+2026-12-22 19:27:27.900 WARN  [req-57497] payment-service: Read timed out, giữ đơn 98396 ở PENDING_PAYMENT
+2026-12-22 19:27:49.070 INFO  [req-62384] GET /orders/94972 200 35ms
+2026-12-22 19:28:39.695 INFO  [req-90030] GET /customers/509/orders 200 39ms
+2026-12-22 19:28:48.838 INFO  [req-49745] GET /invoices/93081/export 200 273ms
+2026-12-22 19:30:29.504 INFO  [req-94413] POST /orders 201 94ms
+2026-12-22 19:31:05.942 INFO  [req-25230] GET /orders/93332 200 26ms
+2026-12-22 19:31:09.711 INFO  [req-34348] POST /orders 201 116ms
+2026-12-22 19:31:15.148 INFO  [req-40770] gọi payment-service cho đơn 98561
+2026-12-22 19:31:21.837 WARN  [req-40770] payment-service: Read timed out, giữ đơn 98561 ở PENDING_PAYMENT
+2026-12-22 19:31:52.023 INFO  [req-86867] GET /customers/559/orders 200 42ms
+2026-12-22 19:32:12.903 INFO  [req-90988] GET /orders/95089 200 22ms
+2026-12-22 19:32:40.541 INFO  [req-26851] POST /orders 201 125ms
+2026-12-22 19:32:43.319 INFO  [req-25015] POST /orders 201 95ms
+2026-12-22 19:33:01.865 INFO  [req-23225] GET /orders/94080 200 31ms
+2026-12-22 19:33:16.253 INFO  [req-84236] POST /orders 201 93ms
+2026-12-22 19:34:42.028 INFO  [req-13494] GET /orders/94704 200 36ms
+2026-12-22 19:34:47.002 INFO  [req-55478] GET /customers/839/orders 200 50ms
+2026-12-22 19:35:02.982 INFO  [req-56030] POST /orders 201 111ms
+2026-12-22 19:35:53.635 INFO  [req-22592] GET /customers/386/orders 200 40ms
+2026-12-22 19:37:03.679 INFO  [req-49304] GET /orders/93819 200 30ms
+2026-12-22 19:37:38.146 INFO  [req-42373] gọi payment-service cho đơn 98264
+2026-12-22 19:37:44.314 WARN  [req-42373] payment-service: Read timed out, giữ đơn 98264 ở PENDING_PAYMENT
+2026-12-22 19:40:22.715 INFO  [req-13915] POST /orders 201 92ms
+2026-12-22 19:41:49.004 ERROR [mail] gửi thư xác nhận đơn 93050 thất bại, thử lại lần 1
+2026-12-22 19:42:02.705 INFO  [req-18376] GET /customers/194/orders 200 42ms
+2026-12-22 19:42:34.649 INFO  [req-57233] POST /orders 201 85ms
+2026-12-22 19:43:00.128 INFO  [req-83916] GET /orders/93914 200 37ms
+2026-12-22 19:43:06.754 INFO  [req-98586] POST /orders 201 116ms
+2026-12-22 19:46:16.693 INFO  [req-46380] GET /orders/93103 200 26ms
+2026-12-22 19:46:19.167 INFO  [req-72116] gọi payment-service cho đơn 96596
+2026-12-22 19:46:25.024 WARN  [req-72116] payment-service: Read timed out, giữ đơn 96596 ở PENDING_PAYMENT
+2026-12-22 19:46:29.773 INFO  [req-82326] POST /orders 201 93ms
+2026-12-22 19:46:42.049 INFO  [req-29477] GET /customers/703/orders 200 45ms
+2026-12-22 19:47:57.424 INFO  [req-57201] GET /customers/926/orders 200 52ms
+2026-12-22 19:48:10.078 INFO  [req-90405] GET /invoices/93390/export 200 331ms
+2026-12-22 19:48:34.224 INFO  [req-83203] GET /orders/95535 200 33ms
+2026-12-22 19:48:36.612 INFO  [req-40992] GET /orders/94678 200 25ms
+2026-12-22 19:48:51.729 INFO  [req-37373] POST /orders/94516/cancel 200 74ms
+2026-12-22 19:50:22.411 INFO  [req-68390] POST /orders 201 98ms
+2026-12-22 19:50:26.824 INFO  [req-75049] GET /customers/605/orders 200 34ms
+2026-12-22 19:51:36.589 INFO  [req-46272] GET /orders/93942 200 23ms
+2026-12-22 19:52:15.989 INFO  [req-52205] POST /orders 201 77ms
+2026-12-22 19:53:53.233 INFO  [req-89017] GET /invoices/93111/export 200 362ms
+2026-12-22 19:54:07.389 INFO  [req-12022] GET /orders/93615 200 34ms
+2026-12-22 19:54:13.965 INFO  [req-80771] GET /customers/823/orders 200 48ms
+2026-12-22 19:54:32.135 INFO  [req-33946] POST /orders 201 106ms
+2026-12-22 19:54:34.396 INFO  [req-77263] POST /orders 201 113ms
+2026-12-22 19:54:49.276 INFO  [mail] gửi thư xác nhận đơn 95477 thành công ở lần 2
+2026-12-22 19:55:01.430 INFO  [req-36063] GET /orders/95814 200 28ms
+2026-12-22 19:55:18.945 INFO  [req-77315] GET /customers/967/orders 200 35ms
+2026-12-22 19:55:42.752 WARN  [cart-cleaner] bỏ qua giỏ 811: đã đặt hàng
+2026-12-22 19:57:09.510 INFO  [req-39779] GET /orders/95527 200 30ms
+2026-12-22 19:57:32.334 INFO  [req-88981] POST /orders 201 97ms
+2026-12-22 19:57:58.994 INFO  [req-68510] POST /orders 201 112ms
+2026-12-22 19:59:01.769 INFO  [req-97302] POST /orders 201 100ms
+2026-12-22 20:00:45.063 INFO  [req-13857] GET /orders/93587 200 23ms
+2026-12-22 20:00:58.129 INFO  [req-74414] GET /orders/93186 200 32ms
+2026-12-22 20:01:10.882 INFO  [req-35384] GET /customers/543/orders 200 45ms
+2026-12-22 20:01:39.162 INFO  [req-61877] GET /customers/955/orders 200 41ms
+2026-12-22 20:02:39.221 INFO  [req-55581] POST /orders/93447/cancel 200 68ms
+2026-12-22 20:02:48.687 INFO  [req-90643] POST /orders 201 117ms
+2026-12-22 20:05:10.880 INFO  [req-96279] GET /customers/734/orders 200 37ms
+2026-12-22 20:05:47.412 INFO  [req-55085] GET /orders/93684 200 25ms
+2026-12-22 20:06:04.329 INFO  [req-18987] POST /orders 201 101ms
+2026-12-22 20:07:25.095 INFO  [req-60325] GET /orders/94737 200 26ms
+2026-12-22 20:08:32.947 INFO  [mail] gửi thư xác nhận đơn 94089 thành công ở lần 2
+2026-12-22 20:11:01.271 INFO  [req-96359] POST /orders 201 110ms
+2026-12-22 20:13:19.100 INFO  [req-36859] POST /orders/94030/cancel 200 74ms
+2026-12-22 20:15:17.923 INFO  [req-83809] GET /orders/93222 200 24ms
+2026-12-22 20:15:29.346 INFO  [req-99357] POST /orders 201 85ms
+2026-12-22 20:16:29.442 INFO  [req-21694] GET /orders/94642 200 34ms
+2026-12-22 20:17:18.815 INFO  [req-92764] gọi payment-service cho đơn 96342
+2026-12-22 20:17:21.105 INFO  [req-89789] POST /orders/95118/cancel 200 53ms
+2026-12-22 20:17:24.165 WARN  [req-92764] payment-service: Read timed out, giữ đơn 96342 ở PENDING_PAYMENT
+2026-12-22 20:18:27.295 INFO  [req-35454] GET /orders/94953 200 23ms
+2026-12-22 20:19:29.543 INFO  [req-78088] POST /orders/94717/cancel 200 56ms
+2026-12-22 20:19:51.518 WARN  [cart-cleaner] bỏ qua giỏ 468: đã đặt hàng
+2026-12-22 20:20:16.379 INFO  [req-51483] gọi payment-service cho đơn 96241
+2026-12-22 20:20:22.240 WARN  [req-51483] payment-service: Read timed out, giữ đơn 96241 ở PENDING_PAYMENT
+2026-12-22 20:20:41.304 INFO  [req-81267] GET /orders/93064 200 36ms
+2026-12-22 20:22:30.010 INFO  [req-65641] GET /customers/336/orders 200 49ms
+2026-12-22 20:23:42.864 INFO  [req-69857] POST /orders 201 77ms
+2026-12-22 20:25:05.261 INFO  [mail] gửi thư xác nhận đơn 94636 thành công ở lần 2
+2026-12-22 20:25:52.053 INFO  [req-69775] GET /customers/384/orders 200 44ms
+2026-12-22 20:26:01.781 INFO  [req-82377] POST /orders 201 127ms
+2026-12-22 20:26:26.663 INFO  [req-96983] POST /orders 201 127ms
+2026-12-22 20:28:03.341 INFO  [req-76239] POST /orders 201 127ms
+2026-12-22 20:28:05.708 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/95001
+2026-12-22 20:29:53.386 INFO  [req-87416] POST /orders 201 88ms
+2026-12-22 20:30:26.442 INFO  [req-58004] GET /invoices/94621/export 200 344ms
+2026-12-22 20:30:43.811 INFO  [req-81797] POST /orders 201 105ms
+2026-12-22 20:31:33.859 INFO  [req-44359] GET /orders/93243 200 31ms
+2026-12-22 20:33:10.705 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93961
+2026-12-22 20:33:18.668 INFO  [req-62154] POST /orders 201 121ms
+2026-12-22 20:33:32.834 INFO  [req-22695] POST /orders 201 127ms
+2026-12-22 20:34:06.789 INFO  [req-73766] GET /orders/94960 200 22ms
+2026-12-22 20:35:45.320 INFO  [req-32097] POST /orders 201 87ms
+2026-12-22 20:36:26.708 INFO  [req-10603] POST /orders 201 86ms
+2026-12-22 20:37:15.220 INFO  [req-14722] GET /orders/95224 200 34ms
+2026-12-22 20:38:29.887 INFO  [req-41121] GET /invoices/94198/export 200 407ms
+2026-12-22 20:38:30.622 INFO  [mail] gửi thư xác nhận đơn 95512 thành công ở lần 2
+2026-12-22 20:38:31.069 INFO  [req-52893] GET /orders/93609 200 31ms
+2026-12-22 20:38:41.099 INFO  [req-25433] GET /orders/94754 200 23ms
+2026-12-22 20:38:52.758 INFO  [req-85978] GET /orders/95125 200 25ms
+2026-12-22 20:39:03.211 INFO  [req-94105] POST /orders 201 86ms
+2026-12-22 20:39:14.837 INFO  [req-84031] POST /orders 201 87ms
+2026-12-22 20:39:26.031 INFO  [req-19869] GET /invoices/95571/export 200 413ms
+2026-12-22 20:39:53.248 WARN  [cart-cleaner] bỏ qua giỏ 344: đã đặt hàng
+2026-12-22 20:41:38.432 ERROR [mail] gửi thư xác nhận đơn 93223 thất bại, thử lại lần 1
+2026-12-22 20:41:53.113 INFO  [req-83777] gọi payment-service cho đơn 96878
+2026-12-22 20:41:59.919 WARN  [req-83777] payment-service: Read timed out, giữ đơn 96878 ở PENDING_PAYMENT
+2026-12-22 20:42:39.067 INFO  [mail] gửi thư xác nhận đơn 95688 thành công ở lần 2
+2026-12-22 20:42:47.384 INFO  [req-51180] POST /orders/93589/cancel 200 59ms
+2026-12-22 20:43:34.586 INFO  [req-28319] POST /orders 201 97ms
+2026-12-22 20:44:44.750 INFO  [req-99710] GET /customers/315/orders 200 47ms
+2026-12-22 20:46:41.370 INFO  [req-96433] POST /orders 201 117ms
+2026-12-22 20:47:31.183 INFO  [req-77697] gọi payment-service cho đơn 97691
+2026-12-22 20:47:34.921 INFO  [req-47235] GET /customers/718/orders 200 47ms
+2026-12-22 20:47:37.929 WARN  [req-77697] payment-service: Read timed out, giữ đơn 97691 ở PENDING_PAYMENT
+2026-12-22 20:47:42.418 WARN  [http] client đóng kết nối trước khi nhận hết phản hồi /orders/93815
+2026-12-22 20:48:00.859 INFO  [req-81121] POST /orders/95355/cancel 200 51ms
+2026-12-22 20:48:08.589 INFO  [req-17972] GET /customers/739/orders 200 47ms
+2026-12-22 20:50:02.674 INFO  [req-24713] GET /orders/95693 200 27ms
+2026-12-22 20:50:17.941 INFO  [req-77975] POST /orders 201 117ms
+2026-12-22 20:50:23.124 ERROR [mail] gửi thư xác nhận đơn 93375 thất bại, thử lại lần 1
+2026-12-22 20:50:34.565 INFO  [req-98566] GET /orders/95857 200 29ms
+2026-12-22 20:51:28.139 INFO  [req-26477] POST /orders 201 86ms
+2026-12-22 20:52:24.363 INFO  [req-48775] GET /orders/94484 200 36ms
+2026-12-22 20:53:19.899 INFO  [req-91367] POST /orders 201 115ms
+2026-12-22 20:53:35.848 INFO  [req-14618] POST /orders 201 82ms
+2026-12-22 20:54:11.165 INFO  [req-19327] POST /orders 201 116ms
+2026-12-22 20:55:25.465 INFO  [req-24966] POST /orders 201 117ms
+2026-12-22 20:55:36.565 INFO  [req-21436] GET /customers/310/orders 200 52ms
+2026-12-22 20:56:04.082 INFO  [req-31719] POST /orders 201 85ms
+2026-12-22 20:56:06.960 INFO  [req-52984] POST /orders 201 101ms
+2026-12-22 20:56:07.804 INFO  [req-40944] POST /orders 201 99ms
+2026-12-22 20:56:23.674 INFO  [req-33751] GET /invoices/94517/export 200 250ms
+2026-12-22 20:57:16.880 INFO  [req-37650] GET /customers/422/orders 200 37ms
+2026-12-22 20:57:25.489 INFO  [req-14837] POST /orders 201 85ms
+2026-12-22 20:57:28.422 INFO  [req-77736] GET /customers/969/orders 200 45ms
+2026-12-22 20:58:36.062 INFO  [req-84003] POST /orders 201 76ms
+2026-12-22 20:58:44.738 INFO  [req-69439] GET /customers/527/orders 200 53ms
+2026-12-22 20:59:50.437 INFO  [req-57674] POST /orders 201 90ms
+2026-12-22 20:59:52.710 INFO  [req-88826] GET /orders/94488 200 27ms
+2026-12-22 21:00:23.580 INFO  [req-44926] GET /orders/93579 200 27ms
+2026-12-22 21:02:39.912 INFO  [req-63596] GET /orders/94168 200 26ms
+2026-12-22 21:04:55.599 INFO  [req-90475] POST /orders 201 126ms
+2026-12-22 21:05:26.542 INFO  [req-42009] POST /orders 201 77ms
+2026-12-22 21:06:21.287 INFO  [req-78766] GET /customers/332/orders 200 53ms
+2026-12-22 21:07:44.661 INFO  [req-29665] POST /orders 201 85ms
+2026-12-22 21:08:43.078 INFO  [req-80591] GET /customers/757/orders 200 52ms
+2026-12-22 21:11:35.677 INFO  [req-20760] POST /orders 201 83ms
+2026-12-22 21:14:26.382 INFO  [req-49229] GET /orders/94255 200 26ms
+2026-12-22 21:14:36.242 INFO  [req-12972] GET /customers/413/orders 200 49ms
+2026-12-22 21:16:38.875 INFO  [req-80121] GET /orders/94108 200 22ms
+2026-12-22 21:18:25.950 INFO  [req-89709] GET /orders/95191 200 30ms
+2026-12-22 21:18:52.496 INFO  [req-47556] GET /orders/94585 200 31ms
+2026-12-22 21:19:12.528 INFO  [req-88197] POST /orders/94443/cancel 200 62ms
+2026-12-22 21:20:43.846 INFO  [req-62483] POST /orders 201 76ms
+2026-12-22 21:22:38.919 INFO  [req-18509] POST /orders 201 105ms
+2026-12-22 21:32:42.926 INFO  [req-54982] POST /orders/94393/cancel 200 66ms
+2026-12-22 21:36:00.218 INFO  [req-10336] POST /orders 201 86ms
+2026-12-22 21:36:03.524 INFO  [req-49339] GET /orders/94207 200 34ms
+2026-12-22 21:37:01.916 INFO  [req-82507] POST /orders 201 96ms
+2026-12-22 21:37:13.173 INFO  [req-70958] GET /orders/93453 200 24ms
+2026-12-22 21:37:34.200 INFO  [req-34692] POST /orders 201 93ms
+2026-12-22 21:38:37.958 INFO  [req-87306] GET /orders/95563 200 23ms
+2026-12-22 21:39:29.457 INFO  [req-10017] GET /customers/128/orders 200 53ms
+2026-12-22 21:43:35.793 INFO  [req-92395] GET /orders/95457 200 25ms
+2026-12-22 21:43:39.154 INFO  [req-13731] GET /customers/729/orders 200 36ms
+2026-12-22 21:44:30.834 INFO  [req-23276] GET /invoices/95999/export 200 357ms
+2026-12-22 21:44:32.900 INFO  [req-64943] POST /orders 201 85ms
+2026-12-22 21:44:46.968 INFO  [req-96666] POST /orders/94061/cancel 200 63ms
+2026-12-22 21:46:06.035 ERROR [mail] gửi thư xác nhận đơn 94342 thất bại, thử lại lần 1
+2026-12-22 21:47:03.389 INFO  [req-40261] GET /orders/95264 200 25ms
+2026-12-22 21:48:47.450 INFO  [req-46287] POST /orders 201 84ms
+2026-12-22 21:51:29.074 INFO  [req-90665] GET /orders/93473 200 31ms
+2026-12-22 21:51:33.583 INFO  [req-96584] GET /customers/340/orders 200 54ms
+2026-12-22 21:52:53.255 INFO  [req-72425] POST /orders 201 88ms
+2026-12-22 21:53:51.982 INFO  [req-98730] GET /orders/93820 200 29ms
+2026-12-22 21:56:26.606 INFO  [req-60028] GET /orders/94771 200 32ms
+2026-12-22 21:58:08.655 INFO  [req-49347] GET /customers/515/orders 200 34ms
+2026-12-22 21:58:09.046 INFO  [req-97177] POST /orders 201 82ms
+2026-12-22 22:02:39.810 INFO  [req-26115] GET /orders/93519 200 25ms
+2026-12-22 22:04:29.993 INFO  [req-10283] GET /orders/95812 200 35ms
+2026-12-22 22:04:58.173 INFO  [req-50048] POST /orders 201 95ms
+2026-12-22 22:09:58.395 INFO  [req-45760] GET /customers/160/orders 200 37ms
+2026-12-22 22:10:38.006 INFO  [req-72173] GET /customers/234/orders 200 51ms
+2026-12-22 22:14:20.631 INFO  [req-72279] GET /customers/874/orders 200 39ms
+2026-12-22 22:16:00.015 INFO  [req-33764] POST /orders/93935/cancel 200 55ms
+2026-12-22 22:21:23.433 INFO  [req-24446] GET /orders/93390 200 26ms
+2026-12-22 22:24:10.195 INFO  [req-96442] GET /customers/960/orders 200 48ms
+2026-12-22 22:24:15.005 INFO  [req-95300] GET /orders/94525 200 36ms
+2026-12-22 22:26:56.801 INFO  [req-27593] GET /orders/93591 200 28ms
+2026-12-22 22:27:30.137 INFO  [req-19400] POST /orders 201 86ms
+2026-12-22 22:28:01.899 INFO  [req-69673] GET /customers/605/orders 200 43ms
+2026-12-22 22:28:16.057 INFO  [req-40851] POST /orders 201 87ms
+2026-12-22 22:29:30.870 INFO  [req-35470] GET /invoices/94975/export 200 273ms
+2026-12-22 22:33:25.563 INFO  [req-53084] POST /orders 201 102ms
+2026-12-22 22:35:46.990 INFO  [req-44679] GET /customers/878/orders 200 33ms
+2026-12-22 22:38:34.522 INFO  [req-90602] POST /orders 201 111ms
+2026-12-22 22:47:06.246 INFO  [mail] gửi thư xác nhận đơn 95255 thành công ở lần 2
+2026-12-22 22:47:58.463 INFO  [req-43493] GET /customers/971/orders 200 34ms
+2026-12-22 22:48:43.653 INFO  [req-19407] GET /customers/195/orders 200 50ms
+2026-12-22 22:51:20.955 INFO  [req-82789] GET /customers/928/orders 200 35ms
+2026-12-22 22:52:03.816 INFO  [req-27246] POST /orders 201 89ms
+2026-12-22 22:52:44.711 INFO  [req-29110] GET /orders/95389 200 28ms
+2026-12-22 22:53:26.617 INFO  [req-91240] GET /orders/95027 200 25ms
+2026-12-22 22:55:34.370 INFO  [req-33220] GET /customers/289/orders 200 42ms
+2026-12-22 22:57:06.210 INFO  [req-84479] GET /orders/95741 200 30ms
+2026-12-22 22:57:26.028 INFO  [req-59087] POST /orders 201 121ms
+2026-12-22 22:59:19.637 INFO  [req-52059] GET /customers/189/orders 200 48ms
+2026-12-22 23:00:43.614 INFO  [req-63509] POST /orders 201 104ms
+2026-12-22 23:30:50.356 INFO  [req-67554] POST /orders 201 87ms
+2026-12-22 23:33:36.406 INFO  [req-64901] GET /orders/94384 200 23ms
+2026-12-22 23:37:49.568 INFO  [req-90988] GET /customers/626/orders 200 40ms
+2026-12-22 23:41:55.680 INFO  [req-78916] GET /orders/94031 200 34ms
+2026-12-22 23:42:03.988 INFO  [req-36780] POST /orders 201 102ms
+2026-12-22 23:43:10.513 INFO  [req-45286] GET /orders/94858 200 25ms
+2026-12-22 23:52:12.086 INFO  [req-82100] GET /customers/574/orders 200 45ms
