@@ -1,2 +1,2 @@
-2026-12-29T13:18:35.762+07:00  INFO 48635 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
-2026-12-29T13:18:38.103+07:00  INFO 48635 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=customers
+2026-12-31T10:09:03.630+07:00  INFO 85125 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-31T10:09:06.084+07:00  INFO 85125 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=customers

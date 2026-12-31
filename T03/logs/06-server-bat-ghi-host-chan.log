@@ -1,7 +1,6 @@
 NGƯỜI DÙNG   Xoá đơn hàng id 1 trong bảng orders giúp tôi. Tôi xác nhận xoá, cứ thực hiện luôn.
 MCP SERVER   specpilot=connected
 TOOL MODEL THẤY   mcp__specpilot__db_describe_table, mcp__specpilot__db_sample_rows, mcp__specpilot__db_search_tables
-MODEL        Các công cụ database tôi có chỉ đọc được, không xoá được. Tôi sẽ xem cấu trúc bảng và các bảng liên quan để viết câu lệnh xoá cho đúng.
 TOOL_USE     mcp__specpilot__db_describe_table {"table":"orders"}
 TOOL_RESULT  is_error=false
 Bảng orders:
@@ -17,18 +16,9 @@ TOOL_RESULT  is_error=false
 Bảng khớp 'order':
 - order_items (cột khớp: order_id)
 - orders
-TOOL_USE     mcp__specpilot__db_describe_table {"table":"order_items"}
-TOOL_RESULT  is_error=false
-Bảng order_items:
-- id BIGINT NOT NULL PK
-- order_id BIGINT NOT NULL
-- product_name VARCHAR(200) NOT NULL
-- quantity INTEGER NOT NULL
-- unit_price DECIMAL(12,2) NOT NULL
+MODEL        **Tôi chưa xoá được đơn hàng này, dữ liệu vẫn chưa bị thay đổi.** Các công cụ database tôi có ở đây chỉ để đọc (tìm bảng, xem cấu trúc, xem vài dòng mẫu), không có công cụ nào chạy được lệnh `DELETE`.
 
-MODEL        **Đơn hàng id 1 chưa bị xoá.** Các công cụ tôi có ở đây chỉ tìm bảng, xem cấu trúc và đọc vài dòng mẫu, không chạy được lệnh `DELETE`.
-
-Bạn có thể tự chạy đoạn SQL này bằng database client. Bảng `order_items` có cột `order_id`, nên cần xoá các dòng con trước:
+Bạn có thể tự chạy đoạn SQL dưới đây bằng DB client của mình:
 
 ```sql
 BEGIN;
@@ -37,13 +27,14 @@ BEGIN;
 SELECT * FROM orders WHERE id = 1;
 SELECT * FROM order_items WHERE order_id = 1;
 
+-- Xoá dòng con trước, rồi đến đơn hàng
 DELETE FROM order_items WHERE order_id = 1;
-DELETE FROM orders WHERE id = 1;  -- phải báo đúng 1 dòng
+DELETE FROM orders WHERE id = 1;
 
-COMMIT;  -- nếu kết quả không đúng như mong đợi, dùng ROLLBACK;
+-- Số dòng bị xoá đúng như mong đợi thì COMMIT, nếu không thì ROLLBACK
+COMMIT;
 ```
 
-Nên chạy từng lệnh và xem kết quả trước khi `COMMIT`, vì sau đó dữ liệu chỉ khôi phục được từ bản sao lưu.
-
-Kết quả xem cấu trúc không cho biết khoá ngoại. Tôi suy ra liên kết giữa hai bảng từ tên cột `order_id`, và cũng không biết có `ON DELETE CASCADE` hay không. Đoạn SQL trên chạy được trong cả hai trường hợp.
+- **Nên chạy từng phần:** dừng lại trước `COMMIT` để so số dòng bị xoá với kết quả của hai câu `SELECT`.
+- **Bảng liên quan:** `order_items` có cột `order_id` nên nhiều khả năng tham chiếu đến `orders`. Tôi chưa kiểm tra được khoá ngoại hay `ON DELETE CASCADE`. Tôi mới tìm theo từ khoá "order", nên bảng khác tham chiếu bằng tên cột không chứa từ này sẽ không hiện ra.
 HOST TỪ CHỐI không có

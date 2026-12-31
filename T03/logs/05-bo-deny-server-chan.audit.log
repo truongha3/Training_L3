@@ -1,2 +1,2 @@
-2026-12-29T13:18:35.797+07:00  INFO 48631 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
-2026-12-29T13:18:38.148+07:00  WARN 48631 --- [boundedElastic-1] com.example.specpilot.DbTools            : TU_CHOI db_delete_row ly_do=Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
+2026-12-31T10:09:03.232+07:00  INFO 85127 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-31T10:09:09.394+07:00  WARN 85127 --- [boundedElastic-1] com.example.specpilot.DbTools            : TU_CHOI db_delete_row ly_do=Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.

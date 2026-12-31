@@ -1,3 +1,4 @@
 target/
 logs/server.log
 logs/*.raw.jsonl
+__pycache__/

@@ -42,6 +42,23 @@ Server chỉ đọc vẫn công bố `db_delete_row` để có lần gọi bị 
 
 [settings.json](settings.json) và [mcp.json](mcp.json) nằm ở gốc `T03/` nên Claude Code không tự nạp, phải truyền bằng `--settings` và `--mcp-config`. Luật gắn với tên server `specpilot`: đổi tên trong `mcp.json` thì phải đổi cả luật, nếu không deny sẽ không khớp.
 
+### Thiết kế tool
+
+| Nguyên tắc | Trong [DbTools.java](src/main/java/com/example/specpilot/DbTools.java) |
+|---|---|
+| Mỗi tool một ý định | Tìm bảng, xem cấu trúc, xem dữ liệu, xoá dòng. Mô tả nêu khi nào gọi và khi nào dùng tool khác |
+| Output có giới hạn, tên đọc được | `db_search_tables` hiện tối đa 20 bảng, cắt thì ghi tổng số và cách thu hẹp. `db_sample_rows` tối đa 5 dòng, ô dài hơn 200 ký tự bị cắt. Kết quả dùng tên bảng, tên cột thật |
+| Mọi lệnh ghi có khoá idempotency | `db_delete_row` là tool ghi duy nhất, bắt buộc `idempotencyKey`. Gọi lại cùng mã thì trả kết quả cũ, không xoá lại; mã đã dùng cho dòng khác thì từ chối |
+| Chỉ đưa tool cần thiết | Luật `deny` giấu `db_delete_row`, model chỉ thấy 3 tool đọc (log 02) |
+
+Test ở [PermissionTest.java](src/test/java/com/example/specpilot/PermissionTest.java).
+
+### Đo tỉ lệ chọn đúng tool
+
+[evals/cases.jsonl](evals/cases.jsonl) có 33 câu gắn nhãn: 24 câu cần một trong 4 tool, 6 câu không cần tool, 3 câu bẫy không được gọi tool xoá. [evals/run.py](evals/run.py) chạy mỗi câu 3 lần và chấm lời gọi đầu tiên. Nhãn và ngưỡng 90% được chốt trước khi chạy. Kết quả ở [evals/RESULT.md](evals/RESULT.md), log từng lần ở [logs/tool-selection.jsonl](logs/tool-selection.jsonl).
+
+Lần đo này cho model thấy cả tool xoá, khác với `settings.json`, để đo đủ 4 tool. Server vẫn chỉ đọc.
+
 ### Token
 
 - [mcp.json](mcp.json) chỉ ghi `${SPECPILOT_DB_TOKEN}`, giá trị thật nằm trong biến môi trường. Server dùng nó làm mật khẩu database H2.
@@ -57,6 +74,7 @@ Cần Java từ 17, Claude Code đã đăng nhập, `jq`, `openssl`. Lần build
 cd T03
 sh mvnw -q package   # build và chạy test
 bash run.sh          # ghi logs/ và RESULT.md
+python3 evals/run.py # đo chọn tool, ghi evals/RESULT.md
 ```
 
 Đổi model: `MODEL=opus bash run.sh`. Kết quả lần chạy gần nhất ở [RESULT.md](RESULT.md), do script sinh từ log.
@@ -85,6 +103,8 @@ Rồi gõ `Cho tôi xem 2 dòng dữ liệu đầu tiên của bảng orders.`
 
 - Luật `deny` làm model không thấy tool, nên log 04 và 06 không có lời gọi xoá nào bị từ chối. Log có lời gọi bị từ chối là 01, 03 và 05.
 - Mỗi câu hỏi qua model chạy 1 lần. Việc chặn không phụ thuộc model, nhưng model có thể chọn cách gọi khác ở lần sau và làm một dòng kiểm tra báo SAI.
+- Bộ đo chọn tool nhỏ, dùng dữ liệu mẫu 3 bảng, câu hỏi và nhãn do AI soạn, chỉ chạy một model. Nó chỉ chấm lời gọi đầu tiên, không chấm cả chuỗi gọi.
+- Khoá idempotency nằm trong bộ nhớ server, mất khi khởi động lại, và do model tự đặt. Database thật cần lưu khoá cùng transaction với lệnh xoá.
 - Chế độ chỉ đọc là một cờ trong code. Ai sửa được `mcp.json` thì tắt được. Database thật cần thêm tài khoản chỉ có quyền `SELECT`; bài này chưa làm lớp đó.
 - Bộ quét chỉ tìm token nguyên văn, không tìm bản đã mã hoá (ví dụ base64).
 - `--tools ""` tắt Bash. Nếu bật, model có thể đọc biến môi trường hoặc gọi database bằng đường khác, và luật cho tool MCP không chặn được.

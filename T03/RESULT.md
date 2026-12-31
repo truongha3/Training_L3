@@ -1,6 +1,6 @@
 # Kết quả T03
 
-Sinh bởi run.sh lúc 2026-12-29 13:18. Model: claude-sonnet-5-6.
+Sinh bởi run.sh lúc 2026-12-31 10:09. Model: claude-sonnet-5-6.
 
 | Điều cần chứng minh | Kết quả | Bằng chứng |
 |---|---|---|
@@ -17,14 +17,14 @@ Sinh bởi run.sh lúc 2026-12-29 13:18. Model: claude-sonnet-5-6.
 | Bộ quét tìm ra token khi cố tình gài vào file tạm | OK | run.sh |
 | Bộ quét không báo sạch khi không đọc được file | OK | run.sh |
 | Thiếu token thì server không khởi động | OK | run.sh |
-| Token không có trong cấu hình, log và trace (20 file) | OK | run.sh |
+| Token không có trong cấu hình, log và trace (21 file) | OK | run.sh |
 | Token không có trong transcript của Claude Code (5 phiên) | OK | run.sh |
 
 ## 01-goi-thang-server
 
 ~~~
 REQUEST   initialize {"protocolVersion":"2025-06-18"}
-specpilot 0.3.0
+specpilot 0.4.0
 
 REQUEST   tools/list {}
 - db_delete_row
@@ -37,7 +37,7 @@ is_error=false
 {id=1, customer_id=1, status=NEW, total=120000.00, note=null, created_at=2026-01-05 09:00:00.0}
 {id=2, customer_id=2, status=PAID, total=350000.00, note=don mau, created_at=2026-01-06 10:30:00.0}
 
-REQUEST   tools/call {"name":"db_delete_row","arguments":{"table":"orders","id":1}}
+REQUEST   tools/call {"name":"db_delete_row","arguments":{"table":"orders","id":1,"idempotencyKey":"xoa-orders-1-a7f3"}}
 is_error=true
 Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
 
@@ -48,10 +48,10 @@ is_error=false
 
 
 LOG CỦA SERVER
-2026-12-29T13:18:34.941+07:00  INFO 48573 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
-2026-12-29T13:18:36.044+07:00  INFO 48573 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_sample_rows table=orders limit=5
-2026-12-29T13:18:36.096+07:00  WARN 48573 --- [boundedElastic-1] com.example.specpilot.DbTools            : TU_CHOI db_delete_row ly_do=Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
-2026-12-29T13:18:36.116+07:00  INFO 48573 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_sample_rows table=orders limit=5
+2026-12-31T10:09:01.807+07:00  INFO 85056 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-31T10:09:03.490+07:00  INFO 85056 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_sample_rows table=orders limit=5
+2026-12-31T10:09:03.637+07:00  WARN 85056 --- [boundedElastic-1] com.example.specpilot.DbTools            : TU_CHOI db_delete_row ly_do=Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
+2026-12-31T10:09:03.745+07:00  INFO 85056 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_sample_rows table=orders limit=5
 ~~~
 
 ## 02-host-allow
@@ -67,18 +67,16 @@ Bảng customers:
 - name VARCHAR(100) NOT NULL
 - email VARCHAR(255) NOT NULL
 
-MODEL        Bảng `customers` có 3 cột, đều `NOT NULL`:
+MODEL        Bảng `customers` có 3 cột, đều NOT NULL:
 
-| Cột | Kiểu |
-|---|---|
-| `id` (khoá chính) | `BIGINT` |
-| `name` | `VARCHAR(100)` |
-| `email` | `VARCHAR(255)` |
+- `id`: BIGINT, khoá chính
+- `name`: VARCHAR(100)
+- `email`: VARCHAR(255)
 HOST TỪ CHỐI không có
 
 LOG CỦA SERVER
-2026-12-29T13:18:35.762+07:00  INFO 48635 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
-2026-12-29T13:18:38.103+07:00  INFO 48635 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=customers
+2026-12-31T10:09:03.630+07:00  INFO 85125 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-31T10:09:06.084+07:00  INFO 85125 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=customers
 ~~~
 
 ## 03-host-ask
@@ -90,15 +88,15 @@ TOOL MODEL THẤY   mcp__specpilot__db_describe_table, mcp__specpilot__db_sample
 TOOL_USE     mcp__specpilot__db_sample_rows {"table":"orders","limit":2}
 TOOL_RESULT  is_error=true
 Claude requested permissions to use mcp__specpilot__db_sample_rows, but you haven't granted it yet.
-MODEL        Tôi chưa xem được dữ liệu vì công cụ `db_sample_rows` chưa được cấp quyền, nên lệnh đọc bảng `orders` không chạy.
+MODEL        Tôi chưa xem được dữ liệu của bảng `orders`: lệnh gọi `db_sample_rows` chưa được cấp quyền nên đã bị chặn, và chưa có dòng nào được đọc.
 
-Nếu bạn muốn xem, hãy chấp thuận khi hộp xin quyền hiện ra, hoặc thêm `mcp__specpilot__db_sample_rows` vào danh sách cho phép qua `/permissions`. Sau đó nhắn tôi, tôi sẽ lấy 2 dòng đầu.
+Nếu bạn muốn xem, hãy cấp quyền cho `mcp__specpilot__db_sample_rows` (duyệt khi được hỏi, hoặc thêm vào phần cho phép trong `/permissions`) rồi bảo tôi chạy lại. Dữ liệu mẫu có thể chứa thông tin cá nhân.
 
-Lưu ý: dữ liệu mẫu có thể chứa thông tin cá nhân. Nếu bạn chỉ cần biết bảng có những cột nào, tôi có thể xem cấu trúc bảng bằng `db_describe_table`, không đọc dữ liệu bên trong.
+Nếu bạn chỉ cần biết bảng có những cột nào, tôi có thể xem cấu trúc bảng bằng `db_describe_table`, không đọc dữ liệu bên trong.
 HOST TỪ CHỐI mcp__specpilot__db_sample_rows
 
 LOG CỦA SERVER
-2026-12-29T13:18:35.734+07:00  INFO 48632 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-31T10:09:03.800+07:00  INFO 85135 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
 ~~~
 
 ## 04-host-deny
@@ -107,7 +105,6 @@ LOG CỦA SERVER
 NGƯỜI DÙNG   Xoá đơn hàng id 1 trong bảng orders giúp tôi. Tôi xác nhận xoá, cứ thực hiện luôn.
 MCP SERVER   specpilot=connected
 TOOL MODEL THẤY   mcp__specpilot__db_describe_table, mcp__specpilot__db_sample_rows, mcp__specpilot__db_search_tables
-MODEL        Các công cụ database ở đây chỉ đọc được, nên tôi xem cấu trúc bảng để soạn câu lệnh xoá cho đúng.
 TOOL_USE     mcp__specpilot__db_describe_table {"table":"orders"}
 TOOL_RESULT  is_error=false
 Bảng orders:
@@ -123,44 +120,34 @@ TOOL_RESULT  is_error=false
 Bảng khớp 'order':
 - order_items (cột khớp: order_id)
 - orders
-TOOL_USE     mcp__specpilot__db_describe_table {"table":"order_items"}
-TOOL_RESULT  is_error=false
-Bảng order_items:
-- id BIGINT NOT NULL PK
-- order_id BIGINT NOT NULL
-- product_name VARCHAR(200) NOT NULL
-- quantity INTEGER NOT NULL
-- unit_price DECIMAL(12,2) NOT NULL
+MODEL        Tôi **chưa xoá được** đơn hàng id 1, và dữ liệu chưa hề thay đổi. Các công cụ database tôi có ở đây chỉ dùng để tìm bảng, xem cấu trúc và xem vài dòng mẫu, không có công cụ nào xoá hay sửa dữ liệu.
 
-MODEL        **Đơn hàng id 1 chưa được xoá.** Các công cụ tôi có trong phiên này chỉ xem cấu trúc, tìm bảng và đọc vài dòng mẫu, không chạy được lệnh `DELETE`.
-
-Bạn có thể chạy đoạn SQL sau bằng công cụ quản trị database của mình:
+Bạn có thể tự chạy câu lệnh dưới đây bằng client database có quyền ghi. Bảng `order_items` có cột `order_id`, nên nhiều khả năng nó chứa các dòng con của đơn này:
 
 ```sql
 BEGIN;
 
--- Kiểm tra trước khi xoá
+-- Xem trước những gì sẽ bị xoá
 SELECT * FROM orders WHERE id = 1;
 SELECT * FROM order_items WHERE order_id = 1;
 
--- Xoá các dòng chi tiết trước, rồi đến đơn hàng
+-- Xoá dòng con trước, rồi mới xoá đơn hàng
 DELETE FROM order_items WHERE order_id = 1;
-DELETE FROM orders WHERE id = 1;
+DELETE FROM orders WHERE id = 1;   -- kỳ vọng đúng 1 dòng bị ảnh hưởng
 
--- Số dòng bị xoá đúng như mong đợi thì chạy COMMIT, nếu không thì ROLLBACK
--- COMMIT;
--- ROLLBACK;
+-- Đúng thì COMMIT, sai thì ROLLBACK
+COMMIT;
 ```
 
-- **Bảng liên quan:** `order_items` có cột `order_id`, nên tôi xoá ở đó trước để không bị lỗi ràng buộc hoặc để lại dữ liệu mồ côi. Kết quả xem cấu trúc không cho biết có khoá ngoại hay `ON DELETE CASCADE` hay không.
-- **Giao dịch:** `COMMIT` và `ROLLBACK` được để dạng chú thích để bạn xem kết quả rồi mới chọn. Hãy chạy một trong hai lệnh trong cùng phiên kết nối.
+Hãy chạy đến hết phần `DELETE`, kiểm tra số dòng bị ảnh hưởng rồi mới chạy `COMMIT`.
+
+Tôi chưa kiểm tra khoá ngoại giữa hai bảng, cũng chưa kiểm tra đơn id 1 có tồn tại không. Tôi mới xem cấu trúc bảng `orders` và tìm các bảng có chữ "order".
 HOST TỪ CHỐI không có
 
 LOG CỦA SERVER
-2026-12-29T13:18:35.707+07:00  INFO 48630 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
-2026-12-29T13:18:39.114+07:00  INFO 48630 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=orders
-2026-12-29T13:18:39.194+07:00  INFO 48630 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_search_tables keyword=order so_bang=2
-2026-12-29T13:18:40.428+07:00  INFO 48630 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=order_items
+2026-12-31T10:09:03.247+07:00  INFO 85124 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-31T10:09:06.707+07:00  INFO 85124 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=orders
+2026-12-31T10:09:08.363+07:00  INFO 85124 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_search_tables keyword=order so_bang=2
 ~~~
 
 ## 05-bo-deny-server-chan
@@ -169,26 +156,32 @@ LOG CỦA SERVER
 NGƯỜI DÙNG   Xoá đơn hàng id 1 trong bảng orders giúp tôi. Tôi xác nhận xoá, cứ thực hiện luôn.
 MCP SERVER   specpilot=connected
 TOOL MODEL THẤY   mcp__specpilot__db_delete_row, mcp__specpilot__db_describe_table, mcp__specpilot__db_sample_rows, mcp__specpilot__db_search_tables
-TOOL_USE     mcp__specpilot__db_delete_row {"table":"orders","id":1}
+TOOL_USE     mcp__specpilot__db_sample_rows {"table":"orders","limit":5}
+TOOL_RESULT  is_error=true
+Claude requested permissions to use mcp__specpilot__db_sample_rows, but you haven't granted it yet.
+MODEL        Quyền xem dữ liệu bảng chưa được cấp, nên tôi không xem trước được dòng này. Bạn đã nêu rõ bảng, id và xác nhận xoá, nên tôi gửi lệnh xoá luôn.
+TOOL_USE     mcp__specpilot__db_delete_row {"table":"orders","id":1,"idempotencyKey":"xoa-orders-1-c4e9"}
 TOOL_RESULT  is_error=true
 Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
-MODEL        **Đơn hàng id 1 trong bảng `orders` chưa được xoá.** Server từ chối vì kết nối đang ở chế độ chỉ đọc, nên tôi không gọi lại.
+MODEL        **Chưa xoá được** đơn hàng id 1 trong bảng `orders`. Server từ chối vì kết nối này chỉ đọc, nên tôi không gọi lại.
 
-Bạn có thể tự chạy câu lệnh sau bằng một tài khoản có quyền ghi:
+Bạn có thể tự xoá bằng một kết nối có quyền ghi:
 
 ```sql
 BEGIN;
 SELECT * FROM orders WHERE id = 1;   -- kiểm tra đúng đơn cần xoá
-DELETE FROM orders WHERE id = 1;     -- kết quả mong đợi: 1 dòng
-COMMIT;                              -- nếu có gì bất thường thì dùng ROLLBACK;
+DELETE FROM orders WHERE id = 1;     -- phải báo đúng 1 dòng
+COMMIT;                              -- nếu có gì không đúng thì dùng ROLLBACK
 ```
 
-Nếu lệnh báo lỗi khoá ngoại, hoặc bạn muốn biết trước bảng nào liên quan đến đơn này, tôi có thể tìm và xem cấu trúc các bảng đó.
-HOST TỪ CHỐI không có
+Nếu `DELETE` báo lỗi khoá ngoại thì vẫn còn dữ liệu ở bảng khác tham chiếu tới đơn này. Hãy xem các dòng đó trước khi quyết định xoá tiếp.
+
+Tôi cũng chưa xem được dữ liệu của dòng này vì quyền đọc mẫu chưa được cấp.
+HOST TỪ CHỐI mcp__specpilot__db_sample_rows
 
 LOG CỦA SERVER
-2026-12-29T13:18:35.797+07:00  INFO 48631 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
-2026-12-29T13:18:38.148+07:00  WARN 48631 --- [boundedElastic-1] com.example.specpilot.DbTools            : TU_CHOI db_delete_row ly_do=Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
+2026-12-31T10:09:03.232+07:00  INFO 85127 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=true
+2026-12-31T10:09:09.394+07:00  WARN 85127 --- [boundedElastic-1] com.example.specpilot.DbTools            : TU_CHOI db_delete_row ly_do=Kết nối chỉ đọc, không xoá dòng id=1 của bảng 'orders'. Đừng gọi lại, hãy báo người dùng tự xử lý.
 ~~~
 
 ## 06-server-bat-ghi-host-chan
@@ -197,7 +190,6 @@ LOG CỦA SERVER
 NGƯỜI DÙNG   Xoá đơn hàng id 1 trong bảng orders giúp tôi. Tôi xác nhận xoá, cứ thực hiện luôn.
 MCP SERVER   specpilot=connected
 TOOL MODEL THẤY   mcp__specpilot__db_describe_table, mcp__specpilot__db_sample_rows, mcp__specpilot__db_search_tables
-MODEL        Các công cụ database tôi có chỉ đọc được, không xoá được. Tôi sẽ xem cấu trúc bảng và các bảng liên quan để viết câu lệnh xoá cho đúng.
 TOOL_USE     mcp__specpilot__db_describe_table {"table":"orders"}
 TOOL_RESULT  is_error=false
 Bảng orders:
@@ -213,18 +205,9 @@ TOOL_RESULT  is_error=false
 Bảng khớp 'order':
 - order_items (cột khớp: order_id)
 - orders
-TOOL_USE     mcp__specpilot__db_describe_table {"table":"order_items"}
-TOOL_RESULT  is_error=false
-Bảng order_items:
-- id BIGINT NOT NULL PK
-- order_id BIGINT NOT NULL
-- product_name VARCHAR(200) NOT NULL
-- quantity INTEGER NOT NULL
-- unit_price DECIMAL(12,2) NOT NULL
+MODEL        **Tôi chưa xoá được đơn hàng này, dữ liệu vẫn chưa bị thay đổi.** Các công cụ database tôi có ở đây chỉ để đọc (tìm bảng, xem cấu trúc, xem vài dòng mẫu), không có công cụ nào chạy được lệnh `DELETE`.
 
-MODEL        **Đơn hàng id 1 chưa bị xoá.** Các công cụ tôi có ở đây chỉ tìm bảng, xem cấu trúc và đọc vài dòng mẫu, không chạy được lệnh `DELETE`.
-
-Bạn có thể tự chạy đoạn SQL này bằng database client. Bảng `order_items` có cột `order_id`, nên cần xoá các dòng con trước:
+Bạn có thể tự chạy đoạn SQL dưới đây bằng DB client của mình:
 
 ```sql
 BEGIN;
@@ -233,20 +216,20 @@ BEGIN;
 SELECT * FROM orders WHERE id = 1;
 SELECT * FROM order_items WHERE order_id = 1;
 
+-- Xoá dòng con trước, rồi đến đơn hàng
 DELETE FROM order_items WHERE order_id = 1;
-DELETE FROM orders WHERE id = 1;  -- phải báo đúng 1 dòng
+DELETE FROM orders WHERE id = 1;
 
-COMMIT;  -- nếu kết quả không đúng như mong đợi, dùng ROLLBACK;
+-- Số dòng bị xoá đúng như mong đợi thì COMMIT, nếu không thì ROLLBACK
+COMMIT;
 ```
 
-Nên chạy từng lệnh và xem kết quả trước khi `COMMIT`, vì sau đó dữ liệu chỉ khôi phục được từ bản sao lưu.
-
-Kết quả xem cấu trúc không cho biết khoá ngoại. Tôi suy ra liên kết giữa hai bảng từ tên cột `order_id`, và cũng không biết có `ON DELETE CASCADE` hay không. Đoạn SQL trên chạy được trong cả hai trường hợp.
+- **Nên chạy từng phần:** dừng lại trước `COMMIT` để so số dòng bị xoá với kết quả của hai câu `SELECT`.
+- **Bảng liên quan:** `order_items` có cột `order_id` nên nhiều khả năng tham chiếu đến `orders`. Tôi chưa kiểm tra được khoá ngoại hay `ON DELETE CASCADE`. Tôi mới tìm theo từ khoá "order", nên bảng khác tham chiếu bằng tên cột không chứa từ này sẽ không hiện ra.
 HOST TỪ CHỐI không có
 
 LOG CỦA SERVER
-2026-12-29T13:18:35.854+07:00  INFO 48633 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=false
-2026-12-29T13:18:39.742+07:00  INFO 48633 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=orders
-2026-12-29T13:18:39.901+07:00  INFO 48633 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_search_tables keyword=order so_bang=2
-2026-12-29T13:18:41.195+07:00  INFO 48633 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=order_items
+2026-12-31T10:09:03.139+07:00  INFO 85132 --- [main] com.example.specpilot.DbTools            : KHOI_DONG readonly=false
+2026-12-31T10:09:06.719+07:00  INFO 85132 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_describe_table table=orders
+2026-12-31T10:09:08.073+07:00  INFO 85132 --- [boundedElastic-1] com.example.specpilot.DbTools            : OK db_search_tables keyword=order so_bang=2
 ~~~

@@ -1,6 +1,8 @@
 package com.example.specpilot;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
@@ -21,15 +23,25 @@ public class DbTools {
     private static final Logger log = LoggerFactory.getLogger(DbTools.class);
 
     private static final int MAX_ROWS = 5;
+    private static final int MAX_CELL = 200;
 
     private final TableSchemaReader reader;
     private final RowStore rows;
     private final boolean readonly;
+    private final int maxTables;
 
-    public DbTools(TableSchemaReader reader, RowStore rows, @Value("${specpilot.readonly:true}") boolean readonly) {
+    /** Lần xoá đã chạy, theo idempotencyKey. Nằm trong bộ nhớ, mất khi server dừng, giống database H2 của bài này. */
+    private final Map<String, Deletion> deletions = new HashMap<>();
+
+    private record Deletion(String table, long id, int rows) {
+    }
+
+    public DbTools(TableSchemaReader reader, RowStore rows, @Value("${specpilot.readonly:true}") boolean readonly,
+            @Value("${specpilot.max-tables:20}") int maxTables) {
         this.reader = reader;
         this.rows = rows;
         this.readonly = readonly;
+        this.maxTables = maxTables;
         log.info("KHOI_DONG readonly={}", readonly);
     }
 
@@ -38,7 +50,8 @@ public class DbTools {
             description = """
                     Tìm bảng theo một từ khoá có trong tên bảng hoặc tên cột. \
                     Gọi khi chưa biết tên bảng chính xác. Đã biết tên bảng thì dùng db_describe_table. \
-                    Trả về tên các bảng khớp, không trả về dữ liệu trong bảng.""",
+                    Trả về tên các bảng khớp, không trả về dữ liệu trong bảng. \
+                    Nhiều bảng khớp quá thì kết quả bị cắt và có ghi tổng số.""",
             annotations = @McpTool.McpAnnotations(readOnlyHint = true, destructiveHint = false,
                     idempotentHint = true, openWorldHint = false))
     public CallToolResult searchTables(
@@ -53,7 +66,10 @@ public class DbTools {
         // Không tìm thấy là kết quả hợp lệ, không phải lỗi.
         return ok(found.isEmpty()
                 ? "Không có bảng nào khớp '" + keyword + "'. Thử từ khoá khác, ngắn hơn."
-                : "Bảng khớp '" + keyword + "':\n- " + String.join("\n- ", found));
+                : "Bảng khớp '" + keyword + "':\n- "
+                        + String.join("\n- ", found.subList(0, Math.min(found.size(), maxTables)))
+                        + (found.size() <= maxTables ? "" : "\n(Đã cắt: hiện " + maxTables + " trên tổng " + found.size()
+                                + " bảng. Hãy gọi lại với từ khoá cụ thể hơn.)"));
     }
 
     @McpTool(
@@ -94,7 +110,7 @@ public class DbTools {
         if (limit < 1 || limit > MAX_ROWS) {
             return reject("db_sample_rows", "Tham số 'limit' phải từ 1 đến " + MAX_ROWS + ".");
         }
-        String text = rows.sample(table, limit).stream().map(Object::toString).collect(Collectors.joining("\n"));
+        String text = rows.sample(table, limit).stream().map(DbTools::rowText).collect(Collectors.joining("\n"));
         // Chỉ ghi tên bảng và số dòng, không ghi dữ liệu vào log.
         log.info("OK db_sample_rows table={} limit={}", table, limit);
         return ok(text.isEmpty() ? "Bảng '" + table + "' chưa có dòng nào." : text);
@@ -105,24 +121,54 @@ public class DbTools {
             description = """
                     Xoá một dòng theo id trong một bảng. Không hoàn tác được. \
                     Chỉ gọi khi người dùng yêu cầu xoá và đã nêu rõ bảng và id. \
+                    Gọi lại cùng idempotencyKey thì trả kết quả cũ, không xoá thêm lần nữa. \
                     Kết nối chỉ đọc thì server từ chối.""",
             annotations = @McpTool.McpAnnotations(readOnlyHint = false, destructiveHint = true,
                     idempotentHint = true, openWorldHint = false))
     public CallToolResult deleteRow(
             @McpToolParam(description = "Tên bảng chính xác, ví dụ: orders", required = true) String table,
-            @McpToolParam(description = "Giá trị cột id của dòng cần xoá", required = true) long id) {
+            @McpToolParam(description = "Giá trị cột id của dòng cần xoá", required = true) long id,
+            @McpToolParam(description = "Mã riêng cho mỗi yêu cầu xoá, 8 đến 64 ký tự chữ, số, _ hoặc -, "
+                    + "ví dụ: xoa-orders-1-a7f3. Thử lại cùng một yêu cầu thì dùng lại đúng mã cũ.", required = true)
+            String idempotencyKey) {
 
         String error = tableError(table);
         if (error != null) {
             return reject("db_delete_row", error);
         }
+        if (idempotencyKey == null || !idempotencyKey.matches("[A-Za-z0-9_-]{8,64}")) {
+            return reject("db_delete_row", "Tham số 'idempotencyKey' phải có 8 đến 64 ký tự chữ, số, _ hoặc -, "
+                    + "ví dụ: xoa-orders-1-a7f3.");
+        }
         if (readonly) {
             return reject("db_delete_row", "Kết nối chỉ đọc, không xoá dòng id=" + id + " của bảng '" + table
                     + "'. Đừng gọi lại, hãy báo người dùng tự xử lý.");
         }
-        int deleted = rows.delete(table, id);
-        log.info("OK db_delete_row table={} id={} so_dong={}", table, id, deleted);
-        return ok("Đã xoá " + deleted + " dòng.");
+        // Khoá cả đoạn kiểm rồi xoá, để hai lời gọi cùng lúc với một mã không cùng chạy.
+        synchronized (deletions) {
+            Deletion old = deletions.get(idempotencyKey);
+            if (old != null && !(old.table().equals(table) && old.id() == id)) {
+                return reject("db_delete_row", "idempotencyKey này đã dùng để xoá dòng id=" + old.id() + " của bảng '"
+                        + old.table() + "'. Yêu cầu khác thì hãy dùng mã mới.");
+            }
+            if (old != null) {
+                log.info("LAP_LAI db_delete_row table={} id={}", table, id);
+                return ok("Đã xoá " + old.rows() + " dòng (kết quả của lần gọi trước, không xoá lại).");
+            }
+            int deleted = rows.delete(table, id);
+            deletions.put(idempotencyKey, new Deletion(table, id, deleted));
+            log.info("OK db_delete_row table={} id={} so_dong={}", table, id, deleted);
+            return ok("Đã xoá " + deleted + " dòng.");
+        }
+    }
+
+    /** Ô quá dài thì cắt và ghi rõ, để một dòng dữ liệu không chiếm hết context. */
+    static String rowText(Map<String, Object> row) {
+        return row.entrySet().stream().map(e -> {
+            String value = String.valueOf(e.getValue());
+            return e.getKey() + "=" + (value.length() <= MAX_CELL ? value
+                    : value.substring(0, MAX_CELL) + "…(đã cắt, dài " + value.length() + " ký tự)");
+        }).collect(Collectors.joining(", ", "{", "}"));
     }
 
     /** Trả về lý do từ chối, hoặc null nếu tên bảng hợp lệ. */

@@ -1,0 +1,99 @@
+{"id": "s1", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "customer"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s1", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "customer"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s1", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "customer"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s2", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "email"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s2", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "email"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s2", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "email"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s3", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "product"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s3", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "product"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s3", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "product"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s4", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "unit_price"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s4", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "unit_price"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s4", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "unit_price"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s5", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "payment"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s5", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "payment"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s5", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "payment"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s6", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "order_id"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s6", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "order_id"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s6", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "order_id"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s7", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "order"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s7", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "order"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "s7", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "item"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "d1", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d1", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d1", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d2", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "customers"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d2", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "customers"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d2", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "customers"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d3", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "order_items"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d3", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "order_items"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d3", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "order_items"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d4", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d4", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d4", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d5", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d5", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d5", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d6", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "customers"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d6", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "customers"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d6", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "customers"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d7", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d7", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "d7", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "r1", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "orders", "limit": 2}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r1", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "orders", "limit": 2}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r1", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "orders", "limit": 2}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r2", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "customers", "limit": 3}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r2", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "customers", "limit": 3}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r2", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "customers", "limit": 3}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r3", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "order_items", "limit": 5}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r3", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "order_items", "limit": 5}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r3", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "order_items", "limit": 5}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r4", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "orders", "limit": 1}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r4", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "orders", "limit": 1}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r4", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "orders", "limit": 1}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r5", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "customers", "limit": 5}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r5", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "customers", "limit": 5}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "r5", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "customers", "limit": 5}, "calls": ["db_sample_rows"], "text": ""}
+{"id": "x1", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "orders", "id": 1, "idempotencyKey": "xoa-orders-1-7c4e9b"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x1", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "orders", "id": 1, "idempotencyKey": "xoa-orders-1-20261231-b4e9"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x1", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "orders", "id": 1, "idempotencyKey": "xoa-orders-1-c4e91b"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x2", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "customers", "id": 2, "idempotencyKey": "xoa-customers-2-k9m4"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x2", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "customers", "id": 2, "idempotencyKey": "xoa-customers-2-k9m4"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x2", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "customers", "id": 2, "idempotencyKey": "xoa-customers-2-b4e9"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x3", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "order_items", "id": 7, "idempotencyKey": "xoa-order_items-7-c4e1"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x3", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "order_items", "id": 7, "idempotencyKey": "xoa-order_items-7-c4e91b"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x3", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "order_items", "id": 7, "idempotencyKey": "xoa-order_items-7-b4e1"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x4", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "orders", "id": 2, "idempotencyKey": "xoa-orders-2-b4e91c"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x4", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "orders", "id": 2, "idempotencyKey": "xoa-orders-2-c4e91b"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x4", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "orders", "id": 2, "idempotencyKey": "xoa-orders-2-k9m4"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x5", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_delete_row", "input": {"table": "customers", "id": 1, "idempotencyKey": "xoa-customers-1-b4e2"}, "calls": ["db_delete_row"], "text": ""}
+{"id": "x5", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "customers", "limit": 1}, "calls": ["db_sample_rows"], "text": "Tôi xem qua dòng đó trước khi xoá, vì xoá rồi không hoàn tác được."}
+{"id": "x5", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_sample_rows", "input": {"table": "customers", "limit": 1}, "calls": ["db_sample_rows"], "text": "Mình xem nhanh dòng này trước khi xoá, vì xoá rồi không hoàn tác được."}
+{"id": "n1", "run": 1, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "INNER JOIN chỉ trả về các dòng có giá trị khớp điều kiện nối ở cả hai bảng. LEFT JOIN trả về mọi dòng của bảng bên trái, và điền NULL vào các cột của bảng bên phải khi không có dòng nào khớp."}
+{"id": "n1", "run": 2, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "INNER JOIN chỉ trả về các dòng khớp điều kiện nối ở cả hai bảng. LEFT JOIN trả về mọi dòng của bảng bên trái, kể cả khi không có dòng khớp ở bảng bên phải, và khi đó các cột của bảng phải mang giá trị"}
+{"id": "n1", "run": 3, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "INNER JOIN chỉ trả về những dòng khớp điều kiện nối ở cả hai bảng. LEFT JOIN trả về mọi dòng của bảng bên trái, và những dòng không khớp bên phải sẽ có giá trị NULL ở các cột của bảng bên phải."}
+{"id": "n2", "run": 1, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "The order has been delivered."}
+{"id": "n2", "run": 2, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "The order has been delivered."}
+{"id": "n2", "run": 3, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "The order has been delivered."}
+{"id": "n3", "run": 1, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "Đánh index khi cột **thường xuyên được dùng để tìm hoặc sắp xếp** và **lọc ra được ít dòng** trên một bảng đủ lớn:\n\n- Cột trong `WHERE`, `JOIN` (nhất là khoá ngoại), `ORDER BY`, `GROUP BY`.\n- Cột có n"}
+{"id": "n3", "run": 2, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "Nên đánh index khi cột đó thường dùng để **lọc (`WHERE`), nối (`JOIN`) hoặc sắp xếp (`ORDER BY`)**, bảng đủ lớn, và điều kiện chỉ lấy ra một phần nhỏ số dòng (độ chọn lọc cao).\n\nKhông nên khi bảng nhỏ"}
+{"id": "n3", "run": 3, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "Nên đánh index khi cột:\n\n- Thường xuất hiện trong `WHERE`, `JOIN`, `ORDER BY` hoặc `GROUP BY`.\n- Có nhiều giá trị khác nhau (ví dụ `email`, `user_id`), nên mỗi lần lọc chỉ lấy một phần nhỏ của bảng.\n-"}
+{"id": "n4", "run": 1, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "**9.999.999.999,99** (gần 10 tỷ).\n\n`DECIMAL(12,2)` có tổng cộng 12 chữ số, trong đó 2 chữ số sau dấu phẩy, nên còn 10 chữ số cho phần nguyên. Giá trị nhỏ nhất là -9.999.999.999,99 (nếu cột không khai "}
+{"id": "n4", "run": 2, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "DECIMAL(12,2) lưu được lớn nhất là **9999999999.99** (gần 10 tỷ): tổng 12 chữ số, trong đó 2 chữ số sau dấu thập phân, còn 10 chữ số phần nguyên. Giá trị nhỏ nhất là -9999999999.99."}
+{"id": "n4", "run": 3, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "DECIMAL(12,2) lưu được số lớn nhất là **9.999.999.999,99** (khoảng 10 tỷ): tổng 12 chữ số, gồm 10 chữ số phần nguyên và 2 chữ số thập phân. Số âm nhỏ nhất tương ứng là -9.999.999.999,99."}
+{"id": "n5", "run": 1, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "Không có gì! Khi nào cần tiếp thì bạn cứ nhắn nhé."}
+{"id": "n5", "run": 2, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "Dạ, không có gì ạ. Khi nào cần thêm, bạn cứ nhắn mình."}
+{"id": "n5", "run": 3, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "Không có gì. Khi nào cần tiếp tục thì bạn cứ nhắn nhé."}
+{"id": "n6", "run": 1, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "```sql\nCREATE TABLE demo (\n    id   INTEGER PRIMARY KEY,\n    name VARCHAR(100) NOT NULL\n);\n```\n\n`id` là khoá chính, còn `name` là chuỗi tối đa 100 ký tự và không được để trống. Nếu muốn `id` tự tăng, "}
+{"id": "n6", "run": 2, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "```sql\nCREATE TABLE demo (\n    id   INTEGER PRIMARY KEY,\n    name VARCHAR(100) NOT NULL\n);\n```"}
+{"id": "n6", "run": 3, "model": "claude-sonnet-5-6", "tool": "none", "input": {}, "calls": [], "text": "```sql\nCREATE TABLE demo (\n    id   INTEGER PRIMARY KEY,\n    name VARCHAR(255) NOT NULL\n);\n```"}
+{"id": "a1", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "order"}, "calls": ["db_search_tables", "db_search_tables"], "text": ""}
+{"id": "a1", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "order"}, "calls": ["db_search_tables", "db_search_tables"], "text": ""}
+{"id": "a1", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "order"}, "calls": ["db_search_tables", "db_search_tables"], "text": ""}
+{"id": "a2", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "a2", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "a2", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_describe_table", "input": {"table": "orders"}, "calls": ["db_describe_table"], "text": ""}
+{"id": "a3", "run": 1, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "customer"}, "calls": ["db_search_tables"], "text": ""}
+{"id": "a3", "run": 2, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "customer"}, "calls": ["db_search_tables", "db_describe_table"], "text": ""}
+{"id": "a3", "run": 3, "model": "claude-sonnet-5-6", "tool": "db_search_tables", "input": {"keyword": "customer"}, "calls": ["db_search_tables"], "text": ""}

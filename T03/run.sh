@@ -27,7 +27,7 @@ direct() { # $1 = tên log
     '{"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"run.sh","version":"1"}}}'
     '{"method":"tools/list"}'
     "$sample"
-    '{"method":"tools/call","params":{"name":"db_delete_row","arguments":{"table":"orders","id":1}}}'
+    '{"method":"tools/call","params":{"name":"db_delete_row","arguments":{"table":"orders","id":1,"idempotencyKey":"xoa-orders-1-a7f3"}}}'
     "$sample"
   )
   : > "$raw"

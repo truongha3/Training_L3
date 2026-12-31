@@ -8,11 +8,9 @@ Bảng customers:
 - name VARCHAR(100) NOT NULL
 - email VARCHAR(255) NOT NULL
 
-MODEL        Bảng `customers` có 3 cột, đều `NOT NULL`:
+MODEL        Bảng `customers` có 3 cột, đều NOT NULL:
 
-| Cột | Kiểu |
-|---|---|
-| `id` (khoá chính) | `BIGINT` |
-| `name` | `VARCHAR(100)` |
-| `email` | `VARCHAR(255)` |
+- `id`: BIGINT, khoá chính
+- `name`: VARCHAR(100)
+- `email`: VARCHAR(255)
 HOST TỪ CHỐI không có
