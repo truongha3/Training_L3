@@ -1,0 +1,144 @@
+{
+  "run_id": "triage-chi-phi-thap",
+  "status": "budget_exhausted",
+  "cause": "ro_ri_ket_noi",
+  "basis": "bước tổng hợp",
+  "ticket": null,
+  "needs_human": true,
+  "problems": [],
+  "budget": {
+    "limit": {
+      "tokens": 400000,
+      "usd": 0.16,
+      "seconds": 300,
+      "steps": 30
+    },
+    "used": {
+      "tokens": 48045,
+      "usd": 0.1306,
+      "seconds": 37.9,
+      "steps": 7
+    },
+    "exhausted": "hết tiền trước worker_config: đã dùng 0.019 USD, đang giữ 0.120, cần khoảng 0.060, trần 0.160"
+  },
+  "partial": {
+    "workers_done": [
+      {
+        "source": "log",
+        "cause": "khong_du_bang_chung",
+        "findings": [
+          {
+            "claim": "(1) Lỗi 500 lúc 11:42:07 ngày 17/12 ở POST /orders, mất 5002ms, khớp với mức timeout 5000ms của dòng exception ngay sau.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 11:42:07 ERROR [req-6120] POST /orders 500 5002ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "(1) Exception là hết thời gian chờ lấy kết nối từ HikariPool-1. Log chỉ có dòng exception này, không có stack frame, 'Caused by' hay số liệu active/idle/waiting. Nó cho thấy không lấy được kết nối, chưa cho biết vì sao.",
+            "file": "order-service.log",
+            "quote": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "(1)(3) Không chỉ đặt hàng bị lỗi: GET /orders/90544 cũng trả 500 sau 2 giây, cùng exception. Điều này phù hợp với việc cả pool dùng chung bị cạn, nhưng không chỉ ra luồng nào giữ kết nối.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 11:42:09 ERROR [req-6121] GET /orders/90544 500 5001ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "(2)(3) Trong file không có dòng WARN, rollback, lỗi gọi service ngoài hay request chạy lâu nào trước lỗi. Dòng liền trước lỗi đầu tiên là một POST /orders thành công lúc 08:01:00 (91ms). Số request nhảy từ 0004 lên 6120, nên file có vẻ chỉ là trích đoạn. Vì vậy việc không thấy cảnh báo không có nghĩa là không có.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 08:01:00 INFO  [req-0004] POST /orders 201 91ms",
+            "quote_ok": true
+          },
+          {
+            "claim": "(4) Phiên bản 2.15.0 khởi động lúc 08:00:12 ngày 17/12. Lỗi đầu tiên xuất hiện sau đó khoảng 3 giờ 42 phút. Log không cho biết lần khởi động này là triển khai hay khởi động lại.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 08:00:12 INFO  [main] order-service 2.15.0 khởi động xong",
+            "quote_ok": true
+          },
+          {
+            "claim": "(4) Khởi động lại lúc 11:50:31, khoảng 8 phút sau lỗi đầu tiên. Sau đó POST /orders lúc 11:51:00 thành công (89ms). File kết thúc ở đó, nên chỉ thấy một đợt lỗi và chưa xác nhận được chu kỳ tái diễn.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 11:50:31 INFO  [main] order-service 2.15.0 khởi động xong",
+            "quote_ok": true
+          },
+          {
+            "claim": "(5) Không trả lời được lỗi có xuất hiện trước bản phát hành hay không: file duy nhất chỉ có dữ liệu ngày 17/12, không có log 14–16/12, không ghi nhận lần triển khai ngày 15/12 và không có log của service khác.",
+            "file": "order-service.log",
+            "quote": "2026-12-17 08:00:12 INFO  [main] order-service 2.15.0 khởi động xong",
+            "quote_ok": true
+          }
+        ],
+        "quotes_ok": 7
+      },
+      {
+        "source": "db",
+        "cause": "khong_du_bang_chung",
+        "findings": [
+          {
+            "claim": "Thời điểm chụp là 11:42, file không ghi ngày nên chưa xác nhận được ảnh chụp vào ngày nào, hay lúc đang lỗi hay sau khi khởi động lại. Danh sách đã lọc theo user order_svc và có 50 phiên. Thư mục chỉ có một file này.",
+            "file": "status-1142.txt",
+            "quote": "-- Chụp lúc 11:42, SHOW FULL PROCESSLIST lọc theo order_svc: 50 phiên",
+            "quote_ok": true
+          },
+          {
+            "claim": "(1) Phiên có Time lớn nhất trong các dòng hiển thị là 5101: Sleep 12930 giây (khoảng 3 giờ 35 phút, tức im lặng từ khoảng 08:06), Info là NULL nên không biết câu lệnh cuối cùng. Time là thời gian ở trạng thái hiện tại, không phải tuổi kết nối; tuổi kết nối ít nhất bằng chừng đó.",
+            "file": "status-1142.txt",
+            "quote": "5101       order_svc  Sleep    12930        NULL   NULL",
+            "quote_ok": true
+          },
+          {
+            "claim": "(1) 45 phiên không được liệt kê riêng, chỉ được tóm tắt là đều Sleep, Time từ 640 đến 11500 giây. Không xem được từng phiên.",
+            "file": "status-1142.txt",
+            "quote": "...        (45 phiên nữa, đều Sleep, Time từ 640 đến 11500)",
+            "quote_ok": true
+          },
+          {
+            "claim": "(1) Phiên có Time nhỏ nhất là 5150: 598 giây. Vậy cả 50 phiên order_svc đều không chạy lệnh nào trong gần 10 phút trước lúc chụp. Điều này đáng ngờ nếu lúc đó service đang nhận đơn hàng.",
+            "file": "status-1142.txt",
+            "quote": "5150       order_svc  Sleep    598          NULL   NULL",
+            "quote_ok": true
+          },
+          {
+            "claim": "(1) Toàn server có 74 kết nối trên giới hạn 500 (khoảng 15%), nên lúc chụp database chưa cạn max_connections. 24 kết nối ngoài order_svc không có chi tiết. Nếu lỗi là do hết kết nối thì giới hạn nhiều khả năng nằm ở pool phía ứng dụng; con số 50 có thể là kích thước pool, nhưng nguồn này không xác nhận.",
+            "file": "status-1142.txt",
+            "quote": "-- Threads_connected 74 / max_connections 500",
+            "quote_ok": true
+          },
+          {
+            "claim": "(2) Không có giao dịch InnoDB đang mở và không có lock đang chờ, nên lúc chụp không có phiên nào idle in transaction hay chặn phiên khác. Điều này không ủng hộ giả thuyết giữ lock lâu. Ảnh chụp không có thông tin về deadlock đã xảy ra trước đó.",
+            "file": "status-1142.txt",
+            "quote": "-- INNODB: không có giao dịch đang mở, không có lock đang chờ",
+            "quote_ok": true
+          }
+        ],
+        "quotes_ok": 6
+      }
+    ],
+    "workers_missing": [
+      "config"
+    ]
+  },
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/log",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/config",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    }
+  ],
+  "tickets_on_server": []
+}

@@ -21,8 +21,17 @@
 
 ## Ngân sách
 
-- Ba chiều, dùng chung cho mọi worker của một lần chạy: token, giây, số bước. Mỗi lần thử lại cũng là một bước.
-- Gọi model phải giữ chỗ token trước. Không giữ chỗ thì các worker song song cùng thấy "còn tiền" và cùng vượt trần.
-- Model quá giờ thì không biết đã tiêu bao nhiêu, tính đủ phần đã giữ.
+Năm loại, dùng chung cho mọi worker của một lần chạy. Mức thường là `NORMAL` trong `inject.py`.
+
+| Loại | Mức thường | Chạm trần thì | Ở đâu |
+| --- | --- | --- | --- |
+| Thời gian | 300 giây | Dừng, trả kết quả tốt nhất | `budget.py`: `need_seconds` |
+| Số bước | 30, mỗi lần thử lại cũng là một bước | Như trên | `budget.py`: `step` |
+| Token | 400000 | Như trên | `budget.py`: `reserve`, `settle` |
+| Chi phí | 1 USD | Như trên | `budget.py`: `reserve`, `settle` |
+| Song song | 3 worker mỗi sự cố | Bỏ việc vượt trần, ghi vào `dropped` | `../O01/orchestrator.py`: `MAX_WORKERS` |
+
+- Gọi model phải giữ chỗ token và tiền trước. Không giữ chỗ thì các worker song song cùng thấy "còn tiền" và cùng vượt trần.
+- Model quá giờ thì không biết đã tiêu bao nhiêu, tính đủ phần đã giữ, cả token lẫn tiền.
 - Chờ backoff mà quá thời gian còn lại thì dừng luôn, không ngủ.
 - Hết ngân sách: trả `status: budget_exhausted`, nguyên nhân tốt nhất đang có, dựa vào đâu, nguồn nào chưa xem. Không tạo ticket nữa.

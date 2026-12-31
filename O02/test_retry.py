@@ -20,27 +20,27 @@ def quiet(*a, **k):
     pass
 
 
-def reply(data, tokens=100):
-    return {"status": "ok", "error": None, "data": data, "seconds": 0, "calls": 1, "tokens_in": tokens, "tokens_out": 0, "usd": 0}
+def reply(data, tokens=100, usd=0):
+    return {"status": "ok", "error": None, "data": data, "seconds": 0, "calls": 1, "tokens_in": tokens, "tokens_out": 0, "usd": usd}
 
 
 class Model:
     """Model giả: giao cả ba nguồn, worker trích đúng dòng đầu của file. bad=n: n câu trả lời đầu của mỗi worker trích sai."""
-    def __init__(self, tokens=100, bad=0):
-        self.tokens, self.bad, self.prompts = tokens, bad, {}
+    def __init__(self, tokens=100, bad=0, usd=0):
+        self.tokens, self.bad, self.usd, self.prompts = tokens, bad, usd, {}
 
     async def __call__(self, prompt, system, schema, cwd, tools="", timeout=60):
         if schema is triage.orchestrator.PLAN_SCHEMA:
-            return reply({"subtasks": [{"source": s, "question": "q"} for s in ("log", "db", "config")]}, self.tokens)
+            return reply({"subtasks": [{"source": s, "question": "q"} for s in ("log", "db", "config")]}, self.tokens, self.usd)
         if schema is triage.orchestrator.FINAL_SCHEMA:
-            return reply({"cause": "ro_ri_ket_noi", "explanation": "", "used_workers": []}, self.tokens)
+            return reply({"cause": "ro_ri_ket_noi", "explanation": "", "used_workers": []}, self.tokens, self.usd)
         seen = self.prompts.setdefault(cwd.name, [])
         seen.append(prompt)
         await asyncio.sleep(0.01)
         f = cwd / QUOTES[cwd.name]
         line = next(x for x in f.read_text(encoding="utf-8").splitlines() if x.strip())
         quote = "không có dòng này" if len(seen) <= self.bad else line
-        return reply({"cause": "ro_ri_ket_noi", "missing": "", "findings": [{"claim": "a", "file": f.name, "quote": quote}]}, self.tokens)
+        return reply({"cause": "ro_ri_ket_noi", "missing": "", "findings": [{"claim": "a", "file": f.name, "quote": quote}]}, self.tokens, self.usd)
 
 
 def run(faults=None, budget=None, model=None):
@@ -143,6 +143,23 @@ class BudgetTest(unittest.TestCase):
         b.settle(60, None)
         self.assertEqual((b.tokens, b.reserved), (60, 0))
 
+    def test_usd_cap_counts_reservations(self):
+        b = Budget(1000, 60, 30, usd=0.10)
+        b.reserve(1, "a", 0.06)
+        with self.assertRaises(BudgetExhausted):
+            b.reserve(1, "b", 0.06)
+        self.assertTrue(b.exhausted.startswith("hết tiền"))
+        b.settle(1, 1, 0.06, 0.04)
+        b.reserve(1, "c", 0.06)  # vừa đúng trần thì vẫn được
+        b.settle(1, None, 0.06, None)  # không biết số thật: tính đủ phần đã giữ
+        self.assertEqual((b.used()["usd"], round(b.reserved_usd, 9)), (0.10, 0))
+
+    def test_no_usd_cap_still_records_spend(self):
+        b = Budget(1000, 60, 30)
+        b.reserve(1, "a", 5)
+        b.settle(1, 1, 5, 7)
+        self.assertEqual((b.used()["usd"], b.exhausted), (7, None))
+
     def test_steps_and_seconds(self):
         b = Budget(0, 60, 1)
         b.step("a")
@@ -180,6 +197,19 @@ class TriageTest(unittest.TestCase):
         r, gw = run(budget=Budget(60_000, 60, 30), model=Model(tokens=9_000))
         self.assertEqual((r["status"], r["cause"], r["basis"]), ("budget_exhausted", "ro_ri_ket_noi", "bước tổng hợp"))
         self.assertEqual((len(r["partial"]["workers_done"]), len(r["partial"]["workers_missing"]), gw.tickets), (2, 1, []))
+
+    def test_low_usd_returns_partial_without_ticket(self):
+        # plan tiêu 0.03, hai worker giữ 0.12, worker thứ ba hết chỗ; sau đó còn đủ tiền để tổng hợp
+        r, gw = run(budget=Budget(400_000, 60, 30, usd=0.16), model=Model(usd=0.03))
+        self.assertEqual((r["status"], r["cause"], r["basis"]), ("budget_exhausted", "ro_ri_ket_noi", "bước tổng hợp"))
+        self.assertTrue(r["budget"]["exhausted"].startswith("hết tiền"))
+        self.assertEqual((len(r["partial"]["workers_done"]), len(r["partial"]["workers_missing"]), gw.tickets), (2, 1, []))
+
+    def test_no_usd_for_final_falls_back_to_best_worker(self):
+        # sau plan và hai worker đã tiêu 0.105, tổng hợp cần giữ 0.06 nên vượt trần 0.16
+        r, gw = run(budget=Budget(400_000, 60, 30, usd=0.16), model=Model(usd=0.035))
+        self.assertEqual((r["status"], r["cause"], gw.tickets), ("budget_exhausted", "ro_ri_ket_noi", []))
+        self.assertIn("chưa tổng hợp", r["basis"])
 
     def test_no_room_for_final_falls_back_to_best_worker(self):
         r, _ = run(budget=Budget(60_000, 60, 30), model=Model(tokens=26_000))

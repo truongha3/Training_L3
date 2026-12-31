@@ -1,0 +1,96 @@
+{
+  "run_id": "triage-ngan-sach-rat-thap",
+  "status": "budget_exhausted",
+  "cause": "khong_du_bang_chung",
+  "basis": "chưa worker nào kết luận được",
+  "ticket": null,
+  "needs_human": true,
+  "problems": [],
+  "budget": {
+    "limit": {
+      "tokens": 30000,
+      "usd": 1.0,
+      "seconds": 300,
+      "steps": 30
+    },
+    "used": {
+      "tokens": 20350,
+      "usd": 0.064,
+      "seconds": 25.8,
+      "steps": 5
+    },
+    "exhausted": "hết token trước worker_log: đã dùng 2569, đang giữ 25000, cần khoảng 25000, trần 30000"
+  },
+  "partial": {
+    "workers_done": [
+      {
+        "source": "db",
+        "cause": "khong_du_bang_chung",
+        "findings": [
+          {
+            "claim": "order_svc có 50 phiên lúc 11:42. Các dòng hiển thị và phần tóm tắt đều ở trạng thái Sleep. Đây là giả thuyết nghi rò rỉ kết nối hàng đầu, nhưng riêng ảnh chụp chưa chứng minh được, vì kết nối rảnh trong pool cũng hiện là Sleep.",
+            "file": "status-1142.txt",
+            "quote": "-- Chụp lúc 11:42, SHOW FULL PROCESSLIST lọc theo order_svc: 50 phiên",
+            "quote_ok": true
+          },
+          {
+            "claim": "Phiên lâu nhất đã không nhận lệnh nào trong 12930 giây (khoảng 3 giờ 35 phút, tức từ khoảng 08:07). Info là NULL nên không biết câu lệnh cuối cùng. Time của Sleep là thời gian rảnh, không phải tuổi của kết nối.",
+            "file": "status-1142.txt",
+            "quote": "5101       order_svc  Sleep    12930        NULL   NULL",
+            "quote_ok": true
+          },
+          {
+            "claim": "45 phiên được gộp dòng cũng đều Sleep, rảnh từ 640 đến 11500 giây.",
+            "file": "status-1142.txt",
+            "quote": "...        (45 phiên nữa, đều Sleep, Time từ 640 đến 11500)",
+            "quote_ok": true
+          },
+          {
+            "claim": "Phiên mới dùng gần nhất cũng đã rảnh 598 giây. Vậy trong khoảng 10 phút trước khi chụp, không phiên nào trong 50 phiên nhận lệnh. Điều này bất thường nếu service vẫn đang nhận đơn qua các kết nối này, và hợp với khả năng kết nối bị mượn mà không trả.",
+            "file": "status-1142.txt",
+            "quote": "5150       order_svc  Sleep    598          NULL   NULL",
+            "quote_ok": true
+          },
+          {
+            "claim": "Lúc chụp không có giao dịch đang mở và không có lock đang chờ, nên không thấy phiên 'idle in transaction' hay chuỗi blocking. Không có dấu hiệu giữ lock lâu tại thời điểm này.",
+            "file": "status-1142.txt",
+            "quote": "-- INNODB: không có giao dịch đang mở, không có lock đang chờ",
+            "quote_ok": true
+          },
+          {
+            "claim": "Database mới dùng 74/500 kết nối (50 của order_svc, 24 của phiên khác), nên chưa chạm trần max_connections. Nếu có cạn kết nối thì khả năng nằm ở giới hạn pool phía ứng dụng, mà ảnh chụp không cho biết giới hạn này.",
+            "file": "status-1142.txt",
+            "quote": "-- Threads_connected 74 / max_connections 500",
+            "quote_ok": true
+          }
+        ],
+        "quotes_ok": 6
+      }
+    ],
+    "workers_missing": [
+      "config",
+      "log"
+    ]
+  },
+  "server_saw": [
+    {
+      "request": "GET /sources/INC-04/db",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/log",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    },
+    {
+      "request": "GET /sources/INC-04/config",
+      "key": null,
+      "status": 200,
+      "hang": 0
+    }
+  ],
+  "tickets_on_server": []
+}

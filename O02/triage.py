@@ -14,6 +14,7 @@ from retry import ToolError, call_with_retry  # noqa: E402
 
 MAX_REPROMPTS = 2  # output của model sai thì hỏi lại kèm đúng lỗi kiểm được
 ESTIMATE = {"plan": 5_000, "worker": 25_000, "final": 12_000}  # token giữ chỗ, cao hơn số đo khi chạy thử một chút
+ESTIMATE_USD = {"plan": 0.03, "worker": 0.06, "final": 0.06}  # USD giữ chỗ, theo số đo với sonnet; đổi model thì đo lại
 
 
 def bad_quotes(cwd, data):
@@ -50,14 +51,16 @@ async def triage(incident, url, budget, log, run_id, ask=llm.ask):
         for fname, text in got["files"].items():
             (cwd / Path(fname).name).write_text(text, encoding="utf-8")
 
-    async def model(name, estimate, prompt, system, schema, timeout, **kw):
-        budget.reserve(estimate, name)
+    async def model(name, kind, prompt, system, schema, timeout, **kw):
+        estimate, usd = ESTIMATE[kind], ESTIMATE_USD[kind]
+        budget.reserve(estimate, name, usd)
         limit, r = min(timeout, budget.seconds_left()), None
         try:
             r = await ask(prompt, system, schema, timeout=limit, **kw)
         finally:
             known = r is not None and r["tokens_in"] is not None
-            budget.settle(estimate, r["tokens_in"] + r["tokens_out"] if known else None)
+            budget.settle(estimate, r["tokens_in"] + r["tokens_out"] if known else None,
+                          usd, r["usd"] if r is not None else None)
         log("model_call", name=name, status=r["status"], error=r["error"], budget=budget.used())
         if r["status"] == "timeout" and limit < timeout:
             budget.stop(f"hết thời gian trong {name}")
@@ -68,13 +71,13 @@ async def triage(incident, url, budget, log, run_id, ask=llm.ask):
         kw = {"system": system, "schema": schema, "cwd": cwd, "tools": tools, "timeout": timeout}
         if schema is not workers.SCHEMA:
             name = "plan" if schema is orchestrator.PLAN_SCHEMA else "final"
-            return await model(name, ESTIMATE[name], prompt, **kw)
+            return await model(name, name, prompt, **kw)
         source = cwd.name
         await fetch(source, cwd)
         r, asked = None, prompt
         for n in range(MAX_REPROMPTS + 1):
             try:
-                new = await model(f"worker_{source}", ESTIMATE["worker"], asked, **kw)
+                new = await model(f"worker_{source}", "worker", asked, **kw)
             except BudgetExhausted:
                 if r is None:
                     raise

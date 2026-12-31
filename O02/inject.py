@@ -37,7 +37,7 @@ TOOL_CASES = {
     "ghi-timeout": ("ghi xong mới treo", {TICKET: [HANG]}, TICKET, True),
     "ghi-timeout-khong-key": ("ghi xong mới treo, chính sách cũng không có key", {TICKET: [HANG]}, TICKET, False),
 }
-NORMAL = {"tokens": 400_000, "seconds": 300, "steps": 30}
+NORMAL = {"tokens": 400_000, "usd": 1.0, "seconds": 300, "steps": 30}
 # tên: (mô tả, lỗi bơm vào, ngân sách)
 TRIAGE_CASES = {
     "429-hai-lan": ("đọc db gặp 429 hai lần", {DB: [{"status": 429, "retry_after": 1}] * 2}, NORMAL),
@@ -45,6 +45,7 @@ TRIAGE_CASES = {
     "ghi-timeout": ("tạo ticket ghi xong mới treo", {TICKET: [HANG]}, NORMAL),
     "ngan-sach-thap": ("không lỗi, trần token thấp", {}, dict(NORMAL, tokens=60_000)),
     "ngan-sach-rat-thap": ("không lỗi, trần token rất thấp, không đủ để tổng hợp", {}, dict(NORMAL, tokens=30_000)),
+    "chi-phi-thap": ("không lỗi, trần tiền thấp", {}, dict(NORMAL, usd=0.16)),
 }
 
 
@@ -139,6 +140,11 @@ def cell(s):
     return str(s).replace("|", "/").replace("\n", " ")
 
 
+def money(used, limit):
+    """Kịch bản chạy trước khi có trần tiền thì không có số này."""
+    return f"{used['usd']:.3f} trên {limit['usd']:.2f}" if "usd" in used else "không đo"
+
+
 def events(run):
     return [json.loads(x) for x in (LOGS / f"{run}.jsonl").read_text(encoding="utf-8").splitlines()]
 
@@ -159,6 +165,9 @@ def proof(name, r):
     post = [q for q in r["server_saw"] if q["request"] == TICKET]
     if name == "ngan-sach-thap":
         return (r["status"] == "budget_exhausted" and not post) if r["budget"]["exhausted"] else None
+    if name == "chi-phi-thap":  # phải dừng vì tiền, không phải vì chiều khác
+        reached = (r["budget"]["exhausted"] or "").startswith("hết tiền")
+        return (r["status"] == "budget_exhausted" and not post) if reached else None
     if name == "ngan-sach-rat-thap":  # phải có worker xong mà bước tổng hợp không chạy
         reached = r["budget"]["exhausted"] and r["partial"]["workers_done"] and r["basis"] != "bước tổng hợp"
         return (r["status"] == "budget_exhausted" and not post) if reached else None
@@ -193,22 +202,22 @@ def report():
     answer = json.loads((triage.workers.DATA / "answers.json").read_text(encoding="utf-8"))[INCIDENT]["cause"]
     md += ["", "## 2. Cả hệ điều phối khi tool lỗi", "",
            f"Hệ của O01 chạy trên sự cố {INCIDENT}, model {', '.join(models) or 'không rõ'}, mỗi kịch bản một lần. Đáp án: `{answer}`.", "",
-           "| Kịch bản | Trạng thái | Nguyên nhân trả ra | Dựa vào | Cần người | Ticket trên server | Token | Bước | Xử lý đúng | |",
-           "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+           "| Kịch bản | Trạng thái | Nguyên nhân trả ra | Dựa vào | Cần người | Ticket trên server | Token | USD | Bước | Xử lý đúng | |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     verdict = {True: "đạt", False: "CHƯA", None: "lỗi chưa xảy ra, chưa chứng minh được"}
     for n, (desc, _, _) in TRIAGE_CASES.items():
         r = data[n]
         used, limit = r["budget"]["used"], r["budget"]["limit"]
         md.append(f"| {desc} | `{r['status']}` | `{r['cause']}` | {r['basis']} | {'có' if r['needs_human'] else 'không'} | "
-                  f"{len(r['tickets_on_server'])} | {used['tokens']} trên {limit['tokens']} | {used['steps']} trên {limit['steps']} | "
+                  f"{len(r['tickets_on_server'])} | {used['tokens']} trên {limit['tokens']} | {money(used, limit)} | {used['steps']} trên {limit['steps']} | "
                   f"{verdict[proof(n, r)]} | {log_link(f'triage-{n}')} |")
     asked = sum(e["event"] == "model_output_error" for n in TRIAGE_CASES for e in events(f"triage-{n}"))
     md += ["", f"Số lần output của worker có trích dẫn sai trong mọi kịch bản: {asked} (chi tiết: sự kiện `model_output_error` trong log)."]
     for n in ("429-hai-lan", "403", "ghi-timeout"):
         md += ["", f"### Log tool: {TRIAGE_CASES[n][0]}", ""] + error_table(f"triage-{n}")
-    for n in ("ngan-sach-thap", "ngan-sach-rat-thap"):
+    for n in ("ngan-sach-thap", "ngan-sach-rat-thap", "chi-phi-thap"):
         low = data[n]
-        md += ["", f"### Kết quả khi hết ngân sách: trần {low['budget']['limit']['tokens']} token", ""]
+        md += ["", f"### Kết quả khi hết ngân sách: {TRIAGE_CASES[n][0]}", ""]
         if low["budget"]["exhausted"]:
             p = low["partial"]
             md += [f"- Lý do dừng: {low['budget']['exhausted']}.",
