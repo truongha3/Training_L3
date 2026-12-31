@@ -1,0 +1,97 @@
+{
+ "system": "single",
+ "incident": "INC-08",
+ "run": 2,
+ "seconds": 10.8,
+ "cause": "doi_tac_gioi_han",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "doi_tac_gioi_han",
+    "findings": [
+     {
+      "claim": "PayFast trả HTTP 429 vì vượt giới hạn 60 yêu cầu/phút, đúng khung giờ trưa 12:01.",
+      "file": "log/payment-service.log",
+      "quote": "2026-12-21 12:01:03 ERROR [pay-202] PayFast POST /charge 429 35ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lỗi lặp lại ở 12:02, xen giữa các lần gọi thành công (lúc được lúc không).",
+      "file": "log/payment-service.log",
+      "quote": "2026-12-21 12:02:41 ERROR [pay-301] PayFast POST /charge 429 36ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+      "quote_ok": true
+     },
+     {
+      "claim": "Các lần gọi thành công mất khoảng 1,4 giây, thấp hơn nhiều so với read timeout 10 giây, nên không phải do timeout.",
+      "file": "config/payment-service.yml",
+      "quote": "read-timeout-ms: 10000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Không có thay đổi cấu hình nào trong 30 ngày qua.",
+      "file": "config/changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Database không có giao dịch chạy lâu hay lock chờ.",
+      "file": "db/status.txt",
+      "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "PayFast từ chối các lệnh /charge bằng 429 rate_limit_exceeded (60/min) vào giờ trưa, còn database và cấu hình không cho thấy bất thường. Log chỉ là vài dòng và không có số yêu cầu mỗi phút, nên chưa rõ vì sao vượt ngưỡng (tải cao, gọi lại nhiều, hay nơi khác dùng chung API key), và việc 429 hiện ra thành 'cổng thanh toán từ chối' là suy luận. Nên đếm số lệnh gọi mỗi phút, rồi giãn nhịp hoặc xếp hàng với backoff, hoặc xin PayFast nâng hạn mức."
+   },
+   "seconds": 10.8,
+   "calls": 1,
+   "tokens_in": 15271,
+   "tokens_out": 1493,
+   "usd": 0.022751399999999998,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/payment-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/payment-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

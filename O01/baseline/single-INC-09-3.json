@@ -1,0 +1,109 @@
+{
+ "system": "single",
+ "incident": "INC-09",
+ "run": 3,
+ "seconds": 15.5,
+ "cause": "cache_giu_ban_cu",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "cache_giu_ban_cu",
+    "findings": [
+     {
+      "claim": "Cache sản phẩm sống tới 24 giờ.",
+      "file": "config/product-service.yml",
+      "quote": "ttl: 24h",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cache không bị xoá khi sản phẩm được cập nhật.",
+      "file": "config/product-service.yml",
+      "quote": "evict-on-update: false",
+      "quote_ok": true
+     },
+     {
+      "claim": "Quản trị cập nhật sản phẩm 31 thành công lúc 09:00 ngày 22/12.",
+      "file": "log/product-service.log",
+      "quote": "2026-12-22 09:00:00 INFO  [adm-11] PUT /admin/products/31 200 60ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "20 giây sau khi sửa, request đọc sản phẩm 31 trả về trong 2ms, nhiều khả năng lấy từ cache cũ.",
+      "file": "log/product-service.log",
+      "quote": "2026-12-22 09:00:20 INFO  [req-2201] GET /products/31 200 2ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Sang ngày 23/12, request cùng sản phẩm mất 39ms, phù hợp với việc cache đã hết hạn và phải đọc lại database.",
+      "file": "log/product-service.log",
+      "quote": "2026-12-23 08:10:44 INFO  [req-3900] GET /products/31 200 39ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Ảnh chụp replica cho thấy không trễ so với máy chính và đã có giá cập nhật lúc 09:00 ngày 22/12.",
+      "file": "db/replica.txt",
+      "quote": "Seconds_Behind_Source: 0",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Cache sản phẩm có TTL 24h và không xoá khi cập nhật, nên web tiếp tục hiện giá cũ cho tới khi bản cache hết hạn, có thể sang hôm sau. Database chính và replica đều đã có giá mới, dù ảnh chụp replica chỉ phản ánh một thời điểm và log không ghi giá trả về (việc cache hit/miss là suy ra từ thời gian phản hồi). Hướng sửa: bật evict-on-update (cần kiểm tra code có hỗ trợ) hoặc rút ngắn TTL, và xoá cache của các sản phẩm vừa đổi giá."
+   },
+   "seconds": 15.5,
+   "calls": 1,
+   "tokens_in": 15263,
+   "tokens_out": 1681,
+   "usd": 0.0246072,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/product-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/main.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/replica.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/product-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

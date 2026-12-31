@@ -1,0 +1,358 @@
+{
+ "system": "orchestrator",
+ "incident": "INC-03",
+ "run": 1,
+ "seconds": 33.8,
+ "cause": "pool_qua_nho",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "subtasks": [
+     {
+      "source": "log",
+      "question": "Hệ thống bán hàng Laptopshop: người dùng báo đặt hàng lỗi HTTP 500 hàng loạt trong giờ cao điểm buổi tối, qua giờ cao điểm thì tự hết. Báo cáo ghi ngày 17/12/2026, nên sự cố nhiều khả năng là tối 16/12/2026; hãy kiểm tra lại ngày này trong log. Log có nhắc tới kết nối database. Hãy tìm trong log của các service: (1) thời điểm bắt đầu và kết thúc lỗi 500 ở luồng đặt hàng, endpoint và service bị lỗi, tần suất; (2) nguyên văn exception và stack trace liên quan kết nối database (ví dụ pool timeout, too many connections, connection refused, lock wait timeout, deadlock), kèm số liệu pool active/idle/waiting nếu có; (3) các cảnh báo xuất hiện TRƯỚC lỗi đầu tiên (request chậm, transaction giữ lâu, connection leak, gọi dịch vụ ngoài chậm, job chạy nền, restart/deploy); (4) phân biệt lỗi gốc với lỗi hệ quả. Trích dẫn dòng log kèm thời gian."
+     },
+     {
+      "source": "db",
+      "question": "Hệ thống bán hàng Laptopshop: đặt hàng lỗi HTTP 500 hàng loạt trong giờ cao điểm tối (nhiều khả năng tối 16/12/2026, báo ngày 17/12/2026), qua giờ cao điểm thì tự hết; log ứng dụng có nhắc tới kết nối database. Từ ảnh chụp trạng thái database hãy kiểm tra: (1) thời điểm ảnh được chụp, có trùng khung giờ sự cố không; (2) số phiên so với max_connections, phiên theo từng ứng dụng/user, phiên idle in transaction hoặc chạy lâu; (3) lock wait, deadlock, phiên nào chặn phiên nào và đang chạy câu lệnh gì; (4) slow query liên quan đặt hàng, tồn kho, đơn hàng; schema có thiếu index không; (5) tình trạng và độ trễ replica. Nêu rõ số liệu cụ thể, và điều gì dữ liệu không chứng minh được."
+     },
+     {
+      "source": "config",
+      "question": "Hệ thống bán hàng Laptopshop: đặt hàng lỗi HTTP 500 hàng loạt trong giờ cao điểm tối (nhiều khả năng tối 16/12/2026, báo ngày 17/12/2026), qua giờ cao điểm thì tự hết; log ứng dụng có nhắc tới kết nối database. Từ cấu hình đang chạy, lịch sử thay đổi và thông tin tải hãy tìm: (1) cấu hình connection pool của từng service (kích thước tối đa, connection timeout, leak detection), số instance, và tổng kết nối tối đa so với max_connections của database; (2) timeout của transaction, query, lock và lời gọi dịch vụ ngoài trong luồng đặt hàng; thread pool web; (3) các thay đổi cấu hình, deploy, job định kỳ trong những ngày trước sự cố, ghi rõ ngày giờ, giá trị cũ và mới, người hoặc lý do thay đổi; (4) tải giờ cao điểm hôm sự cố so với ngày thường. Nêu rõ thay đổi nào trùng với thời điểm sự cố."
+     }
+    ]
+   },
+   "seconds": 9.0,
+   "calls": 1,
+   "tokens_in": 1501,
+   "tokens_out": 1297,
+   "usd": 0.015881199999999998,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "plan"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Ngày sự cố khớp với 16/12/2026. Thư mục chỉ có một file, order-service.log, gồm 8 dòng. Trước lỗi đầu tiên chỉ có một request thành công lúc 20:00:04, mất 92ms.",
+      "file": "order-service.log",
+      "quote": "2026-12-16 20:00:04 INFO  [req-3001] POST /orders 201 92ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "(1) Lỗi 500 đầu tiên trong log: 20:04:51, order-service, POST /orders, mất 5003ms.",
+      "file": "order-service.log",
+      "quote": "2026-12-16 20:04:51 ERROR [req-3377] POST /orders 500 5003ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "(1) Lỗi 500 cuối cùng trong log: 20:04:52, mất 5002ms. Cả file chỉ có 2 lỗi 500, cách nhau 1 giây. Vì vậy chưa tính được tần suất thật, cũng chưa xác nhận được mức 'hàng loạt' như báo cáo.",
+      "file": "order-service.log",
+      "quote": "2026-12-16 20:04:52 ERROR [req-3380] POST /orders 500 5002ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "(2) Exception liên quan database là Hikari hết thời gian chờ lấy kết nối (5000ms), xuất hiện sau cả hai dòng lỗi. Log không có stack trace, không có số active/idle/waiting. Cũng không thấy 'too many connections', 'connection refused', lock wait timeout hay deadlock.",
+      "file": "order-service.log",
+      "quote": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Sau lỗi, request vẫn trả 201 nhưng mất 4710ms, sát ngưỡng 5000ms. Lúc 20:05:10 hệ thống chưa trở lại bình thường.",
+      "file": "order-service.log",
+      "quote": "2026-12-16 20:05:10 INFO  [req-3412] POST /orders 201 4710ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Request kế tiếp cũng chậm (4802ms). Log không cho biết thời gian này là chờ kết nối hay là xử lý (truy vấn, lock, gọi dịch vụ ngoài).",
+      "file": "order-service.log",
+      "quote": "2026-12-16 20:05:11 INFO  [req-3413] POST /orders 201 4802ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "(1) Đến 21:30:00 request đã nhanh lại (90ms). Đây chỉ là mốc đầu tiên thấy bình thường: giữa 20:05:11 và 21:30:00 không có dòng nào, nên không xác định được giờ kết thúc sự cố.",
+      "file": "order-service.log",
+      "quote": "2026-12-16 21:30:00 INFO  [req-5120] POST /orders 201 90ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "(3) Trong file không có cảnh báo nào trước lỗi đầu tiên: không có WARN, connection leak, transaction giữ lâu, gọi dịch vụ ngoài chậm, job nền hay restart/deploy. File quá thưa nên việc không thấy không có nghĩa là những việc đó không xảy ra.",
+      "file": "order-service.log",
+      "quote": "2026-12-16 20:04:51 ERROR [req-3377] POST /orders 500 5003ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "(4) Lỗi 500 là hệ quả của việc không lấy được kết nối từ pool, vì thời gian request (khoảng 5000ms) khớp với timeout của Hikari. Việc pool cạn cũng mới là triệu chứng. Lỗi gốc chưa xác định được: pool quá nhỏ, rò rỉ kết nối, transaction giữ lock, truy vấn chậm hoặc dịch vụ ngoài chậm trong transaction đều còn khả năng.",
+      "file": "order-service.log",
+      "quote": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Cần thêm: (a) log đầy đủ của order-service từ trước 20:00 đến 21:30 ngày 16/12, gồm WARN/DEBUG, stack trace và log khởi động, cùng log của các service khác (hiện chỉ có một file); (b) số liệu HikariCP active/idle/pending theo thời gian, thời gian giữ kết nối, cấu hình maximumPoolSize, connectionTimeout, leakDetectionThreshold; (c) phía database: slow query, lock wait và deadlock, transaction dài, số kết nối so với max_connections, CPU, IO và đĩa; (d) lưu lượng request giờ cao điểm so với ngày thường; (e) trace hoặc thời gian gọi dịch vụ ngoài trong luồng đặt hàng; (f) lịch job nền, lịch sử deploy, restart và thay đổi cấu hình; (g) access log ở gateway để đếm số lỗi 500 và xác định giờ bắt đầu, kết thúc."
+   },
+   "seconds": 17.3,
+   "calls": 1,
+   "tokens_in": 15627,
+   "tokens_out": 2442,
+   "usd": 0.032433,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/order-service.log"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w1",
+   "source": "log",
+   "question": "Hệ thống bán hàng Laptopshop: người dùng báo đặt hàng lỗi HTTP 500 hàng loạt trong giờ cao điểm buổi tối, qua giờ cao điểm thì tự hết. Báo cáo ghi ngày 17/12/2026, nên sự cố nhiều khả năng là tối 16/12/2026; hãy kiểm tra lại ngày này trong log. Log có nhắc tới kết nối database. Hãy tìm trong log của các service: (1) thời điểm bắt đầu và kết thúc lỗi 500 ở luồng đặt hàng, endpoint và service bị lỗi, tần suất; (2) nguyên văn exception và stack trace liên quan kết nối database (ví dụ pool timeout, too many connections, connection refused, lock wait timeout, deadlock), kèm số liệu pool active/idle/waiting nếu có; (3) các cảnh báo xuất hiện TRƯỚC lỗi đầu tiên (request chậm, transaction giữ lâu, connection leak, gọi dịch vụ ngoài chậm, job chạy nền, restart/deploy); (4) phân biệt lỗi gốc với lỗi hệ quả. Trích dẫn dòng log kèm thời gian."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "(1) Thời điểm: ảnh ghi chụp lúc 20:05 nhưng không ghi ngày và múi giờ. 20:05 có thể thuộc giờ cao điểm tối, nhưng không chứng minh được đây là tối 16/12/2026 hay lúc đang có lỗi 500. Thư mục chỉ có một file này.",
+      "file": "status-2005.txt",
+      "quote": "-- Chụp lúc 20:05, SHOW FULL PROCESSLIST lọc theo order_svc: 10 phiên",
+      "quote_ok": true
+     },
+     {
+      "claim": "(2) Toàn máy DB có 34 kết nối trên max_connections 500 (khoảng 6,8%), CPU 22%. Tại thời điểm chụp, DB không chạm giới hạn kết nối và CPU không cao.",
+      "file": "status-2005.txt",
+      "quote": "-- Threads_connected 34 / max_connections 500. CPU máy DB 22%",
+      "quote_ok": true
+     },
+     {
+      "claim": "(2) order_svc có đúng 10 phiên (Id 4410–4419), cả 10 đều ở Command Query, Time 0, đang executing. Danh sách không có phiên Sleep (idle) hay phiên chạy lâu. Danh sách đã lọc theo order_svc, nên không biết 24 kết nối còn lại thuộc user hay ứng dụng nào.",
+      "file": "status-2005.txt",
+      "quote": "-- Chụp lúc 20:05, SHOW FULL PROCESSLIST lọc theo order_svc: 10 phiên",
+      "quote_ok": true
+     },
+     {
+      "claim": "Giả thuyết cần kiểm tra, chưa phải kết luận: cả 10 phiên đều đang bận trong khi DB còn nhiều dư địa. Nếu pool của order_svc giới hạn đúng 10 thì yêu cầu mới có thể phải chờ kết nối và lỗi (pool quá nhỏ so với tải). Ảnh không cho biết cấu hình pool, số instance ứng dụng hay số yêu cầu đang chờ.",
+      "file": "status-2005.txt",
+      "quote": "4419  order_svc  Query    0     executing  INSERT INTO orders ...",
+      "quote_ok": true
+     },
+     {
+      "claim": "Rò rỉ kết nối không có dấu hiệu trong ảnh này, vì các phiên order_svc đang thực thi câu lệnh chứ không nằm idle. Một ảnh đơn lẻ chưa đủ để loại trừ hẳn.",
+      "file": "status-2005.txt",
+      "quote": "4410  order_svc  Query    0     executing  INSERT INTO orders ...",
+      "quote_ok": true
+     },
+     {
+      "claim": "(3) Lúc chụp không có lock đang chờ và giao dịch dài nhất chỉ 0,1 giây, nên không có phiên nào đang chặn phiên khác. Ảnh không có lịch sử deadlock hay lock wait trước đó.",
+      "file": "status-2005.txt",
+      "quote": "-- Thời gian mỗi câu lệnh: p95 18ms. Lock đang chờ: 0. Giao dịch dài nhất: 0.1 giây",
+      "quote_ok": true
+     },
+     {
+      "claim": "(3) Có các UPDATE tồn kho (product_id=77 và 12) đang chạy, Time 0, không bị ghi nhận là chờ lock.",
+      "file": "status-2005.txt",
+      "quote": "4411  order_svc  Query    0     executing  UPDATE inventory SET qty=qty-1 WHERE product_id=77",
+      "quote_ok": true
+     },
+     {
+      "claim": "(4) p95 thời gian câu lệnh là 18ms, chưa thấy câu lệnh chậm. File không nói p95 tính trên khoảng thời gian nào hay trên phạm vi phiên nào. Không có slow query log, schema, index hay EXPLAIN, nên không đánh giá được việc thiếu index.",
+      "file": "status-2005.txt",
+      "quote": "-- Thời gian mỗi câu lệnh: p95 18ms. Lock đang chờ: 0. Giao dịch dài nhất: 0.1 giây",
+      "quote_ok": true
+     },
+     {
+      "claim": "(5) Không có dữ liệu replica (trạng thái, độ trễ) và không có dữ liệu mẫu trong file, nên không kết luận được gì về replica. Câu lệnh và số liệu trong ảnh chỉ phản ánh một thời điểm.",
+      "file": "status-2005.txt",
+      "quote": "-- Chụp lúc 20:05, SHOW FULL PROCESSLIST lọc theo order_svc: 10 phiên",
+      "quote_ok": true
+     }
+    ],
+    "missing": "1) Log ứng dụng order_svc: nguyên văn lỗi kết nối (ví dụ hết thời gian chờ lấy kết nối từ pool, bị từ chối, hay bị đứt), thời điểm bắt đầu và kết thúc lỗi 500, ngày và múi giờ, để đối chiếu với mốc 20:05.\n2) Cấu hình pool của order_svc (kích thước tối đa, timeout lấy kết nối), số instance, và các thay đổi hoặc triển khai gần đây.\n3) Metric pool theo thời gian (active, idle, pending, số lần timeout) và lưu lượng đặt hàng trong giờ cao điểm so với ngày thường.\n4) Từ database: PROCESSLIST không lọc và nhiều ảnh chụp liên tiếp trong lúc lỗi, lịch sử Threads_connected, Max_used_connections, Aborted_connects, slow query log, SHOW ENGINE INNODB STATUS (deadlock), schema và index của orders, order_items, inventory, products, coupons, trạng thái và độ trễ replica nếu có, dung lượng đĩa."
+   },
+   "seconds": 18.0,
+   "calls": 1,
+   "tokens_in": 15685,
+   "tokens_out": 2688,
+   "usd": 0.0353473,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/status-2005.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w2",
+   "source": "db",
+   "question": "Hệ thống bán hàng Laptopshop: đặt hàng lỗi HTTP 500 hàng loạt trong giờ cao điểm tối (nhiều khả năng tối 16/12/2026, báo ngày 17/12/2026), qua giờ cao điểm thì tự hết; log ứng dụng có nhắc tới kết nối database. Từ ảnh chụp trạng thái database hãy kiểm tra: (1) thời điểm ảnh được chụp, có trùng khung giờ sự cố không; (2) số phiên so với max_connections, phiên theo từng ứng dụng/user, phiên idle in transaction hoặc chạy lâu; (3) lock wait, deadlock, phiên nào chặn phiên nào và đang chạy câu lệnh gì; (4) slow query liên quan đặt hàng, tồn kho, đơn hàng; schema có thiếu index không; (5) tình trạng và độ trễ replica. Nêu rõ số liệu cụ thể, và điều gì dữ liệu không chứng minh được."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Pool Hikari của order-service tối đa 10 kết nối. Với 1 instance, service này mở tối đa 10 kết nối tới db-main. Đây là giả thuyết đáng kiểm tra đầu tiên, chưa phải kết luận.",
+      "file": "order-service.yml",
+      "quote": "maximum-pool-size: 10",
+      "quote_ok": true
+     },
+     {
+      "claim": "Request chờ lấy kết nối quá 5 giây sẽ bị Hikari ném lỗi. Điều này có thể thành HTTP 500, nhưng cần log xác nhận.",
+      "file": "order-service.yml",
+      "quote": "connection-timeout: 5000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Có 1 instance và 200 luồng Tomcat, so với pool 10 kết nối. Khi kết nối bị giữ lâu, nhiều luồng có thể phải xếp hàng chờ.",
+      "file": "capacity.txt",
+      "quote": "order-service: 1 instance, 200 luồng Tomcat",
+      "quote_ok": true
+     },
+     {
+      "claim": "Tải giờ cao điểm khoảng 350 rps, gấp khoảng 8,75 lần ngày thường (40 rps). Nếu mỗi request đều dùng DB, 10 kết nối chỉ đủ khi mỗi request giữ kết nối trung bình dưới khoảng 29 ms (10/350). Thời gian giữ thực tế và tỉ lệ request dùng DB chưa biết. File không ghi ngày, nên chưa rõ đây là số đo tối 16/12 hay mức cao điểm thông thường.",
+      "file": "capacity.txt",
+      "quote": "Lượng request: ngày thường 40 rps, giờ cao điểm 20:00-21:00 khoảng 350 rps",
+      "quote_ok": true
+     },
+     {
+      "claim": "Timeout đọc khi gọi payment là 10 giây, dài hơn thời gian chờ kết nối (5 giây). Nếu code gọi payment trong lúc đang giữ transaction thì payment chậm có thể làm cạn pool. File cấu hình không cho biết code có làm vậy không.",
+      "file": "order-service.yml",
+      "quote": "read-timeout-ms: 10000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Timeout đọc khi gọi inventory là 5 giây. File không cho biết thời gian phản hồi thực tế của inventory.",
+      "file": "order-service.yml",
+      "quote": "read-timeout-ms: 5000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cache sản phẩm đang tắt, nên việc đọc sản phẩm (nếu order-service có làm) không được cache này đỡ tải. Không rõ cờ này đổi từ khi nào.",
+      "file": "order-service.yml",
+      "quote": "enabled: false",
+      "quote_ok": true
+     },
+     {
+      "claim": "Service dùng db-main, không phải địa chỉ replica theo tên host. File không có max_connections của database.",
+      "file": "order-service.yml",
+      "quote": "url: jdbc:mysql://db-main:3306/laptopshop",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Thư mục chỉ có order-service.yml và capacity.txt. KHÔNG có lịch sử thay đổi cấu hình, deploy hay job định kỳ, nên chưa xác định được thay đổi nào trùng với sự cố (không có nghĩa là không có thay đổi). order-service.yml cũng không khai báo leak detection (mặc định của Hikari là tắt, trừ khi đặt ở nơi khác), timeout transaction/query/lock, hay max-threads (con số 200 lấy từ capacity.txt).\n\nCần xem thêm:\n(1) Log order-service tối 16/12: stack trace của lỗi 500, có \"Connection is not available, request timed out\" hay không, kèm số total/active/idle/waiting; lỗi lock wait, deadlock, timeout khi gọi payment hoặc inventory.\n(2) Metric Hikari (active, pending, thời gian giữ và thời gian chờ kết nối) và số request thực tế tối 16/12, so với một tối bình thường.\n(3) Database: max_connections, Threads_connected, slow query log, lock wait, dung lượng đĩa, job chạy trong khung 20:00-21:00.\n(4) Mã nguồn luồng đặt hàng: phạm vi @Transactional, có gọi payment hoặc inventory bên trong không, có đường nào không trả kết nối không.\n(5) Độ trễ của payment và inventory tối 16/12.\n(6) Lịch sử git/deploy/cấu hình và lịch cron những ngày trước 16/12.\n(7) Cấu hình pool và số instance của các service khác dùng chung db-main, để tính tổng kết nối."
+   },
+   "seconds": 17.8,
+   "calls": 1,
+   "tokens_in": 15688,
+   "tokens_out": 2437,
+   "usd": 0.0357197,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/capacity.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w3",
+   "source": "config",
+   "question": "Hệ thống bán hàng Laptopshop: đặt hàng lỗi HTTP 500 hàng loạt trong giờ cao điểm tối (nhiều khả năng tối 16/12/2026, báo ngày 17/12/2026), qua giờ cao điểm thì tự hết; log ứng dụng có nhắc tới kết nối database. Từ cấu hình đang chạy, lịch sử thay đổi và thông tin tải hãy tìm: (1) cấu hình connection pool của từng service (kích thước tối đa, connection timeout, leak detection), số instance, và tổng kết nối tối đa so với max_connections của database; (2) timeout của transaction, query, lock và lời gọi dịch vụ ngoài trong luồng đặt hàng; thread pool web; (3) các thay đổi cấu hình, deploy, job định kỳ trong những ngày trước sự cố, ghi rõ ngày giờ, giá trị cũ và mới, người hoặc lý do thay đổi; (4) tải giờ cao điểm hôm sự cố so với ngày thường. Nêu rõ thay đổi nào trùng với thời điểm sự cố."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "pool_qua_nho",
+    "explanation": "Log ngày 16/12 có lỗi 500 lúc 20:04:51–52 (khoảng 5000ms) và Hikari báo hết 5000ms vẫn không lấy được kết nối, trong khi pool chỉ tối đa 10 cho 1 instance, 200 luồng Tomcat và tải cao điểm khoảng 350 rps (ngày thường 40 rps). Ảnh DB lúc 20:05 cho thấy đủ 10 phiên order_svc đều đang chạy câu lệnh, không chờ lock, giao dịch dài nhất 0,1 giây, DB còn dư (34/500 kết nối, CPU 22%), nên pool quá nhỏ là giải thích khớp nhất, hơn là rò rỉ kết nối hay giữ lock lâu. Độ tin cậy vừa phải: ảnh DB chỉ có một, không ghi ngày, và chưa có metric active/pending của pool, nên cần xác nhận thêm khi tăng pool hoặc đo tải.",
+    "used_workers": [
+     "w1",
+     "w2",
+     "w3"
+    ]
+   },
+   "seconds": 6.8,
+   "calls": 1,
+   "tokens_in": 9480,
+   "tokens_out": 857,
+   "usd": 0.0408817,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "final"
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,115 @@
+{
+ "system": "single",
+ "incident": "INC-05",
+ "run": 2,
+ "seconds": 11.2,
+ "cause": "sai_dia_chi_dich_vu",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "sai_dia_chi_dich_vu",
+    "findings": [
+     {
+      "claim": "Lúc 09:10 ngày 18/12, URL của inventory-service trong order-service bị đổi sang cổng 8028.",
+      "file": "config/changes.txt",
+      "quote": "+    url: http://inventory-service:8028",
+      "quote_ok": true
+     },
+     {
+      "claim": "Trước thay đổi, order-service gọi cổng 8082.",
+      "file": "config/changes.txt",
+      "quote": "-    url: http://inventory-service:8082",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cấu hình đang chạy của order-service vẫn trỏ tới cổng 8028.",
+      "file": "config/order-service.yml",
+      "quote": "url: http://inventory-service:8028",
+      "quote_ok": true
+     },
+     {
+      "claim": "inventory-service được cấu hình lắng nghe ở cổng 8082.",
+      "file": "config/inventory-service.yml",
+      "quote": "port: 8082",
+      "quote_ok": true
+     },
+     {
+      "claim": "Sau thay đổi, kiểm tồn kho lỗi I/O khi gửi request GET.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-18 09:15:22 ERROR [req-1203] kiểm tồn kho thất bại: I/O error on GET request",
+      "quote_ok": true
+     },
+     {
+      "claim": "Request đặt hàng trả 503 chỉ sau 21ms, thấp hơn nhiều so với read timeout 5000ms, nên không phải do timeout đọc.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-18 09:15:22 WARN  [req-1203] POST /orders 503 21ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Database không có giao dịch kéo dài hay lock đang chờ.",
+      "file": "db/status.txt",
+      "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Thay đổi lúc 09:10 đã đổi cổng gọi inventory-service từ 8082 thành 8028 (có vẻ do gõ nhầm), trong khi inventory-service lắng nghe ở 8082. Vì vậy order-service lỗi I/O khi kiểm tồn kho, còn gọi trực tiếp inventory-service vẫn được; cần sửa URL về cổng 8082 và nạp lại cấu hình order-service."
+   },
+   "seconds": 11.2,
+   "calls": 1,
+   "tokens_in": 15466,
+   "tokens_out": 1468,
+   "usd": 0.0231995,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/order-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/inventory-service.yml"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

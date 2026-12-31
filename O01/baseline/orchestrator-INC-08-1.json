@@ -1,0 +1,221 @@
+{
+ "system": "orchestrator",
+ "incident": "INC-08",
+ "run": 1,
+ "seconds": 30.8,
+ "cause": "doi_tac_gioi_han",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "subtasks": [
+     {
+      "source": "log",
+      "question": "Điều tra sự cố hệ thống bán hàng Laptopshop, được báo ngày 21/12/2026: thanh toán qua cổng đối tác PayFast lúc được lúc không vào giờ trưa, khách thấy lỗi 'cổng thanh toán từ chối'. Trong log ứng dụng của các service (quanh ngày 21/12/2026 và vài ngày trước đó, tập trung khung 11h-14h), hãy tìm mọi lỗi liên quan đến PayFast. Cần trả về: thông báo lỗi nguyên văn, mã HTTP/mã lỗi và nội dung phản hồi từ PayFast (ví dụ rate limit 429, sai chữ ký, lệch timestamp, hết hạn token/khóa, timeout), service và instance/host nào gặp lỗi (lỗi có chỉ xảy ra ở một số instance không), số request thất bại so với thành công theo từng giờ, thời điểm lỗi xuất hiện lần đầu, hành vi retry và các sự kiện bất thường xảy ra cùng lúc (deploy, restart, làm mới token). Kèm trích dẫn dòng log làm bằng chứng."
+     },
+     {
+      "source": "config",
+      "question": "Điều tra sự cố hệ thống bán hàng Laptopshop, được báo ngày 21/12/2026: thanh toán qua cổng đối tác PayFast lúc được lúc không vào giờ trưa, khách thấy lỗi 'cổng thanh toán từ chối'. Hãy xem file cấu hình đang chạy, lịch sử thay đổi cấu hình và thông tin tải. Cần trả về: toàn bộ cấu hình liên quan PayFast (URL, khóa/secret, token, timeout, retry, connection pool, rate limit/quota của đối tác) ở từng service và từng instance, chỉ ra khác biệt giữa các instance; các thay đổi cấu hình hoặc deploy trước và quanh ngày 21/12/2026 (thời điểm, người đổi, giá trị cũ và mới); lưu lượng thanh toán theo giờ, đặc biệt đỉnh giờ trưa 11h-14h so với giới hạn đã cấu hình hoặc hạn mức của đối tác, cùng số instance đang chạy. Không chép nguyên giá trị secret, chỉ cho biết giống hay khác nhau."
+     }
+    ]
+   },
+   "seconds": 6.6,
+   "calls": 1,
+   "tokens_in": 1504,
+   "tokens_out": 897,
+   "usd": 0.011893200000000001,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "plan"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "doi_tac_gioi_han",
+    "findings": [
+     {
+      "claim": "PayFast từ chối POST /charge bằng HTTP 429, mã lỗi rate_limit_exceeded, hạn mức ghi trong phản hồi là 60/min. Đây là dòng lỗi PayFast đầu tiên trong file (21/12 12:01:03). File chỉ bắt đầu từ 12:01:02 cùng ngày nên chưa biết lỗi đã có từ trước hay chưa.",
+      "file": "payment-service.log",
+      "quote": "2026-12-21 12:01:03 ERROR [pay-202] PayFast POST /charge 429 35ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cùng giây đó có thêm một request bị 429, mang nhãn khác (pay-203). Log không cho biết nhãn pay-xxx là instance, luồng hay mã request, và không ghi host. Vì vậy chưa kết luận được lỗi có chỉ xảy ra ở một số instance hay không.",
+      "file": "payment-service.log",
+      "quote": "2026-12-21 12:01:03 ERROR [pay-203] PayFast POST /charge 429 33ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lỗi lặp lại lúc 12:02:41 với cùng nội dung. Cả file có 3 lỗi, đều là 429. Không thấy dòng nào về sai chữ ký, lệch timestamp, khóa hay token hết hạn, hoặc timeout.",
+      "file": "payment-service.log",
+      "quote": "2026-12-21 12:02:41 ERROR [pay-301] PayFast POST /charge 429 36ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lỗi xen kẽ với thành công, khớp với mô tả 'lúc được lúc không'. Request thành công mất 1380–1400ms, request bị 429 trả về sau 33–36ms, tức bị từ chối gần như ngay.",
+      "file": "payment-service.log",
+      "quote": "2026-12-21 12:02:00 INFO  [pay-240] PayFast POST /charge 200 1380ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Theo giờ ngày 21/12, tính trên các dòng có trong file: 12h có 3 thất bại và 2 thành công. 11h và 13h không có dòng nào, nên đây không phải bằng chứng là không có lỗi. Không có log của các ngày trước.",
+      "file": "payment-service.log",
+      "quote": "2026-12-21 12:01:02 INFO  [pay-201] PayFast POST /charge 200 1400ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "14h có 0 thất bại và 1 thành công (một mẫu duy nhất). File không có dòng nào về retry, deploy, restart hay làm mới token. File quá ngắn nên chưa loại trừ được các sự kiện này.",
+      "file": "payment-service.log",
+      "quote": "2026-12-21 14:30:00 INFO  [pay-900] PayFast POST /charge 200 1390ms",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Nguyên nhân trực tiếp đã rõ: PayFast trả 429 vì vượt hạn mức. Chưa rõ vì sao vượt: file chỉ có 6 dòng, phút 12:01 chỉ thấy 3 request, thấp xa mức 60/min. Có thể log bị lọc hoặc lấy mẫu, hoặc còn nơi khác dùng chung hạn mức, nhưng log này không xác nhận được. Cần xem thêm:\n1. Log đầy đủ của mọi instance payment-service, khung 11h–14h ngày 21/12 và vài ngày trước, để đếm request mỗi phút, tỷ lệ lỗi theo giờ, thời điểm lỗi đầu tiên và instance/host.\n2. Số liệu hoặc dashboard phía PayFast: lượng gọi theo phút, hạn mức theo hợp đồng và có thay đổi gần đây không, header Retry-After, có service, job hay môi trường khác dùng chung API key không.\n3. Code và cấu hình retry, throttle của payment-service, xem retry có làm tăng số lượt gọi không.\n4. Lịch sử deploy, restart, thay đổi cấu hình và lịch khuyến mãi hoặc job chạy buổi trưa.\n5. Đoạn code đổi lỗi 429 thành thông báo 'cổng thanh toán từ chối', vì chuỗi này không xuất hiện trong log."
+   },
+   "seconds": 18.4,
+   "calls": 1,
+   "tokens_in": 15566,
+   "tokens_out": 2427,
+   "usd": 0.0322301,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/payment-service.log"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w1",
+   "source": "log",
+   "question": "Điều tra sự cố hệ thống bán hàng Laptopshop, được báo ngày 21/12/2026: thanh toán qua cổng đối tác PayFast lúc được lúc không vào giờ trưa, khách thấy lỗi 'cổng thanh toán từ chối'. Trong log ứng dụng của các service (quanh ngày 21/12/2026 và vài ngày trước đó, tập trung khung 11h-14h), hãy tìm mọi lỗi liên quan đến PayFast. Cần trả về: thông báo lỗi nguyên văn, mã HTTP/mã lỗi và nội dung phản hồi từ PayFast (ví dụ rate limit 429, sai chữ ký, lệch timestamp, hết hạn token/khóa, timeout), service và instance/host nào gặp lỗi (lỗi có chỉ xảy ra ở một số instance không), số request thất bại so với thành công theo từng giờ, thời điểm lỗi xuất hiện lần đầu, hành vi retry và các sự kiện bất thường xảy ra cùng lúc (deploy, restart, làm mới token). Kèm trích dẫn dòng log làm bằng chứng."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "URL PayFast trong file cấu hình là https://api.payfast.example. Chỉ có file này nên chưa đối chiếu được URL có đúng với địa chỉ đối tác cấp hay không.",
+      "file": "payment-service.yml",
+      "quote": "  url: https://api.payfast.example",
+      "quote_ok": true
+     },
+     {
+      "claim": "Read timeout khi gọi PayFast là 10000 ms. Không có số liệu thời gian phản hồi của PayFast nên chưa biết mức này đủ hay không.",
+      "file": "payment-service.yml",
+      "quote": "  read-timeout-ms: 10000",
+      "quote_ok": true
+     },
+     {
+      "claim": "API key được lấy từ biến môi trường PAYFAST_KEY, file không chứa giá trị. Vì vậy không so được khóa giữa các instance và không biết khóa còn hạn hay không.",
+      "file": "payment-service.yml",
+      "quote": "  api-key: ${PAYFAST_KEY}",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lịch sử thay đổi ghi không có thay đổi cấu hình trong 30 ngày qua, nên không có người đổi, giá trị cũ hay mới để liệt kê. File không ghi ngày lập nên chưa chắc 30 ngày này phủ những ngày nào; nếu tính lùi từ hôm nay 31/12/2026 thì có bao gồm 21/12. Dòng này cũng không nói gì về deploy code hoặc thay đổi biến môi trường, secret.",
+      "file": "changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Phần PayFast trong payment-service.yml chỉ có url, read-timeout-ms và api-key. Không thấy cấu hình token, retry, connection pool, connect timeout hay rate limit/quota. Thư mục chỉ có payment-service.yml và changes.txt: không có cấu hình của service khác hay từng instance, nên không so được khác biệt giữa các instance. Cũng không có thông tin tải, số instance đang chạy hay hạn mức của đối tác.",
+      "file": "payment-service.yml",
+      "quote": "payfast:",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Nguồn hiện có chưa đủ để kết luận. Giả thuyết cần kiểm tra trước là PayFast giới hạn tần suất (doi_tac_gioi_han), vì lỗi chập chờn vào giờ trưa. Đây mới là suy đoán từ mô tả sự cố, chưa có bằng chứng. Cần xem thêm:\n1. Log payment-service quanh 11h-14h ngày 21/12 và các ngày lân cận: HTTP status và mã lỗi PayFast trả về khi báo 'cổng thanh toán từ chối' (429, 401/403, 5xx hay timeout), header Retry-After, instance nào bị lỗi.\n2. Lưu lượng thanh toán theo giờ, tỷ lệ lỗi và thời gian phản hồi của PayFast, so giữa giờ trưa và giờ khác, giữa trước và sau 21/12.\n3. Hạn mức gọi (rate limit/quota) trong hợp đồng hoặc tài liệu PayFast, và thông báo sự cố hay thay đổi phía họ.\n4. Số instance đang chạy (kể cả autoscale), biến môi trường PAYFAST_KEY trên từng instance (chỉ so giống/khác, ví dụ bằng hash) và ngày hết hạn của khóa.\n5. Lịch sử deploy code và thay đổi secret/biến môi trường quanh 21/12.\n6. Code gọi PayFast: retry, connection pool, connect timeout, cách lấy token nếu có, và cách ánh xạ lỗi thành thông báo 'cổng thanh toán từ chối'."
+   },
+   "seconds": 14.1,
+   "calls": 1,
+   "tokens_in": 15539,
+   "tokens_out": 1753,
+   "usd": 0.0251364,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/payment-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/changes.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w2",
+   "source": "config",
+   "question": "Điều tra sự cố hệ thống bán hàng Laptopshop, được báo ngày 21/12/2026: thanh toán qua cổng đối tác PayFast lúc được lúc không vào giờ trưa, khách thấy lỗi 'cổng thanh toán từ chối'. Hãy xem file cấu hình đang chạy, lịch sử thay đổi cấu hình và thông tin tải. Cần trả về: toàn bộ cấu hình liên quan PayFast (URL, khóa/secret, token, timeout, retry, connection pool, rate limit/quota của đối tác) ở từng service và từng instance, chỉ ra khác biệt giữa các instance; các thay đổi cấu hình hoặc deploy trước và quanh ngày 21/12/2026 (thời điểm, người đổi, giá trị cũ và mới); lưu lượng thanh toán theo giờ, đặc biệt đỉnh giờ trưa 11h-14h so với giới hạn đã cấu hình hoặc hạn mức của đối tác, cùng số instance đang chạy. Không chép nguyên giá trị secret, chỉ cho biết giống hay khác nhau."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "doi_tac_gioi_han",
+    "explanation": "Log payment-service ngày 21/12 cho thấy PayFast trả HTTP 429 rate_limit_exceeded (hạn mức 60/min) lúc 12:01–12:02, xen kẽ với request thành công, khớp triệu chứng \"lúc được lúc không\"; lịch sử cấu hình không ghi thay đổi nào trong 30 ngày qua. Chưa rõ vì sao vượt hạn mức, vì log trích được chỉ có vài request, thấp xa 60/min, và không có số liệu tải, số instance hay thông tin bên nào khác dùng chung API key. Cần kiểm tra thêm lượng gọi theo phút (kể cả phía PayFast), cơ chế retry/throttle, và cách lỗi 429 được đổi thành thông báo \"cổng thanh toán từ chối\".",
+    "used_workers": [
+     "w1",
+     "w2"
+    ]
+   },
+   "seconds": 5.7,
+   "calls": 1,
+   "tokens_in": 6295,
+   "tokens_out": 604,
+   "usd": 0.0256117,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "final"
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,121 @@
+{
+ "system": "single",
+ "incident": "INC-04",
+ "run": 2,
+ "seconds": 14.6,
+ "cause": "ro_ri_ket_noi",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "ro_ri_ket_noi",
+    "findings": [
+     {
+      "claim": "Lỗi 500 xảy ra do không lấy được kết nối từ pool Hikari sau 5000ms.",
+      "file": "log/order-service.log",
+      "quote": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lúc lỗi, order_svc giữ 50 phiên, đúng bằng kích thước tối đa của pool.",
+      "file": "db/status-1142.txt",
+      "quote": "-- Chụp lúc 11:42, SHOW FULL PROCESSLIST lọc theo order_svc: 50 phiên",
+      "quote_ok": true
+     },
+     {
+      "claim": "Pool tối đa là 50. File không đặt max-lifetime, nên theo mặc định của HikariCP (30 phút) kết nối rảnh trong pool phải được thay mới.",
+      "file": "config/order-service.yml",
+      "quote": "maximum-pool-size: 50",
+      "quote_ok": true
+     },
+     {
+      "claim": "Có phiên ngủ tới 12930 giây (khoảng 3,6 giờ), vượt xa 30 phút. Điều này cho thấy kết nối đã bị mượn mà không được trả lại.",
+      "file": "db/status-1142.txt",
+      "quote": "5101       order_svc  Sleep    12930        NULL   NULL",
+      "quote_ok": true
+     },
+     {
+      "claim": "Không có giao dịch mở hay lock chờ, nên không phải do giữ lock.",
+      "file": "db/status-1142.txt",
+      "quote": "-- INNODB: không có giao dịch đang mở, không có lock đang chờ",
+      "quote_ok": true
+     },
+     {
+      "claim": "Tải ổn định, không có cao điểm, nên khó giải thích bằng pool quá nhỏ.",
+      "file": "config/capacity.txt",
+      "quote": "Lượng request sáng 17/12: ổn định khoảng 35 rps, không có cao điểm",
+      "quote_ok": true
+     },
+     {
+      "claim": "Bản 2.15.0 được triển khai ngày 15/12, thêm chức năng xuất hoá đơn và không đổi cấu hình.",
+      "file": "config/changes.txt",
+      "quote": "2026-12-15  order-service  image 2.14.2 -> 2.15.0 (thêm chức năng xuất hoá đơn, không đổi file cấu hình)",
+      "quote_ok": true
+     },
+     {
+      "claim": "Phát hiện rò rỉ của Hikari đang tắt, nên log không chỉ ra được đoạn code giữ kết nối.",
+      "file": "config/order-service.yml",
+      "quote": "leak-detection-threshold: 0",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Code mượn kết nối mà không trả lại, làm pool 50 cạn dần cho tới khi khởi động lại; nghi nhất là chức năng xuất hoá đơn mới ở bản 2.15.0, nhưng chưa xác nhận được vì không có mã nguồn. Nên bật leak-detection-threshold (ví dụ 30000 ms) để lấy stack trace, rồi sửa hoặc rollback về 2.14.2; tăng pool chỉ làm lỗi đến chậm hơn."
+   },
+   "seconds": 14.6,
+   "calls": 1,
+   "tokens_in": 15782,
+   "tokens_out": 2083,
+   "usd": 0.0304185,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/order-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status-1142.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/capacity.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

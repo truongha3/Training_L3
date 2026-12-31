@@ -1,0 +1,115 @@
+{
+ "system": "single",
+ "incident": "INC-06",
+ "run": 3,
+ "seconds": 15.4,
+ "cause": "timeout_qua_ngan",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "timeout_qua_ngan",
+    "findings": [
+     {
+      "claim": "Chiều 18/12, read-timeout gọi payment-service bị giảm từ 10000 ms xuống 3000 ms, khớp với mốc 'bắt đầu từ chiều qua' của báo cáo ngày 19/12.",
+      "file": "config/changes.txt",
+      "quote": "2026-12-18 15:00  order-service.yml   clients.payment.read-timeout-ms: 10000 -> 3000 (ghi chú: giảm thời gian chờ cho khách)",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cấu hình đang chạy vẫn để timeout gọi thanh toán là 3000 ms.",
+      "file": "config/order-service.yml",
+      "quote": "read-timeout-ms: 3000",
+      "quote_ok": true
+     },
+     {
+      "claim": "order-service hết thời gian chờ sau 3 giây và giữ đơn 91001 ở trạng thái chờ thanh toán (đơn 91004 cũng tương tự).",
+      "file": "log/order-service.log",
+      "quote": "2026-12-19 14:20:06 ERROR [req-4401] gọi payment-service thất bại: Read timed out. Giữ đơn 91001 ở PENDING_PAYMENT",
+      "quote_ok": true
+     },
+     {
+      "claim": "Phía thanh toán vẫn xử lý thành công đơn 91001 sau 5 giây, tức là sau khi order-service đã bỏ chờ.",
+      "file": "db/payments.txt",
+      "quote": "91001     SUCCESS  2026-12-19 14:20:03  2026-12-19 14:20:08",
+      "quote_ok": true
+     },
+     {
+      "claim": "Đơn 91004 cũng thanh toán thành công, sau 4 giây, vượt quá timeout 3 giây.",
+      "file": "db/payments.txt",
+      "quote": "91004     SUCCESS  2026-12-19 14:21:10  2026-12-19 14:21:14",
+      "quote_ok": true
+     },
+     {
+      "claim": "Thời gian xử lý thanh toán tháng 12 (p50 4,2 s, p95 5,1 s) không chậm hơn các tháng trước, nên không phải do payment-service chậm bất thường.",
+      "file": "db/payments.txt",
+      "quote": "2026-12  4.2  5.1",
+      "quote_ok": true
+     },
+     {
+      "claim": "Database không có giao dịch kéo dài hay lock đang chờ.",
+      "file": "db/status.txt",
+      "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Timeout gọi payment-service bị hạ xuống 3 s, ngắn hơn thời gian xử lý bình thường (p50 khoảng 4,2 s), nên tiền vẫn bị trừ nhưng order-service bỏ chờ và giữ đơn ở PENDING_PAYMENT. Nên đưa timeout về 10000 ms (ít nhất phải cao hơn p95 5,1 s một khoảng an toàn). Sau đó đối soát các đơn PENDING_PAYMENT từ 15:00 ngày 18/12 với bảng payments để cập nhật trạng thái, tránh để khách thanh toán lại."
+   },
+   "seconds": 15.4,
+   "calls": 1,
+   "tokens_in": 15741,
+   "tokens_out": 1932,
+   "usd": 0.029009700000000003,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/order-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/payments.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

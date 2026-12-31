@@ -1,0 +1,109 @@
+{
+ "system": "single",
+ "incident": "INC-10",
+ "run": 3,
+ "seconds": 18.1,
+ "cause": "khong_du_bang_chung",
+ "status": "chuyen_nguoi",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Job báo cáo tuần 14/12 - 20/12 đọc 18204 đơn thuộc ba trạng thái PAID, SHIPPED, DONE.",
+      "file": "log/report-job.log",
+      "quote": "2026-12-21 01:00:42 INFO  [report] đọc 18204 đơn trạng thái PAID, SHIPPED, DONE",
+      "quote_ok": true
+     },
+     {
+      "claim": "Job ghi báo cáo xong và log không ghi lỗi nào.",
+      "file": "log/report-job.log",
+      "quote": "2026-12-21 01:00:43 INFO  [report] ghi báo cáo xong, 0 lỗi",
+      "quote_ok": true
+     },
+     {
+      "claim": "Truy vấn chạy tay ngày 22/12 cho 18204 đơn, tổng 412880500000.",
+      "file": "db/revenue.txt",
+      "quote": "18204   412880500000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Số truy vấn tay khớp với báo cáo tuần, nhưng chưa có số liệu kế toán để đối chiếu.",
+      "file": "db/revenue.txt",
+      "quote": "-- Khớp với số trên báo cáo tuần. Chưa có file số liệu của kế toán.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Database đặt múi giờ +07:00.",
+      "file": "db/revenue.txt",
+      "quote": "-- @@global.time_zone = '+07:00'",
+      "quote_ok": true
+     },
+     {
+      "claim": "Job báo cáo dùng múi giờ Asia/Ho_Chi_Minh (UTC+7), trùng với database.",
+      "file": "config/report-job.yml",
+      "quote": "  zone: Asia/Ho_Chi_Minh",
+      "quote_ok": true
+     },
+     {
+      "claim": "Không có thay đổi cấu hình trong 30 ngày qua.",
+      "file": "config/changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Chưa kết luận được vì sao lệch khoảng 2%: báo cáo khớp với truy vấn chạy tay trên database, nhưng không có số liệu hay cách tính của kế toán để đối chiếu. Cần xin kế toán danh sách từng đơn kèm số tiền của tuần 14/12 - 20/12 và quy tắc tính (trạng thái đơn, mốc ngày ghi nhận, múi giờ, hoàn/huỷ, thuế, phí, giảm giá), rồi so theo mã đơn với database."
+   },
+   "seconds": 18.0,
+   "calls": 1,
+   "tokens_in": 14976,
+   "tokens_out": 1497,
+   "usd": 0.0217908,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/report-job.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/revenue.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/report-job.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

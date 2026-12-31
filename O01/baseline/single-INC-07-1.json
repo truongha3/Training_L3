@@ -1,0 +1,115 @@
+{
+ "system": "single",
+ "incident": "INC-07",
+ "run": 1,
+ "seconds": 11.3,
+ "cause": "replica_tre",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "replica_tre",
+    "findings": [
+     {
+      "claim": "Đơn 92010 của khách 771 được tạo thành công lúc 16:00:10.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-20 16:00:10 INFO  [req-8101] POST /orders 201 95ms orderId=92010 customer=771",
+      "quote_ok": true
+     },
+     {
+      "claim": "Máy chính đã có đơn này với đúng thời điểm tạo.",
+      "file": "db/main.txt",
+      "quote": "92010  771  2026-12-20 16:00:10",
+      "quote_ok": true
+     },
+     {
+      "claim": "Hơn một phút sau khi đặt, danh sách đơn vẫn chỉ trả 3 đơn.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-20 16:01:20 INFO  [req-8120] GET /customers/771/orders 200 38ms items=3",
+      "quote_ok": true
+     },
+     {
+      "claim": "Đến 16:03:05 danh sách mới có 4 đơn.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-20 16:03:05 INFO  [req-8155] GET /customers/771/orders 200 41ms items=4",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lúc 16:01 replica chậm 148 giây so với máy chính.",
+      "file": "db/replica.txt",
+      "quote": "Seconds_Behind_Source: 148",
+      "quote_ok": true
+     },
+     {
+      "claim": "Giao dịch chỉ đọc được định tuyến sang nguồn đọc, là db-replica.",
+      "file": "config/order-service.yml",
+      "quote": "read-only-transactions: read",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cache danh sách đơn đang tắt (dòng enabled: false nằm dưới order-list), nên cache không phải nguyên nhân.",
+      "file": "config/order-service.yml",
+      "quote": "enabled: false",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Đơn đã ghi vào db-main, nhưng danh sách đơn nhiều khả năng được đọc từ db-replica đang chậm 148 giây, nên đơn mới chỉ hiện sau vài phút. Cache danh sách đơn đang tắt; bằng chứng không có mã nguồn xác nhận trực tiếp API danh sách đơn chạy trong giao dịch chỉ đọc, và cũng chưa cho biết vì sao replica bị trễ."
+   },
+   "seconds": 11.3,
+   "calls": 1,
+   "tokens_in": 15286,
+   "tokens_out": 1604,
+   "usd": 0.0252903,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/order-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/main.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/replica.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "system": "single",
+ "incident": "INC-09",
+ "run": 1,
+ "seconds": 13.3,
+ "cause": "cache_giu_ban_cu",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "cache_giu_ban_cu",
+    "findings": [
+     {
+      "claim": "Cache sản phẩm đang bật và giữ mỗi bản ghi tới 24 giờ.",
+      "file": "config/product-service.yml",
+      "quote": "    ttl: 24h",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cache không bị xoá khi sản phẩm được cập nhật.",
+      "file": "config/product-service.yml",
+      "quote": "    evict-on-update: false",
+      "quote_ok": true
+     },
+     {
+      "claim": "Nhân viên cập nhật sản phẩm 31 thành công lúc 09:00 ngày 22/12.",
+      "file": "log/product-service.log",
+      "quote": "2026-12-22 09:00:00 INFO  [adm-11] PUT /admin/products/31 200 60ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Sau khi sửa, request đọc sản phẩm 31 vẫn trả về trong 2ms, phù hợp với việc lấy từ cache.",
+      "file": "log/product-service.log",
+      "quote": "2026-12-22 11:30:02 INFO  [req-2810] GET /products/31 200 2ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Sang ngày 23/12, request cùng sản phẩm mất 39ms, phù hợp với việc cache đã hết hạn và phải đọc lại database.",
+      "file": "log/product-service.log",
+      "quote": "2026-12-23 08:10:44 INFO  [req-3900] GET /products/31 200 39ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Database chính đã có bản cập nhật lúc 09:00 ngày 22/12.",
+      "file": "db/main.txt",
+      "quote": "31  Laptop Pro 14    30990000  2026-12-22 09:00:00",
+      "quote_ok": true
+     },
+     {
+      "claim": "Replica không trễ so với máy chính tại thời điểm chụp.",
+      "file": "db/replica.txt",
+      "quote": "Seconds_Behind_Source: 0",
+      "quote_ok": true
+     },
+     {
+      "claim": "Không có thay đổi cấu hình nào trong 30 ngày qua.",
+      "file": "config/changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Cache sản phẩm có TTL 24h và không bị xoá khi cập nhật (evict-on-update: false), nên web tiếp tục hiện giá cũ cho tới khi bản cache hết hạn, có thể sang hôm sau. Replica đã có dữ liệu mới và không trễ lúc chụp nên ít khả năng là nguyên nhân; log không ghi giá trả về, nên việc đọc từ cache được suy ra từ cấu hình và thời gian phản hồi. Hướng xử lý: bật xoá cache khi cập nhật (hoặc xác nhận code có xử lý cờ này) và xoá cache của các sản phẩm vừa sửa giá."
+   },
+   "seconds": 13.3,
+   "calls": 1,
+   "tokens_in": 15271,
+   "tokens_out": 1874,
+   "usd": 0.0278679,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/product-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/main.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/replica.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/product-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

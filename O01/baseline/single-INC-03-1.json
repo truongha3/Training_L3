@@ -1,0 +1,121 @@
+{
+ "system": "single",
+ "incident": "INC-03",
+ "run": 1,
+ "seconds": 14.3,
+ "cause": "pool_qua_nho",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "pool_qua_nho",
+    "findings": [
+     {
+      "claim": "Request POST /orders trả 500 sau khoảng 5 giây vì không lấy được kết nối từ pool.",
+      "file": "log/order-service.log",
+      "quote": "java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5000ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Một số request thành công cũng mất gần 5 giây, khớp với việc xếp hàng chờ kết nối (suy luận từ thời gian).",
+      "file": "log/order-service.log",
+      "quote": "2026-12-16 20:05:10 INFO  [req-3412] POST /orders 201 4710ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Pool chỉ có tối đa 10 kết nối.",
+      "file": "config/order-service.yml",
+      "quote": "maximum-pool-size: 10",
+      "quote_ok": true
+     },
+     {
+      "claim": "Thời gian chờ lấy kết nối là 5000ms, khớp với thời lượng của các request lỗi.",
+      "file": "config/order-service.yml",
+      "quote": "connection-timeout: 5000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Tải giờ cao điểm khoảng 350 rps, gần 9 lần ngày thường.",
+      "file": "config/capacity.txt",
+      "quote": "Lượng request: ngày thường 40 rps, giờ cao điểm 20:00-21:00 khoảng 350 rps",
+      "quote_ok": true
+     },
+     {
+      "claim": "Có 200 luồng Tomcat trên một instance, nhiều hơn hẳn 10 kết nối trong pool.",
+      "file": "config/capacity.txt",
+      "quote": "order-service: 1 instance, 200 luồng Tomcat",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lúc 20:05 order_svc có đúng 10 phiên, bằng kích thước pool, và cả 10 đều đang chạy lệnh, không phiên nào ngủ, nên không giống rò rỉ kết nối.",
+      "file": "db/status-2005.txt",
+      "quote": "-- Chụp lúc 20:05, SHOW FULL PROCESSLIST lọc theo order_svc: 10 phiên",
+      "quote_ok": true
+     },
+     {
+      "claim": "Câu lệnh chạy nhanh, không có lock chờ hay giao dịch dài.",
+      "file": "db/status-2005.txt",
+      "quote": "-- Thời gian mỗi câu lệnh: p95 18ms. Lock đang chờ: 0. Giao dịch dài nhất: 0.1 giây",
+      "quote_ok": true
+     },
+     {
+      "claim": "Máy database còn dư tài nguyên và còn nhiều chỗ cho thêm kết nối.",
+      "file": "db/status-2005.txt",
+      "quote": "-- Threads_connected 34 / max_connections 500. CPU máy DB 22%",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Pool 10 kết nối quá nhỏ cho khoảng 350 rps giờ cao điểm: cả 10 kết nối đều bận chạy lệnh nhanh trong khi DB còn dư sức, nên request xếp hàng quá 5000ms thì lỗi 500, và hết cao điểm thì tự hết. Nên tăng maximum-pool-size rồi kiểm thử tải; con số cụ thể cần đo thời gian mỗi request giữ kết nối, vì bằng chứng hiện chỉ có thời gian từng câu lệnh."
+   },
+   "seconds": 14.3,
+   "calls": 1,
+   "tokens_in": 15731,
+   "tokens_out": 1945,
+   "usd": 0.030441299999999998,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/order-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status-2005.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/capacity.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "system": "single",
+ "incident": "INC-01",
+ "run": 1,
+ "seconds": 13.2,
+ "cause": "loi_code_null",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "loi_code_null",
+    "findings": [
+     {
+      "claim": "Request xem đơn 88121 trả 500; đơn 88125 cũng vậy, còn 88120 và 88122 trả 200.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-14 09:02:15 ERROR [req-7102] GET /orders/88121 500 12ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lỗi là NullPointerException do Order.getCoupon() trả về null.",
+      "file": "log/order-service.log",
+      "quote": "java.lang.NullPointerException: Cannot invoke \"Coupon.getCode()\" because the return value of \"Order.getCoupon()\" is null",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lỗi phát sinh ở bước chuyển đơn hàng sang DTO.",
+      "file": "log/order-service.log",
+      "quote": "    at com.laptopshop.order.OrderDetailMapper.toDto(OrderDetailMapper.java:47)",
+      "quote_ok": true
+     },
+     {
+      "claim": "Đơn lỗi 88121 không có coupon (88125 cũng NULL).",
+      "file": "db/orders-sample.txt",
+      "quote": "88121  PAID     18490000  NULL",
+      "quote_ok": true
+     },
+     {
+      "claim": "Đơn xem được 88120 có coupon (88122 cũng có).",
+      "file": "db/orders-sample.txt",
+      "quote": "88120  PAID     21990000  14",
+      "quote_ok": true
+     },
+     {
+      "claim": "coupon_id được phép NULL ngay từ đầu, nên đơn không có coupon là dữ liệu hợp lệ.",
+      "file": "db/orders-sample.txt",
+      "quote": "-- coupon_id cho phép NULL từ khi tạo bảng",
+      "quote_ok": true
+     },
+     {
+      "claim": "order-service được nâng lên 2.14.0 ngày 13/12, không đổi cấu hình.",
+      "file": "config/changes.txt",
+      "quote": "2026-12-13  order-service  image 2.13.4 -> 2.14.0 (không đổi file cấu hình)",
+      "quote_ok": true
+     },
+     {
+      "claim": "Database không có giao dịch dài hay lock đang chờ.",
+      "file": "db/status.txt",
+      "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "OrderDetailMapper.toDto (dòng 47) gọi getCode() trên coupon mà không xử lý trường hợp null, nên đơn không có coupon bị lỗi 500, còn đơn có coupon vẫn xem được trong các mẫu đã đối chiếu. Thời điểm khớp với bản 2.14.0, nhưng bằng chứng không có mã nguồn để xác nhận thay đổi nào trong bản này gây ra lỗi; nên sửa bằng cách kiểm tra null ở mapper và so diff với 2.13.4."
+   },
+   "seconds": 13.2,
+   "calls": 1,
+   "tokens_in": 15767,
+   "tokens_out": 1744,
+   "usd": 0.043875,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/order-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/orders-sample.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

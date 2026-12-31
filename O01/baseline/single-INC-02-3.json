@@ -1,0 +1,121 @@
+{
+ "system": "single",
+ "incident": "INC-02",
+ "run": 3,
+ "seconds": 11.1,
+ "cause": "thieu_index",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "thieu_index",
+    "findings": [
+     {
+      "claim": "API lịch sử đơn của khách mất khoảng 8 giây.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-15 10:11:02 INFO  [req-9001] GET /customers/5521/orders 200 7980ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Các request khác, như xem một đơn, vẫn nhanh.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-15 10:11:09 INFO  [req-9002] GET /orders/90211 200 31ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Truy vấn quét hơn 6,1 triệu dòng để trả về 14 dòng, thời gian chờ lock bằng 0.",
+      "file": "db/slow-query.txt",
+      "quote": "# Query_time: 7.91  Lock_time: 0.00  Rows_sent: 14  Rows_examined: 6120448",
+      "quote_ok": true
+     },
+     {
+      "claim": "EXPLAIN cho thấy quét toàn bảng (type ALL), không dùng key nào và phải filesort.",
+      "file": "db/slow-query.txt",
+      "quote": "1   orders  ALL   NULL           NULL  6120448  Using where; Using filesort",
+      "quote_ok": true
+     },
+     {
+      "claim": "Bảng orders chỉ có khoá chính và index theo status, không có index trên customer_id.",
+      "file": "db/schema.txt",
+      "quote": "KEY idx_orders_status (status)",
+      "quote_ok": true
+     },
+     {
+      "claim": "Không có giao dịch chạy lâu hay lock đang chờ.",
+      "file": "db/status.txt",
+      "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cấu hình không thay đổi trong 30 ngày qua.",
+      "file": "config/changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Bảng orders không có index trên customer_id, nên truy vấn lịch sử đơn phải quét toàn bộ khoảng 6,1 triệu dòng rồi sắp xếp, và càng chậm khi bảng càng lớn. Nên thêm index (customer_id, created_at), rồi chạy lại EXPLAIN để xác nhận."
+   },
+   "seconds": 11.1,
+   "calls": 1,
+   "tokens_in": 15829,
+   "tokens_out": 1579,
+   "usd": 0.025781,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/order-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/slow-query.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/schema.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

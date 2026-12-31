@@ -1,0 +1,97 @@
+{
+ "system": "single",
+ "incident": "INC-08",
+ "run": 1,
+ "seconds": 11.2,
+ "cause": "doi_tac_gioi_han",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "doi_tac_gioi_han",
+    "findings": [
+     {
+      "claim": "PayFast từ chối yêu cầu /charge với mã 429 rate_limit_exceeded, hạn mức 60 lần/phút, phản hồi sau 35ms.",
+      "file": "log/payment-service.log",
+      "quote": "2026-12-21 12:01:03 ERROR [pay-202] PayFast POST /charge 429 35ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lỗi 429 lặp lại lúc 12:02:41, trong khi các yêu cầu khác cùng khung giờ vẫn thành công, khớp với hiện tượng lúc được lúc không.",
+      "file": "log/payment-service.log",
+      "quote": "2026-12-21 12:02:00 INFO  [pay-240] PayFast POST /charge 200 1380ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Timeout đọc là 10000ms, dài hơn nhiều so với thời gian xử lý thành công khoảng 1,4 giây, nên không phải do timeout ngắn.",
+      "file": "config/payment-service.yml",
+      "quote": "read-timeout-ms: 10000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Không có thay đổi cấu hình trong 30 ngày qua.",
+      "file": "config/changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Database không có giao dịch kéo dài hay lock đang chờ.",
+      "file": "db/status.txt",
+      "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "PayFast giới hạn tần suất gọi (60 lần/phút) và trả 429 cho các yêu cầu bị từ chối vào giờ trưa, khiến khách thấy lỗi thanh toán. Việc lưu lượng giờ trưa vượt hạn mức là suy luận, vì bằng chứng không có số liệu tải hay số lần gọi mỗi phút (cũng chưa rõ có gọi lại lặp hay không). Nên đếm số lần gọi /charge theo phút, rồi điều tiết hoặc xếp hàng yêu cầu, hoặc xin PayFast nâng hạn mức."
+   },
+   "seconds": 11.2,
+   "calls": 1,
+   "tokens_in": 15278,
+   "tokens_out": 1448,
+   "usd": 0.0236359,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/payment-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/payment-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

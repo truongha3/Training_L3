@@ -1,0 +1,97 @@
+{
+ "system": "single",
+ "incident": "INC-08",
+ "run": 3,
+ "seconds": 14.1,
+ "cause": "doi_tac_gioi_han",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "doi_tac_gioi_han",
+    "findings": [
+     {
+      "claim": "PayFast từ chối lệnh charge bằng mã 429 do vượt giới hạn 60 lần/phút, phản hồi về rất nhanh (33–36ms).",
+      "file": "log/payment-service.log",
+      "quote": "2026-12-21 12:01:03 ERROR [pay-202] PayFast POST /charge 429 35ms body={\"error\":\"rate_limit_exceeded\",\"limit\":\"60/min\"}",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cùng khung giờ trưa vẫn có lệnh charge thành công, khớp với hiện tượng lúc được lúc không.",
+      "file": "log/payment-service.log",
+      "quote": "2026-12-21 12:02:00 INFO  [pay-240] PayFast POST /charge 200 1380ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lệnh thành công mất khoảng 1,4 giây, thấp hơn nhiều so với read timeout 10 giây, nên không phải do timeout.",
+      "file": "config/payment-service.yml",
+      "quote": "read-timeout-ms: 10000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Không có thay đổi cấu hình nào trong 30 ngày qua.",
+      "file": "config/changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Database không có giao dịch chạy lâu hay lock đang chờ.",
+      "file": "db/status.txt",
+      "quote": "-- INNODB: không có giao dịch nào chạy quá 1 giây, không có lock đang chờ",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "PayFast trả 429 rate_limit_exceeded (giới hạn 60/phút) cho các lệnh charge bị lỗi lúc trưa, trong khi các lệnh khác vẫn thành công. Bằng chứng không có số lượng request mỗi phút, nên chưa rõ vượt ngưỡng do tải giờ trưa, do gọi lặp hay do nơi khác dùng chung API key; cần đo thêm trước khi chọn giãn tần suất gọi hoặc xin PayFast nâng hạn mức."
+   },
+   "seconds": 14.1,
+   "calls": 1,
+   "tokens_in": 15278,
+   "tokens_out": 1409,
+   "usd": 0.021931600000000002,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/payment-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/payment-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

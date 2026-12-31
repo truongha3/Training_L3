@@ -1,0 +1,268 @@
+{
+ "system": "orchestrator",
+ "incident": "INC-10",
+ "run": 3,
+ "seconds": 37.5,
+ "cause": "khong_du_bang_chung",
+ "status": "chuyen_nguoi",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "subtasks": [
+     {
+      "source": "db",
+      "question": "Hệ thống bán hàng Laptopshop: ngày 22/12/2026 có báo cáo rằng doanh thu 'tuần trước' (khoảng 14/12–20/12/2026) trên báo cáo lệch khoảng 2% so với số kế toán. Hãy điều tra trong database để tìm nguyên nhân. Cần kiểm tra: (1) schema các bảng đơn hàng, thanh toán, hoàn tiền và bảng/view tổng hợp báo cáo, kèm định nghĩa truy vấn doanh thu; kiểu dữ liệu và múi giờ của các cột thời gian; (2) dữ liệu mẫu quanh ranh giới ngày/tuần (đơn tạo gần 00:00, lệch UTC so với UTC+7); (3) đơn hủy, hoàn tiền, trùng lặp, chưa thanh toán vẫn bị tính; làm tròn hoặc kiểu số thực; giảm giá, thuế, phí ship; (4) độ trễ replica, job tổng hợp chạy thiếu hoặc lock trong giai đoạn đó. Với mỗi nguyên nhân khả dĩ, ước tính số tiền và tỷ lệ % chênh lệch nó tạo ra, và cho biết chiều lệch (báo cáo cao hơn hay thấp hơn)."
+     },
+     {
+      "source": "config",
+      "question": "Hệ thống bán hàng Laptopshop: ngày 22/12/2026 có báo cáo rằng doanh thu tuần trước (khoảng 14/12–20/12/2026) trên báo cáo lệch khoảng 2% so với số kế toán. Hãy xem cấu hình đang chạy và lịch sử thay đổi cấu hình (đặc biệt tháng 12/2026) liên quan đến báo cáo doanh thu: múi giờ của app, database, JVM/container và job báo cáo; lịch chạy job tổng hợp; nguồn dữ liệu báo cáo (primary hay replica); cache; quy tắc trạng thái đơn được tính doanh thu; làm tròn, thuế, giảm giá, tỷ giá; timeout/retry. Cũng xem thông tin tải. Nêu rõ thay đổi nào, vào thời điểm nào, có thể gây lệch khoảng 2%."
+     },
+     {
+      "source": "log",
+      "question": "Hệ thống bán hàng Laptopshop: ngày 22/12/2026 có báo cáo rằng doanh thu tuần trước (khoảng 14/12–20/12/2026) trên báo cáo lệch khoảng 2% so với số kế toán. Hãy tìm trong log ứng dụng của các service (từ 13/12 đến 22/12/2026): job tổng hợp/báo cáo doanh thu bị lỗi, chạy thiếu hoặc chạy lại; lỗi hay retry ở đặt hàng, thanh toán, hoàn tiền, hủy đơn (callback trùng, đơn tạo đôi, timeout); dấu hiệu lệch múi giờ trong timestamp hoặc khoảng ngày mà truy vấn báo cáo dùng; lần deploy hoặc restart. Nêu mốc thời gian, mã đơn và số lượng bị ảnh hưởng."
+     }
+    ]
+   },
+   "seconds": 10.6,
+   "calls": 1,
+   "tokens_in": 1489,
+   "tokens_out": 1205,
+   "usd": 0.013653499999999999,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "plan"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Ảnh chụp database chỉ có một file là revenue.txt. Nó chứa một kết quả tổng, không có schema, định nghĩa view hay job tổng hợp, dữ liệu mẫu, thanh toán, hoàn tiền, trạng thái replica, lock hay slow query. Vì vậy chưa kiểm tra được mục (1)–(4) một cách đầy đủ. Câu truy vấn chỉ được mô tả bằng lời: cộng total các đơn PAID, SHIPPED, DONE từ 14/12 đến 20/12. SQL thật, cột ngày dùng để lọc và cách xử lý ranh giới ngày đều không có.",
+      "file": "revenue.txt",
+      "quote": "-- Tổng total các đơn PAID, SHIPPED, DONE từ 14/12 đến 20/12, chạy tay ngày 22/12",
+      "quote_ok": true
+     },
+     {
+      "claim": "Tổng chạy tay là 412.880.500.000 trên 18.204 đơn, trung bình khoảng 22,68 triệu mỗi đơn (đơn vị tiền không ghi, có lẽ là VND). Phần 2% của số này là khoảng 8,26 tỷ, tương đương khoảng 364 đơn trung bình. Đây chỉ là quy mô của độ lệch, chưa phải số tiền gán cho một nguyên nhân nào.",
+      "file": "revenue.txt",
+      "quote": "18204   412880500000",
+      "quote_ok": true
+     },
+     {
+      "claim": "Theo ghi chú, số chạy tay khớp với báo cáo tuần. Do đó ít có khả năng job tổng hợp thiếu dữ liệu so với câu truy vấn này. Điều này chưa loại được lỗi nằm ngay trong định nghĩa doanh thu, vì hai số có thể cùng sai theo một cách. Cũng chưa loại được replica trễ, vì không rõ câu chạy tay được chạy trên máy nào. Không có số của kế toán nên chưa biết báo cáo cao hơn hay thấp hơn.",
+      "file": "revenue.txt",
+      "quote": "-- Khớp với số trên báo cáo tuần. Chưa có file số liệu của kế toán.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Múi giờ global của database là +07:00. Riêng thông tin này không cho biết kiểu cột thời gian (DATETIME hay TIMESTAMP), múi giờ của phiên ứng dụng hoặc job, hay ứng dụng ghi giờ UTC hay giờ Việt Nam. Vì vậy chưa xác nhận cũng chưa loại được lệch múi giờ.",
+      "file": "revenue.txt",
+      "quote": "-- @@global.time_zone = '+07:00'",
+      "quote_ok": true
+     }
+    ],
+    "missing": "KẾT LUẬN: chưa xác định được vì sao lệch. Chưa nguyên nhân nào có số tiền, tỷ lệ % hay chiều lệch đo được.\n\nQuy mô cần giải thích, với R = 412.880.500.000 và giả định lệch đúng 2% so với số kế toán:\n- Nếu báo cáo cao hơn: kế toán ≈ 404,78 tỷ, chênh ≈ 8,10 tỷ.\n- Nếu báo cáo thấp hơn: kế toán ≈ 421,31 tỷ, chênh ≈ 8,43 tỷ.\n\nCẦN TỪ KẾ TOÁN (ưu tiên số 1):\n- Tổng theo từng ngày 14–20/12 và danh sách mã đơn hoặc giao dịch kèm số tiền.\n- Định nghĩa doanh thu: ghi nhận theo ngày đặt, thanh toán hay giao; có gồm VAT và phí ship không; trừ giảm giá và hoàn tiền thế nào; múi giờ chốt ngày.\nĐối chiếu theo mã đơn sẽ cho ra số tiền, % và chiều lệch của từng nhóm.\n\nCẦN TỪ DATABASE:\n1. SHOW CREATE TABLE/VIEW cho đơn hàng, chi tiết đơn, thanh toán, hoàn tiền và bảng tổng hợp; SQL thật của báo cáo và của job.\n2. Múi giờ của phiên ứng dụng và job; vài đơn mẫu quanh 00:00 ngày 14/12 và 21/12, so với giờ ở log hoặc cổng thanh toán.\n3. Tổng theo trạng thái, gồm cả đơn hủy và hoàn; lịch sử đổi trạng thái sau ngày 22/12.\n4. Đơn trùng (cùng khách, số tiền, thời điểm; một đơn có nhiều giao dịch); đơn PAID/SHIPPED/DONE không có thanh toán thành công (ví dụ COD chưa thu).\n5. So total với tổng dòng hàng − giảm giá + thuế + phí ship; kiểu cột tiền (FLOAT/DOUBLE hay DECIMAL).\n6. Log chạy job, độ trễ replica và lock trong 14–22/12.\n\nGIẢ THUYẾT CẦN THỬ (chưa có bằng chứng, chiều lệch là so với kế toán):\n- Hoàn tiền một phần không bị trừ: báo cáo cao hơn.\n- Đơn chưa thu tiền hoặc đơn trùng vẫn được tính: báo cáo cao hơn.\n- VAT, phí ship nằm trong total nhưng kế toán không tính: báo cáo cao hơn.\n- Ranh giới ngày lệch UTC/UTC+7: cao hoặc thấp đều được, bằng phần đơn vào tuần trừ phần đơn ra khỏi tuần ở hai đầu.\n- Lọc kiểu BETWEEN '2026-12-14' AND '2026-12-20' trên cột có giờ: mất gần hết ngày 20/12, báo cáo thấp hơn. Mức mất thường lớn hơn 2% nhiều (một ngày cỡ 1/7 tuần), nên ít khớp.\n- Làm tròn hoặc số thực: thường quá nhỏ để tạo ra khoảng 8 tỷ, nhưng vẫn cần kiểm tra kiểu cột."
+   },
+   "seconds": 22.1,
+   "calls": 1,
+   "tokens_in": 15587,
+   "tokens_out": 3123,
+   "usd": 0.0385838,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/revenue.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w1",
+   "source": "db",
+   "question": "Hệ thống bán hàng Laptopshop: ngày 22/12/2026 có báo cáo rằng doanh thu 'tuần trước' (khoảng 14/12–20/12/2026) trên báo cáo lệch khoảng 2% so với số kế toán. Hãy điều tra trong database để tìm nguyên nhân. Cần kiểm tra: (1) schema các bảng đơn hàng, thanh toán, hoàn tiền và bảng/view tổng hợp báo cáo, kèm định nghĩa truy vấn doanh thu; kiểu dữ liệu và múi giờ của các cột thời gian; (2) dữ liệu mẫu quanh ranh giới ngày/tuần (đơn tạo gần 00:00, lệch UTC so với UTC+7); (3) đơn hủy, hoàn tiền, trùng lặp, chưa thanh toán vẫn bị tính; làm tròn hoặc kiểu số thực; giảm giá, thuế, phí ship; (4) độ trễ replica, job tổng hợp chạy thiếu hoặc lock trong giai đoạn đó. Với mỗi nguyên nhân khả dĩ, ước tính số tiền và tỷ lệ % chênh lệch nó tạo ra, và cho biết chiều lệch (báo cáo cao hơn hay thấp hơn)."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Lịch sử thay đổi ghi không có thay đổi cấu hình trong 30 ngày qua, nên nguồn này không cho thấy thay đổi nào trong tháng 12/2026 gây lệch 2%. File không ghi ngày xuất. Nếu tính lùi từ hôm nay 31/12 thì khoảng này bắt đầu khoảng 01/12, bao trùm tuần 14–20/12. Điều này không loại trừ nguyên nhân ở code, dữ liệu, hạ tầng hoặc một cấu hình đã sai từ trước.",
+      "file": "changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     },
+     {
+      "claim": "Job báo cáo đặt lịch 01:00 thứ Hai (nếu đọc theo cron 6 trường kiểu Spring). Với tuần 14–20/12, lần chạy tương ứng là 01:00 ngày 21/12. Giả thuyết chưa kiểm chứng: đơn đổi trạng thái, hoàn hoặc huỷ sau thời điểm này sẽ làm số báo cáo khác số kế toán, nếu báo cáo không được tính lại.",
+      "file": "report-job.yml",
+      "quote": "cron: \"0 0 1 * * MON\"",
+      "quote_ok": true
+     },
+     {
+      "claim": "Job báo cáo dùng múi giờ Asia/Ho_Chi_Minh. File không cho biết múi giờ của app, database, JVM/container hay hệ thống kế toán, nên chưa xác nhận cũng chưa loại được lệch múi giờ ở ranh giới tuần.",
+      "file": "report-job.yml",
+      "quote": "zone: Asia/Ho_Chi_Minh",
+      "quote_ok": true
+     },
+     {
+      "claim": "Doanh thu tính các đơn ở trạng thái PAID, SHIPPED, DONE. Chưa biết kế toán tính theo trạng thái và mốc ngày nào (ngày đặt, ngày thanh toán hay ngày giao) và trừ hoàn tiền ra sao. Khác biệt định nghĩa này là một giả thuyết có thể gây lệch nhỏ, chưa có bằng chứng.",
+      "file": "report-job.yml",
+      "quote": "statuses: [PAID, SHIPPED, DONE]",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Trong thư mục chỉ có report-job.yml và changes.txt. Không có thông tin tải, cấu hình database, JVM/container, nguồn dữ liệu (primary hay replica), cache, làm tròn, thuế, giảm giá, tỷ giá hay timeout/retry. Cần xem thêm:\n1. Đối soát từng đơn của tuần 14–20/12 giữa báo cáo và sổ kế toán: đơn nào chỉ có ở một bên, đơn nào khác số tiền, chiều lệch (cao hơn hay thấp hơn). Đây là bước quan trọng nhất.\n2. Định nghĩa doanh thu của kế toán: trạng thái được tính, mốc ngày ghi nhận, hoàn/huỷ, thuế, phí ship, giảm giá, làm tròn, tỷ giá.\n3. Lịch sử đổi trạng thái của các đơn trong tuần, nhất là sau 01:00 ngày 21/12.\n4. Code truy vấn và tổng hợp báo cáo: cột ngày dùng để lọc, ranh giới tuần, cách tính tiền.\n5. Múi giờ của app, database, JVM/container và hệ thống kế toán.\n6. Log lần chạy job ngày 21/12, nguồn dữ liệu job đọc (độ trễ replica nếu có), cache của báo cáo.\n7. Lịch sử deploy code và thay đổi dữ liệu trong tháng 12."
+   },
+   "seconds": 15.7,
+   "calls": 1,
+   "tokens_in": 15254,
+   "tokens_out": 1963,
+   "usd": 0.026856900000000003,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/report-job.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/changes.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w2",
+   "source": "config",
+   "question": "Hệ thống bán hàng Laptopshop: ngày 22/12/2026 có báo cáo rằng doanh thu tuần trước (khoảng 14/12–20/12/2026) trên báo cáo lệch khoảng 2% so với số kế toán. Hãy xem cấu hình đang chạy và lịch sử thay đổi cấu hình (đặc biệt tháng 12/2026) liên quan đến báo cáo doanh thu: múi giờ của app, database, JVM/container và job báo cáo; lịch chạy job tổng hợp; nguồn dữ liệu báo cáo (primary hay replica); cache; quy tắc trạng thái đơn được tính doanh thu; làm tròn, thuế, giảm giá, tỷ giá; timeout/retry. Cũng xem thông tin tải. Nêu rõ thay đổi nào, vào thời điểm nào, có thể gây lệch khoảng 2%."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Job báo cáo tuần 14/12–20/12 bắt đầu lúc 01:00 ngày 21/12. Toàn bộ thư mục chỉ có một file log với 3 dòng, đều của job này. Không có log đặt hàng, thanh toán, hoàn tiền, hủy đơn hay deploy/restart, cũng không có dòng nào cho ngày 13–20/12 và 22/12.",
+      "file": "report-job.log",
+      "quote": "2026-12-21 01:00:00 INFO  [report] bắt đầu báo cáo tuần 14/12 - 20/12",
+      "quote_ok": true
+     },
+     {
+      "claim": "Báo cáo đọc 18204 đơn ở trạng thái PAID, SHIPPED, DONE. Log không ghi tổng doanh thu, điều kiện lọc theo cột thời gian nào, mốc đầu/cuối hay múi giờ. Cách xử lý đơn hoàn tiền một phần hoặc đơn đổi trạng thái sau khi job chạy có thể gây lệch, nhưng đây mới là giả thuyết, log chưa chứng minh.",
+      "file": "report-job.log",
+      "quote": "2026-12-21 01:00:42 INFO  [report] đọc 18204 đơn trạng thái PAID, SHIPPED, DONE",
+      "quote_ok": true
+     },
+     {
+      "claim": "Job ghi xong và báo 0 lỗi sau khoảng 43 giây. Log này chỉ có một lần chạy, không thấy chạy lại hay chạy thiếu. Việc báo 0 lỗi không chứng minh số liệu đúng.",
+      "file": "report-job.log",
+      "quote": "2026-12-21 01:00:43 INFO  [report] ghi báo cáo xong, 0 lỗi",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Chưa xác định được mã đơn hay số lượng đơn bị ảnh hưởng. Cần thêm:\n1. Kế toán: danh sách đơn và số tiền theo từng ngày 14–20/12, quy tắc ghi nhận (theo ngày đặt, thanh toán hay giao; cách trừ hoàn tiền, hủy, thuế, phí, giảm giá), múi giờ chốt ngày, và chiều lệch (báo cáo cao hơn hay thấp hơn).\n2. Câu truy vấn hoặc mã của job báo cáo: cột thời gian dùng để lọc, mốc đầu/cuối, múi giờ, các trạng thái bị loại (ví dụ REFUNDED, CANCELLED).\n3. Database: đối chiếu 18204 đơn với số kế toán theo mã đơn; lịch sử đổi trạng thái, đơn trùng, giao dịch thanh toán và hoàn tiền, kể cả sau 01:00 ngày 21/12.\n4. Log của các service đặt hàng, thanh toán, hoàn tiền, hủy đơn và lịch sử deploy/restart từ 13/12 đến 22/12.\n5. Múi giờ của máy chạy job, database và hệ thống kế toán."
+   },
+   "seconds": 12.4,
+   "calls": 1,
+   "tokens_in": 15040,
+   "tokens_out": 1536,
+   "usd": 0.022085800000000003,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/report-job.log"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w3",
+   "source": "log",
+   "question": "Hệ thống bán hàng Laptopshop: ngày 22/12/2026 có báo cáo rằng doanh thu tuần trước (khoảng 14/12–20/12/2026) trên báo cáo lệch khoảng 2% so với số kế toán. Hãy tìm trong log ứng dụng của các service (từ 13/12 đến 22/12/2026): job tổng hợp/báo cáo doanh thu bị lỗi, chạy thiếu hoặc chạy lại; lỗi hay retry ở đặt hàng, thanh toán, hoàn tiền, hủy đơn (callback trùng, đơn tạo đôi, timeout); dấu hiệu lệch múi giờ trong timestamp hoặc khoảng ngày mà truy vấn báo cáo dùng; lần deploy hoặc restart. Nêu mốc thời gian, mã đơn và số lượng bị ảnh hưởng."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "explanation": "Chưa xác định được nguyên nhân: không có số liệu hay định nghĩa doanh thu của kế toán, nên chưa biết báo cáo cao hơn hay thấp hơn và lệch ở đơn nào; số chạy tay (412,88 tỷ, 18.204 đơn) khớp báo cáo tuần, còn log job báo 0 lỗi và cấu hình không đổi trong 30 ngày, nhưng những điều này không chứng minh số liệu đúng. Lệch múi giờ, khác định nghĩa doanh thu hay đơn hoàn/huỷ sau khi job chạy lúc 01:00 ngày 21/12 đều mới là giả thuyết. Bước tiếp theo là xin kế toán danh sách đơn và số tiền theo từng ngày 14–20/12 kèm quy tắc ghi nhận, rồi đối chiếu theo mã đơn với database và câu truy vấn thật của job.",
+    "used_workers": [
+     "w1",
+     "w2",
+     "w3"
+    ]
+   },
+   "seconds": 4.8,
+   "calls": 1,
+   "tokens_in": 8323,
+   "tokens_out": 447,
+   "usd": 0.0321537,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "final"
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,109 @@
+{
+ "system": "single",
+ "incident": "INC-06",
+ "run": 1,
+ "seconds": 12.1,
+ "cause": "timeout_qua_ngan",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "timeout_qua_ngan",
+    "findings": [
+     {
+      "claim": "Chiều 18/12, timeout gọi payment-service bị giảm từ 10000 ms xuống 3000 ms, khớp với thời điểm sự cố bắt đầu.",
+      "file": "config/changes.txt",
+      "quote": "2026-12-18 15:00  order-service.yml   clients.payment.read-timeout-ms: 10000 -> 3000 (ghi chú: giảm thời gian chờ cho khách)",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cấu hình đang chạy để read timeout của payment là 3000 ms.",
+      "file": "config/order-service.yml",
+      "quote": "    read-timeout-ms: 3000",
+      "quote_ok": true
+     },
+     {
+      "claim": "order-service hết thời gian chờ sau 3 giây và giữ đơn 91001 ở trạng thái chờ thanh toán.",
+      "file": "log/order-service.log",
+      "quote": "2026-12-19 14:20:06 ERROR [req-4401] gọi payment-service thất bại: Read timed out. Giữ đơn 91001 ở PENDING_PAYMENT",
+      "quote_ok": true
+     },
+     {
+      "claim": "Thanh toán của đơn 91001 vẫn thành công sau 5 giây, tức là sau khi phía gọi đã bỏ chờ.",
+      "file": "db/payments.txt",
+      "quote": "91001     SUCCESS  2026-12-19 14:20:03  2026-12-19 14:20:08",
+      "quote_ok": true
+     },
+     {
+      "claim": "Đơn 91004 cũng thanh toán thành công sau 4 giây, vượt mức 3 giây.",
+      "file": "db/payments.txt",
+      "quote": "91004     SUCCESS  2026-12-19 14:21:10  2026-12-19 14:21:14",
+      "quote_ok": true
+     },
+     {
+      "claim": "Thời gian xử lý thanh toán tháng 12 (p50 4.2s, p95 5.1s) không chậm hơn các tháng trước, nên không phải payment-service chậm bất thường.",
+      "file": "db/payments.txt",
+      "quote": "2026-12  4.2  5.1",
+      "quote_ok": true
+     }
+    ],
+    "explanation": "Timeout 3 giây ngắn hơn thời gian xử lý bình thường của payment-service (p50 khoảng 4,2 giây), nên order-service bỏ chờ trong khi tiền vẫn bị trừ và đơn kẹt ở PENDING_PAYMENT. Nên đưa read-timeout-ms về 10000, rồi đối soát các đơn PENDING_PAYMENT từ 15:00 ngày 18/12 với bảng payments để cập nhật trạng thái."
+   },
+   "seconds": 12.1,
+   "calls": 1,
+   "tokens_in": 15741,
+   "tokens_out": 1696,
+   "usd": 0.0279601,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/log/order-service.log"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/payments.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/db/status.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/config/changes.txt"
+     }
+    }
+   ],
+   "step": "single"
+  }
+ ]
+}

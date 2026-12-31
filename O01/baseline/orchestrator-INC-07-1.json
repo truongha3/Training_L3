@@ -1,0 +1,316 @@
+{
+ "system": "orchestrator",
+ "incident": "INC-07",
+ "run": 1,
+ "seconds": 28.5,
+ "cause": "replica_tre",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "subtasks": [
+     {
+      "source": "config",
+      "question": "Hệ thống bán hàng Laptopshop: ngày 20/12/2026 khách báo vừa đặt hàng xong, vào danh sách đơn không thấy đơn mới, vài phút sau tải lại mới có. Hãy kiểm tra cấu hình đang chạy và lịch sử thay đổi cấu hình quanh và trước ngày 20/12/2026: (1) định tuyến đọc/ghi database (read replica, datasource routing, transaction readOnly, sticky-primary sau khi ghi); (2) cache danh sách đơn hàng (bật/tắt, TTL, có xóa cache khi tạo đơn không); (3) xử lý đơn bất đồng bộ (queue, consumer, số worker); (4) thông tin tải quanh ngày đó. Nêu rõ thay đổi nào, thời điểm nào, giá trị cũ và mới."
+     },
+     {
+      "source": "db",
+      "question": "Hệ thống bán hàng Laptopshop: ngày 20/12/2026 khách báo vừa đặt hàng xong, danh sách đơn không hiện đơn mới, vài phút sau mới có. Hãy kiểm tra ảnh chụp database: (1) trạng thái replica và độ trễ replication (replication lag, nguyên nhân như long query, lock, replay bị chặn); (2) phiên và lock đang giữ, transaction chạy lâu trên primary và replica; (3) slow query liên quan bảng đơn hàng; (4) dữ liệu mẫu đơn hàng, so sánh thời điểm tạo/commit và trạng thái giữa primary và replica nếu có. Ghi rõ thời điểm của các số liệu."
+     },
+     {
+      "source": "log",
+      "question": "Hệ thống bán hàng Laptopshop: ngày 20/12/2026 khách báo vừa đặt hàng xong, vào danh sách đơn không thấy đơn mới, vài phút sau tải lại thì có. Hãy tìm trong log ứng dụng các service quanh ngày 20/12/2026: luồng tạo đơn và truy vấn danh sách đơn của cùng một khách/đơn (thời điểm ghi, commit, đọc); datasource được dùng khi đọc (primary hay replica); cache hit/miss hoặc xóa cache; hàng đợi/consumer bị trễ; cảnh báo replication lag, timeout, lỗi hay retry. Trích dòng log kèm timestamp."
+     }
+    ]
+   },
+   "seconds": 6.7,
+   "calls": 1,
+   "tokens_in": 1493,
+   "tokens_out": 907,
+   "usd": 0.0119492,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "plan"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "(1) Có tách đọc/ghi: ghi vào db-main, đọc có datasource riêng trỏ tới db-replica (dòng dưới là URL đọc).",
+      "file": "order-service.yml",
+      "quote": "url: jdbc:mysql://db-replica:3306/laptopshop",
+      "quote_ok": true
+     },
+     {
+      "claim": "(1) Transaction readOnly được định tuyến sang datasource đọc (replica). Nếu API danh sách đơn chạy trong transaction readOnly thì đơn vừa ghi có thể chưa hiện khi replica trễ. Đây là giả thuyết khớp triệu chứng nhất, nhưng chưa được chứng minh: cấu hình không cho biết API nào dùng readOnly, cũng không có số đo độ trễ replica.",
+      "file": "order-service.yml",
+      "quote": "read-only-transactions: read",
+      "quote_ok": true
+     },
+     {
+      "claim": "(1) Trong file cấu hình không có khoá nào về sticky-primary (đọc từ máy chính sau khi ghi). Khối routing chỉ có quy tắc cho transaction readOnly. Điều này không loại trừ việc code tự xử lý. Dòng trích là quy tắc định tuyến duy nhất.",
+      "file": "order-service.yml",
+      "quote": "read-only-transactions: read",
+      "quote_ok": true
+     },
+     {
+      "claim": "(2) Cache danh sách đơn đang tắt (order-list.enabled: false, dòng dưới thuộc khối order-list), nên TTL 5m bên dưới không có tác dụng theo cấu hình này. Cache đang bật trong file là cache sản phẩm (TTL 10m). Không có khoá nào về việc xoá cache khi tạo đơn. Chưa loại trừ được cache ở tầng khác (code, HTTP, CDN, trình duyệt).",
+      "file": "order-service.yml",
+      "quote": "enabled: false",
+      "quote_ok": true
+     },
+     {
+      "claim": "(2) TTL cache danh sách đơn được khai báo là 5m, nhưng cache này đang tắt.",
+      "file": "order-service.yml",
+      "quote": "ttl: 5m",
+      "quote_ok": true
+     },
+     {
+      "claim": "(3) Trong order-service.yml không có cấu hình queue, consumer hay số worker. Từ nguồn này không biết đơn có được xử lý bất đồng bộ hay không. Dòng trích là khoá gốc của file; các khoá gốc khác chỉ có routing và cache.",
+      "file": "order-service.yml",
+      "quote": "spring:",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lịch sử cấu hình ghi không có thay đổi trong 30 ngày, nên không có thay đổi nào (thời điểm, giá trị cũ/mới) để nêu. File không ghi mốc ngày của khoảng 30 ngày này, nên chưa chắc nó bao trùm ngày 20/12/2026 và giai đoạn trước đó. Cũng không biết được việc định tuyến sang replica hay tắt cache có từ khi nào.",
+      "file": "changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     },
+     {
+      "claim": "(4) Không có thông tin tải: thư mục chỉ có order-service.yml và changes.txt. Vì vậy không đánh giá được tải quanh ngày 20/12/2026.",
+      "file": "changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     }
+    ],
+    "missing": "1) Độ trễ replication của db-replica quanh thời điểm khách báo (ngày 20/12/2026), ví dụ Seconds_Behind_Source, cùng các job ghi lớn, backup hoặc DDL chạy lúc đó.\n2) Code API danh sách đơn: có @Transactional(readOnly = true) không, có đọc lại từ máy chính sau khi ghi không, có cache ở tầng code hoặc HTTP không.\n3) Code tạo đơn: ghi đồng bộ hay đẩy qua queue. Nếu qua queue thì cần độ sâu queue, độ trễ consumer và số worker.\n4) Log request của một khách bị lỗi: thời điểm tạo đơn, thời điểm commit, truy vấn danh sách chạy trên máy nào và trả về gì.\n5) Thông tin tải quanh ngày 20/12/2026 (không có trong nguồn được cấp).\n6) Lịch sử triển khai code và hạ tầng, và lịch sử cấu hình có ghi ngày, xa hơn 30 ngày."
+   },
+   "seconds": 15.9,
+   "calls": 1,
+   "tokens_in": 15299,
+   "tokens_out": 2062,
+   "usd": 0.028143900000000006,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/order-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/changes.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w1",
+   "source": "config",
+   "question": "Hệ thống bán hàng Laptopshop: ngày 20/12/2026 khách báo vừa đặt hàng xong, vào danh sách đơn không thấy đơn mới, vài phút sau tải lại mới có. Hãy kiểm tra cấu hình đang chạy và lịch sử thay đổi cấu hình quanh và trước ngày 20/12/2026: (1) định tuyến đọc/ghi database (read replica, datasource routing, transaction readOnly, sticky-primary sau khi ghi); (2) cache danh sách đơn hàng (bật/tắt, TTL, có xóa cache khi tạo đơn không); (3) xử lý đơn bất đồng bộ (queue, consumer, số worker); (4) thông tin tải quanh ngày đó. Nêu rõ thay đổi nào, thời điểm nào, giá trị cũ và mới."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Replica trễ 148 giây tại thời điểm chụp 16:01 (file không ghi ngày). Đây là giả thuyết hàng đầu (replica_tre), vì độ trễ cỡ 2,5 phút khớp với triệu chứng \"vài phút sau mới có\". Nó chỉ gây ra lỗi nếu danh sách đơn đọc từ replica, điều mà ảnh chụp database không cho biết.",
+      "file": "replica.txt",
+      "quote": "Seconds_Behind_Source: 148",
+      "quote_ok": true
+     },
+     {
+      "claim": "Số liệu replica lấy từ SHOW REPLICA STATUS trên db-replica lúc 16:01. Chỉ có một lần đo, nên không biết độ trễ đang tăng hay giảm, kéo dài từ lúc nào.",
+      "file": "replica.txt",
+      "quote": "-- db-replica, SHOW REPLICA STATUS lúc 16:01",
+      "quote_ok": true
+     },
+     {
+      "claim": "Hai luồng nhận và áp dụng binlog đều đang chạy tại 16:01. Tức là replication không dừng ở thời điểm đó mà đang bị trễ.",
+      "file": "replica.txt",
+      "quote": "Replica_SQL_Running: Yes",
+      "quote_ok": true
+     },
+     {
+      "claim": "Luồng IO cũng đang chạy tại 16:01.",
+      "file": "replica.txt",
+      "quote": "Replica_IO_Running: Yes",
+      "quote_ok": true
+     },
+     {
+      "claim": "Trên primary, đơn 92010 của khách 771 có created_at 2026-12-20 16:00:10. Đây là thời điểm tạo, không phải thời điểm commit. Suy luận: lúc 16:01 đơn mới được khoảng 50–110 giây, ít hơn độ trễ 148 giây, nên nhiều khả năng replica chưa có đơn này. Không có truy vấn nào trên replica để xác nhận, cũng không có gì cho thấy đây là đơn của khách đã báo lỗi.",
+      "file": "main.txt",
+      "quote": "92010  771  2026-12-20 16:00:10",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Ảnh chụp chỉ có hai file, mỗi file một số liệu. Chưa loại trừ được các khả năng khác, như cache giữ danh sách đơn cũ (cache_giu_ban_cu).\n\nCần xem ở nguồn khác:\n1. Code hoặc cấu hình: API danh sách đơn đọc từ replica hay primary, có định tuyến đọc-sau-ghi về primary không, có cache không và TTL bao lâu.\n2. Log ứng dụng: thời điểm khách đặt hàng và mở danh sách, mã đơn, máy database đã phục vụ request.\n3. Giám sát: lịch sử replication lag quanh 16:00 ngày 20/12/2026.\n\nCần chụp thêm từ database (hiện không có trong ảnh chụp):\n1. Phiên, lock và transaction chạy lâu trên cả primary và replica, để biết replay có bị chặn không. Nguyên nhân gây trễ hiện chưa rõ.\n2. Slow query và schema, index của bảng orders.\n3. SELECT đơn 92010 trên replica tại cùng thời điểm, kèm thời điểm commit trên primary và trạng thái đơn ở hai bên."
+   },
+   "seconds": 15.7,
+   "calls": 1,
+   "tokens_in": 15131,
+   "tokens_out": 2126,
+   "usd": 0.028388800000000006,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/main.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/replica.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w2",
+   "source": "db",
+   "question": "Hệ thống bán hàng Laptopshop: ngày 20/12/2026 khách báo vừa đặt hàng xong, danh sách đơn không hiện đơn mới, vài phút sau mới có. Hãy kiểm tra ảnh chụp database: (1) trạng thái replica và độ trễ replication (replication lag, nguyên nhân như long query, lock, replay bị chặn); (2) phiên và lock đang giữ, transaction chạy lâu trên primary và replica; (3) slow query liên quan bảng đơn hàng; (4) dữ liệu mẫu đơn hàng, so sánh thời điểm tạo/commit và trạng thái giữa primary và replica nếu có. Ghi rõ thời điểm của các số liệu."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Đơn 92010 của khách 771: POST /orders trả 201 lúc 16:00:10. Log không ghi riêng thời điểm commit.",
+      "file": "order-service.log",
+      "quote": "2026-12-20 16:00:10 INFO  [req-8101] POST /orders 201 95ms orderId=92010 customer=771",
+      "quote_ok": true
+     },
+     {
+      "claim": "3 giây sau khi tạo đơn, danh sách đơn của khách 771 trả 200 với 3 mục.",
+      "file": "order-service.log",
+      "quote": "2026-12-20 16:00:13 INFO  [req-8102] GET /customers/771/orders 200 40ms items=3",
+      "quote_ok": true
+     },
+     {
+      "claim": "70 giây sau khi tạo đơn, danh sách vẫn là 3 mục.",
+      "file": "order-service.log",
+      "quote": "2026-12-20 16:01:20 INFO  [req-8120] GET /customers/771/orders 200 38ms items=3",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lúc 16:03:05 (175 giây sau khi tạo) danh sách có 4 mục. Điều này khớp với triệu chứng khách báo, dù log không liệt kê mã đơn để xác nhận mục mới là 92010. Dữ liệu mới xuất hiện đâu đó trong khoảng sau 16:01:20 đến 16:03:05.",
+      "file": "order-service.log",
+      "quote": "2026-12-20 16:03:05 INFO  [req-8155] GET /customers/771/orders 200 41ms items=4",
+      "quote_ok": true
+     },
+     {
+      "claim": "Trong thư mục chỉ có order-service.log, gồm 4 dòng đều mức INFO. Không có dòng nào về datasource (primary/replica), cache hit/miss/xoá, hàng đợi/consumer, replication lag, timeout, lỗi hay retry. Việc log không ghi không có nghĩa là các sự kiện đó không xảy ra. Các request đọc đều trả 200 trong 38–41ms. Hai khả năng replica_tre và cache_giu_ban_cu đều còn mở; ghi đơn bất đồng bộ hoặc commit muộn cũng chưa loại trừ được.",
+      "file": "order-service.log",
+      "quote": "2026-12-20 16:00:13 INFO  [req-8102] GET /customers/771/orders 200 40ms items=3",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Cần xem thêm: (1) Cấu hình hoặc code của order-service: GET /customers/{id}/orders đọc từ primary hay replica, có cache không, TTL bao nhiêu, POST /orders có xoá cache không. (2) Metric hoặc log database: replication lag của replica từ 16:00 đến 16:03 ngày 20/12/2026. (3) Log cache (vd Redis): key danh sách đơn của khách 771, lần ghi, hết hạn, xoá trong khoảng đó. (4) Thời điểm commit của đơn 92010 trên primary (binlog/WAL hoặc created_at), và đơn có được ghi qua hàng đợi/consumer không. (5) Xác nhận mục thứ 4 trong danh sách là đơn 92010, và khách báo lỗi đúng là khách 771."
+   },
+   "seconds": 12.4,
+   "calls": 1,
+   "tokens_in": 14895,
+   "tokens_out": 1539,
+   "usd": 0.0220272,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/order-service.log"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w3",
+   "source": "log",
+   "question": "Hệ thống bán hàng Laptopshop: ngày 20/12/2026 khách báo vừa đặt hàng xong, vào danh sách đơn không thấy đơn mới, vài phút sau tải lại thì có. Hãy tìm trong log ứng dụng các service quanh ngày 20/12/2026: luồng tạo đơn và truy vấn danh sách đơn của cùng một khách/đơn (thời điểm ghi, commit, đọc); datasource được dùng khi đọc (primary hay replica); cache hit/miss hoặc xóa cache; hàng đợi/consumer bị trễ; cảnh báo replication lag, timeout, lỗi hay retry. Trích dòng log kèm timestamp."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "replica_tre",
+    "explanation": "Cấu hình chuyển transaction readOnly sang db-replica và cache danh sách đơn đang tắt; replica trễ 148 giây lúc 16:01, còn log cho thấy khách 771 tạo đơn 92010 lúc 16:00:10, danh sách vẫn 3 mục lúc 16:01:20 và lên 4 mục lúc 16:03:05. Ghép ba nguồn, độ trễ replica là nguyên nhân khớp nhất, dù đây là kết luận suy luận: ảnh chụp replica không ghi ngày và chỉ đo một lần, nguyên nhân gây trễ cũng chưa rõ. Cần xác nhận API danh sách đơn thực sự chạy readOnly (đọc từ replica) và mục thứ 4 đúng là đơn 92010 của khách đã báo lỗi.",
+    "used_workers": [
+     "w1",
+     "w2",
+     "w3"
+    ]
+   },
+   "seconds": 5.9,
+   "calls": 1,
+   "tokens_in": 7349,
+   "tokens_out": 631,
+   "usd": 0.0300977,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "final"
+  }
+ ],
+ "dropped": []
+}

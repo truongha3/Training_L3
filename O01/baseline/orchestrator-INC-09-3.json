@@ -1,0 +1,286 @@
+{
+ "system": "orchestrator",
+ "incident": "INC-09",
+ "run": 3,
+ "seconds": 34.1,
+ "cause": "cache_giu_ban_cu",
+ "status": "ket_luan",
+ "steps": [
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "subtasks": [
+     {
+      "source": "config",
+      "question": "Hệ thống bán hàng Laptopshop, sự cố báo ngày 23/12/2026: nhân viên sửa giá sản phẩm trong trang quản trị nhưng web vẫn hiện giá cũ, có sản phẩm tới hôm sau mới đổi. Hãy xem cấu hình đang chạy và lịch sử thay đổi cấu hình (ưu tiên khoảng trước và quanh 23/12/2026): cache (Redis/in-memory/CDN/HTTP Cache-Control) cho trang và API sản phẩm, TTL, cơ chế xoá cache khi cập nhật giá, job làm mới hay đồng bộ giá theo lịch, cấu hình đọc từ read replica, số instance ứng dụng và thông tin tải. Báo lại giá trị cụ thể, thời điểm và người thay đổi, và thay đổi nào có thể làm giá cũ tồn tại tới hơn 24 giờ."
+     },
+     {
+      "source": "log",
+      "question": "Hệ thống bán hàng Laptopshop, sự cố báo ngày 23/12/2026: nhân viên sửa giá sản phẩm trong trang quản trị nhưng web vẫn hiện giá cũ, có sản phẩm tới hôm sau mới đổi. Hãy tìm trong log ứng dụng các service (khoảng 20-24/12/2026): sự kiện cập nhật giá từ trang quản trị (thành công hay lỗi), việc xoá/invalidate cache sau cập nhật (lỗi kết nối Redis, timeout, message/event bị mất hoặc không được tiêu thụ, sai cache key), cache hit/miss/TTL khi đọc sản phẩm, job làm mới hoặc đồng bộ giá. Báo lại dòng log tiêu biểu kèm thời gian, service, instance, product ID, và khoảng trễ từ lúc sửa giá tới lúc web hiện giá mới."
+     },
+     {
+      "source": "db",
+      "question": "Hệ thống bán hàng Laptopshop, sự cố báo ngày 23/12/2026: nhân viên sửa giá sản phẩm trong trang quản trị nhưng web vẫn hiện giá cũ, có sản phẩm tới hôm sau mới đổi. Hãy kiểm tra ảnh chụp database: schema liên quan giá sản phẩm (có nhiều cột/bảng lưu giá, bảng giá phi chuẩn hoá, materialized view hay bảng tổng hợp cho web không, và chúng được làm mới thế nào), dữ liệu mẫu so sánh giá mới ở bảng gốc với giá web đang đọc và updated_at, độ trễ/trạng thái replica, transaction treo, lock hoặc slow query làm cập nhật giá bị chậm. Báo lại số liệu cụ thể."
+     }
+    ]
+   },
+   "seconds": 7.6,
+   "calls": 1,
+   "tokens_in": 1500,
+   "tokens_out": 1049,
+   "usd": 0.0120907,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "plan"
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "cache_giu_ban_cu",
+    "findings": [
+     {
+      "claim": "Cache sản phẩm đang bật.",
+      "file": "product-service.yml",
+      "quote": "    enabled: true",
+      "quote_ok": true
+     },
+     {
+      "claim": "TTL cache sản phẩm là 24 giờ. Giá đã nằm trong cache có thể còn hiển thị đến khi hết TTL, khớp với hiện tượng 'tới hôm sau mới đổi'.",
+      "file": "product-service.yml",
+      "quote": "    ttl: 24h",
+      "quote_ok": true
+     },
+     {
+      "claim": "Cache không bị xoá khi sản phẩm được cập nhật, nên sửa giá trong trang quản trị không làm mất bản cũ. Đây là nguyên nhân chính theo cấu hình; chưa được kiểm chứng bằng dữ liệu lúc chạy.",
+      "file": "product-service.yml",
+      "quote": "    evict-on-update: false",
+      "quote_ok": true
+     },
+     {
+      "claim": "Có cấu hình đọc riêng từ read replica (db-replica), ghi vào db-main. Nếu replica trễ, cache có thể nạp lại giá cũ rồi giữ thêm tới 24 giờ, khiến tổng thời gian vượt 24 giờ. File không có số liệu độ trễ và không cho biết truy vấn giá có đi qua replica hay không, nên đây chỉ là giả thuyết.",
+      "file": "product-service.yml",
+      "quote": "      url: jdbc:mysql://db-replica:3306/laptopshop",
+      "quote_ok": true
+     },
+     {
+      "claim": "Lịch sử ghi không có thay đổi cấu hình nào trong 30 ngày. Nếu mốc tính là hiện tại (31/12/2026) thì khoảng này bao gồm ngày 23/12. Vì vậy không có thời điểm hay người thay đổi để báo, và không biết TTL 24h cùng evict-on-update: false được đặt khi nào, do ai. Không thấy thay đổi nào gần đây có thể làm giá cũ tồn tại quá 24 giờ.",
+      "file": "changes.txt",
+      "quote": "30 ngày qua không có thay đổi cấu hình.",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Hai file không có thông tin về CDN, HTTP Cache-Control, job làm mới hay đồng bộ giá theo lịch, loại cache (Redis hay in-memory), số instance và tải. Không có thông tin không có nghĩa là những thứ này không tồn tại.\n\nCần xem thêm:\n(1) Code đọc và sửa giá: khoá cache, API/trang nào dùng cache, truy vấn có đi qua replica không, có xoá cache bằng code không.\n(2) Độ trễ replica quanh 23/12.\n(3) Header Cache-Control/Age và cấu hình CDN hoặc reverse proxy.\n(4) Lịch cron hoặc job đồng bộ giá.\n(5) Với một sản phẩm bị lỗi: thời điểm sửa giá và thời điểm web đổi giá. Nếu quá 24 giờ thì riêng TTL này chưa giải thích được.\n(6) Lịch sử thay đổi cũ hơn 30 ngày để biết ai đặt TTL và evict-on-update."
+   },
+   "seconds": 20.8,
+   "calls": 1,
+   "tokens_in": 15372,
+   "tokens_out": 2357,
+   "usd": 0.031105100000000004,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/product-service.yml"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/changes.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w1",
+   "source": "config",
+   "question": "Hệ thống bán hàng Laptopshop, sự cố báo ngày 23/12/2026: nhân viên sửa giá sản phẩm trong trang quản trị nhưng web vẫn hiện giá cũ, có sản phẩm tới hôm sau mới đổi. Hãy xem cấu hình đang chạy và lịch sử thay đổi cấu hình (ưu tiên khoảng trước và quanh 23/12/2026): cache (Redis/in-memory/CDN/HTTP Cache-Control) cho trang và API sản phẩm, TTL, cơ chế xoá cache khi cập nhật giá, job làm mới hay đồng bộ giá theo lịch, cấu hình đọc từ read replica, số instance ứng dụng và thông tin tải. Báo lại giá trị cụ thể, thời điểm và người thay đổi, và thay đổi nào có thể làm giá cũ tồn tại tới hơn 24 giờ."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Lúc 22/12 09:00:00 (service product-service, adm-11, sản phẩm 31) có một lệnh PUT từ đường dẫn quản trị trả 200. Log không ghi trường nào được sửa, nên chưa xác nhận được đây là lệnh sửa giá. Đây là lệnh cập nhật duy nhất trong file.",
+      "file": "product-service.log",
+      "quote": "2026-12-22 09:00:00 INFO  [adm-11] PUT /admin/products/31 200 60ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "20 giây sau lệnh PUT, GET sản phẩm 31 trả về trong 2ms. Có thể là đọc từ cache chưa được xoá, nhưng đây chỉ là suy đoán từ độ trễ: log không ghi cache hit/miss hay giá trả về. Nếu cache được ghi đè ngay khi cập nhật thì cũng cho ra dòng log như vậy.",
+      "file": "product-service.log",
+      "quote": "2026-12-22 09:00:20 INFO  [req-2201] GET /products/31 200 2ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Khoảng 2 giờ 30 phút sau lệnh PUT, GET sản phẩm 31 vẫn trả về trong 2ms. Không biết giá trong phản hồi là cũ hay mới.",
+      "file": "product-service.log",
+      "quote": "2026-12-22 11:30:02 INFO  [req-2810] GET /products/31 200 2ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Sáng 23/12 08:10:44, GET sản phẩm 31 mất 39ms, gần với 37ms của sản phẩm 54. Có thể cache đã hết hạn hoặc bị xoá trong khoảng từ 22/12 11:30 đến thời điểm này, nhưng log không xác nhận. Không thể coi đây là lúc web bắt đầu hiện giá mới.",
+      "file": "product-service.log",
+      "quote": "2026-12-23 08:10:44 INFO  [req-3900] GET /products/31 200 39ms",
+      "quote_ok": true
+     },
+     {
+      "claim": "Để đối chiếu: GET sản phẩm 54 mất 37ms. File không có lệnh cập nhật nào cho sản phẩm này.",
+      "file": "product-service.log",
+      "quote": "2026-12-22 11:30:09 INFO  [req-2811] GET /products/54 200 37ms",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Thư mục chỉ có product-service.log, gồm 5 dòng từ 22/12 09:00:00 đến 23/12 08:10:44. Không có log ngày 20, 21, 24/12. Không có dòng nào về xoá cache, lỗi hay timeout Redis, message/event, cache key, TTL, hit/miss, job đồng bộ giá, hay tên instance (mã trong ngoặc vuông giống mã request). Vì vậy chưa đo được khoảng trễ từ lúc sửa giá đến lúc web hiện giá mới.\n\nCần xem thêm:\n1. Cấu hình và code cache của product-service: TTL, cache key khi đọc và khi xoá, đường cập nhật từ trang quản trị có xoá cache không, có cache cục bộ trên từng instance không.\n2. Redis: TTL còn lại và giá trị của key sản phẩm 31, log hoặc keyspace event DEL/EXPIRE, lỗi kết nối.\n3. Database: lịch sử giá và thời điểm cập nhật của sản phẩm 31; nếu đọc qua replica thì xem độ trễ replica.\n4. Log của web/frontend, CDN hoặc reverse proxy (header cache), và của trang quản trị.\n5. Log của job đồng bộ giá và message broker, nếu hệ thống có.\n6. Người báo sự cố: ID các sản phẩm bị ảnh hưởng, giờ sửa giá, giờ thấy giá mới."
+   },
+   "seconds": 15.5,
+   "calls": 1,
+   "tokens_in": 15160,
+   "tokens_out": 1858,
+   "usd": 0.0256142,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/product-service.log"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w2",
+   "source": "log",
+   "question": "Hệ thống bán hàng Laptopshop, sự cố báo ngày 23/12/2026: nhân viên sửa giá sản phẩm trong trang quản trị nhưng web vẫn hiện giá cũ, có sản phẩm tới hôm sau mới đổi. Hãy tìm trong log ứng dụng các service (khoảng 20-24/12/2026): sự kiện cập nhật giá từ trang quản trị (thành công hay lỗi), việc xoá/invalidate cache sau cập nhật (lỗi kết nối Redis, timeout, message/event bị mất hoặc không được tiêu thụ, sai cache key), cache hit/miss/TTL khi đọc sản phẩm, job làm mới hoặc đồng bộ giá. Báo lại dòng log tiêu biểu kèm thời gian, service, instance, product ID, và khoảng trễ từ lúc sửa giá tới lúc web hiện giá mới."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "khong_du_bang_chung",
+    "findings": [
+     {
+      "claim": "Trên máy chính, ảnh chụp bảng products chỉ có một sản phẩm: id 31 (Laptop Pro 14), giá 30990000, updated_at 2026-12-22 09:00:00. File không cho biết đây là giá trước hay sau khi nhân viên sửa.",
+      "file": "main.txt",
+      "quote": "31  Laptop Pro 14    30990000  2026-12-22 09:00:00",
+      "quote_ok": true
+     },
+     {
+      "claim": "Replica có cùng giá 30990000 và cùng updated_at với máy chính cho sản phẩm id 31. Trong mẫu này không có chênh lệch giữa hai máy.",
+      "file": "replica.txt",
+      "quote": "31  Laptop Pro 14    30990000  2026-12-22 09:00:00",
+      "quote_ok": true
+     },
+     {
+      "claim": "Độ trễ replica là 0 giây tại lúc chụp. Số này chưa loại trừ việc replica từng trễ vào lúc xảy ra sự cố. Ảnh chụp cũng không ghi thời điểm chụp và không cho biết web đọc từ máy nào.",
+      "file": "replica.txt",
+      "quote": "Seconds_Behind_Source: 0",
+      "quote_ok": true
+     }
+    ],
+    "missing": "Ảnh chụp chỉ gồm main.txt (một dòng products) và replica.txt (độ trễ và cùng dòng đó). Không có các dữ liệu sau, nên chưa kiểm tra được, và việc không thấy chúng không có nghĩa là không có vấn đề:\n- Schema: các cột hoặc bảng lưu giá khác, bảng giá phi chuẩn hoá, bảng tổng hợp, materialized view và cách làm mới chúng.\n- Phiên, transaction treo, lock, slow query.\n- Lịch sử độ trễ và trạng thái luồng replication.\n\nCần xem thêm:\n1. Sản phẩm bị báo lỗi: id, giá mới nhân viên đã nhập, giờ sửa, giờ web đổi giá. Đối chiếu với id 31 để biết 30990000 là giá cũ hay mới. Nếu là giá cũ, cần kiểm tra lệnh cập nhật có được ghi xuống database không.\n2. Code và cấu hình cache phía web/ứng dụng (TTL, có xoá cache khi admin sửa giá không), cả cache CDN hoặc trang tĩnh. Đây là giả thuyết nên kiểm tra trước, nhưng hiện chưa có bằng chứng.\n3. Log của trang quản trị và ứng dụng quanh lúc sửa giá: lệnh UPDATE có thành công không, có lỗi hay rollback không.\n4. Web đọc giá từ đâu (máy chính, replica, bảng tổng hợp hay cache) và job đồng bộ hoặc làm mới giá nếu có, gồm lịch chạy và log.\n5. Từ database: schema đầy đủ, processlist, lock, slow query log và lịch sử độ trễ replica quanh thời điểm sự cố."
+   },
+   "seconds": 18.0,
+   "calls": 1,
+   "tokens_in": 15258,
+   "tokens_out": 1561,
+   "usd": 0.022888000000000002,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+   ],
+   "tools_used": [
+    {
+     "tool": "Glob",
+     "input": {
+      "pattern": "**/*"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/main.txt"
+     }
+    },
+    {
+     "tool": "Read",
+     "input": {
+      "file_path": "<nguồn>/replica.txt"
+     }
+    }
+   ],
+   "step": "worker",
+   "worker": "w3",
+   "source": "db",
+   "question": "Hệ thống bán hàng Laptopshop, sự cố báo ngày 23/12/2026: nhân viên sửa giá sản phẩm trong trang quản trị nhưng web vẫn hiện giá cũ, có sản phẩm tới hôm sau mới đổi. Hãy kiểm tra ảnh chụp database: schema liên quan giá sản phẩm (có nhiều cột/bảng lưu giá, bảng giá phi chuẩn hoá, materialized view hay bảng tổng hợp cho web không, và chúng được làm mới thế nào), dữ liệu mẫu so sánh giá mới ở bảng gốc với giá web đang đọc và updated_at, độ trễ/trạng thái replica, transaction treo, lock hoặc slow query làm cập nhật giá bị chậm. Báo lại số liệu cụ thể."
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "data": {
+    "cause": "cache_giu_ban_cu",
+    "explanation": "Cấu hình product-service (w1) bật cache sản phẩm với ttl: 24h và evict-on-update: false, nên sửa giá không xoá bản cũ và web có thể hiện giá cũ đến khi hết TTL, khớp với hiện tượng \"tới hôm sau mới đổi\". Log (w2) không ghi cache hit/miss hay giá trả về, còn ảnh chụp database (w3) cho thấy replica trễ 0 giây lúc chụp (chưa loại trừ trễ lúc sự cố), nên kết luận dựa chủ yếu vào cấu hình và chưa được kiểm chứng lúc chạy. Nên xác nhận bằng giờ sửa giá, giờ web đổi giá và TTL của key cache cho một sản phẩm bị lỗi; nếu trễ quá 24 giờ thì cần điều tra thêm.",
+    "used_workers": [
+     "w1",
+     "w2",
+     "w3"
+    ]
+   },
+   "seconds": 5.6,
+   "calls": 1,
+   "tokens_in": 7119,
+   "tokens_out": 611,
+   "usd": 0.028977700000000002,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "tools_available": [
+    "StructuredOutput"
+   ],
+   "tools_used": [],
+   "step": "final"
+  }
+ ],
+ "dropped": []
+}
