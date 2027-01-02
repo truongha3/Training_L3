@@ -1,0 +1,8 @@
+{
+  "window_runs": 20,
+  "max_failed_pct": 10,
+  "max_retry_pct": 30,
+  "max_p95_s": 120,
+  "max_usd_per_run": 0.3,
+  "max_open_feedback": 3
+}

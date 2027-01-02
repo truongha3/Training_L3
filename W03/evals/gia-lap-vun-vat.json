@@ -1,0 +1,43 @@
+{
+ "repo": "example/shop",
+ "base": "a100000000000000000000000000000000000000",
+ "head": "a100009000000000000000000000000000000000",
+ "commits": [
+  {
+   "commit": "a100011",
+   "pr": null,
+   "subject": "wip",
+   "body": "",
+   "files": [],
+   "files_total": 0
+  },
+  {
+   "commit": "a100012",
+   "pr": null,
+   "subject": "fix typo",
+   "body": "",
+   "files": [
+    "README.md"
+   ],
+   "files_total": 1
+  },
+  {
+   "commit": "a100013",
+   "pr": null,
+   "subject": "update",
+   "body": "",
+   "files": [],
+   "files_total": 0
+  },
+  {
+   "commit": "a100014",
+   "pr": null,
+   "subject": "format code",
+   "body": "",
+   "files": [
+    "src/main/java/shop/order/OrderService.java"
+   ],
+   "files_total": 1
+  }
+ ]
+}

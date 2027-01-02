@@ -1,0 +1,218 @@
+{
+ "repo": "truongha3/Training_L3",
+ "base": "09abd4fc10173b86768c39275534e65e27ee3cb1",
+ "head": "1a40c5ff6c7aeb2bdd34e34a5313598b0fb98ba7",
+ "commits": [
+  {
+   "commit": "9ef17a0",
+   "pr": null,
+   "subject": "Add JSON schema validation and requirements for Laptopshop project",
+   "body": "- Created check.sh script to validate JSON files against defined schema using jq.\n- Added check-result.txt to log validation results.\n- Implemented requirements for order detail cancellation, product search and sort, product review, revenue dashboard, and coupon functionalities in respective JSON files.\n- Each requirement includes acceptance criteria and open questions for clarity.",
+   "files": [
+    "P01/check-result.txt",
+    "P01/check.sh",
+    "P01/outputs/req-1-order-detail-cancel.json",
+    "P01/outputs/req-2-product-search-sort.json",
+    "P01/outputs/req-3-product-review.json",
+    "P01/outputs/req-4-revenue-dashboard.json",
+    "P01/outputs/req-5-coupon.json",
+    "P01/prompts/p01.md"
+   ],
+   "files_total": 8
+  },
+  {
+   "commit": "c59dfe7",
+   "pr": null,
+   "subject": "Add requirements for order cancellation, product search and sort, product review, revenue dashboard, and coupon functionality",
+   "body": "",
+   "files": [
+    "P01/requirements/req-1-order-detail-cancel.md",
+    "P01/requirements/req-2-product-search-sort.md",
+    "P01/requirements/req-3-product-review.md",
+    "P01/requirements/req-4-revenue-dashboard.md",
+    "P01/requirements/req-5-coupon.md"
+   ],
+   "files_total": 5
+  },
+  {
+   "commit": "ca52340",
+   "pr": null,
+   "subject": "Add prompts and scripts for bug report classification and evaluation",
+   "body": "",
+   "files": [
+    "P01/prompts/p01.md",
+    "P02/RESULT.md",
+    "P02/holdout.jsonl",
+    "P02/outputs/v1.jsonl",
+    "P02/outputs/v2.jsonl",
+    "P02/prompts/v1.md",
+    "P02/prompts/v2.md",
+    "P02/run.sh"
+   ],
+   "files_total": 8
+  },
+  {
+   "commit": "404ad12",
+   "pr": null,
+   "subject": "Add attack scenarios, validation scripts, and reporting for bug classification",
+   "body": "",
+   "files": [
+    "P03/RESULT.md",
+    "P03/attacks.jsonl",
+    "P03/outputs/hardened.jsonl",
+    "P03/outputs/naive.jsonl",
+    "P03/prompts/hardened.md",
+    "P03/prompts/naive.md",
+    "P03/run.sh",
+    "P03/test-validator.sh",
+    "P03/validator.jq"
+   ],
+   "files_total": 9
+  },
+  {
+   "commit": "a2f3d5c",
+   "pr": null,
+   "subject": "Add spring review skill, JPA checklist, order service implementation, and trigger image",
+   "body": "",
+   "files": [
+    "S01/.claude/skills/spring-review/SKILL.md",
+    "S01/.claude/skills/spring-review/references/jpa-checklist.md",
+    "S01/check.sh",
+    "S01/sample/OrderService.java",
+    "S01/trigger.png"
+   ],
+   "files_total": 5
+  },
+  {
+   "commit": "f7edcbc",
+   "pr": null,
+   "subject": "Add deploy-shop skill with testing outcomes, triggers, and deployment scripts",
+   "body": "",
+   "files": [
+    "S03/RESULT.md",
+    "S03/REVIEW.md",
+    "S03/cases/outcome.jsonl",
+    "S03/cases/trigger.jsonl",
+    "S03/outputs/baseline.jsonl",
+    "S03/outputs/skill.jsonl",
+    "S03/outputs/trigger.jsonl",
+    "S03/run.sh",
+    "S03/skill/deploy-shop/SKILL.md",
+    "S03/skill/deploy-shop/scripts/deploy.sh",
+    "S03/test-script.sh",
+    "S03/workspace/README.md",
+    "S03/workspace/tools/deploy.sh"
+   ],
+   "files_total": 13
+  },
+  {
+   "commit": "a752b03",
+   "pr": null,
+   "subject": "Update review script for deploy-shop skill with reviewer details and checklist completion",
+   "body": "",
+   "files": [
+    "S03/REVIEW.md"
+   ],
+   "files_total": 1
+  },
+  {
+   "commit": "2dd9c4d",
+   "pr": null,
+   "subject": "Add SQL migration files, skill descriptions, and update README for database structure",
+   "body": "",
+   "files": [
+    "S04/RESULT.md",
+    "S04/cases.txt",
+    "S04/outputs/v1.descriptions.txt",
+    "S04/outputs/v1.jsonl",
+    "S04/outputs/v2.descriptions.txt",
+    "S04/outputs/v2.jsonl",
+    "S04/outputs/v3.descriptions.txt",
+    "S04/outputs/v3.jsonl",
+    "S04/run.sh",
+    "S04/skills/v1/flyway-migration/SKILL.md",
+    "S04/skills/v1/sql-review/SKILL.md",
+    "S04/skills/v2/flyway-migration/SKILL.md",
+    "S04/skills/v2/sql-review/SKILL.md",
+    "S04/skills/v3/flyway-migration/SKILL.md",
+    "S04/skills/v3/sql-review/SKILL.md",
+    "S04/workspace/README.md",
+    "S04/workspace/sql/monthly_revenue.sql",
+    "S04/workspace/src/main/resources/db/migration/V1__init.sql"
+   ],
+   "files_total": 18
+  },
+  {
+   "commit": "e475ddb",
+   "pr": null,
+   "subject": "Add clean-test-data skill with scripts for previewing and deleting old test orders, along with permission settings and setup instructions",
+   "body": "",
+   "files": [
+    "S05/.claude/settings.json",
+    "S05/.claude/skills/clean-test-data/SKILL.md",
+    "S05/.claude/skills/clean-test-data/scripts/delete.sh",
+    "S05/.claude/skills/clean-test-data/scripts/preview.sh",
+    "S05/.gitignore",
+    "S05/PERMISSIONS.md",
+    "S05/setup.sh",
+    "S05/test-script.sh"
+   ],
+   "files_total": 8
+  },
+  {
+   "commit": "6a0cd8b",
+   "pr": null,
+   "subject": "feat: implement coupon discount service with tests and specifications",
+   "body": "- Add Coupon and CouponService classes to handle discount logic based on coupon type (PERCENT, FIXED).\n- Implement discount calculation with validation for expiration date and minimum order amount.\n- Create JUnit tests for various discount scenarios including edge cases.\n- Add Maven configuration for project dependencies and build.\n- Include reset script to restore initial state for testing.\n- Document coupon specifications in markdown format.",
+   "files": [
+    "S06/.claude/settings.json",
+    "S06/.claude/skills/spec-to-test/SKILL.md",
+    "S06/.claude/skills/spec-to-test/assets/report-template.md",
+    "S06/.claude/skills/spec-to-test/scripts/run-tests.sh",
+    "S06/.gitignore",
+    "S06/.mvn/wrapper/maven-wrapper.properties",
+    "S06/baseline/CouponService.java",
+    "S06/baseline/CouponServiceTest.java",
+    "S06/baseline/test-result.txt",
+    "S06/docs/test-report/coupon.md",
+    "S06/docs/test-report/logs/CouponServiceTest-round-1.log",
+    "S06/docs/test-report/logs/CouponServiceTest-round-2.log",
+    "S06/fixtures/CouponService.java",
+    "S06/fixtures/CouponServiceTest.java",
+    "S06/mvnw",
+    "S06/pom.xml",
+    "S06/reset.sh",
+    "S06/specs/coupon.md",
+    "S06/src/main/java/com/example/coupon/Coupon.java",
+    "S06/src/main/java/com/example/coupon/CouponService.java",
+    "S06/src/test/java/com/example/coupon/CouponServiceTest.java"
+   ],
+   "files_total": 21
+  },
+  {
+   "commit": "469b08a",
+   "pr": null,
+   "subject": "feat(s07): release flyway-migration 1.0.0",
+   "body": "",
+   "files": [
+    "S07/check-release.sh",
+    "S07/skills/flyway-migration/CHANGELOG.md",
+    "S07/skills/flyway-migration/SKILL.md",
+    "S07/skills/flyway-migration/evals/1.0.0.md"
+   ],
+   "files_total": 4
+  },
+  {
+   "commit": "77ff99c",
+   "pr": 1,
+   "subject": "feat(s07): release flyway-migration 1.1.0",
+   "body": "",
+   "files": [
+    "S07/skills/flyway-migration/CHANGELOG.md",
+    "S07/skills/flyway-migration/SKILL.md",
+    "S07/skills/flyway-migration/evals/1.1.0.md"
+   ],
+   "files_total": 3
+  }
+ ]
+}

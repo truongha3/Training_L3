@@ -1,0 +1,7 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "timeout_s": 120,
+  "max_attempts": 2,
+  "max_usd_per_call": 0.3
+}

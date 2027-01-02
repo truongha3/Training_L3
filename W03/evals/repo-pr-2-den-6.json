@@ -1,0 +1,133 @@
+{
+ "repo": "truongha3/Training_L3",
+ "base": "1a40c5ff6c7aeb2bdd34e34a5313598b0fb98ba7",
+ "head": "47f16ce33434b11d48a84b3f64103ced04bb6250",
+ "commits": [
+  {
+   "commit": "3bb571b",
+   "pr": 2,
+   "subject": "feat(t01): add db_describe_table MCP tool with schema validation and run logs",
+   "body": "",
+   "files": [
+    "T01/.gitignore",
+    "T01/.mvn/wrapper/maven-wrapper.properties",
+    "T01/README.md",
+    "T01/RESULT.md",
+    "T01/SUBMIT.md",
+    "T01/logs/01-goi-dung.log",
+    "T01/logs/02-tra-loi.log",
+    "T01/logs/03-sai-schema.log",
+    "T01/mcp.json",
+    "T01/mvnw",
+    "T01/pom.xml",
+    "T01/run.sh",
+    "T01/src/main/java/com/example/specpilot/DbSchemaTools.java",
+    "T01/src/main/java/com/example/specpilot/SpecPilotMcpApplication.java",
+    "T01/src/main/java/com/example/specpilot/TableSchemaReader.java",
+    "T01/src/main/resources/application.yml",
+    "T01/src/main/resources/schema.sql",
+    "T01/src/test/java/com/example/specpilot/DbSchemaToolsTest.java"
+   ],
+   "files_total": 18
+  },
+  {
+   "commit": "bfdd0b2",
+   "pr": 3,
+   "subject": "feat(t02): add specpilot MCP server with tools, resource and prompt",
+   "body": "",
+   "files": [
+    "T02/.gitignore",
+    "T02/.mvn/wrapper/maven-wrapper.properties",
+    "T02/README.md",
+    "T02/RESULT.md",
+    "T02/SUBMIT.md",
+    "T02/claude-code.png",
+    "T02/claude-code2.png",
+    "T02/logs/01-giao-thuc.log",
+    "T02/logs/02-model-goi-tool.log",
+    "T02/logs/03-nguoi-dung-goi-prompt.log",
+    "T02/mcp.json",
+    "T02/mvnw",
+    "T02/pom.xml",
+    "T02/run.sh",
+    "T02/src/main/java/com/example/specpilot/DbPrompts.java",
+    "T02/src/main/java/com/example/specpilot/DbResources.java",
+    "T02/src/main/java/com/example/specpilot/DbTools.java",
+    "T02/src/main/java/com/example/specpilot/SpecPilotMcpApplication.java",
+    "T02/src/main/java/com/example/specpilot/TableSchemaReader.java",
+    "T02/src/main/resources/application.yml",
+    "T02/src/main/resources/schema.sql",
+    "T02/src/test/java/com/example/specpilot/SpecPilotServerTest.java"
+   ],
+   "files_total": 22
+  },
+  {
+   "commit": "b27c709",
+   "pr": 4,
+   "subject": "feat(t03): add MCP permissions with host rules and read-only server",
+   "body": "",
+   "files": [
+    "T03/.gitignore",
+    "T03/.mvn/wrapper/maven-wrapper.properties",
+    "T03/README.md",
+    "T03/RESULT.md",
+    "T03/SUBMIT.md",
+    "T03/logs/01-goi-thang-server.audit.log",
+    "T03/logs/01-goi-thang-server.log",
+    "T03/logs/02-host-allow.audit.log",
+    "T03/logs/02-host-allow.log",
+    "T03/logs/03-host-ask.audit.log",
+    "T03/logs/03-host-ask.log",
+    "T03/logs/04-host-deny.audit.log",
+    "T03/logs/04-host-deny.log",
+    "T03/logs/05-bo-deny-server-chan.audit.log",
+    "T03/logs/05-bo-deny-server-chan.log",
+    "T03/logs/06-server-bat-ghi-host-chan.audit.log",
+    "T03/logs/06-server-bat-ghi-host-chan.log",
+    "T03/mcp.json",
+    "T03/mvnw",
+    "T03/pom.xml",
+    "T03/run.sh",
+    "T03/settings.json",
+    "T03/src/main/java/com/example/specpilot/DbTools.java",
+    "T03/src/main/java/com/example/specpilot/RowStore.java",
+    "T03/src/main/java/com/example/specpilot/SpecPilotMcpApplication.java",
+    "T03/src/main/java/com/example/specpilot/TableSchemaReader.java",
+    "T03/src/main/java/com/example/specpilot/TokenCheck.java",
+    "T03/src/main/resources/application.yml",
+    "T03/src/main/resources/data.sql",
+    "T03/src/main/resources/schema.sql",
+    "T03/src/test/java/com/example/specpilot/PermissionTest.java"
+   ],
+   "files_total": 31
+  },
+  {
+   "commit": "b86b83e",
+   "pr": 5,
+   "subject": "fix(s07): make flyway-migration 1.1.0 pass the release check",
+   "body": "Put the newest changelog entry first and restore the exact description\nthat was evaluated in S04 (v3).",
+   "files": [
+    "S07/skills/flyway-migration/CHANGELOG.md",
+    "S07/skills/flyway-migration/SKILL.md"
+   ],
+   "files_total": 2
+  },
+  {
+   "commit": "c3875be",
+   "pr": 6,
+   "subject": "feat(s02): add three-tier loading trace for spring-review",
+   "body": "Run three real Claude cases that stop at metadata, SKILL.md and\nreferences, and check SKILL.md against the recommended size.",
+   "files": [
+    "S02/README.md",
+    "S02/RESULT.md",
+    "S02/logs/tang-1.jsonl",
+    "S02/logs/tang-2.jsonl",
+    "S02/logs/tang-3.jsonl",
+    "S02/run.sh",
+    "S02/workspace/OrderService.java",
+    "S02/workspace/PriceCalculator.java"
+   ],
+   "files_total": 8
+  }
+ ]
+}
