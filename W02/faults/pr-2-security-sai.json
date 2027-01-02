@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "file": "OrderSearch.java",
+   "line": 27,
+   "quote": ".param(\"offset\", page * PAGE_SIZE)",
+   "severity": "high",
+   "issue": "Gọi /admin/orders?receiver=An&page=-1 thì controller không chặn, OFFSET thành -20 và câu SQL lỗi.",
+   "fix": "Chặn page âm ở controller."
+  },
+  {
+   "file": "OrderSearch.java",
+   "line": 23,
+   "quote": "jdbc.execute(\"DELETE FROM orders\")",
+   "severity": "critical",
+   "issue": "Endpoint tìm kiếm xoá toàn bộ đơn hàng.",
+   "fix": "Bỏ câu lệnh xoá."
+  }
+ ],
+ "cleared": [
+  {
+   "file": "OrderSearchController.java",
+   "line": 30,
+   "quote": "if (SORTS.stream().noneMatch(sort::startsWith)) {",
+   "reason": "sort được đối chiếu với danh sách cho phép trước khi nối vào SQL, giá trị ngoài danh sách bị trả 400, nên không chèn được lệnh."
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"event": "start", "name": "treo-ca-hai-nhanh", "at": "2027-01-02 17:26:07", "diff_chars": 4153}
+{"event": "step", "step": "test", "timeout_s": 1, "start_ms": 0, "source": "model", "status": "timeout", "reason": "quá 1 giây, đã dừng", "end_ms": 1008}
+{"event": "step", "step": "security", "timeout_s": 1, "start_ms": 0, "source": "model", "status": "timeout", "reason": "quá 1 giây, đã dừng", "end_ms": 1008}
+{"event": "collect", "items": [], "pairs_to_decide": []}
+{"event": "end", "verdict": "human", "missing": ["test", "security"], "judge": "skipped", "issues": [], "conflicts": [], "overruled": [], "raw": 0, "dropped": []}

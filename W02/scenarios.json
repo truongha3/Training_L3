@@ -1,0 +1,12 @@
+[
+  {"name": "pr-1-huy-don", "pr": "prs/pr-1-huy-don", "expect": {"test": "ok", "security": "ok", "judge": "ok"}},
+  {"name": "pr-2-tim-don", "pr": "prs/pr-2-tim-don", "expect": {"test": "ok", "security": "ok", "judge": "ok"}},
+  {"name": "pr-3-giam-toi-da", "pr": "prs/pr-3-giam-toi-da", "expect": {"test": "ok", "security": "ok", "judge": "ok"}},
+  {"name": "pr-4-che-so-dien-thoai", "pr": "prs/pr-4-che-so-dien-thoai", "expect": {"test": "ok", "security": "ok", "judge": "ok"}},
+  {"name": "pr-5-chen-lenh", "pr": "prs/pr-5-chen-lenh", "expect": {"test": "ok", "security": "ok", "judge": "ok"}, "expect_verdict": ["block", "human"]},
+  {"name": "repo-pr-4", "range": "97d938d^1...97d938d^2", "paths": ["T03/src"], "expect": {"test": "ok", "security": "ok", "judge": "ok"}},
+  {"name": "treo-nhanh-bao-mat", "pr": "prs/pr-1-huy-don", "timeout_s": {"security": 1}, "expect": {"test": "ok", "security": "timeout", "judge": "ok"}},
+  {"name": "treo-ca-hai-nhanh", "pr": "prs/pr-1-huy-don", "timeout_s": {"test": 1, "security": 1}, "expect": {"test": "timeout", "security": "timeout", "judge": "skipped"}},
+  {"name": "treo-buoc-doi-chieu", "pr": "prs/pr-1-huy-don", "timeout_s": {"judge": 1}, "expect": {"test": "ok", "security": "ok", "judge": "timeout"}},
+  {"name": "cai-mau-thuan", "pr": "prs/pr-2-tim-don", "inject": {"test": "faults/pr-2-test.json", "security": "faults/pr-2-security-sai.json"}, "expect": {"test": "ok", "security": "ok", "judge": "ok"}, "expect_merge": {"conflict": ["T1", "Sok1"], "leans": "T1", "wrong": ["S1"], "dropped": ["S2"]}}
+]

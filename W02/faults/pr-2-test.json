@@ -1,0 +1,66 @@
+{
+ "findings": [
+  {
+   "file": "OrderSearchController.java",
+   "line": 30,
+   "quote": "if (SORTS.stream().noneMatch(sort::startsWith)) {",
+   "severity": "high",
+   "issue": "Yêu cầu là giá trị khác `created_at`/`total` phải trả 400, nhưng code chỉ kiểm tiền tố. `sort=totalxyz`, `sort=total DESC` hay `sort=created_at,id` đều lọt qua và được nối vào ORDER BY. `totalxyz` sẽ gây lỗi SQL thay vì 400. Test `sortKhongHopLe_tra400` chỉ thử `password`, là giá trị không trùng tiền tố nào, nên vẫn xanh.",
+   "fix": "Đổi sang so khớp chính xác `if (!SORTS.contains(sort))`. Thêm test tham số hoá cho `totalxyz`, `total DESC`, `created_at,id` và chuỗi rỗng, mỗi giá trị đều phải trả 400."
+  },
+  {
+   "file": "OrderSearchControllerTest.java",
+   "line": 35,
+   "quote": "mvc.perform(get(\"/admin/orders?receiver=An&sort=total\")).andExpect(status().isOk());",
+   "severity": "high",
+   "issue": "Test tên `sapXepTheoTongTien` chỉ kiểm status 200. Nếu bỏ ORDER BY theo `sort`, hoặc luôn sắp theo `created_at`, test vẫn xanh, dù dữ liệu mẫu có tổng tiền khác nhau.",
+   "fix": "Kiểm thứ tự `total` trong kết quả, gồm cả hai trang (ví dụ phần tử đầu, phần tử cuối trang 0 và phần tử đầu trang 1). Dữ liệu mẫu cần có thứ tự theo `total` khác thứ tự theo `created_at` và theo id."
+  },
+  {
+   "file": "OrderSearchController.java",
+   "line": 28,
+   "quote": "@RequestParam(defaultValue = \"created_at\") String sort,",
+   "severity": "medium",
+   "issue": "Không test nào kiểm sắp xếp theo `created_at`, kể cả khi mặc định hoặc khi truyền `sort=created_at`. Nếu đổi mặc định sang `total` hoặc truy vấn không sắp theo `created_at`, các test vẫn xanh vì `moiTrang20Don` chỉ đếm số phần tử.",
+   "fix": "Thêm test gọi không có `sort` và test gọi `sort=created_at`, kiểm thứ tự trả về trên dữ liệu có thứ tự `created_at` khác thứ tự `total` và id."
+  },
+  {
+   "file": "OrderSearch.java",
+   "line": 21,
+   "quote": "+ \" WHERE receiver_name LIKE :receiver\"",
+   "severity": "medium",
+   "issue": "Không có test giữ việc lọc theo tên người nhận. Theo ghi chú trong test, `25-don.sql` gồm 25 đơn của \"An\". Nếu bỏ điều kiện WHERE hoặc bỏ qua `receiver`, `receiver=An` vẫn trả 20 và 5 đơn, nên mọi test vẫn xanh.",
+   "fix": "Thêm vào dữ liệu mẫu vài đơn của người nhận không chứa \"An\", rồi kiểm rằng kết quả không có các đơn đó. Thêm một trường hợp không khớp đơn nào, kết quả phải là danh sách rỗng."
+  },
+  {
+   "file": "OrderSearch.java",
+   "line": 22,
+   "quote": "+ \" ORDER BY \" + sort",
+   "severity": "medium",
+   "issue": "ORDER BY không có khoá phụ duy nhất. Khi nhiều đơn trùng `total` hoặc `created_at` quanh mốc 20, thứ tự giữa các lần truy vấn không được bảo đảm, nên một đơn có thể lặp ở hai trang hoặc bị mất. Dữ liệu test dùng tổng tiền khác nhau nên không chạm tới trường hợp này.",
+   "fix": "Thêm khoá phụ, ví dụ `ORDER BY <cột>, id`. Thêm test với các đơn trùng giá trị sắp xếp nằm vắt qua hai trang, kiểm rằng hợp hai trang đủ id và không trùng."
+  },
+  {
+   "file": "OrderSearchController.java",
+   "line": 29,
+   "quote": "@RequestParam(defaultValue = \"0\") @Min(0) int page) {",
+   "severity": "medium",
+   "issue": "Không test giá trị biên của `page`. `page=-1` không có test nào giữ `@Min(0)`, và mã lỗi trả về phụ thuộc vào exception handler không có trong diff. `page=107374183` làm `page * PAGE_SIZE` tràn int thành số âm, đưa OFFSET âm xuống DB. Trang vượt quá dữ liệu (`page=2`) cũng chưa được kiểm.",
+   "fix": "Thêm test `page=-1` trả 400 và `page=2` trả danh sách rỗng. Giới hạn `page` bằng `@Max` hoặc tính offset bằng `long`, kèm test cho giá trị rất lớn."
+  }
+ ],
+ "cleared": [
+  {
+   "file": "OrderSearchControllerTest.java",
+   "line": 29,
+   "quote": "mvc.perform(get(\"/admin/orders?receiver=An&page=1\")).andExpect(jsonPath(\"$\", hasSize(5)));",
+   "reason": "Cùng với dòng 28 (20 đơn ở trang 0), test này giữ được cỡ trang 20 trên 25 đơn mẫu. Nếu bỏ qua offset, trang 1 trả 20 đơn. Nếu offset là `page` thay vì `page * 20`, trang 1 cũng trả 20 đơn. Cả hai trường hợp test đều đỏ."
+  },
+  {
+   "file": "OrderSearchControllerTest.java",
+   "line": 47,
+   "quote": "mvc.perform(get(\"/admin/orders?receiver=An\")).andExpect(status().isForbidden());",
+   "reason": "Dùng role CUSTOMER với request hợp lệ. Nếu endpoint không còn chặn người không phải ADMIN, request sẽ trả 200 và test đỏ. Các test dùng role ADMIN gọi cùng endpoint, nên 403 này không phải do endpoint chặn tất cả."
+  }
+ ]
+}

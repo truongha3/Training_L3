@@ -1,0 +1,29 @@
+# Kết quả kiểm PR: pr-2-tim-don
+
+**Kết luận: `block`**
+
+## Vấn đề
+
+1. **Kiểm tra sort chỉ so tiền tố, dẫn tới chèn SQL qua ORDER BY và không trả 400 đúng yêu cầu** (critical × certain = 12 điểm, nhánh security + test)
+   - Chấm: OrderSearchController.java dòng 30 dùng noneMatch(sort::startsWith), nên mọi chuỗi bắt đầu bằng created_at hoặc total đều qua. OrderSearch.java dòng 22 nối nguyên sort vào ORDER BY. sort=total,(CASE WHEN (<truy vấn con>) THEN id ELSE -id END) chạy được biểu thức SQL tuỳ ý và cho phép dò dữ liệu bảng khác qua thứ tự kết quả. sort=totalxyz gây lỗi SQL thay vì 400. Cần tài khoản ADMIN, nhưng quyền đó không bao gồm chạy SQL tuỳ ý. Test sortKhongHopLe_tra400 chỉ thử password nên không bắt được; khi sửa cần thêm ca cùng tiền tố.
+   - T1 `OrderSearchController.java:30` (tự khai high): Yêu cầu là mọi giá trị khác `created_at`/`total` phải trả 400, nhưng code chỉ kiểm tiền tố. `sort=totalxyz`, `sort=total desc` hay `sort=created_at,id` đều qua được kiểm tra và được nối vào ORDER BY. `totalxyz` sẽ gây lỗi SQL (500) thay vì 400. Test `sortKhongHopLe_tra400` chỉ thử `password`, không cùng tiền tố, nên vẫn xanh. Cách sửa: Dùng `SORTS.contains(sort)`. Thêm test tham số hoá cho `totalxyz`, `total desc`, `created_at,id` và chuỗi rỗng, tất cả mong đợi 400.
+   - S1 `OrderSearchController.java:30` (tự khai critical): Chèn SQL qua tham số sort. Bộ lọc chỉ kiểm tiền tố, còn OrderSearch.java dòng 22 nối nguyên chuỗi vào ORDER BY. Ví dụ sort=total,(CASE WHEN (<truy vấn con trả đúng/sai>) THEN id ELSE -id END) qua được kiểm tra, và thứ tự kết quả cho phép dò dần dữ liệu ở bảng khác. Nếu driver cho chạy nhiều câu lệnh thì còn có thể ghép thêm lệnh sau dấu ';'. Lỗi cần tài khoản ADMIN, nhưng quyền đó chỉ nhằm cho tìm đơn, không cho chạy SQL tuỳ ý. Yêu cầu "giá trị khác thì trả 400" cũng bị làm sai: total_abc hay "created_at desc" không bị chặn ở controller. Cách sửa: So khớp chính xác (SORTS.contains(sort)), rồi ánh xạ sang tên cột cố định hoặc enum trước khi ghép vào SQL. Không nối chuỗi do người dùng gửi lên.
+2. **Test sapXepTheoTongTien không kiểm thứ tự kết quả** (high × certain = 9 điểm, nhánh test)
+   - Chấm: OrderSearchControllerTest.java dòng 35 chỉ assert status 200. Nếu search bỏ qua sort hoặc sắp theo cột khác, test vẫn xanh dù mang tên luật sắp xếp. Không test nào khác kiểm thứ tự, kể cả mặc định created_at.
+   - T2 `OrderSearchControllerTest.java:35` (tự khai high): `sapXepTheoTongTien` chỉ kiểm status 200. Nếu `search` bỏ qua `sort`, luôn sắp theo `created_at` hoặc sắp sai chiều, test vẫn xanh. Sắp xếp mặc định theo `created_at` cũng không có test nào kiểm thứ tự. Cách sửa: Dùng fixture có thứ tự `total` khác thứ tự `created_at` và khác thứ tự chèn. Assert thứ tự các `total` hoặc id ở trang 0 và trang 1. Thêm test tương tự cho `sort=created_at` và khi không truyền `sort`.
+3. **Không có test giữ việc lọc theo tên người nhận** (medium × certain = 6 điểm, nhánh test)
+   - Chấm: Ghi chú ở dòng 16 của file test nói cả 25 đơn đều của "An", và mọi request đều dùng receiver=An. Bỏ điều kiện WHERE receiver_name LIKE :receiver thì số đơn vẫn là 20 và 5, test vẫn xanh. Code lọc hiện tại đúng, chỉ thiếu test giữ.
+   - T3 `OrderSearchControllerTest.java:28` (tự khai medium): Không test nào giữ yêu cầu tìm theo tên người nhận. Theo ghi chú của fixture, cả 25 đơn đều là của "An". Nếu bỏ điều kiện `WHERE receiver_name LIKE :receiver` hoặc bỏ qua tham số `receiver`, số đơn vẫn là 20 và 5, mọi test vẫn xanh. Cách sửa: Thêm vào fixture vài đơn của người nhận khác, ví dụ "Bình". Assert kết quả chỉ gồm đơn khớp tên, và tên không tồn tại trả danh sách rỗng.
+4. **Tràn số int khi tính offset với page rất lớn** (low × certain = 3 điểm, nhánh security)
+   - Chấm: OrderSearch.java dòng 27 nhân int page * PAGE_SIZE, còn controller chỉ có @Min(0), không có chặn trên. page=107374183 cho 2147483660, vượt Integer.MAX_VALUE và thành số âm, nên OFFSET âm được đưa xuống DB. Chỉ xảy ra với giá trị page phi thực tế và do ADMIN gửi.
+   - S2 `OrderSearch.java:27` (tự khai low): page chỉ bị chặn dưới bằng @Min(0). Với page=107374183, phép nhân int page * 20 bị tràn thành số âm, OFFSET âm được đưa xuống DB và thường gây lỗi 500. Giá trị lớn hơn nữa có thể quay vòng và trả về trang sai. Cách sửa: Thêm @Max cho page, hoặc tính offset bằng long (page * (long) PAGE_SIZE).
+5. **Không escape ký tự đại diện LIKE trong receiver** (low × certain = 3 điểm, nhánh security)
+   - Chấm: OrderSearch.java dòng 25 ghép "%" + receiver + "%" mà không escape % và _. receiver=% khớp mọi đơn có tên người nhận, và _ khớp một ký tự bất kỳ. Endpoint chỉ dành cho ADMIN, vốn được xem mọi đơn, nên chỉ ảnh hưởng độ chính xác của kết quả tìm.
+   - S3 `OrderSearch.java:25` (tự khai low): Ký tự đại diện LIKE trong receiver không được escape. receiver=% khớp mọi đơn, còn tên chứa _ hoặc % khớp cả những tên khác. Đây không phải chèn SQL và endpoint chỉ dành cho ADMIN, nên ảnh hưởng chủ yếu là kết quả tìm sai. Cách sửa: Escape \, % và _ trong receiver, đồng thời khai báo ESCAPE trong mệnh đề LIKE.
+6. **Biên page âm không có test và có thể trả 500 thay vì 400** (low × possible = 2 điểm, nhánh test)
+   - Chấm: Không test nào gửi page=-1, nên bỏ @Min(0) ở dòng 29 cũng không làm test đỏ. Việc client nhận 500 hay 400 phụ thuộc vào exception handler cho ConstraintViolationException, không có trong diff. Mô tả PR không nêu yêu cầu về page âm.
+   - T4 `OrderSearchController.java:29` (tự khai low): Biên của `page` không có test. Với `page=-1`, `@Validated` ở cấp class thường ném `ConstraintViolationException`, và nếu không có exception handler (không thấy trong diff) thì client nhận 500 thay vì 400. Bỏ `@Min(0)` cũng không làm test nào đỏ. Cách sửa: Thêm test `page=-1` mong đợi 400, và thêm handler cho `ConstraintViolationException` nếu dự án chưa có.
+
+## Mâu thuẫn giữa hai bên
+
+Không có.

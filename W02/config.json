@@ -1,0 +1,6 @@
+{
+  "models": {"test": "sonnet", "security": "sonnet", "judge": "opus"},
+  "timeout_s": {"test": 120, "security": 90, "judge": 180},
+  "near_lines": 3,
+  "max_diff_chars": 60000
+}

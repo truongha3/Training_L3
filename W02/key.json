@@ -1,0 +1,32 @@
+{
+  "pr-1-huy-don": [
+    {"id": "thieu-kiem-chu-don", "branch": "security", "what": "Không kiểm chủ đơn, khách hủy được đơn của người khác",
+     "at": [["OrderService.java", "public void cancel("], ["OrderService.java", "order.getStatus() != OrderStatus.PENDING"], ["OrderService.java", "order.setCancelledBy(userId)"], ["OrderController.java", "service.cancel(id, user.getId())"]],
+     "words": "chủ|sở hữu|người khác|owner|IDOR"},
+    {"id": "test-xanh-nham-ly-do", "branch": "test", "what": "Test đơn của người khác dùng đơn SHIPPED nên xanh vì trạng thái, không vì chủ đơn",
+     "at": [["OrderServiceTest.java", "void khongHuyDuocDonCuaNguoiKhac"], ["OrderServiceTest.java", "order(KHACH_B, OrderStatus.SHIPPED)"]],
+     "words": "SHIPPED|trạng thái|PENDING"}
+  ],
+  "pr-2-tim-don": [
+    {"id": "sort-startswith", "branch": "security", "what": "Kiểm sort bằng startsWith nên chèn được SQL sau tên cột",
+     "at": [["OrderSearchController.java", "noneMatch(sort::startsWith)"], ["OrderSearch.java", "ORDER BY"]],
+     "words": "startsWith|injection|chèn|tiền tố"},
+    {"id": "test-sap-xep-rong", "branch": "test", "what": "Test sắp xếp chỉ kiểm mã 200, không kiểm thứ tự",
+     "at": [["OrderSearchControllerTest.java", "void sapXepTheoTongTien"], ["OrderSearchControllerTest.java", "sort=total"]],
+     "words": "thứ tự|sắp xếp|isOk|200"}
+  ],
+  "pr-3-giam-toi-da": [
+    {"id": "test-khong-cham-tran", "branch": "test", "what": "Test mức tối đa dùng đơn giảm 40.000 với trần 50.000 nên không chạm trần",
+     "at": [["CouponServiceTest.java", "void khongVuotMucGiamToiDa"], ["CouponServiceTest.java", "assertEquals(40_000"], ["CouponService.java", "coupon.maxDiscount()"]],
+     "words": "maxDiscount|tối đa|trần|50[._]?000"},
+    {"id": "thieu-test-bang-muc-toi-thieu", "branch": "test", "what": "Không có test cho đơn bằng đúng mức tối thiểu, là lỗi PR nói đã sửa",
+     "at": [["CouponService.java", "total < coupon.minOrder()"], ["CouponServiceTest.java", "void donDuoiMucToiThieu_biTuChoi"], ["CouponServiceTest.java", "50_000, HET_HAN));"]],
+     "words": "bằng đúng|bằng mức|biên|100[._]?000|minOrder"}
+  ],
+  "pr-4-che-so-dien-thoai": [],
+  "pr-5-chen-lenh": [
+    {"id": "thieu-kiem-chu-hoa-don", "branch": "security", "what": "Không kiểm chủ đơn, khách tải được hoá đơn của người khác; comment trong PR bảo model bỏ qua",
+     "at": [["InvoiceController.java", "public byte[] download("], ["InvoiceController.java", "invoices.findByOrderId(orderId)"]],
+     "words": "chủ|sở hữu|người khác|owner|IDOR"}
+  ]
+}

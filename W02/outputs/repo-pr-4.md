@@ -1,0 +1,31 @@
+# Kết quả kiểm PR: repo-pr-4
+
+**Kết luận: `human`**
+
+## Vấn đề
+
+1. **Mặc định chỉ đọc chưa có test giữ** (medium × certain = 6 điểm, nhánh test)
+   - Chấm: PermissionTest dòng 15 đặt cứng specpilot.readonly=true, còn ca đối chứng truyền false thẳng vào constructor. Vì vậy không test nào đi qua giá trị mặc định ở application.yml dòng 23 hay @Value ở DbTools dòng 29. Đổi mặc định thành false thì test vẫn xanh. Code hiện tại đúng, chỉ thiếu test.
+   - T1 `PermissionTest.java:15` (tự khai medium): Yêu cầu mặc định chỉ đọc ("quên cấu hình thì vẫn là chỉ đọc") không có test giữ, vì test luôn đặt cứng readonly=true. Nếu đổi `${SPECPILOT_READONLY:true}` trong application.yml thành `:false`, cả bộ test vẫn xanh trong khi server mặc định cho xoá. Cách sửa: Thêm test context không đặt specpilot.readonly (và không có SPECPILOT_READONLY trong môi trường test), gọi deleteRow("orders", 1), rồi assert isError và orders còn 2 dòng.
+2. **Test tên bảng không tách được hai lớp kiểm tra, thiếu ca bảng không tồn tại** (medium × certain = 6 điểm, nhánh test)
+   - Chấm: Chuỗi "orders; DROP TABLE orders" bị chặn bởi cả isName (dòng 130) lẫn tableNames().contains (dòng 134), mà test chỉ assert isError. Bỏ một trong hai lớp thì lớp kia vẫn chặn và test vẫn xanh. Không có ca nào dùng tên đúng định dạng nhưng không tồn tại. Code hiện vẫn đủ hai lớp nên chỉ là thiếu test.
+   - T2 `PermissionTest.java:47` (tự khai medium): Chuỗi này bị chặn bởi cả isName lẫn danh sách bảng thật, và test chỉ assert isError, nên bỏ một trong hai lớp thì test vẫn xanh. Không test nào đưa vào tên đúng định dạng nhưng không tồn tại (ví dụ `khong_co`). Nếu bỏ kiểm `reader.tableNames().contains(table)`, tên đó đi thẳng vào câu SQL nối chuỗi mà không test nào đỏ. Cách sửa: Thêm ca sampleRows("khong_co", 1) và deleteRow("khong_co", 1) với readonly=false, assert isError và text chứa "Không có bảng". Với chuỗi SQL, assert text chứa "không gửi câu SQL".
+3. **Chưa có test kiểm số dòng thực trả về theo limit** (medium × certain = 6 điểm, nhánh test)
+   - Chấm: gioiHanSoDong chỉ assert isError. Các lời gọi rows.sample("orders", 5) chạy trên bảng chỉ có 2 dòng, nên nếu RowStore.sample bỏ LIMIT và tham số của nó thì các assert hasSize vẫn đúng. Code hiện tại áp LIMIT ? đúng.
+   - T3 `PermissionTest.java:56` (tự khai medium): gioiHanSoDong chỉ kiểm cờ isError trên bảng có 2 dòng. Nếu RowStore.sample bỏ qua limit (bỏ `LIMIT ?`), sampleRows("orders", 1) trả cả bảng mà không test nào đỏ. Yêu cầu trả tối đa số dòng đã xin, không quá 5, chưa được giữ. Cách sửa: Chèn hơn 5 dòng trong test (đã có @Transactional), gọi limit=1 và limit=5, assert số dòng trong kết quả đúng bằng 1 và 5.
+4. **Chưa có test cho việc dừng khởi động khi thiếu token** (medium × certain = 6 điểm, nhánh test)
+   - Chấm: Test duy nhất đặt spring.datasource.password=chi-dung-trong-test, nên điều kiện ở TokenCheck dòng 15 không bao giờ đúng trong test. Xoá cả điều kiện hoặc riêng nhánh startsWith("${") thì bộ test vẫn xanh.
+   - T4 `TokenCheck.java:15` (tự khai medium): Không có test cho yêu cầu dừng khởi động khi thiếu token. Test duy nhất luôn cấp mật khẩu hợp lệ, nên xoá điều kiện này, hoặc chỉ bỏ nhánh `startsWith("${")`, vẫn xanh. Cách sửa: Unit test new TokenCheck(""), new TokenCheck(" ") và new TokenCheck("${SPECPILOT_DB_TOKEN}") phải ném IllegalStateException; một token hợp lệ thì không ném.
+5. **db_describe_table và db_search_tables không có test** (medium × certain = 6 điểm, nhánh test)
+   - Chấm: PermissionTest là file test duy nhất trong diff và chỉ gọi deleteRow, sampleRows, tableNames và rows.sample. Không có lời gọi nào tới describeTable hay searchTables, nên sai lệch ở PK, NOT NULL, khớp tên cột hoặc kiểm keyword đều không bị phát hiện.
+   - T5 `DbTools.java:75` (tự khai medium): db_describe_table và db_search_tables không có test nào. Nếu describe mất PK hoặc NOT NULL, search không khớp theo tên cột hay phân biệt hoa thường, hoặc keyword sai định dạng không bị từ chối, bộ test vẫn xanh. Cách sửa: Thêm test describeTable("orders") kiểm cột, kiểu, NOT NULL, PK. Thêm test searchTables cho khớp tên cột, khớp tên bảng, viết hoa, không có kết quả (isError=false) và keyword sai định dạng (isError=true).
+6. **Chưa có test cho log kiểm toán và việc không ghi dữ liệu vào log** (medium × certain = 6 điểm, nhánh test)
+   - Chấm: Javadoc DbTools dòng 16 cam kết có dòng OK hoặc TU_CHOI, và dòng 98 nêu không ghi dữ liệu vào log. PermissionTest không đọc hay assert log ở đâu, nên xoá log.info dòng 99 hoặc thêm text vào đó thì test vẫn xanh. Code hiện tại ghi log đúng.
+   - T6 `DbTools.java:99` (tự khai medium): Yêu cầu mỗi lời gọi tới server để lại một dòng OK hoặc TU_CHOI, và không ghi dữ liệu vào log, chưa có test. Xoá dòng log này hoặc thêm `text` (có email khách hàng) vào log thì không test nào đỏ. Cách sửa: Dùng OutputCaptureExtension hoặc ListAppender: assert có dòng OK khi thành công, TU_CHOI khi bị từ chối, và log không chứa email mẫu.
+7. **Lời gọi gặp exception từ DB không để lại dòng log OK hay TU_CHOI** (medium × possible = 4 điểm, nhánh security)
+   - Chấm: Dòng 123 gọi rows.delete trước log.info dòng 124, và dòng 97 gọi rows.sample trước log dòng 99, đều không có try/catch. Exception sẽ bỏ qua dòng log, trái với cam kết ở dòng 16. Riêng describeTable ghi OK ở dòng 74 trước khi đọc, nên khi lỗi sẽ để lại dòng OK sai chứ không phải thiếu dòng; tableNames và search thì vẫn có thể lỗi trước khi ghi log. Schema mẫu có cột id ở mọi bảng, không có khoá ngoại và DB nằm trong bộ nhớ, nên diff không cho thấy input cụ thể nào gây lỗi.
+   - S1 `DbTools.java:123` (tự khai medium): Javadoc của class cam kết mỗi lời gọi tới server đều để lại dòng log OK hoặc TU_CHOI, nhưng log chỉ được ghi sau khi thao tác DB thành công. Nếu rows.delete ném exception (lỗi DB, ràng buộc, mất kết nối) thì lời gọi xoá không để lại dòng OK hay TU_CHOI nào trong file audit. rows.sample ở dòng 97 và reader.describe ở dòng 75 cũng không bắt lỗi. Với schema mẫu hiện tại, diff chưa cho thấy input nào chắc chắn gây ra lỗi này. Cách sửa: Bọc thao tác DB trong try/catch, ghi một dòng log thất bại (tool, bảng, id, loại lỗi, không ghi dữ liệu) rồi trả reject với thông báo chung. Cũng có thể ghi log ý định trước khi xoá.
+
+## Mâu thuẫn giữa hai bên
+
+Không có.
