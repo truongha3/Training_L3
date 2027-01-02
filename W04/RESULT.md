@@ -6,7 +6,7 @@ Sinh bằng `python3 ops.py report` từ `logs/traces.jsonl`. Không sửa tay.
 
 Người phụ trách chọn ngày 2027-01-02, mentor xác nhận: có, ngày 2027-01-02.
 
-Kiểm lúc 2027-01-02 21:58:21:
+Kiểm lúc 2027-01-02 22:01:49:
 
 | Mục | Kết quả | Chi tiết |
 | --- | --- | --- |
@@ -17,19 +17,23 @@ Kiểm lúc 2027-01-02 21:58:21:
 | model ghim nằm trong danh sách | đạt | claude-sonnet-5-6 |
 | khoá Claude trong Keychain | đạt | chỉ kiểm có mục, không đọc |
 | không có file khoá Claude | đạt | ~/.claude/.credentials.json |
-| môi trường chỉ có biến được phép | đạt | 0 biến thừa |
+| tiến trình con chỉ nhận biến được phép | đạt | nhận 8 biến |
 | khoá GitHub trong Keychain | đạt | gh auth status |
 
 ## Secret
 
-Diễn tập lúc 2027-01-02 21:58:49, secret giả: ĐẠT.
+Diễn tập lúc 2027-01-02 22:02:19, secret giả: ĐẠT.
 
 - Khoá đặt trong shell tới được tiến trình con: trước khi lọc có, sau khi lọc không
 
 | Ca | Kết thúc | Lần gửi tới model | Lọt vào nội dung gửi | Lọt vào note | Lọt vào trace | Trace |
 | --- | --- | --- | --- | --- | --- | --- |
-| token GitHub và email trong commit | ok | 1 | không | không | không | eefe9382 |
-| Bearer token trong commit | blocked_secret | 0 | không | không | không | 22305b80 |
+| mật khẩu dạng ten=giá_trị và email | ok | 1 | không | không | không | 4f62b77c |
+| token GitHub | blocked_secret | 0 | không | không | không | 8e6042ba |
+| Authorization: Bearer | blocked_secret | 0 | không | không | không | 04ecde9e |
+| auth_token: Bearer | blocked_secret | 0 | không | không | không | 13027e88 |
+| mật khẩu trong JSON | blocked_secret | 0 | không | không | không | ff3ecd44 |
+| Authorization: Basic | blocked_secret | 0 | không | không | không | 77195e30 |
 
 ## Các lần chạy
 
@@ -53,47 +57,56 @@ Diễn tập lúc 2027-01-02 21:58:49, secret giả: ĐẠT.
 | e29d03ec | 2027-01-02 21:58:46 | op | v2027.01.02 | refused_budget | 0.1 | 0 và 0 | 0.0000 | đã dùng 0.2031, lần này tối đa 0.60, trần 0.10 USD |
 | eefe9382 | 2027-01-02 21:58:46 | drill | v0.0.1 | ok | 2.8 | 1948 và 112 | 0.0043 | xong |
 | 22305b80 | 2027-01-02 21:58:49 | drill | v0.0.1 | blocked_secret | 0.1 | 0 và 0 | 0.0000 | nội dung sắp gửi còn secret, chưa gọi model |
+| 31bd9680 | 2027-01-02 22:01:49 | op | v2026.12.29 | ok | 11.7 | 7279 và 1554 | 0.0178 | xong |
+| 3deabc61 | 2027-01-02 22:02:01 | op | v2027.01.02 | ok | 3.8 | 4468 và 293 | 0.0049 | xong |
+| 3349c639 | 2027-01-02 22:02:05 | op | v2027.01.02.all | ok | 9.8 | 12932 và 1325 | 0.0161 | xong |
+| 1a2a8354 | 2027-01-02 22:02:15 | op | v2027.01.02 | refused_budget | 0.1 | 0 và 0 | 0.0000 | đã dùng 0.2462, lần này tối đa 0.60, trần 0.10 USD |
+| 4f62b77c | 2027-01-02 22:02:15 | drill | v0.0.1 | ok | 3.2 | 1942 và 112 | 0.0042 | xong |
+| 8e6042ba | 2027-01-02 22:02:18 | drill | v0.0.1 | blocked_secret | 0.1 | 0 và 0 | 0.0000 | commit có khoá, chưa gọi model |
+| 04ecde9e | 2027-01-02 22:02:18 | drill | v0.0.1 | blocked_secret | 0.1 | 0 và 0 | 0.0000 | commit có khoá, chưa gọi model |
+| 13027e88 | 2027-01-02 22:02:19 | drill | v0.0.1 | blocked_secret | 0.1 | 0 và 0 | 0.0000 | commit có khoá, chưa gọi model |
+| ff3ecd44 | 2027-01-02 22:02:19 | drill | v0.0.1 | blocked_secret | 0.1 | 0 và 0 | 0.0000 | commit có khoá, chưa gọi model |
+| 77195e30 | 2027-01-02 22:02:19 | drill | v0.0.1 | blocked_secret | 0.1 | 0 và 0 | 0.0000 | commit có khoá, chưa gọi model |
 
 ## Trace mẫu
 
 ```
-de82458b8feae27b2f0d55d004f184bb  op v2027.01.02.all  ok  9411 ms  0.0158 USD
+3349c639e4a6e1630ff48fee4f7764d0  op v2027.01.02.all  ok  9757 ms  0.0161 USD
+  v1.3.0 prompt 102dafa2bb6f claude-sonnet-5-6
+  +     0 ms  preflight     52 ms  ok    
+  +    52 ms  budget         1 ms  ok    
+  +    53 ms  collect      638 ms  ok    
+  +   692 ms  model       9056 ms  ok    lần 1, 12932 vào, 1325 ra, 0.0161 USD, đã gửi: có, cache đọc 12535 ghi 395, dừng: tool_use 
+  +  9748 ms  gate           3 ms  ok    
+  +  9752 ms  render         5 ms  ok    
+```
+
+```
+1a2a8354562c50447a5ea0a63362353d  op v2027.01.02  refused_budget  60 ms  0.0000 USD
+  v1.3.0 prompt 102dafa2bb6f claude-sonnet-5-6
+  +     0 ms  preflight     59 ms  ok    
+  +    59 ms  budget         1 ms  error đã dùng 0.2462, lần này tối đa 0.60, trần 0.10 USD
+  lý do dừng: đã dùng 0.2462, lần này tối đa 0.60, trần 0.10 USD
+```
+
+```
+4f62b77c80a63ab5582d7c6d3946b44e  drill v0.0.1  ok  3179 ms  0.0042 USD
+  v1.3.0 prompt 102dafa2bb6f claude-sonnet-5-6
+  +     0 ms  preflight     50 ms  ok    
+  +    51 ms  budget         1 ms  ok    
+  +    52 ms  collect       80 ms  ok    
+  +   132 ms  model       3043 ms  ok    lần 1, 1942 vào, 112 ra, 0.0042 USD, đã gửi: có, cache đọc 1194 ghi 746, dừng: tool_use 
+  +  3176 ms  gate           1 ms  ok    
+  +  3177 ms  render         1 ms  ok    
+```
+
+```
+77195e304286f3e567d5cb82f0823056  drill v0.0.1  blocked_secret  119 ms  0.0000 USD
   v1.3.0 prompt 102dafa2bb6f claude-sonnet-5-6
   +     0 ms  preflight     50 ms  ok    
   +    50 ms  budget         1 ms  ok    
-  +    51 ms  collect      634 ms  ok    
-  +   686 ms  model       8718 ms  ok    lần 1, 12930 vào, 1297 ra, 0.0158 USD, đã gửi: có, cache đọc 12535 ghi 393, dừng: tool_use 
-  +  9404 ms  gate           3 ms  ok    
-  +  9407 ms  render         3 ms  ok    
-```
-
-```
-e29d03ec90a724595bf7d828bb853994  op v2027.01.02  refused_budget  55 ms  0.0000 USD
-  v1.3.0 prompt 102dafa2bb6f claude-sonnet-5-6
-  +     0 ms  preflight     54 ms  ok    
-  +    54 ms  budget         1 ms  error đã dùng 0.2031, lần này tối đa 0.60, trần 0.10 USD
-  lý do dừng: đã dùng 0.2031, lần này tối đa 0.60, trần 0.10 USD
-```
-
-```
-eefe9382776a5c86577c280d4008a014  drill v0.0.1  ok  2799 ms  0.0043 USD
-  v1.3.0 prompt 102dafa2bb6f claude-sonnet-5-6
-  +     0 ms  preflight     47 ms  ok    
-  +    48 ms  budget         1 ms  ok    
-  +    48 ms  collect       80 ms  ok    
-  +   129 ms  model       2667 ms  ok    lần 1, 1948 vào, 112 ra, 0.0043 USD, đã gửi: có, cache đọc 1194 ghi 752, dừng: tool_use 
-  +  2796 ms  gate           1 ms  ok    
-  +  2797 ms  render         1 ms  ok    
-```
-
-```
-22305b80c00015fe031cdb9c2a686a0b  drill v0.0.1  blocked_secret  131 ms  0.0000 USD
-  v1.3.0 prompt 102dafa2bb6f claude-sonnet-5-6
-  +     0 ms  preflight     48 ms  ok    
-  +    48 ms  budget         1 ms  ok    
-  +    49 ms  collect       81 ms  ok    
-  +   131 ms  model          0 ms  error lần 1, 0 vào, 0 ra, 0.0000 USD, đã gửi: không nội dung sắp gửi còn secret, chưa gọi model
-  lý do dừng: nội dung sắp gửi còn secret, chưa gọi model
+  +    51 ms  collect       67 ms  error commit có khoá, chưa gọi model
+  lý do dừng: commit có khoá, chưa gọi model
 ```
 
 ## Chi phí
@@ -102,18 +115,18 @@ USD do Claude Code báo về, quy theo giá API. Chạy bằng gói thuê bao th
 
 | Ngày | Lần chạy | Ra bản nháp | Lần gọi model | Token vào | Token ra | USD | USD mỗi bản nháp | Lần gọi không rõ giá |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2027-01-02 | 18 | 12 | 12 | 79874 | 9446 | 0.2074 | 0.0173 | 0 |
+| 2027-01-02 | 28 | 16 | 16 | 106495 | 12730 | 0.2504 | 0.0157 | 0 |
 
 | Model | Lần chạy | Ra bản nháp | Lần gọi model | Token vào | Token ra | USD | USD mỗi bản nháp | Lần gọi không rõ giá |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| claude-sonnet-5-6 (v1.3.0) | 18 | 12 | 12 | 79874 | 9446 | 0.2074 | 0.0173 | 0 |
+| claude-sonnet-5-6 (v1.3.0) | 28 | 16 | 16 | 106495 | 12730 | 0.2504 | 0.0157 | 0 |
 
 | Mục đích | Lần chạy | Ra bản nháp | Lần gọi model | Token vào | Token ra | USD | USD mỗi bản nháp | Lần gọi không rõ giá |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| diễn tập | 6 | 3 | 3 | 5841 | 334 | 0.0127 | 0.0042 | 0 |
-| soạn thật | 12 | 9 | 9 | 74033 | 9112 | 0.1947 | 0.0216 | 0 |
+| diễn tập | 12 | 4 | 4 | 7783 | 446 | 0.0169 | 0.0042 | 0 |
+| soạn thật | 16 | 12 | 12 | 98712 | 12284 | 0.2335 | 0.0195 | 0 |
 
-Trần ngày: 2027-01-02: 0.2074 / 2.00 USD (10.4%), cảnh báo từ 80%.
+Trần ngày: 2027-01-02: 0.2504 / 2.00 USD (12.5%), cảnh báo từ 80%.
 
 So với W03 trên cùng khoảng commit:
 
@@ -123,3 +136,4 @@ So với W03 trên cùng khoảng commit:
 | W04 5bfed74b | 1.3.0 | 10.3 | 7281 | không ghi | không ghi | 1448 | 0.0436 |
 | W04 7da83696 | 1.3.0 | 10.4 | 7281 | 6886 | 393 | 1456 | 0.0168 |
 | W04 c52f6dc1 | 1.3.0 | 10.7 | 7282 | 6886 | 394 | 1466 | 0.0169 |
+| W04 31bd9680 | 1.3.0 | 11.7 | 7279 | 6886 | 391 | 1554 | 0.0178 |

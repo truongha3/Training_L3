@@ -108,6 +108,35 @@ class Ops(unittest.TestCase):
         self.assertEqual((a["cache_read"], a["cache_write"], a["stop_reason"]), (70, 9, "end_turn"))
         self.assertIs(ops.rn.json, json)
 
+    def test_dien_tap_moi_dang_khoa(self):
+        with mock.patch.dict(os.environ):
+            d = ops.drill_secret(call=good, checks=OK)
+        self.assertTrue(d["ok"], d)
+        self.assertEqual(set(d["cases"]), set(ops.DRILL))
+
+    def test_trace_khong_giu_output_bi_tu_choi(self):
+        def bad(ver, text, meta):
+            out = good(ver, text, meta)
+            out["items"][0]["text"] = "xem https://rieng.example/NOIDUNGRIENG"
+            return out
+        with mock.patch("sys.stderr"):
+            self.assertEqual(self.go(bad)[0]["status"], "failed")
+        self.assertNotIn("NOIDUNGRIENG", ops.TRACE.read_text())
+        self.assertIn("| 2 |", ops.cost_lines()[2])   # một lần chạy, hai lần gọi
+
+    def test_range_la_khoa_thi_khong_vao_trace(self):
+        with self.assertRaises(ops.rn.Stop):
+            ops.run("v1.0", "gh" + "p_" + "a" * 36 + "..HEAD", call=good, checks=OK)
+        self.assertEqual(ops.rows(), [])
+
+    def test_ctrl_c_tinh_mot_lan_khong_ro_gia(self):
+        def stop(*a):
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.go(stop)
+        r, = ops.runs()
+        self.assertEqual((r["status"], r["unknown"], r["spans"][-1]["status"]), ("failed", 1, "error"))
+
     def test_moi_truong_bi_loc(self):
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "x", "GH_TOKEN": "y"}):
             ops.sanitize_env()

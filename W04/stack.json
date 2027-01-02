@@ -4,7 +4,7 @@
   "mentor_confirmed": true,
   "mentor_confirmed_on": "2027-01-02",
   "os": "Darwin",
-  "tools": {"claude": "2.1", "git": "2", "python3": "3"},
+  "tools": {"claude": "2.1", "git": "2.50", "python3": "3.9"},
   "models": ["claude-sonnet-5-6", "claude-haiku-5-5"],
   "env_allow": ["HOME", "LANG", "LC_ALL", "LOGNAME", "PATH", "SHELL", "TERM", "TMPDIR", "USER"],
   "day_cap_usd": 2.0,

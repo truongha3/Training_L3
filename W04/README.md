@@ -15,7 +15,7 @@ Không có
 | Mục | Ý | File | Chỗ cần xem | Trạng thái |
 | --- | --- | --- | --- | --- |
 | 4 | operates it | [logs/traces.jsonl](logs/traces.jsonl), [RESULT.md](RESULT.md) | "Các lần chạy": trợ lý W03 chạy thật, có lần xong và lần bị chặn | đã có |
-| 4 | approved stack | [stack.json](stack.json), [RESULT.md](RESULT.md) | "Stack": từng mục được kiểm trước mỗi lần chạy, sai thì không gọi model | đã có, mentor đã xác nhận stack |
+| 4 | approved stack | [stack.json](stack.json), [RESULT.md](RESULT.md) | "Stack": kiểm trước mỗi lần chạy, sai thì không gọi model. Mục GitHub chỉ kiểm trong `doctor` | đã có, mentor đã xác nhận stack |
 | 4 | secrets | [RESULT.md](RESULT.md), [ops.py](ops.py) | "Secret": diễn tập với secret giả; hàm `sanitize_env`, `in_keychain`, `leaks` | đã có |
 | 4 | tracing | [logs/traces.jsonl](logs/traces.jsonl), [RESULT.md](RESULT.md) | "Trace mẫu": trace ID, span từng bước, model, phiên bản prompt, token, độ trễ, lý do dừng | đã có |
 | 4 | cost reporting | [RESULT.md](RESULT.md) | "Chi phí": theo ngày, model, mục đích, mỗi bản nháp, so với trần và với W03 | đã có |
@@ -38,8 +38,8 @@ preflight → budget → collect → model → gate → render → outputs/<tag>
 **Secret.** Khoá Claude và GitHub do hai công cụ đó tự cất trong Keychain. Code chỉ hỏi mục có tồn tại không, không đọc giá trị. Có ba lớp chặn:
 
 - Tiến trình con chỉ nhận các biến môi trường trong `env_allow`.
-- Secret và email trong commit được che (W03). Nội dung sắp gửi được quét lại, còn khoá thì dừng, chưa gọi model.
-- Trace chỉ ghi kích thước và mã băm của nội dung. `scan` quét mọi file của bài.
+- Commit gốc có khoá dạng đã biết thì dừng, chưa gọi model. Dạng `password=...` và email được W03 che. Nội dung sắp gửi được quét lại lần nữa.
+- Trace chỉ ghi kích thước và mã băm của nội dung, kể cả khi cổng kiểm từ chối output. `scan` tìm khoá dạng đã biết và email trong mọi file của bài.
 
 **Chi phí.** Trước khi gọi, code cộng số đã dùng trong ngày với mức tối đa của lần này, vượt trần thì từ chối. Lần gọi hết giờ hoặc tiến trình chết giữa chừng không có giá, nên được tính theo mức tối đa của một lần gọi và hiện ở cột "không rõ giá".
 
@@ -47,7 +47,7 @@ preflight → budget → collect → model → gate → render → outputs/<tag>
 
 ## Cách chạy
 
-Cần macOS, Python từ 3.9, `git`, `claude` và `gh` đã đăng nhập.
+Cần macOS, Python 3.9, `git` 2.50 (ghim trong `stack.json`), `claude` và `gh` đã đăng nhập.
 
 - `bash run.sh`: test, kiểm stack, ba bản nháp thật, một lần chạm trần chi phí, diễn tập secret, dựng `RESULT.md`. Có gọi model, không đăng gì.
 - `bash run.sh run <tag> <base>..<head>`: soạn một bản.
@@ -61,7 +61,9 @@ Cần macOS, Python từ 3.9, `git`, `claude` và `gh` đã đăng nhập.
 
 - Stack này chỉ hợp một người dùng: không có kho secret chung, không có dashboard chung.
 - Mọi lần chạy đều trong một ngày và do người làm bài khởi động. Chưa có lịch tự động.
-- Phần quét nhận dạng khoá theo mẫu. Khoá không có tiền tố quen thuộc và không đứng sau chữ như `token=` có thể lọt.
+- Phần quét nhận dạng khoá theo mẫu. Khoá không có tiền tố quen thuộc và không đứng cạnh chữ như `token`, `password`, `Bearer` có thể lọt.
+- Chưa có trace thật nào của ca bị cổng kiểm trả lại rồi gọi lần hai. Ca này mới được thử bằng model giả.
+- Trần ngày tính từ `logs/traces.jsonl`. Xoá file đó là mất số đã dùng.
 - Claude Code tự đọc khoá của nó trong Keychain. Code của bài không kiểm soát được bước đó.
 - USD là số Claude Code báo theo giá API, không phải hoá đơn.
 - Giá một bản nháp phụ thuộc prompt cache. Cùng một khoảng commit tốn 0,0436 USD ở lần đầu và 0,0168 USD ở lần sau, khi phần lớn token vào đọc từ cache. Trace của lần đầu chưa tách token cache, vì cột này được thêm sau khi thấy chênh lệch đó.

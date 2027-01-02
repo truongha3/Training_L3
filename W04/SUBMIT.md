@@ -1,7 +1,7 @@
 - Tôi vận hành tiếp trợ lý viết release notes của W03 trên stack máy cá nhân đã được mentor xác nhận: macOS, Claude Code, git, khoá cất trong Keychain. Note soạn từ lịch sử git thật của repo, secret trong phần diễn tập là giả lập. Code: https://github.com/truongha3/Training_L3/blob/feat/workflow/W04/ops.py
 - Chạy lại toàn bộ bằng `bash run.sh`, model ghim là claude-sonnet-5-6. Stack được kiểm trước mỗi lần chạy, sai thì không gọi model: https://github.com/truongha3/Training_L3/blob/feat/workflow/W04/stack.json
-- Secret: khoá đặt trong shell không tới được tiến trình con, token và email trong commit bị che, Bearer token thì bị chặn trước khi gửi. Diễn tập với secret giả không thấy lọt vào nội dung gửi, note hay trace.
+- Secret: khoá đặt trong shell không tới được tiến trình con, commit có khoá dạng đã biết thì bị chặn trước khi gửi, email và `password=...` thì bị che. Diễn tập sáu dạng secret giả không thấy lọt vào nội dung gửi, note hay trace.
 - Trace: mỗi lần chạy có trace ID, từng bước có độ trễ, bước gọi model có phiên bản prompt, token, giá và lý do dừng: https://github.com/truongha3/Training_L3/blob/feat/workflow/W04/logs/traces.jsonl
-- Chi phí: báo cáo theo ngày, model, mục đích và mỗi bản nháp. Tổng đang là 0.2074 USD trên trần 2.00 USD mỗi ngày, lần chạy có thể vượt trần thì bị từ chối: https://github.com/truongha3/Training_L3/blob/feat/workflow/W04/RESULT.md
+- Chi phí: báo cáo theo ngày, model, mục đích và mỗi bản nháp. Tổng đang là 0.2504 USD trên trần 2.00 USD mỗi ngày, lần chạy có thể vượt trần thì bị từ chối: https://github.com/truongha3/Training_L3/blob/feat/workflow/W04/RESULT.md
 - Chưa tốt: mọi lần chạy đều trong một ngày và do tôi khởi động. Lần sau tôi thử đặt lịch tự động và theo dõi chi phí qua nhiều ngày.
 - Có dùng Claude Code hỗ trợ viết code, viết README và soạn bài nộp.

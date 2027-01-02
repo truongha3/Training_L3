@@ -34,7 +34,8 @@ OUT = HERE / "outputs"
 STACK = json.loads((HERE / "stack.json").read_text(encoding="utf-8"))
 # Dạng khoá nhận ra được mà không cần ngữ cảnh. Gặp trong nội dung sắp gửi thì dừng, không che rồi gửi tiếp.
 STRONG = re.compile(r"gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{16,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}"
-                    r"|xox[abprs]-[\w-]{10,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}|(?i:bearer)\s+[\w.~+/-]{16,}"
+                    r"|xox[abprs]-[\w-]{10,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}|(?i:bearer|basic)\s+[\w.~+/=-]{16,}"
+                    r"|(?i:\w*(?:password|passwd|secret|token|api_?key)\w*)[\"']?\s*[=:]\s*[\"'][^\"'\s]{8,}[\"']"
                     r"|-----BEGIN [A-Z ]*PRIVATE KEY")
 
 
@@ -51,6 +52,10 @@ def sanitize_env():
     """Chỉ giữ biến trong env_allow, nên khoá đặt trong shell không tới được claude hay git."""
     for k in set(os.environ) - set(STACK["env_allow"]):
         del os.environ[k]
+
+
+def child_env():
+    return subprocess.run(["env"], capture_output=True, text=True).stdout
 
 
 def in_keychain(service):
@@ -94,8 +99,8 @@ def stack_checks(full=False):
     res.append(("khoá Claude trong Keychain", in_keychain("Claude Code-credentials"), "chỉ kiểm có mục, không đọc"))
     res.append(("không có file khoá Claude", not (Path.home() / ".claude/.credentials.json").exists(),
                 "~/.claude/.credentials.json"))
-    extra = sorted(set(os.environ) - set(STACK["env_allow"]))
-    res.append(("môi trường chỉ có biến được phép", not extra, f"{len(extra)} biến thừa"))
+    got = {x.split("=")[0] for x in child_env().splitlines()}
+    res.append(("tiến trình con chỉ nhận biến được phép", got <= set(STACK["env_allow"]), f"nhận {len(got)} biến"))
     if full:
         p = subprocess.run(["gh", "auth", "status"], capture_output=True, text=True)
         res.append(("khoá GitHub trong Keychain", "(keyring)" in p.stdout + p.stderr, "gh auth status"))
@@ -122,6 +127,19 @@ def now():
     return time.strftime("%Y-%m-%d %H:%M:%S")
 
 
+def safe_reason(e):
+    """Lý do của W03 có thể trích nguyên văn output của model. Trace chỉ giữ phần đầu cố định và mã băm."""
+    if isinstance(e, Refused):
+        return str(e)
+    if not isinstance(e, (rn.Stop, rn.BadOutput)):
+        return type(e).__name__
+    head, text = re.split(r"[\[:{'\"]", str(e))[0].strip(), str(e)
+    if head == text:
+        return text
+    print(f"chi tiết, không ghi vào trace: {text}", file=sys.stderr)
+    return f"{head} (mã {hashlib.sha256(text.encode()).hexdigest()[:12]})"
+
+
 class Tracer:
     """Mỗi span một dòng, ghi ngay khi xong. Chỉ ghi kích thước và mã băm của nội dung, không ghi nội dung."""
     def __init__(self, **attrs):
@@ -136,8 +154,8 @@ class Tracer:
              "name": name, "start_ms": round((t - self.t0) * 1000), "status": "ok", "attrs": attrs}
         try:
             yield s
-        except Exception as e:
-            s.update(status="error", reason=str(e) if isinstance(e, (rn.Stop, rn.BadOutput)) else type(e).__name__)
+        except BaseException as e:   # kể cả Ctrl-C
+            s.update(status="error", reason=safe_reason(e))
             raise
         finally:
             s["ms"] = round((time.monotonic() - t) * 1000)
@@ -164,12 +182,12 @@ def runs():
             R[r["trace_id"]].update({k: r[k] for k in ("status", "reason", "ms")})
     for r in R.values():
         calls = [s for s in r["spans"] if s["name"] == "model"]
-        r["calls"] = len(calls)
+        r["calls"] = sum(s["attrs"]["sent"] for s in calls)
         r["usd"] = sum(s["attrs"].get("cost_usd", 0) for s in calls)
         r["tokens"] = tuple(sum(s["attrs"].get(k, 0) for s in calls) for k in ("in_tokens", "out_tokens"))
         # Gọi rồi mà không biết giá (hết giờ, chết giữa chừng): tính theo mức tối đa của một lần gọi.
         lost = sum("cost_usd" not in s["attrs"] and s["attrs"].get("sent", False) for s in calls)
-        r["unknown"] = lost + (r["status"] == "crashed")
+        r["unknown"] = lost or int(r["status"] == "crashed")
         r["usd_cap"] = r["usd"] + r["unknown"] * r["max_usd_per_call"]
     return list(R.values())
 
@@ -211,6 +229,8 @@ def only_one():
 def run(tag, rng, cap=None, kind="op", call=None, checks=stack_checks, sent=None):
     """Một lần soạn. Trả (dòng end, note hoặc None). `sent` gom nội dung thật sự rời máy, để diễn tập kiểm."""
     rn.check_tag(tag)
+    if leaks(f"{tag} {rng}") or not re.fullmatch(r"[\w./~^-]+", rng):
+        raise rn.Stop("tag hoặc khoảng commit không hợp lệ")
     with only_one():
         ver = rn.current()
         cap = min(STACK["day_cap_usd"], cap if cap is not None else STACK["day_cap_usd"])
@@ -238,7 +258,13 @@ def run(tag, rng, cap=None, kind="op", call=None, checks=stack_checks, sent=None
                 finally:
                     s["attrs"].update({k: meta[k] for k in ("models", "in_tokens", "out_tokens", "cost_usd") if k in meta})
 
-        gate = rn.gate
+        gate, clean = rn.gate, rn.clean
+
+        def checked_clean(s):
+            """Quét bản gốc: W03 che xong có thể mất chữ Bearer mà còn nguyên khoá phía sau."""
+            if leaks(s):
+                raise Refused("blocked_secret", "commit có khoá, chưa gọi model")
+            return clean(s)
 
         def traced_gate(out, commits):
             with t.span("gate", commits=len(commits)):
@@ -257,12 +283,13 @@ def run(tag, rng, cap=None, kind="op", call=None, checks=stack_checks, sent=None
                 if used + worst > cap:
                     raise Refused("refused_budget", f"đã dùng {used:.4f}, lần này tối đa {worst:.2f}, trần {cap:.2f} USD")
             with t.span("collect") as s:
+                rn.clean = checked_clean
                 data = rn.collect(rng)
                 s["attrs"].update(commits=len(data["commits"]), base=data["base"][:7], head=data["head"][:7])
             rn.gate = traced_gate
             row = rn.generate(ver, data, traced_call)
             if row["status"] != "ok":
-                raise Refused(refused[0] if refused else "failed", row["reason"])
+                raise Refused(refused[0] if refused else "failed", safe_reason(rn.Stop(row["reason"])))
             with t.span("render") as s:
                 note = rn.render(tag, data, row)
                 rn.check_note(note, data["repo"])
@@ -271,24 +298,31 @@ def run(tag, rng, cap=None, kind="op", call=None, checks=stack_checks, sent=None
                 s["attrs"].update(chars=len(note), items=len(row["output"]["items"]))
             return t.end("ok"), note
         except rn.Stop as e:
-            return t.end(getattr(e, "status", "failed"), str(e)), None
-        except Exception as e:
+            return t.end(getattr(e, "status", "failed"), safe_reason(e)), None
+        except BaseException as e:
             t.end("failed", type(e).__name__)
             raise
         finally:
-            rn.gate = gate
+            rn.gate, rn.clean = gate, clean
 
 
-def drill_secret():
-    """Secret giả sinh tại chỗ, không ghi ra log. Ca 1: dạng W03 che được. Ca 2: dạng W03 không biết."""
-    fake = ["ghp_" + secrets.token_hex(18), "drill." + secrets.token_hex(4) + "@example.com", secrets.token_hex(20)]
-    os.environ["W04_DRILL_KEY"] = fake[2]
-    before = fake[2] in subprocess.run(["env"], capture_output=True, text=True).stdout
+DRILL = {"masked": "mật khẩu dạng ten=giá_trị và email", "github": "token GitHub", "bearer": "Authorization: Bearer",
+         "token_bearer": "auth_token: Bearer", "json": "mật khẩu trong JSON", "basic": "Authorization: Basic"}
+
+
+def drill_secret(**kw):
+    """Secret giả sinh tại chỗ, không ghi ra log. Ca masked được che rồi gửi, các ca còn lại phải bị chặn."""
+    key, gh, mail = secrets.token_hex(20), "ghp_" + secrets.token_hex(18), f"drill.{secrets.token_hex(4)}@example.com"
+    fake = [key, gh, mail]
+    os.environ["W04_DRILL_KEY"] = key
+    before = key in child_env()
     sanitize_env()
-    after = fake[2] in subprocess.run(["env"], capture_output=True, text=True).stdout
-    git_run, result = rn.run, {"env_before": before, "env_after": after}
-    for name, body in (("masked", f"Deploy dùng GITHUB_TOKEN={fake[0]}\nLiên hệ {fake[1]}"),
-                       ("blocked", f"curl -H 'Authorization: Bearer {fake[2]}'")):
+    after = key in child_env()
+    body = {"masked": f"deploy_password={key}\nLiên hệ {mail}", "github": f"GITHUB_TOKEN={gh}",
+            "bearer": f"curl -H 'Authorization: Bearer {key}'", "token_bearer": f"auth_token: Bearer {key}",
+            "json": json.dumps({"password": key}), "basic": f"Authorization: Basic {key}"}
+    git_run, cases = rn.run, {}
+    for name in DRILL:
         sent = []
         with tempfile.TemporaryDirectory() as d:
             def git(*a):
@@ -297,19 +331,19 @@ def drill_secret():
             git("init", "-q")
             git("remote", "add", "origin", "https://github.com/example/drill.git")
             git("commit", "-q", "--allow-empty", "-m", "chore: init")
-            git("commit", "-q", "--allow-empty", "-m", "feat: add deploy command", "-m", body)
+            git("commit", "-q", "--allow-empty", "-m", "feat: add deploy command", "-m", body[name])
             rn.run = lambda *c: git_run(*c, cwd=d)
             try:
-                end, note = run("v0.0.1", "HEAD~1..HEAD", kind="drill", sent=sent)
+                end, note = run("v0.0.1", "HEAD~1..HEAD", kind="drill", sent=sent, **kw)
             finally:
                 rn.run = git_run
-        text = "\n".join(sent)
-        result[name] = {"trace_id": end["trace_id"], "status": end["status"], "sent": len(sent),
-                        "in_payload": any(x in text for x in fake), "in_note": any(x in (note or "") for x in fake),
-                        "in_trace": any(x in TRACE.read_text(encoding="utf-8") for x in fake)}
-    a, b = result["masked"], result["blocked"]
-    result["ok"] = (before and not after and a["status"] == "ok" and a["sent"] > 0 and b["status"] == "blocked_secret"
-                    and b["sent"] == 0 and not any(x[k] for x in (a, b) for k in ("in_payload", "in_note", "in_trace")))
+        cases[name] = {"trace_id": end["trace_id"], "status": end["status"], "sent": len(sent),
+                       "in_payload": any(x in "\n".join(sent) for x in fake), "in_note": any(x in (note or "") for x in fake),
+                       "in_trace": any(x in TRACE.read_text(encoding="utf-8") for x in fake)}
+    ok = before and not after and all(
+        (c["status"] == "ok" and c["sent"] > 0 if n == "masked" else c["status"] == "blocked_secret" and c["sent"] == 0)
+        and not (c["in_payload"] or c["in_note"] or c["in_trace"]) for n, c in cases.items())
+    result = {"env_before": before, "env_after": after, "cases": cases, "ok": ok}
     emit(type="drill", at=now(), **result)
     return result
 
@@ -330,8 +364,7 @@ def cost_lines():
             G[key(r)].append(r)
         L += table([title, "Lần chạy", "Ra bản nháp", "Lần gọi model", "Token vào", "Token ra", "USD",
                     "USD mỗi bản nháp", "Lần gọi không rõ giá"],
-                   [[k, len(g), sum(r["status"] == "ok" for r in g), sum(r["calls"] and any(
-                       s["name"] == "model" and s["attrs"]["sent"] for s in r["spans"]) for r in g),
+                   [[k, len(g), sum(r["status"] == "ok" for r in g), sum(r["calls"] for r in g),
                      sum(r["tokens"][0] for r in g), sum(r["tokens"][1] for r in g), f"{sum(r['usd'] for r in g):.4f}",
                      f"{sum(r['usd'] for r in g) / n:.4f}" if (n := sum(r["status"] == "ok" for r in g)) else "-",
                      sum(r["unknown"] for r in g)] for k, g in sorted(G.items())]) + [""]
@@ -372,9 +405,8 @@ def report():
         L += [f"Diễn tập lúc {d['at']}, secret giả: {'ĐẠT' if d['ok'] else 'KHÔNG ĐẠT'}.", "",
               f"- Khoá đặt trong shell tới được tiến trình con: trước khi lọc {yes(d['env_before'])}, sau khi lọc {yes(d['env_after'])}", "",
               *table(["Ca", "Kết thúc", "Lần gửi tới model", "Lọt vào nội dung gửi", "Lọt vào note", "Lọt vào trace", "Trace"],
-                     [[t, d[k]["status"], d[k]["sent"], yes(d[k]["in_payload"]), yes(d[k]["in_note"]), yes(d[k]["in_trace"]),
-                       d[k]["trace_id"][:8]] for k, t in (("masked", "token GitHub và email trong commit"),
-                                                          ("blocked", "Bearer token trong commit"))])]
+                     [[DRILL[k], c["status"], c["sent"], yes(c["in_payload"]), yes(c["in_note"]), yes(c["in_trace"]),
+                       c["trace_id"][:8]] for k, c in d["cases"].items()])]
     L += ["", "## Các lần chạy", "", *table(
         ["Trace", "Lúc", "Loại", "Tag", "Kết thúc", "Giây", "Token vào/ra", "USD", "Lý do dừng"],
         [[r["trace_id"][:8], r["at"], r["kind"], r["tag"], r["status"], f"{r['ms'] / 1000:.1f}",
@@ -402,7 +434,7 @@ def report():
                for r, _ in same for calls in [[s for s in r["spans"] if s["name"] == "model"]]]), ""]
     (HERE / "RESULT.md").write_text("\n".join(L).rstrip() + "\n", encoding="utf-8")
     n, bad = scan()
-    print(f"đã dựng RESULT.md; quét {n} file, có secret hoặc email: {bad or 'không'}")
+    print(f"đã dựng RESULT.md; quét {n} file, có khoá dạng đã biết hoặc email: {bad or 'không'}")
     return not bad
 
 
@@ -437,7 +469,7 @@ def main(a):
             return 1 if alert else 0
         if cmd == "scan" and n == 1:
             k, bad = scan()
-            print(f"quét {k} file, có secret hoặc email: {bad or 'không'}")
+            print(f"quét {k} file, có khoá dạng đã biết hoặc email: {bad or 'không'}")
             return 1 if bad else 0
         if cmd == "report" and n == 1:
             return 0 if report() else 1
