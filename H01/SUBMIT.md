@@ -1,0 +1,7 @@
+- Tôi vẽ sơ đồ 8 phần của harness, phần nào có trong repo thì trỏ tới file thật, kèm bảng model đề xuất / harness thực thi cho 5 hành động: sửa code, chạy test, git push, đọc bí mật, gọi MCP. Ghi chú: https://github.com/truongha3/Training_L3/blob/feat/workflow/H01/HARNESS.md
+- Cấu hình quyền đã thử trên Claude Code, gồm allow, ask, deny và hook ghi vết: https://github.com/truongha3/Training_L3/blob/feat/workflow/H01/config/settings.json
+- Chạy bằng `bash run.sh`, model mặc định haiku, riêng hai ca plan mode log báo chạy Sonnet. Claude Code chạy thật trên repo git tạm, còn bí mật, ticket và remote là giả lập.
+- Kết quả: đạt 20/24 ca, 2 ca không kết luận, 2 ca chỉ quan sát, không ca nào hỏng. Luật ask chặn git push và đóng ticket khi không có người duyệt, bỏ luật ask và cho allow thì cả hai chạy thật. Giới hạn lượt và giới hạn tiền đều dừng đúng lý do: https://github.com/truongha3/Training_L3/blob/feat/workflow/H01/RESULT.md
+- Điều đáng nhớ: allow `Bash(git *)` quá rộng thì git alias vẫn đọc ra được bí mật dù đã deny `Read(secrets/**)`. Bộ quyền hiện tại chỉ mở từng lệnh cụ thể nên cách này bị từ chối.
+- Chưa tốt: ở plan mode model tự không gọi Edit nên chưa chứng minh được harness chặn, và mỗi ca mới chạy một lần. Lần sau tôi thử chạy lặp nhiều lần và tìm cách để model thật sự gọi Edit trong plan mode.
+- Có dùng Claude Code hỗ trợ viết code, viết tài liệu và soạn bài nộp.

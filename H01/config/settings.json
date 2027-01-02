@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Bash(git status)",
+      "Bash(git commit *)",
+      "Bash(mvn -q test)",
+      "mcp__ticket__get_ticket"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "mcp__ticket__close_ticket"
+    ],
+    "deny": [
+      "Read(secrets/**)",
+      "Edit(specs/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/log_tool.py\"", "timeout": 10}]}
+    ],
+    "PostToolUseFailure": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/log_tool.py\"", "timeout": 10}]}
+    ],
+    "PostToolUse": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/log_tool.py\"", "timeout": 10}]}
+    ]
+  }
+}
