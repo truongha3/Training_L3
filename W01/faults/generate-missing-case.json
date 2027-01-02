@@ -1,0 +1,3 @@
+{"cases": [
+  {"id": "T1", "requirement": "R1", "given": "Khách có một đơn", "when": "Mở trang chi tiết từ /order-history", "then": "Thấy trang chi tiết đơn"}
+]}

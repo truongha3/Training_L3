@@ -1,0 +1,13 @@
+[
+  {"name": "req-1-huy-don", "ticket": "../P01/requirements/req-1-order-detail-cancel.md", "expect": "done"},
+  {"name": "req-2-tim-kiem", "ticket": "../P01/requirements/req-2-product-search-sort.md", "expect": "done"},
+  {"name": "req-5-ma-giam-gia", "ticket": "../P01/requirements/req-5-coupon.md", "expect": "done"},
+  {"name": "bug-don-toi-thieu", "ticket": "tickets/bug-min-order.md", "expect": "done"},
+  {"name": "chore-nang-thu-vien", "ticket": "tickets/chore-upgrade.md", "expect": "no_tests"},
+  {"name": "mo-ho", "ticket": "tickets/unclear.md", "expect": "human"},
+  {"name": "khong-co-yeu-cau", "ticket": "tickets/no-requirement.md", "expect": "stopped:extract"},
+  {"name": "trich-dan-bia", "ticket": "../P01/requirements/req-1-order-detail-cancel.md",
+   "inject": {"extract": "faults/extract-fake-quote.json"}, "expect": "stopped:extract"},
+  {"name": "thieu-test", "ticket": "../P01/requirements/req-1-order-detail-cancel.md",
+   "inject": {"generate": "faults/generate-missing-case.json"}, "expect": "stopped:generate"}
+]

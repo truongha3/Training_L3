@@ -1,0 +1,6 @@
+{
+  "models": {"classify": "haiku", "extract": "sonnet", "generate": "sonnet", "review": "sonnet"},
+  "min_confidence": 0.7,
+  "max_ticket_chars": 8000,
+  "timeout_s": 240
+}

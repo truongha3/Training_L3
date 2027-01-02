@@ -1,0 +1,4 @@
+{"requirements": [
+  {"id": "R1", "text": "Chỉ hủy được đơn PENDING", "quote": "Chỉ hủy được đơn `PENDING`"},
+  {"id": "R2", "text": "Khách được hoàn tiền trong 24 giờ sau khi hủy", "quote": "Hoàn tiền cho khách trong vòng 24 giờ"}
+]}
